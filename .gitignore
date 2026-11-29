@@ -1,5 +1,11 @@
 # Dependencies
 node_modules/
+mobile/node_modules/
+backend/node_modules/
+mobile/.expo/
+mobile/dist/
+backend/data/
+backend/dist/
 .pnp/
 .pnp.*
 
