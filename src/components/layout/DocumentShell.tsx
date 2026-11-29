@@ -31,6 +31,8 @@ export function DocumentShell({
     <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href={`${SITE_CONFIG.basePath}/icon.svg`} type="image/svg+xml" />
+        <link rel="manifest" href={`${SITE_CONFIG.basePath}/manifest.webmanifest`} />
+        <meta name="theme-color" content="#0B1F3A" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"

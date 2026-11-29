@@ -6,6 +6,7 @@ mobile/.expo/
 mobile/dist/
 backend/data/
 backend/dist/
+releases/
 .pnp/
 .pnp.*
 

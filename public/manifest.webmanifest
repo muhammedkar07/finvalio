@@ -1,0 +1,25 @@
+{
+  "name": "FinValio — 2026–2027 Financial Calculators",
+  "short_name": "FinValio",
+  "description": "Free 2026–2027 salary, tax, bank deposit, loan, severance, FIRE & US 50-state paycheck calculators.",
+  "start_url": "/tr/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
