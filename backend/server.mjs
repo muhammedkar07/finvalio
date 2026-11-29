@@ -506,14 +506,20 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { locale, items: state.announcements[locale] }, 300);
   }
 
-  // Public HTTPS social media assets generated daily by social-bot (fetched natively by Instagram Graph API)
+  // Public HTTPS social media assets & RSS feeds generated daily by social-bot (fetched by Zapier / Buffer / Instagram)
   if (req.method === "GET" && pathname.startsWith("/social/")) {
     const allowed = {
       "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
       "/social/weekly-post.png": { file: "weekly-post.png", mime: "image/png" },
       "/social/today-copy.json": { file: "today-copy.json", mime: "application/json; charset=utf-8" },
+      "/social/rss-x.xml": { file: "rss-x.xml", mime: "application/rss+xml; charset=utf-8" },
+      "/social/rss-ig-story.xml": { file: "rss-ig-story.xml", mime: "application/rss+xml; charset=utf-8" },
+      "/social/rss-ig-weekly.xml": { file: "rss-ig-weekly.xml", mime: "application/rss+xml; charset=utf-8" },
     };
-    const match = allowed[pathname];
+    let match = allowed[pathname];
+    if (!match && /^\/social\/(story|weekly)-\d{4}-\d{2}-\d{2}\.png$/.test(pathname)) {
+      match = { file: path.basename(pathname), mime: "image/png" };
+    }
     if (match) {
       const fullPath = path.join(SOCIAL_MEDIA_DIR, match.file);
       if (fs.existsSync(fullPath)) {

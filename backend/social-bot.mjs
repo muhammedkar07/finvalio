@@ -22,8 +22,154 @@ const API_BASE = process.env.FINVALIO_LOCAL_API || "http://127.0.0.1:4000";
 const MEDIA_DIR = process.env.SOCIAL_MEDIA_DIR || "/opt/finvalio-api/social-media";
 const RENDER_SCRIPT = process.env.RENDER_SOCIAL_SCRIPT || "/opt/finvalio-api/render-social-card.py";
 const LOG_FILE = path.join(MEDIA_DIR, "publish-log.json");
+const FEEDS_STATE_FILE = path.join(MEDIA_DIR, "feeds-state.json");
 
 fs.mkdirSync(MEDIA_DIR, { recursive: true });
+
+function xmlEscape(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function loadFeedsState() {
+  try {
+    if (fs.existsSync(FEEDS_STATE_FILE)) {
+      return JSON.parse(fs.readFileSync(FEEDS_STATE_FILE, "utf8"));
+    }
+  } catch {}
+  return { x: [], igStory: [], igWeekly: [] };
+}
+
+function writeRssXml(fileName, { title, description, link, items }) {
+  const itemsXml = items
+    .map((it) => {
+      const enc = it.imageUrl
+        ? `\n      <enclosure url="${xmlEscape(it.imageUrl)}" length="${it.imageBytes || 0}" type="image/png" />\n      <media:content url="${xmlEscape(it.imageUrl)}" medium="image" type="image/png" />`
+        : "";
+      return `    <item>
+      <title>${xmlEscape(it.title)}</title>
+      <link>${xmlEscape(it.link)}</link>
+      <guid isPermaLink="false">${xmlEscape(it.guid)}</guid>
+      <pubDate>${new Date(it.pubDate).toUTCString()}</pubDate>
+      <description>${xmlEscape(it.description)}</description>${enc}
+    </item>`;
+    })
+    .join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>${xmlEscape(title)}</title>
+    <link>${xmlEscape(link)}</link>
+    <description>${xmlEscape(description)}</description>
+    <language>tr</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${itemsXml}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(MEDIA_DIR, fileName), xml, "utf8");
+}
+
+function pruneOldDatedImages(prefix) {
+  try {
+    const files = fs
+      .readdirSync(MEDIA_DIR)
+      .filter((f) => f.startsWith(`${prefix}-`) && f.endsWith(".png"))
+      .sort();
+    for (const old of files.slice(0, Math.max(0, files.length - 14))) {
+      fs.unlinkSync(path.join(MEDIA_DIR, old));
+    }
+  } catch {}
+}
+
+function updateRssFeeds(mode, content) {
+  const state = loadFeedsState();
+  const dateStr = content.istanbulDate;
+  const nowIso = new Date().toISOString();
+
+  const upsert = (list, item) => {
+    const filtered = list.filter((x) => x.guid !== item.guid);
+    return [item, ...filtered].slice(0, 12);
+  };
+
+  if (mode === "x-daily" || (mode === "preview" && state.x.length === 0)) {
+    state.x = upsert(state.x, {
+      guid: `finvalio-x-${dateStr}`,
+      title: `FinValio Günlük: ${content.topic} (${dateStr})`,
+      link: content.webUrl,
+      description: content.xTweet,
+      pubDate: nowIso,
+    });
+  }
+
+  if (mode === "ig-story" || (mode === "preview" && state.igStory.length === 0)) {
+    const datedFile = `story-${dateStr}.png`;
+    const src = path.join(MEDIA_DIR, "today-story.png");
+    const dst = path.join(MEDIA_DIR, datedFile);
+    let imageBytes = 0;
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, dst);
+      imageBytes = fs.statSync(dst).size;
+      pruneOldDatedImages("story");
+    }
+    state.igStory = upsert(state.igStory, {
+      guid: `finvalio-ig-story-${dateStr}`,
+      title: `FinValio Günlük Hikâye (${dateStr})`,
+      link: content.webUrl,
+      description: `📊 Günlük FinValio Finans Özeti (${dateStr})\n🌐 ${content.webUrl}\n📱 Android: ${content.appDownloadUrl}`,
+      imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
+      imageBytes,
+      pubDate: nowIso,
+    });
+  }
+
+  if (mode === "ig-weekly" || (mode === "preview" && state.igWeekly.length === 0)) {
+    const datedFile = `weekly-${dateStr}.png`;
+    const src = path.join(MEDIA_DIR, "weekly-post.png");
+    const dst = path.join(MEDIA_DIR, datedFile);
+    let imageBytes = 0;
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, dst);
+      imageBytes = fs.statSync(dst).size;
+      pruneOldDatedImages("weekly");
+    }
+    state.igWeekly = upsert(state.igWeekly, {
+      guid: `finvalio-ig-weekly-${dateStr}`,
+      title: `FinValio Haftalık Finans Özeti (${dateStr})`,
+      link: content.webUrl,
+      description: content.igWeeklyCaption,
+      imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
+      imageBytes,
+      pubDate: nowIso,
+    });
+  }
+
+  fs.writeFileSync(FEEDS_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
+
+  writeRssXml("rss-x.xml", {
+    title: "FinValio Günlük X Akışı",
+    description: "FinValio günlük 2026-2027 maaş, vergi ve banka faizi X gönderileri",
+    link: `${WEB_BASE}/`,
+    items: state.x,
+  });
+  writeRssXml("rss-ig-story.xml", {
+    title: "FinValio Günlük Instagram Hikâye Akışı",
+    description: "FinValio günlük 9:16 finans özeti hikâye görselleri",
+    link: `${WEB_BASE}/`,
+    items: state.igStory,
+  });
+  writeRssXml("rss-ig-weekly.xml", {
+    title: "FinValio Haftalık Instagram Gönderi Akışı",
+    description: "FinValio haftalık 1:1 finans özeti gönderileri",
+    link: `${WEB_BASE}/`,
+    items: state.igWeekly,
+  });
+}
 
 // Load key=value env file if present
 function loadEnvFile(filePath) {
@@ -273,6 +419,9 @@ async function main() {
 
   const content = buildDailyContent(ratesRes.rates, ratesRes.fx, bankRes.bankRates);
   fs.writeFileSync(path.join(MEDIA_DIR, "today-copy.json"), JSON.stringify(content, null, 2), "utf8");
+
+  // 3. Publish fresh RSS 2.0 XML feeds for $0/month Zapier -> Buffer / Instagram automation
+  updateRssFeeds(mode, content);
 
   let result = { mode, ok: true };
   if (mode === "x-daily") {
