@@ -99,11 +99,22 @@ function updateRssFeeds(mode, content) {
   };
 
   if (mode === "x-daily" || (mode === "preview" && state.x.length === 0)) {
+    const datedFile = `x-daily-${dateStr}.png`;
+    const src = path.join(MEDIA_DIR, "today-x-card.png");
+    const dst = path.join(MEDIA_DIR, datedFile);
+    let imageBytes = 0;
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, dst);
+      imageBytes = fs.statSync(dst).size;
+      pruneOldDatedImages("x-daily");
+    }
     state.x = upsert(state.x, {
       guid: `finvalio-x-${dateStr}`,
       title: `FinValio Günlük: ${content.topic} (${dateStr})`,
       link: content.webUrl,
       description: content.xTweet,
+      imageUrl: imageBytes ? `${PUBLIC_MEDIA_BASE}/${datedFile}` : undefined,
+      imageBytes,
       pubDate: nowIso,
     });
   }
@@ -203,63 +214,114 @@ function getIstanbulDate() {
   return new Date(now.getTime() + 3 * 60 * 60 * 1000);
 }
 
+function getIstanbulDayOfYear(istDate) {
+  const start = Date.UTC(istDate.getUTCFullYear(), 0, 0);
+  const current = Date.UTC(istDate.getUTCFullYear(), istDate.getUTCMonth(), istDate.getUTCDate());
+  return Math.floor((current - start) / 86400000);
+}
+
+function getIsoWeek(istDate) {
+  const d = new Date(Date.UTC(istDate.getUTCFullYear(), istDate.getUTCMonth(), istDate.getUTCDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+}
+
 function buildDailyContent(rates, fx, bankRates) {
   const ist = getIstanbulDate();
-  const dow = ist.getUTCDay(); // 0=Sun .. 6=Sat
+  const dayOfYear = getIstanbulDayOfYear(ist);
+  const weekNum = getIsoWeek(ist);
+  const topicIdx = dayOfYear % 7; // Rotates ALL 7 topics evenly across 5 morning cron days (fixes Tue/Thu skip!)
+  const v = weekNum % 3;
+
   const topDep = [...bankRates.tr.deposits32Day].sort((a, b) => b.ratePct - a.ratePct)[0];
   const topDep2 = [...bankRates.tr.deposits32Day].sort((a, b) => b.ratePct - a.ratePct)[1];
   const topHouse = [...bankRates.tr.housingLoans].sort((a, b) => a.monthlyRatePct - b.monthlyRatePct)[0];
   const topPers = [...bankRates.tr.personalLoans].sort((a, b) => a.monthlyRatePct - b.monthlyRatePct)[0];
   const stopaj = bankRates.tr.defaultDepositStopajPct || 17.5;
-  const net500k = 500000 * (topDep.ratePct / 100) * (32 / 365) * (1 - stopaj / 100);
+  const principal = [500000, 1000000, 250000, 750000][weekNum % 4];
+  const netDep = principal * (topDep.ratePct / 100) * (32 / 365) * (1 - stopaj / 100);
+  const grossScenario = [65000, 90000, 120000, 50000][weekNum % 4];
+  const houseAmt = [2000000, 1500000, 3000000, 1000000][weekNum % 4];
+  const rm = topHouse.monthlyRatePct / 100;
+  const houseMonthly = rm > 0 ? (houseAmt * (rm * Math.pow(1 + rm, 120))) / (Math.pow(1 + rm, 120) - 1) : 0;
   const ydo = rates.tr.ydo2027OfficialPct;
   const cap = rates.tr.severanceCap2026H2;
-  const usdLine = fx?.usdTry ? `USD/TRY ₺${fmtTr(fx.usdTry, 2)} • ` : "";
+  const utm = (slug) => `?utm_source=x&utm_medium=social&utm_campaign=daily_${slug}`;
 
   const xTemplates = [
-    // Sunday (0): FIRE & Tapu/MTV
+    // 0: FIRE & Tapu/MTV
     {
       topic: "FIRE & Tapu/MTV",
-      tweet: `2026–2027 finans planını şansa bırakma 📊\n\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\n• En yüksek mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)}\n• %4 kuralıyla FIRE emeklilik & tapu harcı tek ekranda!\n\n🌐 ${WEB_BASE}/\n📱 Android: ${APP_URL}\n\n#Finans #Yatırım #FinansalÖzgürlük`,
+      tweet: [
+        `🔥 Erken emeklilik (FIRE) için kaç TL portföy gerekir?\n• %4 kuralı + BES %30 devlet katkısı\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\nSence hedef kaç yaş?\n🌐 ${WEB_BASE}/${utm("fire")}\n📱 ${APP_URL}\n#FinansalÖzgürlük #Yatırım`,
+        `📊 2026–2027 finans planını şansa bırakma!\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\n• En yüksek mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)}\n• Tapu harcı & FIRE tek ekranda!\n🌐 ${WEB_BASE}/${utm("fire")}\n📱 ${APP_URL}\n#Finans #Yatırım`,
+        `🏡 Ev alırken tapu harcı + dosya masrafını hesaba kattın mı?\n%4 tapu harcı, BES %30 ve FIRE planı ücretsiz:\n🌐 ${WEB_BASE}/hesaplayicilar/tapu-harci-ve-konut-alimi-maliyeti/${utm("tapu")}\n📱 ${APP_URL}\n#TapuHarcı #Emlak #Finans`,
+      ][v],
     },
-    // Monday (1): Bank Deposit Rates
+    // 1: Bank Deposit Rates (dynamic principal!)
     {
       topic: "Banka Mevduat Oranları",
-      tweet: `🏦 Güncel 32 Günlük Mevduat Liderleri:\n1️⃣ ${topDep.bank}: %${fmtTr(topDep.ratePct, 2)} (500K TL → +₺${fmtTr(net500k)} net)\n2️⃣ ${topDep2.bank}: %${fmtTr(topDep2.ratePct, 2)}\n\n13 bankayı stopaj dahil anlık kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/\n📱 App: ${APP_URL}\n\n#MevduatFaizi #Ekonomi #BankaFaizleri`,
+      tweet: [
+        `🏦 ${fmtTr(principal)} TL 32 günde net ne kazandırır?\n1️⃣ ${topDep.bank}: %${fmtTr(topDep.ratePct, 2)} → +₺${fmtTr(netDep)} net\n2️⃣ ${topDep2.bank}: %${fmtTr(topDep2.ratePct, 2)}\nSen hangi bankadasın?\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#MevduatFaizi #Ekonomi`,
+        `💰 13 bankanın güncel 32 günlük mevduat yarışı:\nLider ${topDep.bank} %${fmtTr(topDep.ratePct, 2)} ile ${fmtTr(principal)} TL'ye stopaj sonrası +₺${fmtTr(netDep)} net veriyor!\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#MevduatFaizi #BankaFaizleri`,
+        `📌 Stopaj (%17,5) sonrası gerçek mevduat getirini biliyor musun?\n${topDep.bank} %${fmtTr(topDep.ratePct, 2)} | ${topDep2.bank} %${fmtTr(topDep2.ratePct, 2)}\n13 bankayı kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#Mevduat #KişiselFinans`,
+      ][v],
     },
-    // Tuesday (2): Jan 2027 Raises & YDO
+    // 2: Jan 2027 Raises & YDO
     {
       topic: "Ocak 2027 Zam & YDO",
-      tweet: `📈 Ocak 2027 yaklaşıyor!\n• Resmî YDO: %${fmtTr(ydo, 2)} (MTV, Pasaport, IMEI)\n• 4 aylık kesinleşen memur zammı: %${fmtTr(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 2)}\n\nKendi maaş & emekli zammını hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/\n📱 App: ${APP_URL}\n\n#2027Zam #AsgariÜcret #MemurZammı`,
+      tweet: [
+        `📈 Ocak 2027 yaklaşıyor!\n• Resmî YDO: %${fmtTr(ydo, 2)} (MTV, Pasaport, IMEI)\n• 4 aylık kesinleşen memur zammı: %${fmtTr(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 2)}\nBeklentin ne?\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#2027Zam #AsgariÜcret`,
+        `🗓️ 2027'de harçlar %${fmtTr(ydo, 2)} artıyor!\nYeni MTV, Pasaport, IMEI ve Ocak 2027 memur/emekli/asgari ücret zam simülasyonu:\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#2027Zam #MemurZammı #Emekli`,
+        `⚡ Ocak 2027'de maaşın ne kadar artacak?\nMemur, SSK/Bağ-Kur emekli ve asgari ücret senaryolarını 5 saniyede hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#AsgariÜcret #MemurZammı #YDO`,
+      ][v],
     },
-    // Wednesday (3): 2026 Gross-to-Net Salary
+    // 3: 2026 Gross-to-Net Salary (dynamic gross!)
     {
       topic: "2026 Brüt-Net Maaş",
-      tweet: `💼 2026 brüt maaşından yıl sonuna kadar her ay kaç TL net kalır?\n\nAsgari ücret vergi istisnası + %15–%40 kümülatif GİB dilimleriyle 12 aylık bordronu 5 saniyede gör!\n\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/\n📱 App: ${APP_URL}\n\n#MaaşHesaplama #GelirVergisi #Bordro`,
+      tweet: [
+        `💼 ${fmtTr(grossScenario)} TL brüt maaş yıl sonuna doğru kaç TL net düşer?\nAsgari ücret istisnası + %15–%40 GİB dilimleriyle 12 aylık bordronu gör!\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#MaaşHesaplama #Bordro`,
+        `🧾 Bu ay vergi dilimi maaşını ne kadar etkiledi?\n12 aylık kümülatif gelir vergisi + SGK tablosunu üyelik açmadan hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#GelirVergisi #MaaşHesaplama`,
+        `📊 İş teklifi brüt mü? Sürpriz yaşama!\n${fmtTr(grossScenario)} TL brütte Ocak–Aralık net maaş değişimini 5 saniyede simüle et:\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#Bordro #Kariyer #Finans`,
+      ][v],
     },
-    // Thursday (4): Housing & Personal Loans
+    // 4: Housing & Personal Loans (dynamic loan amount!)
     {
       topic: "Konut & İhtiyaç Kredisi",
-      tweet: `🏠 Bankaların Güncel Kredi Oranları:\n• En uygun konut: ${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)}\n• En uygun ihtiyaç: ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)}\n\nKKDF + BSMV dahil tüm taksitleri kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/\n📱 App: ${APP_URL}\n\n#KonutKredisi #İhtiyaçKredisi #KrediFaizi`,
+      tweet: [
+        `🏠 ${fmtTr(houseAmt)} TL konut kredisi (120 ay) aylık taksiti ne?\n• En uygun: ${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} → ₺${fmtTr(houseMonthly)}/ay\n• İhtiyaç: ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)}\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#KonutKredisi #KrediFaizi`,
+        `🏦 20 bankanın güncel konut & ihtiyaç kredisi oranları!\nKonutta KKDF/BSMV %0, ihtiyaçta %30 vergi farkını net gör:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#İhtiyaçKredisi #KonutKredisi`,
+        `📉 Kredi çekmeden önce toplam geri ödemeyi gördün mü?\n${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} konut | ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)} ihtiyaç — 20 bankayı kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#KrediHesaplama #Banka`,
+      ][v],
     },
-    // Friday (5): 2026 Severance & Notice Pay
+    // 5: 2026 Severance & Notice Pay
     {
       topic: "Kıdem & İhbar Tazminatı",
-      tweet: `⚖️ 2026 2. Yarı Kıdem Tazminatı Tavanı: ₺${fmtTr(cap, 2)}\n\nYol, yemek ve ikramiyelerini dahil edip giydirilmiş brüt üzerinden net kıdem + ihbar tazminatını hesapla:\n\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/\n📱 App: ${APP_URL}\n\n#KıdemTazminatı #İhbarTazminatı #ÇalışmaHayatı`,
+      tweet: [
+        `⚖️ 2026 2. Yarı Kıdem Tazminatı Tavanı: ₺${fmtTr(cap, 2)}\nYol, yemek ve ikramiyeyi ekleyip net kıdem + ihbar tazminatını hesapla!\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #ÇalışmaHayatı`,
+        `📋 Kıdem tazminatından gelir vergisi değil sadece %0,759 damga vergisi kesilir!\n2026 tavanıyla (₺${fmtTr(cap, 2)}) net alacağını hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #İhbar`,
+        `💼 İş değişikliği planlıyorsan giydirilmiş brütü unutma!\nYol + yemek + prim dahil kıdem & ihbar hesabını 5 saniyede yap:\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #Kariyer`,
+      ][v],
     },
-    // Saturday (6): E-Commerce Net Profit
+    // 6: E-Commerce Net Profit
     {
       topic: "E-Ticaret Kâr & ROAS",
-      tweet: `🛒 Trendyol, Hepsiburada veya Amazon'da ciroya aldanma!\n\nKomisyon, kargo, hizmet bedeli, ödenecek KDV, reklam ve iade yükünü düşüp gerçek sipariş kârını gör.\n${usdLine}Ücretsiz:\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/\n📱 App: ${APP_URL}\n\n#ETicaret #TrendyolSatıcı #KârHesaplama`,
+      tweet: [
+        `🛒 Trendyol, Hepsiburada veya Amazon'da ciroya aldanma!\nKomisyon, kargo, KDV, reklam ve iade yükünü düşüp gerçek kârını gör.\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #TrendyolSatıcı`,
+        `📦 Pazaryerinde başabaş ROAS'ını biliyor musun?\nKargo + komisyon + hizmet bedeli + %6 iade etkisiyle net sipariş kârını hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #KârHesaplama`,
+        `💡 Kâr ettiğini sanıp zarar eden satıcılardan olma!\nTrendyol, Hepsiburada, Amazon FBA & Etsy net kâr aracı ücretsiz:\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #Girişimcilik`,
+      ][v],
     },
   ];
 
-  const todayX = xTemplates[dow];
+  const todayX = xTemplates[topicIdx];
 
   const igWeeklyCaption = [
     `📊 FinValio Haftalık Finans Özeti (${ist.toISOString().slice(0, 10)})`,
     ``,
-    `• En yüksek 32 gün mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)} (500.000 TL → +₺${fmtTr(net500k)} net)`,
+    `• En yüksek 32 gün mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)} (${fmtTr(principal)} TL → +₺${fmtTr(netDep)} net)`,
     `• En uygun konut kredisi: ${topHouse.bank} aylık %${fmtTr(topHouse.monthlyRatePct, 2)}`,
     `• 2027 Resmî YDO: %${fmtTr(ydo, 2)} | 2026 Kıdem Tavanı: ₺${fmtTr(cap, 2)}`,
     fx?.usdTry ? `• Canlı TCMB: USD ₺${fmtTr(fx.usdTry, 2)} | EUR ₺${fmtTr(fx.eurTry || 0, 2)}` : "",
@@ -413,7 +475,7 @@ function publishMarketCloseToRss(marketData) {
     return [item, ...filtered].slice(0, 12);
   };
 
-  // Copy today-market-story.png to unique dated filename so Zapier/Buffer never cache stale graphics
+  // Copy today-market-story.png (9:16 IG) & today-market-x.png (16:9 X) to unique dated filenames
   const datedFile = `story-close-${dateStr}.png`;
   const src = path.join(MEDIA_DIR, "today-market-story.png");
   const dst = path.join(MEDIA_DIR, datedFile);
@@ -424,11 +486,23 @@ function publishMarketCloseToRss(marketData) {
     pruneOldDatedImages("story-close");
   }
 
+  const datedXFile = `x-close-${dateStr}.png`;
+  const srcX = path.join(MEDIA_DIR, "today-market-x.png");
+  const dstX = path.join(MEDIA_DIR, datedXFile);
+  let xImageBytes = 0;
+  if (fs.existsSync(srcX)) {
+    fs.copyFileSync(srcX, dstX);
+    xImageBytes = fs.statSync(dstX).size;
+    pruneOldDatedImages("x-close");
+  }
+
   state.x = upsert(state.x, {
     guid: `finvalio-x-close-${dateStr}`,
     title: `FinValio Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})`,
     link: `${WEB_BASE}/`,
     description: marketData.xTweet,
+    imageUrl: xImageBytes ? `${PUBLIC_MEDIA_BASE}/${datedXFile}` : undefined,
+    imageBytes: xImageBytes,
     pubDate: nowIso,
   });
 
@@ -469,14 +543,22 @@ async function main() {
     if (!fs.existsSync(MARKET_CLOSE_SCRIPT)) {
       throw new Error(`Missing ${MARKET_CLOSE_SCRIPT}`);
     }
-    execFileSync("python3", [MARKET_CLOSE_SCRIPT], { stdio: "inherit" });
+    const pyArgs = mode === "market-close-preview" ? [MARKET_CLOSE_SCRIPT, "--preview"] : [MARKET_CLOSE_SCRIPT];
+    execFileSync("python3", pyArgs, { stdio: "inherit" });
     const marketData = JSON.parse(fs.readFileSync(path.join(MEDIA_DIR, "today-market-close.json"), "utf8"));
-    let result = { mode, ok: true, headlines: marketData.news?.length || 0, xWeightedLength: marketData.xWeightedLength };
+    let result = {
+      mode,
+      ok: true,
+      bistOpen: marketData.bistStatus?.open,
+      critical: marketData.criticalEvent?.kind || null,
+      headlines: marketData.news?.length || 0,
+      xWeightedLength: marketData.xWeightedLength,
+    };
     if (mode === "market-close") {
       const rssRes = publishMarketCloseToRss(marketData);
       result = { ...result, ...rssRes };
     } else {
-      console.log("[market-close-preview] Generated live market story & JSON (RSS untouched)");
+      console.log("[market-close-preview] Generated live market story + 16:9 X card & JSON (RSS & seen-headlines untouched)");
     }
     appendLog({ ...result, topic: "Gün Sonu Piyasa & Doğrulanmış Finans" });
     console.log("Result:", JSON.stringify(result));
@@ -522,8 +604,25 @@ async function main() {
   console.log("Result:", JSON.stringify(result));
 }
 
-main().catch((err) => {
+main().catch(async (err) => {
   console.error("Social bot error:", err);
   appendLog({ ok: false, error: err.message });
+  // Report cron errors to local FinValio API telemetry so failures never go silent (/v1/admin/stats)
+  try {
+    const modeIdx = process.argv.indexOf("--run");
+    const mode = modeIdx !== -1 ? process.argv[modeIdx + 1] : "unknown";
+    await fetch(`${API_BASE}/v1/telemetry/error`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        platform: "web",
+        version: "social-bot-v2",
+        path: `/social-bot/${mode}`,
+        message: String(err.message || err).slice(0, 280),
+        stack: String(err.stack || "").slice(0, 550),
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+  } catch {}
   process.exit(1);
 });

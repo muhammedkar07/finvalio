@@ -510,7 +510,9 @@ const server = http.createServer(async (req, res) => {
   if ((req.method === "GET" || req.method === "HEAD") && pathname.startsWith("/social/")) {
     const allowed = {
       "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
+      "/social/today-x-card.png": { file: "today-x-card.png", mime: "image/png" },
       "/social/today-market-story.png": { file: "today-market-story.png", mime: "image/png" },
+      "/social/today-market-x.png": { file: "today-market-x.png", mime: "image/png" },
       "/social/weekly-post.png": { file: "weekly-post.png", mime: "image/png" },
       "/social/today-copy.json": { file: "today-copy.json", mime: "application/json; charset=utf-8" },
       "/social/today-market-close.json": { file: "today-market-close.json", mime: "application/json; charset=utf-8" },
@@ -521,7 +523,7 @@ const server = http.createServer(async (req, res) => {
       "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
-    if (!match && /^\/social\/(story|story-close|weekly)-\d{4}-\d{2}-\d{2}\.png$/.test(pathname)) {
+    if (!match && /^\/social\/(story|story-close|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.png$/.test(pathname)) {
       match = { file: path.basename(pathname), mime: "image/png" };
     }
     if (match) {
