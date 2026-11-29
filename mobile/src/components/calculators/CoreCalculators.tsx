@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { ArrowRight, Building2 } from "lucide-react-native";
 import {
   CalcHeaderActions,
   ComparisonBars,
@@ -8,7 +10,6 @@ import {
   PillPresets,
   SegmentedTabs,
 } from "@/components/UiPrimitives";
-import { BankDepositComparison, BankLoanComparison } from "@/components/BankComparisonCard";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/theme/ThemeContext";
 import {
@@ -364,6 +365,7 @@ export function SalaryMobileCalc({ locale }: CalcProps) {
 
 export function LoanMobileCalc({ locale }: CalcProps) {
   const isTr = locale === "tr";
+  const router = useRouter();
   const { favorites, toggleFavorite, saveCalculation } = useApp();
   const [profile, setProfile] = useState<"tr-ihtiyac" | "tr-konut" | "us-mortgage">(
     isTr ? "tr-ihtiyac" : "us-mortgage"
@@ -459,20 +461,23 @@ export function LoanMobileCalc({ locale }: CalcProps) {
         ]}
       />
 
-      <BankLoanComparison
-        profile={profile}
-        principal={principal}
-        termMonths={months}
-        selectedRatePct={rate}
-        onSelectRate={setRate}
-        locale={locale}
-      />
+      <Pressable
+        onPress={() => router.push(profile === "tr-konut" ? "/bank-rates?tab=housing" : "/bank-rates?tab=personal")}
+        style={styles.bankLinkBtn}
+      >
+        <Building2 size={18} color="#34D399" />
+        <Text style={styles.bankLinkText}>
+          {isTr ? "Bankaların Güncel Kredi Oranlarını Karşılaştır" : "Compare Live Bank Loan Rates"}
+        </Text>
+        <ArrowRight size={17} color="#FFFFFF" />
+      </Pressable>
     </View>
   );
 }
 
 export function DepositMobileCalc({ locale }: CalcProps) {
   const isTr = locale === "tr";
+  const router = useRouter();
   const { favorites, toggleFavorite, saveCalculation } = useApp();
   const [principal, setPrincipal] = useState(500000);
   const [rate, setRate] = useState(43);
@@ -523,15 +528,16 @@ export function DepositMobileCalc({ locale }: CalcProps) {
         <MetricCard half label={isTr ? "Efektif Yıllık Net" : "Effective Net APY"} value={formatPercent(res.effectiveAnnualNetYieldPct, locale)} />
       </View>
 
-      <BankDepositComparison
-        principal={principal}
-        termDays={days}
-        stopajPct={stopaj}
-        cycles={cycles}
-        selectedRatePct={rate}
-        onSelectRate={setRate}
-        locale={locale}
-      />
+      <Pressable
+        onPress={() => router.push("/bank-rates?tab=deposit")}
+        style={styles.bankLinkBtn}
+      >
+        <Building2 size={18} color="#34D399" />
+        <Text style={styles.bankLinkText}>
+          {isTr ? "Bankaların Güncel Mevduat Oranlarını Karşılaştır (13 Banka)" : "Compare Live Bank Deposit Rates"}
+        </Text>
+        <ArrowRight size={17} color="#FFFFFF" />
+      </Pressable>
     </View>
   );
 }
@@ -787,5 +793,21 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
     overflow: "hidden",
+  },
+  bankLinkBtn: {
+    backgroundColor: "#0B1F3A",
+    borderRadius: 14,
+    padding: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginTop: 4,
+    marginBottom: 12,
+  },
+  bankLinkText: {
+    flex: 1,
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "800",
   },
 });

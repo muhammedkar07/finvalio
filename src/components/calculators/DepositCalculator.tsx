@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Building2 } from "lucide-react";
 import {
   CalcActionBar,
   CurrencySelector,
   NumberField,
   StatCard,
 } from "@/components/calculators/CalcPrimitives";
-import { WebBankDepositComparison } from "@/components/calculators/BankComparisonTable";
 import { DonutChart } from "@/components/charts/DonutChart";
 import { calculateDeposit } from "@/lib/calculators";
 import { downloadCsv } from "@/lib/export";
@@ -269,17 +270,27 @@ export function DepositCalculator({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        {currency === "TRY" ? (
-          <WebBankDepositComparison
-            principal={principal}
-            termDays={termDays}
-            stopajPct={taxPct}
-            cycles={cycles}
-            selectedRatePct={annualRate}
-            onSelectRate={setAnnualRate}
-            locale={locale}
-          />
-        ) : null}
+        <Link
+          href={isTr ? "/tr/banka-faiz-oranlari" : "/en/bank-rates"}
+          className="flex items-center justify-between gap-4 rounded-2xl bg-[#0B1F3A] p-5 text-white transition hover:bg-slate-900 lg:col-span-12"
+        >
+          <div className="flex items-center gap-3">
+            <Building2 className="h-6 w-6 shrink-0 text-emerald-400" />
+            <div>
+              <p className="text-sm font-bold">
+                {isTr
+                  ? "Bankaların Güncel Mevduat Faiz Oranlarını Karşılaştır (13 Banka)"
+                  : "Compare Live Bank Deposit & HYSA Rates"}
+              </p>
+              <p className="text-xs text-slate-300">
+                {isTr
+                  ? "En yüksek mevduat faizi veren bankaları ayrı karşılaştırma sayfasında inceleyin."
+                  : "Open our dedicated Bank Rates page to compare top deposit & HYSA offers."}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 shrink-0 text-emerald-400" />
+        </Link>
       </div>
     </div>
   );
