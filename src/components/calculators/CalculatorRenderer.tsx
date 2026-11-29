@@ -7,11 +7,13 @@ import { EcommerceProfitCalculator } from "@/components/calculators/EcommercePro
 import { FireCalculator } from "@/components/calculators/FireCalculator";
 import { InflationVatCalculator } from "@/components/calculators/InflationVatCalculator";
 import { LoanCalculator } from "@/components/calculators/LoanCalculator";
+import { OvertimeLeaveCalculator } from "@/components/calculators/OvertimeLeaveCalculator";
 import { Raises2027Calculator } from "@/components/calculators/Raises2027Calculator";
 import { RentBuyCalculator } from "@/components/calculators/RentBuyCalculator";
 import { RetirementMatchCalculator } from "@/components/calculators/RetirementMatchCalculator";
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
 import { SeveranceCalculator } from "@/components/calculators/SeveranceCalculator";
+import { TitleDeedMtvCalculator } from "@/components/calculators/TitleDeedMtvCalculator";
 import type { CalculatorId } from "@/lib/calculators/registry";
 import type { Locale } from "@/lib/i18n";
 
@@ -41,5 +43,9 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <RetirementMatchCalculator locale={locale} />;
     case "raises-2027":
       return <Raises2027Calculator locale={locale} />;
+    case "title-deed-mtv":
+      return <TitleDeedMtvCalculator locale={locale} />;
+    case "overtime-leave":
+      return <OvertimeLeaveCalculator locale={locale} />;
   }
 }

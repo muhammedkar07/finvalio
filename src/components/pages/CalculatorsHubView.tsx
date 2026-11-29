@@ -18,6 +18,7 @@ import {
   getTrSalarySlug,
   getUsSalarySlug,
 } from "@/lib/scenarios";
+import { US_STATES } from "@/lib/us-states";
 
 export function CalculatorsHubView({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
@@ -142,16 +143,34 @@ export function CalculatorsHubView({ locale }: { locale: Locale }) {
             ))}
           </div>
         ) : (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {US_SALARY_AMOUNTS.map((amt) => (
-              <Link
-                key={amt}
-                href={`/en/salary/${getUsSalarySlug(amt)}`}
-                className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-200"
-              >
-                ${formatNumber(amt, "en", 0)} After Tax (2026)
-              </Link>
-            ))}
+          <div className="mt-4 space-y-6">
+            <div className="flex flex-wrap gap-2">
+              {US_SALARY_AMOUNTS.map((amt) => (
+                <Link
+                  key={amt}
+                  href={`/en/salary/${getUsSalarySlug(amt)}`}
+                  className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-200"
+                >
+                  ${formatNumber(amt, "en", 0)} After Tax (2026)
+                </Link>
+              ))}
+            </div>
+            <div className="border-t border-slate-100 pt-5 dark:border-slate-800">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                2026 US Paycheck Calculators by State (All 50 States &amp; DC)
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {US_STATES.map((s) => (
+                  <Link
+                    key={s.slug}
+                    href={`/en/salary/state/${s.slug}`}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-200"
+                  >
+                    {s.name} {s.taxType === "none" ? "(0%)" : ""}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </section>

@@ -21,7 +21,14 @@ import {
   calculateTrMemur2027,
   calculateTrYdo2027,
   calculateUsCola2027,
+  calculateTrTitleDeed,
+  calculateTrMtv,
+  calculateUsClosingCosts,
+  calculateTrOvertime,
+  calculateTrAnnualLeave,
+  calculateUsOvertime,
 } from "../src/lib/calculators";
+import { US_STATES, calculateUsStatePaycheck, getUsStateBySlug } from "../src/lib/us-states";
 
 function approx(actual: number, expected: number, tol = 0.05, label = "") {
   assert.ok(
@@ -251,5 +258,69 @@ const us27 = calculateUsSalary({
 assert.equal(us27.standardDeduction, 16600);
 const cola27 = calculateUsCola2027(2095);
 approx(cola27.monthlyIncrease, 75.42, 0.05, "2027 SSA 3.6% COLA");
+
+// 15. Phase 2: US 50 States + DC, TR Tapu/MTV, TR Overtime/Leave & US Overtime
+assert.equal(US_STATES.length, 51, "50 US states + DC");
+const tx = getUsStateBySlug("texas")!;
+const ca = getUsStateBySlug("california")!;
+const txPay = calculateUsStatePaycheck(tx, 100000, "single");
+const caPay = calculateUsStatePaycheck(ca, 100000, "single");
+approx(txPay.stateTax, 0, 0.01, "Texas 0% State Tax");
+assert.ok(caPay.stateTax > 5000 && txPay.annualNet > caPay.annualNet, "CA higher state tax than TX");
+
+const tapu = calculateTrTitleDeed({
+  salePrice: 4500000,
+  buyerFeePct: 2,
+  sellerFeePct: 2,
+  revolvingFundFee: 11838,
+  agentCommissionPct: 2,
+  includeAgent: true,
+  appraisalAndDask: 18500,
+});
+approx(tapu.totalDeedFee, 180000, 0.01, "TR 4% Tapu Harcı");
+approx(tapu.buyerAgentWithVat, 108000, 0.01, "TR Agent 2.4%");
+
+const mtvIce = calculateTrMtv({ engineBracket: "1301-1600", ageBracket: "1-3", isElectric: false });
+const mtvEv = calculateTrMtv({ engineBracket: "1301-1600", ageBracket: "1-3", isElectric: true });
+assert.ok(mtvIce.annual2027 > mtvIce.annual2026 && mtvEv.annual2026 < mtvIce.annual2026 * 0.3, "TR MTV & EV 25%");
+
+const usClose = calculateUsClosingCosts({
+  homePrice: 450000,
+  downPaymentPct: 20,
+  buyerClosingPct: 3.2,
+  sellerAgentPct: 5.5,
+  sellerTransferAndTitlePct: 1.2,
+  annualPropertyTaxPct: 1.1,
+});
+approx(usClose.totalCashToClose, 104400, 1, "US Cash to Close");
+
+const trOt = calculateTrOvertime({
+  monthlyGrossSalary: 65000,
+  weekdayOvertimeHours: 12,
+  holidayOvertimeHours: 8,
+  taxBracketPct: 20,
+});
+approx(trOt.totalOvertimeGross, 9822.22, 0.1, "TR Overtime Gross");
+assert.ok(trOt.totalOvertimeNet > 6000, "TR Overtime Net");
+
+const trLeave = calculateTrAnnualLeave({
+  monthlyGrossSalary: 65000,
+  yearsOfService: 6,
+  age: 34,
+  unusedLeaveDays: 18,
+  taxBracketPct: 20,
+});
+assert.equal(trLeave.statutoryAnnualDays, 20, "TR 6yr Statutory Leave = 20 days");
+assert.ok(trLeave.netLeavePayout > 25000, "TR Unused Leave Net");
+
+const usOt = calculateUsOvertime({
+  hourlyRate: 38,
+  regularHours: 40,
+  overtimeHours15x: 8,
+  doubleTimeHours2x: 0,
+  unusedPtoHours: 0,
+  effectiveTaxPct: 24,
+});
+approx(usOt.overtimePay15x, 456, 0.01, "US 1.5x OT");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

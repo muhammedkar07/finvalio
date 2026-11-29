@@ -1154,6 +1154,188 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "title-deed-mtv-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "title-deed-mtv",
+    en: {
+      slug: "home-closing-costs-title-deed-property-tax-guide",
+      title: "Home Closing Costs, Title Deed Fees & Property Tax Guide (2026)",
+      seoTitle: "Home Closing Costs & Title Deed Guide 2026 | FinValio",
+      seoDescription:
+        "Break down US buyer cash-to-close, seller agent commissions, property tax escrow, plus Turkey 4% title deed fees and 2026–2027 MTV rules.",
+      excerpt:
+        "Don't get blindsided at the closing table: understand lender fees, title insurance, agent commissions, and statutory property transfer taxes.",
+      readTimeMin: 6,
+      categoryLabel: "Real Estate",
+      sections: [
+        {
+          heading: "What Makes Up the 2.5%–4% US Buyer Closing Costs?",
+          paragraphs: [
+            "Beyond your down payment, US homebuyers pay lender origination/underwriting fees, appraisal, credit report, title search, owner's and lender's title insurance, county recording fees, and upfront escrow reserves for property taxes and homeowners insurance.",
+            "Requesting a Loan Estimate (LE) from at least three lenders lets you compare Section A origination charges side by side and negotiate lender credits.",
+          ],
+        },
+        {
+          heading: "Seller Net Proceeds & Turkey 4% Title Deed (Tapu Harcı)",
+          paragraphs: [
+            "US sellers typically net 92%–94% of the gross sale price after agent commissions, transfer taxes, and prorated property taxes. In Turkey, statutory Title Deed Fee (Tapu Harcı) is 4% of the declared price (2% buyer + 2% seller) plus Land Registry revolving fund fees and up to 2% + 20% VAT agent fees per side.",
+          ],
+          bullets: [
+            "Always verify the official municipality tax value and actual bank transfer amount before closing.",
+            "In Turkey, 100% electric vehicles (EVs) enjoy a 75% discount on annual MTV vehicle tax (paying 25% of the standard rate).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can buyers negotiate who pays closing costs?",
+          answer:
+            "Yes. In slower markets, buyers frequently request seller concessions (typically up to 3%–6% depending on loan type) to cover closing fees or buy down the mortgage interest rate.",
+        },
+        {
+          question: "When are property transfer taxes paid?",
+          answer:
+            "Transfer taxes and title deed fees are paid directly at closing (in Turkey, via SMS tax payment code before signing at the Tapu Land Registry office).",
+        },
+      ],
+    },
+    tr: {
+      slug: "tapu-harci-emlak-alim-satim-ve-mtv-rehberi-2026",
+      title: "2026 Tapu Harcı, Emlak Alım-Satım Masrafları ve 2027 MTV Rehberi",
+      seoTitle: "Tapu Harcı & 2027 MTV Vergi Rehberi 2026 | FinValio",
+      seoDescription:
+        "Ev alırken ödenen %4 tapu harcı, döner sermaye, emlakçı komisyonu (%2+KDV), rayiç bedel cezaları ve %27,83 YDO ile 2027 MTV taksit rehberi.",
+      excerpt:
+        "Tapu dairesinde sürpriz yaşamayın: alıcı ve satıcı harç paylaşımı, düşük beyan riskleri, emlakçı tavan komisyonu ve 2027 MTV tablosu.",
+      readTimeMin: 6,
+      categoryLabel: "Konut & Vergi",
+      sections: [
+        {
+          heading: "Konut Alım-Satımında Alıcı ve Satıcı Ne Öder?",
+          paragraphs: [
+            "2026 yılında Türkiye'de tapu harcı satış bedelinin toplam %4'üdür (%2 alıcı, %2 satıcı). Buna ek olarak taşınmazın bulunduğu ilçenin yöresel katsayısına göre hesaplanan tapu döner sermaye bedeli, kredi kullanılıyorsa ekspertiz ve DASK poliçesi alıcı bütçesine eklenir.",
+            "Taşınmaz Ticareti Hakkında Yönetmelik gereği yetkili emlak danışmanı hizmet bedeli alıcıdan en fazla %2 + KDV (%2,40) ve satıcıdan en fazla %2 + KDV (%2,40) olabilir.",
+          ],
+        },
+        {
+          heading: "Tapuda Düşük Bedel Beyanı Cezası ve 2027 MTV Artışı",
+          paragraphs: [
+            "Tapu harcından tasarruf etmek için satış bedelini belediye rayiç bedelinden göstermek ciddi vergi riski taşır. GİB, banka havale dekontları ve konut kredisi tutarları üzerinden tespit yaptığı durumlarda eksik harcı gecikme faizi ve vergi ziyaı cezasıyla tahsil eder.",
+            "Araç sahiplerini ilgilendiren 2027 MTV tutarları ise Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı doğrultusunda Ocak ve Temmuz aylarında 2 eşit taksitte ödenecektir.",
+          ],
+          bullets: [
+            "Ev satışından sonraki 5 yıl içinde elden çıkarılan konutlarda değer artış kazancı gelir vergisi doğabilir.",
+            "%100 elektrikli araçlar (EV) içten yanmalı araç tarifesinin yalnızca %25'i kadar MTV öder.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Tapu harcını sadece alıcı mı öder?",
+          answer:
+            "Yasal olarak %2 alıcı ve %2 satıcı sorumludur. Piyasada taraflar aralarında harcın tamamını alıcının ödemesi yönünde anlaşsa da vergi dairesi nezdinde her iki taraf kendi %2'lik payından sorumludur.",
+        },
+        {
+          question: "MTV hangi aylarda ödenir?",
+          answer:
+            "Motorlu Taşıtlar Vergisi (MTV) her yıl Ocak (1–31 Ocak) ve Temmuz (1–31 Temmuz) aylarında iki eşit taksitte ödenir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "overtime-leave-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "overtime-leave",
+    en: {
+      slug: "overtime-pay-flsa-and-unused-pto-payout-guide",
+      title: "Overtime Pay (1.5×/2×), Holiday Shifts & Unused PTO Payout Guide",
+      seoTitle: "Overtime Pay & Unused PTO Payout Guide | FinValio",
+      seoDescription:
+        "Understand FLSA 1.5x overtime eligibility, double-time rules, PTO cash-out laws, and Turkey Labor Law 4857 overtime & annual leave pay.",
+      excerpt:
+        "Make sure every extra hour is paid accurately: federal FLSA rules, overtime tax myths, PTO cash-out policies, and Turkey's 225-hour rule.",
+      readTimeMin: 5,
+      categoryLabel: "Income & Work",
+      sections: [
+        {
+          heading: "How FLSA Overtime & Double-Time Rules Work",
+          paragraphs: [
+            "Under federal US law (FLSA), non-exempt workers must receive at least 1.5× their regular rate of pay for all hours worked over 40 in a single workweek. States like California go further, requiring 1.5× after 8 hours in a day and 2.0× double-time after 12 hours in a single day.",
+            "Remember that working overtime never pushes your entire paycheck into a higher tax bracket — only the top incremental dollars are taxed at your marginal federal rate.",
+          ],
+        },
+        {
+          heading: "Unused PTO Cash-Out & Turkey Labor Law No. 4857",
+          paragraphs: [
+            "In the US, whether unused PTO is paid out upon leaving a job depends on state law (mandatory in states like California, Colorado, and Illinois) and company policy. In Turkey, Labor Law No. 4857 guarantees full payout of all accrued unused annual leave upon any termination — including voluntary resignation.",
+          ],
+          bullets: [
+            "Turkey hourly overtime divisor is strictly 225 hours/month (Monthly Gross ÷ 225 × 1.5).",
+            "Annual overtime in Turkey is legally capped at 270 hours per calendar year.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does working overtime actually reduce my net take-home pay due to taxes?",
+          answer:
+            "Never. Because US and Turkish income taxes are progressive, earning an extra dollar of overtime always increases your total annual take-home pay.",
+        },
+        {
+          question: "How is unused annual leave taxed upon resignation?",
+          answer:
+            "Unused PTO or annual leave cash-outs are treated as taxable wage income subject to standard payroll and income tax withholding.",
+        },
+      ],
+    },
+    tr: {
+      slug: "fazla-mesai-bayram-calismasi-ve-yillik-izin-ucreti-rehberi",
+      title: "4857 İş Kanunu Fazla Mesai, Bayram Ücreti & Yıllık İzin Parası Rehberi",
+      seoTitle: "Fazla Mesai & Yıllık İzin Ücreti Rehberi | FinValio",
+      seoDescription:
+        "225 saat kuralıyla %50 zamlı fazla mesai, 2 kat UBGT bayram çalışması, yıllık 270 saat sınırı ve istifada kullanılmayan yıllık izin ücreti rehberi.",
+      excerpt:
+        "Bordronuzu kontrol edin: fazla mesai saatlik ücreti nasıl bulunur, resmi tatil çalışması kaç kat ödenir ve yanmayan yıllık izin hakları nelerdir?",
+      readTimeMin: 6,
+      categoryLabel: "Maaş & İş Hukuku",
+      sections: [
+        {
+          heading: "Fazla Mesai ve Resmi Tatil (UBGT) Ücreti Nasıl Hesaplanır?",
+          paragraphs: [
+            "4857 Sayılı İş Kanunu'na göre haftalık yasal çalışma süresi 45 saattir. Aylık brüt maaşın 225'e bölünmesiyle bulunan saatlik ücret, haftalık 45 saati aşan her saat için %50 zamlı (1,5 kat) olarak ödenir.",
+            "Ulusal bayram ve genel tatil (UBGT) günlerinde (1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim, Ramazan ve Kurban Bayramı) çalışmayan işçiye tam gün ücreti ödenir; tatil günü çalışırsa ayrıca bir günlük ücret daha (toplam 2 kat) ödenmek zorundadır.",
+          ],
+        },
+        {
+          heading: "Yıllık İzin Hakları Yanar mı? İstifada Ödenir mi?",
+          paragraphs: [
+            "İş Kanunu'na göre yıllık ücretli izin hakkından vazgeçilemez ve kullanılmayan izin günleri bir sonraki yıla devreder — yani 'izinlerin yılbaşında yanması' yasal olarak mümkün değildir.",
+            "İş sözleşmesi işveren feshi veya çalışan istifası fark etmeksizin sona erdiğinde, birikmiş tüm kullanılmayan yıllık izin günlerinin ücreti işçinin son brüt maaşı üzerinden (Brüt ÷ 30 × Gün) nakden ödenir.",
+          ],
+          bullets: [
+            "Kıdem 1–5 yıl: 14 iş günü • 5–15 yıl: 20 iş günü • 15 yıl ve üzeri: 26 iş günü yasal izin hakkı.",
+            "18 yaşından küçük ve 50 yaşından büyük çalışanların yıllık izni kıdemden bağımsız en az 20 iş günüdür.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Sözleşmede 'yıllık 270 saat fazla mesai maaşa dahildir' maddesi geçerli mi?",
+          answer:
+            "Yargıtay kararlarına göre bu maddenin geçerli olabilmesi için çalışanın maaşının asgari ücretin belirgin biçimde üzerinde olması gerekir; asgari ücretli çalışanlarda bu şart geçersiz sayılır ve 270 saati aşan her mesai ayrıca ödenmelidir.",
+        },
+        {
+          question: "Fazla mesai yerine serbest zaman (izin) kullanılabilir mi?",
+          answer:
+            "Evet, işçi isterse zamlı ücret yerine her 1 saatlik fazla çalışma için 1 saat 30 dakika (1,5 saat) serbest zaman kullanmayı 6 ay içinde talep edebilir.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

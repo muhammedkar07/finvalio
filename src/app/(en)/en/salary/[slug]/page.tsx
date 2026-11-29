@@ -10,6 +10,7 @@ import {
   getUsSalarySlug,
   parseUsSalarySlug,
 } from "@/lib/scenarios";
+import { TOP_US_STATE_SLUGS, getUsStateBySlug } from "@/lib/us-states";
 
 export function generateStaticParams() {
   return US_SALARY_AMOUNTS.map((amount) => ({ slug: getUsSalarySlug(amount) }));
@@ -318,6 +319,23 @@ export default async function UsSalaryScenarioPage({
               ${formatNumber(amt, "en", 0)} After Tax
             </Link>
           ))}
+        </div>
+        <h3 className="mt-5 text-xs font-bold text-slate-700 dark:text-slate-200">
+          Compare 2026 Paychecks by US State
+        </h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {TOP_US_STATE_SLUGS.slice(0, 12).map((slug) => {
+            const st = getUsStateBySlug(slug)!;
+            return (
+              <Link
+                key={st.slug}
+                href={`/en/salary/state/${st.slug}`}
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-300"
+              >
+                {st.name} {st.taxType === "none" ? "(0%)" : ""}
+              </Link>
+            );
+          })}
         </div>
       </section>
 

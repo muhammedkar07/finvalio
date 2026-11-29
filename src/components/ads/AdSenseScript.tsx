@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/config/site";
 export function AdSenseScript() {
   const clientId = SITE_CONFIG.adsense.clientId;
   const gaId = SITE_CONFIG.gaId;
+  const clarityId = SITE_CONFIG.clarityId;
 
   return (
     <>
@@ -77,6 +78,19 @@ export function AdSenseScript() {
             `}
           </Script>
         </>
+      ) : null}
+
+      {clarityId ? (
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              try { if (localStorage.getItem('finvalio_consent') === 'essential') return; } catch(e) {}
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${clarityId}");
+          `}
+        </Script>
       ) : null}
     </>
   );

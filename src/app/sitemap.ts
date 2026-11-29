@@ -12,6 +12,7 @@ import {
   getTrSalarySlug,
   getUsSalarySlug,
 } from "@/lib/scenarios";
+import { US_STATES } from "@/lib/us-states";
 
 export const dynamic = "force-static";
 
@@ -146,6 +147,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: ratesModified,
       changeFrequency: "monthly",
       priority: 0.85,
+      alternates: {
+        languages: {
+          en: url,
+          tr: toFullUrl("/tr/hesaplayicilar/brutten-nete-maas-hesaplama"),
+        },
+      },
+    });
+  }
+
+  for (const state of US_STATES) {
+    const url = toFullUrl(`/en/salary/state/${state.slug}`);
+    entries.push({
+      url,
+      lastModified: ratesModified,
+      changeFrequency: "monthly",
+      priority: 0.84,
       alternates: {
         languages: {
           en: url,

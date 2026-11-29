@@ -43,6 +43,7 @@ jobs:
           NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '' }}
           NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || '' }}
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID || '' }}
+          NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID || '' }}
         run: |
           if [ -f "public/CNAME" ] || [ "$CUSTOM_DOMAIN_VAR" = "true" ]; then
             DOMAIN=$(tr -d '[:space:]' < public/CNAME 2>/dev/null || echo "finvalio.com")

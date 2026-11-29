@@ -12,7 +12,9 @@ export type CalculatorId =
   | "debt"
   | "ecommerce"
   | "retirement-match"
-  | "raises-2027";
+  | "raises-2027"
+  | "title-deed-mtv"
+  | "overtime-leave";
 
 export type CalculatorCategory = "income" | "credit" | "investing" | "housing" | "business";
 
@@ -1284,6 +1286,206 @@ export const CALCULATORS: CalculatorDefinition[] = [
           question: "2027 asgari ücreti ne zaman açıklanır?",
           answer:
             "Asgari Ücret Tespit Komisyonu Aralık ayı boyunca toplanır ve 1 Ocak 2027'den itibaren geçerli olacak yeni asgari ücreti en geç 31 Aralık 2026 tarihine kadar duyurur.",
+        },
+      ],
+    },
+  },
+  {
+    id: "title-deed-mtv",
+    category: "housing",
+    icon: "home",
+    rpmTier: "very-high",
+    relatedIds: ["loan", "rent-buy", "raises-2027"],
+    en: {
+      slug: "closing-costs-title-deed-vehicle-tax-calculator",
+      name: "Home Closing Costs, Title Deed & Vehicle Tax Calculator",
+      shortName: "Closing Costs & MTV",
+      seoTitle: "Home Closing Costs & Vehicle Tax 2026 | FinValio",
+      seoDescription:
+        "Estimate US buyer cash-to-close, seller net proceeds, property tax, plus Turkey 4% title deed fee (Tapu Harcı) and 2026–2027 MTV vehicle tax.",
+      tagline: "US home closing costs & seller net proceeds + Turkey 4% Tapu Harcı and 2026–2027 MTV.",
+      badge: "2026–2027 Updated",
+      intro:
+        "Buying or selling a home involves major transaction fees beyond the sticker price. Estimate exact US buyer cash-to-close, seller agent commissions, and monthly property tax escrow — or switch to Turkey mode for 4% Title Deed (Tapu Harcı), agent VAT, and 2026–2027 MTV vehicle tax.",
+      formulaTitle: "Real Estate Closing Cost & Statutory Fee Formula",
+      formulaExpression:
+        "Buyer Cash to Close = Down Payment + Closing Fees (2.5%–4%)   |   TR Tapu = 2% Buyer + 2% Seller + Döner Sermaye",
+      methodologyPoints: [
+        "US buyer closing costs typically range from 2.5% to 4% of the home purchase price (loan origination, title insurance, appraisal, and prepaid escrow).",
+        "US seller net proceeds subtract real estate agent commission (commonly 5%–6%) plus transfer taxes and title settlement fees.",
+        "In Turkey mode, statutory Title Deed Fee (Tapu Harcı) is 2% for the buyer and 2% for the seller (4% total) on the declared sale value, plus Land Registry revolving fund fees.",
+        "Turkey 2027 MTV projections automatically apply the official 27.83% Revaluation Rate (YDO), with a 75% discount (25% rate) for 100% electric vehicles.",
+      ],
+      workedExampleTitle: "Example: $450,000 US Home Purchase (20% Down, 3.2% Closing Costs)",
+      workedExampleSteps: [
+        "20% Down Payment: $90,000 (leaving a $360,000 mortgage principal).",
+        "Estimated Buyer Closing Costs (3.2%): $14,400 → Total Cash to Close = $104,400.",
+        "Seller Side (5.5% commission + 1.2% transfer/title = 6.7%): $30,150 total costs → Seller Net Proceeds = $419,850.",
+      ],
+      workedExampleSummary:
+        "Budgeting an extra 3%–4% on top of your down payment prevents last-minute liquidity surprises at the closing table.",
+      faqs: [
+        {
+          question: "How much are average US home buyer closing costs in 2026?",
+          answer:
+            "US home buyers typically pay between 2.5% and 4% of the purchase price in closing costs, covering lender origination fees, appraisal, title insurance, recording fees, and initial property tax/insurance escrow.",
+        },
+        {
+          question: "How is Turkey Title Deed Fee (Tapu Harcı) split between buyer and seller?",
+          answer:
+            "By law, Turkey's 4% Title Deed Fee is split equally: 2% paid by the buyer and 2% paid by the seller on the declared sale price, plus the Land Registry revolving fund fee (Döner Sermaye).",
+        },
+        {
+          question: "Do electric vehicles pay lower MTV vehicle tax in Turkey?",
+          answer:
+            "Yes. 100% battery electric vehicles (EVs) in Turkey pay 25% of the standard internal-combustion MTV tariff for their motor power/age bracket.",
+        },
+      ],
+    },
+    tr: {
+      slug: "tapu-harci-ve-mtv-hesaplama",
+      name: "2026 Tapu Harcı, Emlak Masrafı & 2026–2027 MTV Hesaplama",
+      shortName: "Tapu Harcı & MTV",
+      seoTitle: "Tapu Harcı & 2026–2027 MTV Hesaplama | FinValio",
+      seoDescription:
+        "2026 %4 tapu harcı (alıcı %2 + satıcı %2), döner sermaye, emlakçı komisyonu (%2+KDV) ve %27,83 YDO'lu 2026–2027 MTV motorlu taşıtlar vergisi hesaplama.",
+      tagline: "Alıcı/satıcı %4 tapu harcı, emlakçı komisyonu, döner sermaye ve 2026–2027 MTV tablosu.",
+      badge: "Tapu + 2027 MTV",
+      intro:
+        "Ev veya arsa alım-satımında tapu harcı, döner sermaye ve emlakçı komisyonu dahil alıcının cebinden çıkacak toplam nakdi ve satıcının eline geçecek net tutarı kuruşu kuruşuna hesaplayın. Ayrıca motor hacmi ve araç yaşına göre 2026 ve %27,83 YDO'lu 2027 MTV taksitlerini anında görün.",
+      formulaTitle: "Tapu Harcı, Emlak Komisyonu ve 2027 MTV Formülü",
+      formulaExpression:
+        "Tapu Harcı = Satış Bedeli × %4 (%2 Alıcı + %2 Satıcı)  |  Emlakçı = %2 × 1,20 KDV (%2,40)  |  2027 MTV = 2026 MTV × 1,2783",
+      methodologyPoints: [
+        "Yasal tapu harcı satış bedelinin %4'üdür; %2 alıcı ve %2 satıcı tarafından ödenir (taraflar aralarında farklı paylaşım kararlaştırabilir).",
+        "Tapu döner sermaye bedeli taşınmazın bulunduğu il/ilçenin yöresel katsayısına göre değişir; hesaplayıcıda kendi il katsayınıza göre düzenleyebilirsiniz.",
+        "Taşınmaz Ticareti Yönetmeliği'ne göre emlakçı hizmet bedeli alıcıdan en fazla %2 + KDV (%2,40) ve satıcıdan en fazla %2 + KDV (%2,40) olarak alınabilir.",
+        "2027 MTV hesaplamasında Resmî Gazete %27,83 Yeniden Değerleme Oranı uygulanır; %100 elektrikli araçlar (EV) tarifenin %25'i oranında MTV öder.",
+      ],
+      workedExampleTitle: "Örnek: 4.500.000 TL Konut Satışında 2026 Tapu Harcı & Toplam Alım Maliyeti",
+      workedExampleSteps: [
+        "Alıcı Tapu Harcı (%2): 90.000 TL • Satıcı Tapu Harcı (%2): 90.000 TL (Toplam Tapu Harcı: 180.000 TL).",
+        "2026 Tapu Döner Sermaye Bedeli: ~11.838 TL (alıcı öder).",
+        "Emlakçı Komisyonu (%2 + %20 KDV = %2,40): Alıcı için 108.000 TL, Satıcı için 108.000 TL.",
+        "Ekspertiz ve DASK (~18.500 TL) dahil Alıcının Toplam Ek Masrafı 228.338 TL; Toplam Nakit İhtiyacı 4.728.338 TL olur.",
+      ],
+      workedExampleSummary:
+        "Konut alırken satış bedelinin üzerine ortalama %4,5–%5 oranında tapu, komisyon ve döner sermaye bütçesi ayırmak sürpriz nakit açığını önler.",
+      faqs: [
+        {
+          question: "2026 yılında tapu harcı oranı yüzde kaçtır?",
+          answer:
+            "2026 yılında tapu harcı oranı satış bedelinin toplam %4'üdür. Yasal olarak %2 alıcı, %2 satıcı tarafından ödenir.",
+        },
+        {
+          question: "Tapuda satış bedeli düşük gösterilirse ne olur?",
+          answer:
+            "Gerçek satış bedelinin altında beyan yapılması halinde Gelir İdaresi Başkanlığı (GİB) banka transferleri ve ekspertiz değerleri üzerinden inceleme yaparak eksik tapu harcını vergi ziyaı cezası ve gecikme faiziyle birlikte tahsil eder.",
+        },
+        {
+          question: "2027 MTV ne zaman ve kaç taksitte ödenir?",
+          answer:
+            "Motorlu Taşıtlar Vergisi (MTV) her yıl Ocak ve Temmuz aylarında iki eşit taksitte GİB İnteraktif Vergi Dairesi veya anlaşmalı bankalar üzerinden ödenir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "overtime-leave",
+    category: "income",
+    icon: "calendar-clock",
+    rpmTier: "high",
+    relatedIds: ["salary", "severance", "raises-2027"],
+    en: {
+      slug: "overtime-holiday-pto-pay-calculator",
+      name: "Overtime Pay, Holiday & Unused PTO Calculator",
+      shortName: "Overtime & PTO",
+      seoTitle: "Overtime & Unused PTO Pay Calculator | FinValio",
+      seoDescription:
+        "Calculate 1.5x FLSA overtime, 2x double-time holiday pay, unused PTO payout, plus Turkey Labor Law 4857 overtime and annual leave pay.",
+      tagline: "1.5×/2× FLSA overtime & PTO payout + Turkey Labor Law 4857 overtime and annual leave.",
+      badge: "FLSA & TR 4857",
+      intro:
+        "Check your exact extra-hours earnings before payday. Calculate US FLSA 1.5× overtime, 2× holiday double-time, and unused PTO cash-out after estimated tax withholding — or switch to Turkey Labor Law No. 4857 (225-hour divisor) for weekday/holiday overtime and unused annual leave payout.",
+      formulaTitle: "Overtime & Statutory Leave Payout Formula",
+      formulaExpression:
+        "US Overtime = Hourly Rate × 1.5 × OT Hours   |   TR Overtime = (Monthly Gross ÷ 225) × 1.5 (Weekday) or 2.0 (Holiday)",
+      methodologyPoints: [
+        "Under the US Fair Labor Standards Act (FLSA), non-exempt employees earn at least 1.5× their regular hourly rate for hours worked beyond 40 in a workweek.",
+        "Many employers and state laws (such as California) grant 2.0× double-time pay for holiday shifts or extended daily hours.",
+        "In Turkey (Labor Law No. 4857), base hourly wage equals Monthly Gross ÷ 225. Weekday overtime pays 1.5×; public holiday work pays an extra full day's wage (2.0× total).",
+        "Unused annual leave in Turkey is paid out upon termination based on the last gross salary (Daily = Gross ÷ 30), subject to 15% SGK/unemployment, income tax, and 0.759% stamp tax.",
+      ],
+      workedExampleTitle: "Example: $38/hr Base Wage, 40 Regular Hours + 8 Overtime Hours (24% Tax)",
+      workedExampleSteps: [
+        "Regular 40 hours: $38 × 40 = $1,520.00 gross.",
+        "1.5× Overtime rate: $38 × 1.5 = $57.00/hr → 8 OT hours = $456.00 gross.",
+        "Combined Weekly Gross = $1,976.00; Estimated 24% tax withholding = $474.24 → Net Pay = $1,501.76.",
+      ],
+      workedExampleSummary:
+        "Overtime hours are taxed at the same annual rate as regular wages — even if supplemental withholding looks slightly higher on a single paycheck, any excess is refunded when you file.",
+      faqs: [
+        {
+          question: "Are overtime wages taxed at a higher rate than regular pay?",
+          answer:
+            "No. Overtime is added to your total annual taxable income and taxed under the exact same IRS progressive brackets. Higher per-paycheck withholding simply reflects annualized payroll software estimates.",
+        },
+        {
+          question: "How is hourly overtime calculated in Turkey?",
+          answer:
+            "Under Turkish Labor Law No. 4857, divide your monthly gross salary by 225 to get your hourly base rate, then multiply by 1.5 for standard overtime hours or 2.0 for public holiday work.",
+        },
+        {
+          question: "How many statutory annual leave days do workers earn in Turkey?",
+          answer:
+            "1–5 years of service earns 14 workdays, >5 to <15 years earns 20 workdays, and 15+ years earns 26 workdays (workers aged 18 and under or 50 and over receive at least 20 days).",
+        },
+      ],
+    },
+    tr: {
+      slug: "fazla-mesai-ve-yillik-izin-ucreti-hesaplama",
+      name: "2026 Fazla Mesai, Bayram Çalışması & Yıllık İzin Ücreti Hesaplama",
+      shortName: "Fazla Mesai & İzin",
+      seoTitle: "Fazla Mesai & Yıllık İzin Hesaplama 2026 | FinValio",
+      seoDescription:
+        "4857 Sayılı İş Kanunu'na göre 225 saat üzerinden %50 zamlı hafta içi fazla mesai, 2 kat bayram çalışması ve kullanılmamış yıllık izin ücreti net hesaplama.",
+      tagline: "225 saat kuralıyla %50 zamlı fazla mesai, 2× bayram ücreti ve net yıllık izin parası.",
+      badge: "4857 İş Kanunu",
+      intro:
+        "Haftalık 45 saati aşan çalışmalarınızın, resmi tatil/bayram mesailerinizin ve işten ayrılırken kullanmadığınız yıllık izin günlerinin brüt ve net tutarını 4857 Sayılı İş Kanunu formülleriyle anında hesaplayın.",
+      formulaTitle: "4857 Sayılı İş Kanunu Fazla Mesai ve Yıllık İzin Formülü",
+      formulaExpression:
+        "Saatlik Ücret = Brüt Maaş ÷ 225  |  Fazla Mesai = Saatlik × 1,5  |  Bayram = Saatlik × 2,0  |  İzin = (Brüt ÷ 30) × Gün",
+      methodologyPoints: [
+        "Yargıtay ve 4857 Sayılı İş Kanunu uygulamasına göre aylık brüt ücret 225 saate bölünerek saatlik normal brüt ücret bulunur.",
+        "Haftalık 45 saati aşan her 1 saatlik fazla çalışma %50 zamlı (1,5 kat) ödenir; ulusal bayram ve genel tatil (UBGT) günlerinde çalışma karşılığında ayrıca 1 günlük ücret (toplam 2 kat) ödenir.",
+        "Yıllık izin hakkı kıdeme göre 1–5 yıl arası 14 iş günü, 5–15 yıl arası 20 iş günü, 15 yıl ve üzeri 26 iş günüdür (18 yaş altı ve 50 yaş üstü çalışanlarda en az 20 iş günü).",
+        "Fazla mesai ve kullanılmayan yıllık izin ücretlerinden SGK işçi (%14), işsizlik (%1), çalışanın gelir vergisi dilimi (%15–%40) ve damga vergisi (%0,759) kesilir.",
+      ],
+      workedExampleTitle: "Örnek: 65.000 TL Brüt Maaş, 12 Saat Hafta İçi + 8 Saat Bayram Mesaisi (%20 Dilim)",
+      workedExampleSteps: [
+        "Saatlik normal brüt ücret: 65.000 ÷ 225 = 288,89 TL.",
+        "Hafta içi %50 zamlı saatlik ücret: 433,33 TL → 12 saat = 5.200,00 TL brüt.",
+        "Bayram çalışması (2 kat): 577,78 TL/saat → 8 saat = 4.622,22 TL brüt (Toplam Brüt: 9.822,22 TL).",
+        "SGK (%15), %20 gelir vergisi ve binde 7,59 damga vergisi sonrası ele geçen net fazla mesai: ~6.604,56 TL.",
+      ],
+      workedExampleSummary:
+        "İşten ayrılırken kullanmadığınız yıllık izinlerin ücreti, istifa etmiş olsanız dahi son brüt ücretiniz üzerinden net olarak ödenmek zorundadır.",
+      faqs: [
+        {
+          question: "Fazla mesai saatlik ücreti neden 225'e bölünerek hesaplanır?",
+          answer:
+            "4857 Sayılı İş Kanunu'nda haftalık çalışma süresi 45 saat (günlük 7,5 saat) olup 30 günlük aylık dönem 30 × 7,5 = 225 saat olarak kabul edilir.",
+        },
+        {
+          question: "İstifa eden işçi kullanmadığı yıllık izin parasını alabilir mi?",
+          answer:
+            "Evet. Kıdem tazminatından farklı olarak, iş sözleşmesi hangi sebeple (istifa dahil) sona ererse ersin kullanılmamış yıllık izinlerin ücreti son brüt maaş üzerinden ödenir.",
+        },
+        {
+          question: "Yıllık fazla mesai sınırı kaç saattir?",
+          answer:
+            "İş Kanunu Madde 41'e göre bir işçinin yılda yapabileceği toplam fazla çalışma süresi 270 saati geçemez.",
         },
       ],
     },
