@@ -8,6 +8,7 @@ import {
   StatCard,
 } from "@/components/calculators/CalcPrimitives";
 import { AreaLineChart } from "@/components/charts/AreaLineChart";
+import rates from "@/data/rates.json";
 import { calculateRentIncrease, calculateRentVsBuy } from "@/lib/calculators";
 import { CURRENCY_META, formatCurrency, type CurrencyCode, type Locale } from "@/lib/i18n";
 
@@ -18,7 +19,7 @@ export function RentBuyCalculator({ locale }: { locale: Locale }) {
 
   // Rent Increase state
   const [currentRent, setCurrentRent] = useState<number>(isTr ? 25000 : 2200);
-  const [tufePct, setTufePct] = useState<number>(isTr ? 42.5 : 4.0);
+  const [tufePct, setTufePct] = useState<number>(isTr ? rates.tr.legalRentIncreaseCapPct : 4.0);
 
   // Rent vs Buy state
   const [homePrice, setHomePrice] = useState<number>(isTr ? 4500000 : 420000);
@@ -59,7 +60,7 @@ export function RentBuyCalculator({ locale }: { locale: Locale }) {
   const handleReset = () => {
     setCurrency(isTr ? "TRY" : "USD");
     setCurrentRent(isTr ? 25000 : 2200);
-    setTufePct(isTr ? 42.5 : 4.0);
+    setTufePct(isTr ? rates.tr.legalRentIncreaseCapPct : 4.0);
     setHomePrice(isTr ? 4500000 : 420000);
     setDownPct(20);
     setMortgageRate(isTr ? 32 : 6.5);
