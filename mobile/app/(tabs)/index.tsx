@@ -161,7 +161,10 @@ export default function HomeScreen() {
         {/* Bank Rates Quick Compare Strip */}
         <View style={styles.bankStripRow}>
           <Pressable
-            onPress={() => openCalc("deposit")}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              router.push("/bank-rates?tab=deposit");
+            }}
             style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
             <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
@@ -171,11 +174,14 @@ export default function HomeScreen() {
               %{bankRates.tr.deposits32Day[0]?.ratePct.toFixed(1).replace(".", ",")}
             </Text>
             <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
-              {bankRates.tr.deposits32Day[0]?.bank} • {isTr ? "Karşılaştır →" : "Compare →"}
+              {bankRates.tr.deposits32Day[0]?.bank} • {isTr ? "13 Banka →" : "13 Banks →"}
             </Text>
           </Pressable>
           <Pressable
-            onPress={() => openCalc("loan")}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              router.push("/bank-rates?tab=housing");
+            }}
             style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
             <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
@@ -185,7 +191,7 @@ export default function HomeScreen() {
               %{bankRates.tr.housingLoans[0]?.monthlyRatePct.toFixed(2).replace(".", ",")}
             </Text>
             <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
-              {bankRates.tr.housingLoans[0]?.bank} • {isTr ? "Karşılaştır →" : "Compare →"}
+              {bankRates.tr.housingLoans[0]?.bank} • {isTr ? "10 Banka →" : "10 Banks →"}
             </Text>
           </Pressable>
         </View>

@@ -68,6 +68,7 @@ export function Header({ locale }: { locale: Locale }) {
 
   const navItems = [
     { href: STATIC_ROUTES.calculators[locale], label: t.calculators },
+    { href: STATIC_ROUTES.bankRates[locale], label: t.bankRates },
     { href: STATIC_ROUTES.guides[locale], label: t.guides },
     { href: STATIC_ROUTES.about[locale], label: t.about },
     { href: STATIC_ROUTES.contact[locale], label: t.contact },

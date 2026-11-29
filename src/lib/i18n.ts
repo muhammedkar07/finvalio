@@ -45,6 +45,7 @@ export function formatPercent(rate: number, locale: Locale, decimals = 2): strin
 export type StaticPageId =
   | "home"
   | "calculators"
+  | "bankRates"
   | "guides"
   | "about"
   | "contact"
@@ -55,6 +56,7 @@ export type StaticPageId =
 export const STATIC_ROUTES: Record<StaticPageId, Record<Locale, string>> = {
   home: { en: "/en", tr: "/tr" },
   calculators: { en: "/en/calculators", tr: "/tr/hesaplayicilar" },
+  bankRates: { en: "/en/bank-rates", tr: "/tr/banka-faiz-oranlari" },
   guides: { en: "/en/guides", tr: "/tr/rehberler" },
   about: { en: "/en/about", tr: "/tr/hakkimizda" },
   contact: { en: "/en/contact", tr: "/tr/iletisim" },
@@ -76,6 +78,7 @@ export const UI_TEXT = {
     tagline: "Precision Financial Calculators & 2026 Tax Tools",
     nav: {
       calculators: "Calculators",
+      bankRates: "Bank Rates",
       guides: "Guides",
       about: "About",
       contact: "Contact",
@@ -135,6 +138,7 @@ export const UI_TEXT = {
     tagline: "2026 Güncel Finans, Maaş, Vergi ve Kredi Hesaplama Merkezi",
     nav: {
       calculators: "Hesaplayıcılar",
+      bankRates: "Banka Oranları",
       guides: "Rehberler",
       about: "Hakkımızda",
       contact: "İletişim",

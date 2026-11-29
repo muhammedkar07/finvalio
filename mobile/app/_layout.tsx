@@ -18,6 +18,7 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="bank-rates" options={{ headerBackTitle: "" }} />
         <Stack.Screen name="calculator/[id]" options={{ headerBackTitle: "" }} />
         <Stack.Screen name="guide/[id]" options={{ headerBackTitle: "" }} />
       </Stack>

@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import { ChevronRight, Heart, Search } from "lucide-react-native";
+import { Building2, ChevronRight, Heart, Search } from "lucide-react-native";
 import { CalcIcon } from "@/components/CalcIcon";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/theme/ThemeContext";
@@ -62,6 +62,26 @@ export default function ToolsScreen() {
             ? `${CALCULATORS.length} ücretsiz, reklamsız kesintisiz hesaplama aracı`
             : `${CALCULATORS.length} verified 2026–2027 offline-ready financial tools`}
         </Text>
+
+        {/* Dedicated Live Bank Rates Hub Banner */}
+        <Pressable
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+            router.push("/bank-rates");
+          }}
+          style={[styles.bankHubCard, { backgroundColor: colors.navy }]}
+        >
+          <Building2 size={22} color="#34D399" />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.bankHubTitle}>
+              {isTr ? "Bankaların Güncel Mevduat & Kredi Oranları" : "Live Bank Deposit & Loan Rates"}
+            </Text>
+            <Text style={styles.bankHubSub}>
+              {isTr ? "13 mevduat + 20 kredi bankasını anlık karşılaştır" : "Compare 13 deposit & 20 loan rates live"}
+            </Text>
+          </View>
+          <ChevronRight size={19} color="#34D399" />
+        </Pressable>
 
         {/* Search Input */}
         <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -163,6 +183,16 @@ const styles = StyleSheet.create({
   scroll: { padding: 16, paddingBottom: 32 },
   title: { fontSize: 24, fontWeight: "900", letterSpacing: -0.4 },
   sub: { fontSize: 13, marginTop: 4, marginBottom: 14 },
+  bankHubCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 12,
+  },
+  bankHubTitle: { color: "#FFFFFF", fontSize: 14, fontWeight: "800" },
+  bankHubSub: { color: "#A7F3D0", fontSize: 11, fontWeight: "600", marginTop: 2 },
   searchBox: {
     flexDirection: "row",
     alignItems: "center",

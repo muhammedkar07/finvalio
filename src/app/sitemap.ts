@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticIds: StaticPageId[] = [
     "home",
     "calculators",
+    "bankRates",
     "guides",
     "about",
     "contact",
@@ -41,11 +42,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const enUrl = toFullUrl(STATIC_ROUTES[id].en);
     const trUrl = toFullUrl(STATIC_ROUTES[id].tr);
     const priority =
-      id === "home" ? 1.0 : id === "calculators" ? 0.95 : id === "guides" ? 0.85 : 0.4;
+      id === "home"
+        ? 1.0
+        : id === "calculators" || id === "bankRates"
+          ? 0.95
+          : id === "guides"
+            ? 0.85
+            : 0.4;
     const changeFrequency =
-      id === "home" || id === "calculators" || id === "guides" ? "weekly" : "monthly";
+      id === "home" || id === "calculators" || id === "bankRates" || id === "guides"
+        ? "weekly"
+        : "monthly";
     const lastModified =
-      id === "home" || id === "calculators" || id === "guides" ? ratesModified : legalModified;
+      id === "home" || id === "calculators" || id === "bankRates" || id === "guides"
+        ? ratesModified
+        : legalModified;
 
     entries.push(
       {
