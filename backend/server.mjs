@@ -507,7 +507,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Public HTTPS social media assets & RSS feeds generated daily by social-bot (fetched by Zapier / Buffer / Instagram)
-  if (req.method === "GET" && pathname.startsWith("/social/")) {
+  if ((req.method === "GET" || req.method === "HEAD") && pathname.startsWith("/social/")) {
     const allowed = {
       "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
       "/social/weekly-post.png": { file: "weekly-post.png", mime: "image/png" },
@@ -515,6 +515,8 @@ const server = http.createServer(async (req, res) => {
       "/social/rss-x.xml": { file: "rss-x.xml", mime: "application/rss+xml; charset=utf-8" },
       "/social/rss-ig-story.xml": { file: "rss-ig-story.xml", mime: "application/rss+xml; charset=utf-8" },
       "/social/rss-ig-weekly.xml": { file: "rss-ig-weekly.xml", mime: "application/rss+xml; charset=utf-8" },
+      "/social/promo-reels-9x16.mp4": { file: "promo-reels-9x16.mp4", mime: "video/mp4" },
+      "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
     if (!match && /^\/social\/(story|weekly)-\d{4}-\d{2}-\d{2}\.png$/.test(pathname)) {
@@ -523,14 +525,16 @@ const server = http.createServer(async (req, res) => {
     if (match) {
       const fullPath = path.join(SOCIAL_MEDIA_DIR, match.file);
       if (fs.existsSync(fullPath)) {
-        const buf = fs.readFileSync(fullPath);
+        const stat = fs.statSync(fullPath);
         res.writeHead(200, {
           "Content-Type": match.mime,
-          "Content-Length": buf.length,
+          "Content-Length": stat.size,
+          "Accept-Ranges": "bytes",
           "Cache-Control": "no-cache",
           "Access-Control-Allow-Origin": "*",
         });
-        return res.end(buf);
+        if (req.method === "HEAD") return res.end();
+        return fs.createReadStream(fullPath).pipe(res);
       }
     }
     return sendJson(res, 404, { error: "Social asset not generated yet" });
