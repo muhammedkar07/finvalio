@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl } from "@/lib/guides";
 import { STATIC_ROUTES, UI_TEXT, type Locale } from "@/lib/i18n";
@@ -22,6 +23,15 @@ function resolveAlternatePath(pathname: string, currentLocale: Locale): string {
     if (clean === getGuideUrl(guide, currentLocale)) {
       return getGuideUrl(guide, target);
     }
+  }
+  if (clean.startsWith("/tr/maas/")) {
+    return "/en/calculators/salary-paycheck-calculator";
+  }
+  if (clean.startsWith("/tr/mevduat/")) {
+    return "/en/calculators/deposit-hysa-yield-calculator";
+  }
+  if (clean.startsWith("/en/salary/")) {
+    return "/tr/hesaplayicilar/brutten-nete-maas-hesaplama";
   }
   for (const key of Object.keys(STATIC_ROUTES) as (keyof typeof STATIC_ROUTES)[]) {
     if (clean === STATIC_ROUTES[key][currentLocale]) {
@@ -57,7 +67,7 @@ export function Header({ locale }: { locale: Locale }) {
   const altHref = resolveAlternatePath(pathname, locale);
 
   const navItems = [
-    { href: `${STATIC_ROUTES.home[locale]}#calculators`, label: t.calculators },
+    { href: STATIC_ROUTES.calculators[locale], label: t.calculators },
     { href: STATIC_ROUTES.guides[locale], label: t.guides },
     { href: STATIC_ROUTES.about[locale], label: t.about },
     { href: STATIC_ROUTES.contact[locale], label: t.contact },
@@ -96,6 +106,7 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-2">
           <Link
             href={altHref}
+            onClick={() => trackEvent("language_switch", { from: locale, to: altLocale })}
             title={altLocale === "tr" ? "Türkçe sürüme geç" : "Switch to English"}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500"
           >

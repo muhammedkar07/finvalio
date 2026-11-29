@@ -7,6 +7,11 @@ export interface GuideSection {
   bullets?: string[];
 }
 
+export interface GuideFaq {
+  question: string;
+  answer: string;
+}
+
 export interface LocalizedGuide {
   slug: string;
   title: string;
@@ -16,6 +21,7 @@ export interface LocalizedGuide {
   readTimeMin: number;
   categoryLabel: string;
   sections: GuideSection[];
+  faqs: GuideFaq[];
 }
 
 export interface GuideDefinition {
@@ -31,80 +37,117 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "tax-brackets-2026",
     publishedAt: "2026-01-15",
-    updatedAt: "2026-07-05",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "salary",
     en: {
       slug: "2026-income-tax-brackets-guide",
       title: "2026 Income Tax Brackets & Paycheck Optimization Guide (US & Turkey)",
-      seoTitle: "2026 Income Tax Brackets & Take-Home Pay Optimization Guide | FinValio",
+      seoTitle: "2026 Tax Brackets & Paycheck Guide (US/TR) | FinValio",
       seoDescription:
-        "Complete breakdown of 2026 IRS federal brackets, standard deductions, Social Security wage cap, and Turkey 2026 progressive payroll brackets.",
+        "2026 IRS federal brackets, $16,100/$32,200 standard deductions, $184,500 FICA cap, and Turkey progressive payroll rules explained.",
       excerpt:
-        "Learn how 2026 inflation-adjusted federal brackets, standard deductions, and pre-tax contributions change your real take-home pay.",
-      readTimeMin: 6,
+        "Learn how 2026 inflation-adjusted federal brackets, standard deductions, and pre-tax deductions change your real take-home pay.",
+      readTimeMin: 7,
       categoryLabel: "Salary & Tax",
       sections: [
         {
           heading: "Why Marginal Rate Is Never Your Effective Tax Rate",
           paragraphs: [
-            "One of the most persistent myths in personal finance is that earning a raise that pushes you into a higher tax bracket can reduce your take-home pay. Under progressive tax systems in both the United States and Turkey, higher percentages apply strictly to the slice of taxable income above each threshold.",
-            "In 2026, a single US filer gets a $16,100 standard deduction before the first dollar is taxed at 10%. Even someone earning $100,000 gross typically pays an effective federal income tax rate near 13%–14%, well below their 22% marginal bracket.",
+            "One of the most persistent myths in personal finance is that earning a raise that pushes you into a higher tax bracket can reduce your take-home pay. Under progressive tax systems in both the United States and Turkey, higher percentages apply strictly to the slice of taxable income above each threshold — never to your entire income.",
+            "In 2026, a single US filer receives a $16,100 standard deduction before the first dollar is taxed at 10%. Even someone earning $100,000 gross typically pays an effective federal income tax rate near 13%–14%, well below their 22% marginal bracket.",
           ],
         },
         {
-          heading: "2026 Key Numbers Every Earner Should Know",
+          heading: "2026 Official IRS & Turkey Numbers Every Earner Should Know",
           paragraphs: [
-            "IRS inflation indexing shifted every bracket upward for 2026, providing modest tax relief if your income grew slower than inflation.",
+            "IRS inflation indexing shifted every bracket upward for 2026, while Turkey updated its five progressive wage brackets and monthly minimum-wage exemption.",
           ],
           bullets: [
             "US Standard Deduction (2026): $16,100 Single | $32,200 Married Filing Jointly | $24,150 Head of Household.",
-            "US Social Security Wage Cap (2026): $184,500 (maximum employee contribution $11,439 at 6.2%).",
-            "Turkey 2026 Minimum Wage Exemption: 33,030 TRY monthly gross (28,075.50 TRY net) exempts the equivalent income and stamp tax for every salaried worker.",
-            "Turkey 2026 Wage Brackets: 15% up to 190,000 TRY, 20% to 400,000 TRY, 27% to 1,500,000 TRY, 35% to 5,300,000 TRY, and 40% above.",
+            "US Social Security Wage Cap (2026): $184,500 (maximum employee contribution $11,439 at 6.2%); Medicare (1.45%) has no cap.",
+            "Turkey 2026 Minimum Wage Exemption: 33,030 TRY monthly gross (28,075.50 TRY net) exempts equivalent income and stamp tax for every salaried worker.",
+            "Turkey 2026 Wage Brackets: 15% to 190,000 TRY, 20% to 400,000 TRY, 27% to 1,500,000 TRY, 35% to 5,300,000 TRY, and 40% above.",
           ],
         },
         {
-          heading: "Three Legal Ways to Keep More of Your 2026 Paycheck",
+          heading: "Four Legal Ways to Keep More of Your Paycheck",
           paragraphs: [
-            "First, maximize employer-matched pre-tax 401(k) contributions — every pre-tax dollar reduces your top marginal bracket first. Second, utilize Section 125 employer health plans or HSAs, which avoid both federal income tax and FICA payroll tax. Third, review your W-4 withholding whenever your filing status or secondary income changes so you aren't giving the government an interest-free loan all year.",
+            "First, maximize employer-matched pre-tax 401(k) contributions — every pre-tax dollar comes off your top marginal bracket first. Second, use Section 125 employer health premiums or HSAs, which avoid both federal income tax and FICA payroll tax.",
+            "Third, compare job offers on an annual net basis rather than monthly gross, especially in progressive systems like Turkey where mid-year bracket jumps lower Q3–Q4 paychecks. Fourth, review W-4 withholding whenever filing status or side income changes.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can a pay raise ever lower my net take-home pay?",
+          answer:
+            "No. Progressive brackets only tax the dollars earned above the threshold at the higher rate, so a higher gross salary always produces higher net take-home pay.",
+        },
+        {
+          question: "What is the difference between 2026 and 2027 IRS standard deductions?",
+          answer:
+            "Single standard deduction increases from $16,100 in 2026 to $16,600 in 2027, while Married Filing Jointly increases from $32,200 to $33,200.",
+        },
+        {
+          question: "Does 401(k) reduce Social Security and Medicare taxes?",
+          answer:
+            "No. Traditional 401(k) deferrals reduce federal and most state income taxes, but FICA payroll taxes still apply to gross wages before 401(k).",
         },
       ],
     },
     tr: {
       slug: "2026-gelir-vergisi-dilimleri-ve-maas-rehberi",
       title: "2026 Gelir Vergisi Dilimleri ve Brüt-Net Maaş Rehberi",
-      seoTitle: "2026 Gelir Vergisi Dilimleri, Asgari Ücret İstisnası ve Maaş Rehberi | FinValio",
+      seoTitle: "2026 Gelir Vergisi Dilimleri & Maaş Rehberi | FinValio",
       seoDescription:
-        "2026 ücret gelirleri vergi dilimleri (190K-5.3M TL), 33.030 TL asgari ücret istisnası, SGK tavanı ve yıl içi maaş düşüşünü yönetme rehberi.",
+        "2026 ücret vergi dilimleri (190K–5.3M TL), 33.030 TL asgari ücret istisnası, SGK tavanı ve yıl içi maaş düşüşünü yönetme rehberi.",
       excerpt:
-        "2026 yılı resmi vergi dilimleriyle maaşınızın yıl içinde neden değiştiğini, asgari ücret istisnasının bordronuza etkisini ve net-brüt farkını öğrenin.",
-      readTimeMin: 6,
+        "2026 resmi vergi dilimleriyle maaşınızın yıl içinde neden değiştiğini, asgari ücret istisnasının bordronuza etkisini ve net-brüt farkını öğrenin.",
+      readTimeMin: 7,
       categoryLabel: "Maaş & Vergi",
       sections: [
         {
           heading: "2026 Ücret Gelirleri Vergi Dilimleri Nasıl İşler?",
           paragraphs: [
             "Türkiye'de maaşlı çalışanların gelir vergisi, yıllık kümülatif gelir vergisi matrahı üzerinden artan oranlı olarak hesaplanır. Her ay brüt maaşınızdan %14 SGK işçi payı ve %1 işsizlik sigortası kesildikten sonra kalan tutar, o ayın gelir vergisi matrahını oluşturur ve bir önceki ayların matrahına eklenir.",
-            "2026 yılı için ilk dilim 190.000 TL (%15), ikinci dilim 400.000 TL (%20), üçüncü dilim 1.500.000 TL (%27), dördüncü dilim 5.300.000 TL (%35) ve üzeri %40 olarak belirlenmiştir. Bir üst dilime geçtiğinizde yalnızca o sınırı aşan kısım yüksek orandan vergilendirilir.",
+            "2026 yılı için ilk dilim 190.000 TL (%15), ikinci dilim 400.000 TL (%20), üçüncü dilim 1.500.000 TL (%27), dördüncü dilim 5.300.000 TL (%35) ve üzeri %40 olarak belirlenmiştir. Üst dilime geçtiğinizde yalnızca sınırı aşan kısım yüksek orandan vergilendirilir.",
           ],
         },
         {
-          heading: "Asgari Ücret Vergi İstisnası Yüksek Maaşlıları da Etkiler mi?",
+          heading: "Asgari Ücret Vergi İstisnası ve 2026 SGK Tavanı",
           paragraphs: [
-            "Evet. 2026 yılında tüm çalışanların maaşından, aylık 33.030 TL brüt asgari ücrete karşılık gelen gelir vergisi ve damga vergisi istisna olarak düşülür. Böylece maaşınız ne kadar yüksek olursa olsun bordronuzda her ay belirli bir vergi avantajı oluşur.",
+            "2026 yılında tüm çalışanların maaşından, aylık 33.030 TL brüt asgari ücrete karşılık gelen gelir vergisi ve damga vergisi istisna olarak düşülür. Böylece maaşınız ne kadar yüksek olursa olsun bordronuzda her ay belirli bir vergi avantajı oluşur.",
           ],
           bullets: [
             "2026 Brüt Asgari Ücret: 33.030,00 TL | Net Asgari Ücret: 28.075,50 TL.",
             "2026 Aylık SGK Prime Esas Kazanç Tavanı: 247.725,00 TL (asgari ücretin 7,5 katı).",
             "Aylık Damga Vergisi Oranı: Binde 7,59 (%0,759) — 250,70 TL'lik kısmı istisnadır.",
+            "İşveren SGK Payı: 5 puan hazine teşvikiyle %15,75 + %2 işsizlik = %17,75 (teşviksiz %22,75).",
           ],
         },
         {
-          heading: "İş Teklifinde Brüt mü Net mi Anlaşmalısınız?",
+          heading: "İş Teklifinde Brüt mü Net mi Anlaşmalısınız? Yaygın Hatalar",
           paragraphs: [
-            "Brüt maaş teklifi değerlendirilirken Ocak ayı net maaşına bakarak karar vermek sık yapılan bir hatadır. Yılın ikinci yarısında %27 veya %35 dilimine girildiğinde aylık net gelir hissedilir biçimde düşer. Her zaman 12 aylık toplam net gelir ve aylık ortalama net maaş üzerinden kıyaslama yapın.",
+            "Brüt maaş teklifi değerlendirilirken yalnızca Ocak ayı net maaşına bakmak en yaygın hatadır. Örneğin 100.000 TL sabit brüt maaşta Ocak neti yüksek görünürken yılın ikinci yarısında %27 dilimi devreye girdiğinde aylık net belirgin biçimde düşer.",
+            "Teklifleri mutlaka 12 aylık toplam net gelir, aylık ortalama net maaş, yol/yemek/özel sağlık sigortası yan hakları ve kıdem tazminatı tavanı etkisiyle birlikte kıyaslayın.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2026 yılında hangi maaşta kaçıncı ayda %20 ve %27 dilimine girilir?",
+          answer:
+            "Aylık 80.000 TL brüt maaşta aylık matrah 68.000 TL olduğu için 3. ayda (Mart) 190.000 TL aşılarak %20 dilimine, 6. ayda (Haziran) 400.000 TL aşılarak %27 dilimine geçilir.",
+        },
+        {
+          question: "Yıl içinde iş değiştirirsem kümülatif vergi matrahım sıfırlanır mı?",
+          answer:
+            "Farklı bir işverene geçildiğinde yeni işveren bordroda matrahı sıfırdan başlatabilir; ancak aynı yıl birden fazla işverenden belirli sınırın üzerinde ücret geliri elde ederseniz ertesi yıl Mart ayında yıllık gelir vergisi beyannamesi vermeniz gerekebilir.",
+        },
+        {
+          question: "SGK tavanı aşılınca net maaş neden biraz artar?",
+          answer:
+            "247.725 TL brüt üzerindeki kısım için %15 (SGK+işsizlik) kesilmediğinden prim yükü durur; sadece gelir ve damga vergisi uygulanır.",
         },
       ],
     },
@@ -112,48 +155,60 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "mortgage-payoff-strategy",
     publishedAt: "2026-02-02",
-    updatedAt: "2026-06-20",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "loan",
     en: {
       slug: "how-to-pay-off-mortgage-faster",
       title: "How Extra Principal Payments Cut Years Off Your Mortgage",
-      seoTitle: "How Extra Principal Payments Cut Years Off Your Mortgage | FinValio",
+      seoTitle: "Pay Off Your Mortgage Faster: Extra Payment Math | FinValio",
       seoDescription:
-        "Understand loan amortization front-loading, when extra principal payments beat investing, and how biweekly or small monthly additions save $100K+.",
+        "Learn why early mortgage payments are mostly interest, when extra principal beats investing, and how small additions save $100K+.",
       excerpt:
         "Why early mortgage payments are mostly interest — and the exact math showing how modest extra payments save tens of thousands.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Loans & Credit",
       sections: [
         {
           heading: "The Amortization Front-Loading Reality",
           paragraphs: [
-            "In year one of a 30-year mortgage at 6.5% APR, nearly 85% of every monthly payment goes strictly to interest, while only 15% reduces your loan balance. That ratio slowly flips over three decades.",
-            "Because interest is recalculated each month on your remaining principal, every extra $100 applied to principal in year one prevents 29+ years of compounding interest on that slice.",
+            "In year one of a 30-year mortgage at 6.5% APR, nearly 85% of every monthly payment goes strictly to interest, while only 15% reduces your loan balance. That ratio only flips in your favor past year 18.",
+            "Because interest is recalculated monthly on your remaining principal, every extra $100 applied directly to principal in year one prevents 29+ years of compounding interest on that slice.",
           ],
         },
         {
           heading: "Pay Off Debt vs. Invest: The After-Tax Breakeven Test",
           paragraphs: [
-            "Paying down a 6.5% mortgage delivers a guaranteed, risk-free 6.5% after-tax return (assuming you take the standard deduction). To beat that in a taxable brokerage account, an investment would need roughly 7.6%–8.2% pre-tax return while taking market volatility risk.",
+            "Paying down a 6.5% mortgage delivers a guaranteed, risk-free 6.5% after-tax return (assuming you take the standard deduction). To beat that in a taxable brokerage account, an investment would need roughly 7.6%–8.2% pre-tax return while enduring stock market volatility.",
           ],
           bullets: [
             "Always confirm your lender applies extra payments directly to 'Principal Only' — never 'Paid Ahead.'",
             "Build a 3–6 month emergency fund before locking extra cash into illiquid home equity.",
-            "Verify your loan contract has no prepayment penalty before making lump-sum reductions.",
+            "Making 1 extra mortgage payment per year (or biweekly half-payments) typically cuts 4–5 years off a 30-year loan.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is biweekly mortgage payment really better than monthly?",
+          answer:
+            "Yes — paying half your mortgage every two weeks results in 26 half-payments (13 full monthly payments) per year instead of 12, shaving 4–5 years off a standard 30-year loan.",
+        },
+        {
+          question: "Should I refinance or just make extra principal payments?",
+          answer:
+            "Refinancing makes sense when rates drop at least 0.75%–1.0% and you plan to stay past the closing-cost breakeven point (usually 24–36 months). Otherwise, extra principal payments avoid closing fees.",
         },
       ],
     },
     tr: {
       slug: "kredi-maliyetini-dusurme-ve-erken-odeme-rehberi",
       title: "Kredi Maliyetini Düşürme: KKDF, BSMV ve Erken Ödeme Matematiği",
-      seoTitle: "Kredi Maliyetini Düşürme: KKDF, BSMV ve Ara Ödeme Rehberi | FinValio",
+      seoTitle: "Kredi Maliyeti, KKDF/BSMV & Erken Ödeme | FinValio",
       seoDescription:
-        "İhtiyaç ve konut kredisinde KKDF/BSMV etkisini, efektif yıllık maliyet oranını ve ara ödemeyle toplam faizi düşürmenin matematiğini öğrenin.",
+        "İhtiyaç ve konut kredisinde %15 KKDF + %15 BSMV etkisini, efektif yıllık maliyet oranını ve ara ödemeyle faiz tasarrufunu öğrenin.",
       excerpt:
         "Kredi taksitlerinin ilk aylarda neden ağırlıklı faize gittiğini, KKDF/BSMV farkını ve erken anapara ödemesinin gerçek kazancını inceleyin.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Kredi & Konut",
       sections: [
         {
@@ -171,9 +226,21 @@ export const GUIDES: GuideDefinition[] = [
           ],
           bullets: [
             "Konut kredisinde erken kapama ücreti yasal olarak kalan vadesi 36 ayı aşmayanlarda %1, aşanlarda en fazla %2 ile sınırlıdır.",
+            "İhtiyaç kredilerinde erken kapama cezası yoktur; erken kapattığınız gün işlememiş faiz, KKDF ve BSMV'nin tamamı silinir.",
             "Ara ödeme yaparken taksiti düşürmek yerine vadeyi kısaltmak her zaman daha fazla faiz tasarrufu sağlar.",
-            "Farklı bankaları kıyaslarken dosya masrafı + sigorta dahil 'Yıllık Maliyet Oranı'na bakın.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "İhtiyaç kredisini erken kapatırsam ceza öder miyim?",
+          answer:
+            "Hayır. Tüketici mevzuatına göre bireysel ihtiyaç kredilerinde erken kapama komisyonu alınmaz; yalnızca kalan anapara ve o güne kadar işlemiş günlük faiz ödenir.",
+        },
+        {
+          question: "Kredi yapılandırma ne zaman mantıklıdır?",
+          answer:
+            "Piyasa faiz oranları mevcut kredi faizinizin belirgin şekilde altına düştüğünde ve kalan vadenin en az yarısı henüz ödenmemişken yapılandırma ciddi toplam tasarruf sağlar.",
         },
       ],
     },
@@ -181,17 +248,17 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "compound-real-return",
     publishedAt: "2026-02-18",
-    updatedAt: "2026-07-01",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "compound",
     en: {
       slug: "compound-interest-and-real-return",
       title: "Nominal vs. Real Compounding: Why Inflation Changes Everything",
-      seoTitle: "Nominal vs. Real Compound Interest: Inflation-Adjusted Wealth Guide | FinValio",
+      seoTitle: "Nominal vs. Real Compound Interest Guide | FinValio",
       seoDescription:
-        "Why nominal returns mislead long-term investors, how to compute Fisher real returns, and how regular monthly contributions drive compounding.",
+        "Why nominal returns mislead long-term investors, how the Fisher real-return equation works, and how monthly investing drives wealth.",
       excerpt:
         "A 10% nominal return in 8% inflation is barely treading water. Here is how to model real purchasing power accurately.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Investing",
       sections: [
         {
@@ -202,22 +269,39 @@ export const GUIDES: GuideDefinition[] = [
           ],
         },
         {
-          heading: "Consistency Beats Timing",
+          heading: "Consistency Beats Market Timing",
           paragraphs: [
-            "Automated monthly contributions eliminate emotional market timing and exploit dollar-cost averaging. Starting five years earlier with smaller monthly deposits routinely beats starting late with double the monthly contribution.",
+            "Automated monthly contributions eliminate emotional market timing and harness dollar-cost averaging. Starting five years earlier with smaller monthly deposits routinely beats starting late with double the monthly contribution because the final decade produces over half of total lifetime gains.",
           ],
+          bullets: [
+            "Rule of 72: Divide 72 by your real return % to find how many years it takes to double your real purchasing power.",
+            "Keep expense ratios low: a 1% annual fee can consume 20%–25% of a 30-year ending portfolio.",
+            "Reinvest all dividends automatically to maintain uninterrupted compounding.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How is real return different from subtracting inflation?",
+          answer:
+            "Simple subtraction (Nominal − Inflation) is a rough approximation that breaks down at higher rates. The exact Fisher formula (1+r)/(1+i)−1 is accurate at any inflation level.",
+        },
+        {
+          question: "What happens if I pause monthly contributions for 3 years?",
+          answer:
+            "Existing investments keep compounding even if contributions pause, which is why investing early carries far higher leverage than trying to catch up later.",
         },
       ],
     },
     tr: {
       slug: "bilesik-getiri-ve-enflasyon-ustu-reel-kazanc",
       title: "Bileşik Getiri ve Enflasyon Üstü Reel Kazanç Stratejisi",
-      seoTitle: "Bileşik Getiri ve Enflasyon Üstü Reel Kazanç Rehberi | FinValio",
+      seoTitle: "Bileşik Getiri & Enflasyon Üstü Reel Kazanç | FinValio",
       seoDescription:
         "Yüksek enflasyon ortamında nominal getiri yanılsaması, Fisher reel getiri denklemi ve düzenli aylık yatırımla gerçek servet oluşturma.",
       excerpt:
         "Yüksek faiz veya yüksek getiri her zaman zenginleşmek demek değildir. Enflasyondan arındırılmış gerçek bileşik büyümeyi doğru okuyun.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Yatırım",
       sections: [
         {
@@ -228,10 +312,26 @@ export const GUIDES: GuideDefinition[] = [
           ],
         },
         {
-          heading: "Zaman Kaldıracı ve Düzenli Birikim",
+          heading: "Zaman Kaldıracı, 72 Kuralı ve Düzenli Birikim",
           paragraphs: [
-            "Bileşik getirinin asıl sıçraması ilk 3 yılda değil, 8. ila 20. yıllar arasında gerçekleşir. Gelirinizin sabit bir yüzdesini her ay otomatik olarak reel getiri üreten çeşitlendirilmiş varlıklara aktarmak uzun vadede en güvenilir servet inşası yöntemidir.",
+            "Bileşik getirinin asıl sıçraması ilk 3 yılda değil, 8. ila 20. yıllar arasında gerçekleşir. Gelirinizin sabit bir yüzdesini her ay otomatik olarak reel getiri üreten çeşitlendirilmiş varlıklara (hisse fonu, eurobond, altın, küresel ETF) aktarmak uzun vadede en güvenilir servet inşası yöntemidir.",
           ],
+          bullets: [
+            "72 Kuralı: 72 sayısını yıllık reel getirinize böldüğünüzde reel alım gücünüzün kaç yılda 2 katına çıkacağını bulursunuz (örn. %6 reel getiri → 12 yıl).",
+            "Yüksek yönetim ücretli fonlar uzun vadede bileşik getirinin önemli bir kısmını eritir; fon işletim gider oranlarını mutlaka kıyaslayın.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Enflasyon %30 iken %40 getiri yüzde kaç reel kazanç sağlar?",
+          answer:
+            "Fisher denklemine göre (1,40 / 1,30) − 1 = %7,69 reel getiri sağlar (basit çıkarma olan %10 değildir).",
+        },
+        {
+          question: "Bileşik getiri için en iyi başlangıç tutarı nedir?",
+          answer:
+            "Önemli olan yüksek başlangıç tutarı değil erken başlamaktır; aylık küçük ama kesintisiz birikimler 15-20 yılda anaparayı katlayan bileşik etki üretir.",
         },
       ],
     },
@@ -239,67 +339,91 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "severance-rights-2026",
     publishedAt: "2026-07-03",
-    updatedAt: "2026-07-10",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "severance",
     en: {
       slug: "severance-and-notice-pay-rules-2026",
       title: "2026 Severance & Notice Pay Rules: What to Check Before Signing",
-      seoTitle: "2026 Severance Package & Turkey Kıdem Tazminatı Cap Guide | FinValio",
+      seoTitle: "2026 Severance Pay & Turkey Cap Rules Guide | FinValio",
       seoDescription:
-        "How severance packages are calculated and taxed globally and under Turkey's 2026 73,729.87 TL statutory cap, plus negotiation checklist.",
+        "How severance packages are calculated and taxed globally and under Turkey's 73,729.87 TL cap, plus separation checklist.",
       excerpt:
         "Understand base salary vs. dressed gross pay, statutory caps, unused PTO, and tax withholding before accepting a separation package.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Career & Pay",
       sections: [
         {
           heading: "Key Components of a Fair Severance Package",
           paragraphs: [
-            "While US federal law does not mandate severance pay unless covered by a contract or WARN Act notice period, corporate packages typically offer 1 to 2 weeks per year of service plus unused accrued PTO and temporary health coverage.",
+            "While US federal law does not mandate severance pay unless covered by a contract or WARN Act notice period, corporate packages typically offer 1 to 2 weeks per year of service plus unused accrued PTO and temporary COBRA health coverage.",
             "In Turkey, statutory severance (Kıdem Tazminatı) is legally protected for qualifying terminations after 1 full year of employment, calculated at 30 days of dressed gross pay per year up to the H2 2026 cap of 73,729.87 TL.",
           ],
         },
         {
-          heading: "Checklist Before Signing Any Release Agreement",
+          heading: "Checklist Before Signing Any Separation Agreement",
           paragraphs: [
-            "Never sign under same-day pressure. Verify the exact calculation of tenure days, recurring allowances, prorated annual bonuses, and tax withholding treatment.",
+            "Never sign under same-day pressure. Verify the exact calculation of tenure days, recurring allowances, prorated annual bonuses, and supplemental tax withholding treatment.",
           ],
           bullets: [
             "Confirm whether severance is paid as a lump sum or salary continuation (which can affect benefits and tax year timing).",
-            "Ask whether unused vacation/PTO days are paid out separately.",
-            "Check if outplacement support or equity vesting acceleration is negotiable.",
+            "Ask whether unused vacation/PTO days and vested equity are paid out separately.",
+            "Remember US supplemental withholding (22% flat federal) is only withholding — your actual tax is settled on your annual return.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can you negotiate a corporate severance package?",
+          answer:
+            "Yes. Many employers have room to negotiate COBRA subsidies, outplacement services, extended stock option exercise windows, or 1–2 extra weeks of severance.",
+        },
+        {
+          question: "Does receiving severance stop unemployment benefits?",
+          answer:
+            "Rules vary by US state: lump-sum severance often allows immediate eligibility in many states, whereas salary continuation may delay eligibility until payments end.",
         },
       ],
     },
     tr: {
       slug: "2026-kidem-ve-ihbar-tazminati-haklari-rehberi",
       title: "2026 Kıdem ve İhbar Tazminatı Hakları: Tavan, Yan Haklar ve Kesintiler",
-      seoTitle: "2026 Kıdem ve İhbar Tazminatı Rehberi | 73.729,87 TL Tavan | FinValio",
+      seoTitle: "2026 Kıdem & İhbar Tazminatı Hakları Rehberi | FinValio",
       seoDescription:
-        "2026 güncel kıdem tazminatı tavanı, giydirilmiş brüt ücret hesabı, ihbar süreleri ve işten ayrılırken kontrol edilmesi gereken tüm yasal haklar.",
+        "2026 güncel 73.729,87 TL kıdem tazminatı tavanı, giydirilmiş brüt ücret, ihbar süreleri ve işten ayrılırken kontrol listesi.",
       excerpt:
         "Kıdem tazminatı hesabında sık unutulan yol, yemek ve ikramiye hakları ile 2026 yılı 73.729,87 TL tavanının bordroya etkisini öğrenin.",
       readTimeMin: 6,
       categoryLabel: "Çalışma Hayatı",
       sections: [
         {
-          heading: "2026 Kıdem Tazminatı Tavanı ve Vergi Avantajı",
+          heading: "2026 Kıdem Tazminatı Tavanı ve Ocak 2027 Beklentisi",
           paragraphs: [
-            "Memur maaş katsayısına endeksli olarak yılda iki kez güncellenen kıdem tazminatı tavanı, 2026 yılının ilk yarısında 64.948,77 TL, 1 Temmuz – 31 Aralık 2026 döneminde ise 73.729,87 TL olarak uygulanmaktadır.",
-            "Kıdem tazminatından yalnızca binde 7,59 (%0,759) oranında damga vergisi kesilir; gelir vergisi ve SGK primi kesilmez. Bu nedenle brüt ile net kıdem tutarı birbirine çok yakındır.",
+            "Memur maaş katsayısına endeksli olarak yılda iki kez güncellenen kıdem tazminatı tavanı, 2026 ilk yarısında 64.948,77 TL, 1 Temmuz – 31 Aralık 2026 döneminde ise 73.729,87 TL olarak uygulanmaktadır. Ocak 2027 memur zammıyla birlikte tavanın ~78.900–79.900 TL bandına yükselmesi beklenmektedir.",
+            "Kıdem tazminatından yalnızca binde 7,59 (%0,759) oranında damga vergisi kesilir; gelir vergisi ve SGK primi kesilmez.",
           ],
         },
         {
-          heading: "Giydirilmiş Brüt Ücret Neden Kritik?",
+          heading: "Giydirilmiş Brüt Ücret ve İbraname Kontrol Listesi",
           paragraphs: [
-            "Pek çok çalışan tazminatını yalnızca çıplak brüt maaş üzerinden kontrol eder. Oysa işverenin düzenli sağladığı yemek kartı, yol/servis yardımı ve yılda 1-4 kez verilen düzenli ikramiyelerin aylık ortalaması da tavan sınırına kadar hesaba katılır.",
+            "Pek çok çalışan tazminatını yalnızca çıplak brüt maaş üzerinden kontrol eder. Oysa işverenin düzenli sağladığı yemek kartı, yol/servis yardımı ve yılda 1–4 kez verilen düzenli ikramiyelerin aylık brüt ortalaması da tavan sınırına kadar hesaba katılır.",
           ],
           bullets: [
             "İhbar tazminatında tavan sınırı bulunmaz, ancak gelir vergisi ve damga vergisi kesilir.",
-            "Kullanılmayan yıllık izin günleri de işten ayrılışta son çıplak brüt ücret üzerinden nakit olarak ödenir.",
-            "İbraname imzalamadan önce kıdem, ihbar ve yıllık izin kalemlerinin ayrı ayrı doğru hesaplandığını teyit edin.",
+            "Kullanılmayan yıllık izin günleri işten ayrılışta son çıplak brüt ücret üzerinden nakit ödenir.",
+            "İbraname imzalamadan önce kıdem, ihbar, fazla mesai ve yıllık izin kalemlerinin ayrı ayrı ve eksiksiz hesaplandığını kontrol edin.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Tavan artmadan önce Aralık'ta mı, Ocak 2027'de mi ayrılmak daha avantajlıdır?",
+          answer:
+            "Brüt maaşınız 73.729,87 TL tavanının üzerindeyse ve ayrılış tarihinizi seçme şansınız varsa, Ocak 2027'deki yeni tavan yürürlüğe girdikten sonra ayrılmak yıl başına ek tazminat kazandırır.",
+        },
+        {
+          question: "Kıdem tazminatı taksitle ödenebilir mi?",
+          answer:
+            "Kural olarak işten ayrılış tarihinde tek seferde ve nakden ödenmesi gerekir; taksitlendirme yalnızca çalışanın açık rızasıyla mümkündür.",
         },
       ],
     },
@@ -307,14 +431,14 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "fire-4-percent-guide",
     publishedAt: "2026-03-10",
-    updatedAt: "2026-06-25",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "fire",
     en: {
       slug: "fire-4-percent-rule-explained",
       title: "The 4% Rule & FIRE Math: How Much Do You Actually Need to Retire?",
-      seoTitle: "FIRE Movement & 4% Safe Withdrawal Rule Explained (2026) | FinValio",
+      seoTitle: "FIRE Movement & 4% Rule Explained (2026) | FinValio",
       seoDescription:
-        "Break down the math behind Financial Independence (FIRE), Lean vs. Fat FIRE, Coast FIRE, and sequence-of-returns risk.",
+        "Break down Financial Independence (FIRE), 25x expenses, Coast FIRE, and how to manage sequence-of-returns risk.",
       excerpt:
         "Why your savings rate matters more than your salary — and how to stress-test the 4% safe withdrawal rule against inflation.",
       readTimeMin: 6,
@@ -324,23 +448,40 @@ export const GUIDES: GuideDefinition[] = [
           heading: "Savings Rate Is the Master Lever",
           paragraphs: [
             "A household saving 10% of net income needs roughly 45+ years to reach financial independence. Raising that savings rate to 35% cuts the timeline roughly in half — regardless of whether your income is $60,000 or $260,000.",
-            "The reason is simple: living comfortably on less simultaneously boosts monthly investments and shrinks the 25× portfolio target you must build.",
+            "Living comfortably on less simultaneously boosts monthly investments and shrinks the 25× portfolio target you must build.",
           ],
         },
         {
-          heading: "Managing Sequence-of-Returns Risk",
+          heading: "Managing Sequence-of-Returns Risk & Coast FIRE",
           paragraphs: [
-            "The biggest threat to early retirees isn't average return — it's a sharp bear market in the first 3–5 years of retirement while withdrawing living expenses. Keeping a 1–2 year cash/treasury buffer and staying flexible with discretionary spending during downturns dramatically improves 40-year success rates.",
+            "The biggest threat to early retirees isn't average return — it's a sharp bear market in the first 3–5 years of retirement while withdrawing living expenses. Keeping a 1–2 year cash/treasury buffer and using a flexible 3.5%–4% withdrawal rate dramatically improves 40-year portfolio survival.",
           ],
+          bullets: [
+            "Lean FIRE: Minimalist spending target (typically $35k–$45k/yr → $875k–$1.1M portfolio).",
+            "Coast FIRE: Having enough invested early so compounding carries you to age-65 retirement with zero additional savings.",
+            "Always model retirement numbers in inflation-adjusted real dollars.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does the 4% rule still work for a 45-year early retirement?",
+          answer:
+            "The original Trinity Study modeled 30-year horizons. For 40–50 year retirements, many planners use a 3.5% withdrawal rate (~28.6× annual expenses) or flexible guardrails.",
+        },
+        {
+          question: "Should I include Social Security in my FIRE plan?",
+          answer:
+            "Treating Social Security as a conservative safety margin later in life (age 62–70) reduces sequence risk and lets you lower your required portfolio slightly.",
         },
       ],
     },
     tr: {
       slug: "finansal-ozgurluk-fire-ve-4-yuzde-kurali",
-      title: "Finansal Özgürlük (FIRE) ve %4 Kuralı: Erken Emeklilik İçin Ne Kadar Birikim Gerekir?",
-      seoTitle: "Finansal Özgürlük (FIRE) ve %4 Kuralı Rehberi | FinValio",
+      title: "Finansal Özgürlük (FIRE) ve %4 Kuralı: Erken Emeklilik Rehberi",
+      seoTitle: "Finansal Özgürlük (FIRE) & %4 Kuralı Rehberi | FinValio",
       seoDescription:
-        "FIRE hareketi nedir? %4 güvenli çekim kuralı, 25 katı hedefi, Coast FIRE eşiği ve Türkiye'den döviz bazlı erken emeklilik planlaması.",
+        "FIRE hareketi nedir? %4 güvenli çekim kuralı, 25 katı hedefi, Coast FIRE eşiği ve Türkiye'den döviz bazlı erken emeklilik planı.",
       excerpt:
         "Tasarruf oranının neden maaş yüksekliğinden daha belirleyici olduğunu ve %4 kuralıyla pasif gelir hedefini adım adım inceleyin.",
       readTimeMin: 6,
@@ -349,15 +490,31 @@ export const GUIDES: GuideDefinition[] = [
         {
           heading: "Neden Yıllık Giderin 25 Katı?",
           paragraphs: [
-            "Finansal özgürlüğün temel formülü şaşırtıcı derecede basittir: Yıllık yaşam giderinizi 0,04'e böldüğünüzde (yani 25 ile çarptığınızda) ulaşmanız gereken ana portföy büyüklüğünü bulursunuz. Örneğin ayda $2.000 ($24.000/yıl) gideri olan bir kişi için hedef portföy $600.000'dır.",
-            "Çeşitlendirilmiş hisse senedi ve tahvil portföyünden ilk yıl %4 çekip sonraki yıllarda bu tutarı enflasyon kadar artırdığınızda, tarihsel veriler portföyün 30 yıl boyunca yüksek olasılıkla korunduğunu gösterir.",
+            "Finansal özgürlüğün temel formülü şaşırtıcı derecede basittir: Yıllık yaşam giderinizi 0,04'e böldüğünüzde (25 ile çarptığınızda) ulaşmanız gereken ana portföy büyüklüğünü bulursunuz. Örneğin ayda $2.000 ($24.000/yıl) gideri olan bir kişi için hedef portföy $600.000'dır.",
+            "Çeşitlendirilmiş hisse ve tahvil portföyünden ilk yıl %4 çekip sonraki yıllarda bu tutarı enflasyon kadar artırdığınızda, tarihsel veriler portföyün 30 yıl boyunca yüksek olasılıkla korunduğunu gösterir.",
           ],
         },
         {
-          heading: "Getiri Sırası Riskini Azaltmak",
+          heading: "Getiri Sırası Riski ve Türkiye'den FIRE Stratejisi",
           paragraphs: [
-            "Erken emekliliğin ilk 3-5 yılında yaşanacak sert bir piyasa düşüşü, hisse satarak geçinen portföyleri zorlayabilir. Bu riski azaltmak için 1-2 yıllık yaşam giderini likit mevduat/para piyasası fonlarında tampon olarak tutmak ve çekim oranını %3,5-%4 bandında esnek yönetmek en güçlü stratejidir.",
+            "Erken emekliliğin ilk 3–5 yılında yaşanacak sert bir piyasa düşüşü, hisse satarak geçinen portföyleri zorlayabilir. Bu riski azaltmak için 1–2 yıllık yaşam giderini likit nakit/para piyasası fonlarında tampon olarak tutmak ve hedef portföyü USD/EUR bazında takip etmek en sağlıklı yaklaşımdır.",
           ],
+          bullets: [
+            "Tasarruf oranını %15'ten %35'e çıkarmak emeklilik süresini neredeyse yarıya indirir.",
+            "40+ yıllık çok erken emeklilik için %3,5 çekim oranı (yıllık giderin 28,6 katı) daha güvenlidir.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "FIRE portföyünde hangi varlıklar bulunur?",
+          answer:
+            "Genellikle düşük maliyetli geniş hisse senedi endeks fonları (%70–%80) ile devlet tahvili / eurobond / nakit tamponu (%20–%30) dengelenir.",
+        },
+        {
+          question: "Coast FIRE noktasına ulaşınca işi bırakabilir miyim?",
+          answer:
+            "Coast FIRE'da tam emeklilik değil, sadece mevcut yaşam giderlerinizi karşılayacak daha esnek/yarı zamanlı çalışmaya geçip birikiminizin kendi kendine büyümesini beklersiniz.",
         },
       ],
     },
@@ -365,57 +522,89 @@ export const GUIDES: GuideDefinition[] = [
   {
     id: "rent-vs-buy-framework",
     publishedAt: "2026-04-05",
-    updatedAt: "2026-07-08",
+    updatedAt: "2026-11-29",
     relatedCalculatorId: "rent-buy",
     en: {
       slug: "rent-vs-buy-financial-framework",
       title: "Rent vs. Buy in 2026: The 5% Rule and Hidden Ownership Costs",
-      seoTitle: "Rent vs. Buy in 2026: The 5% Rule & True Cost Comparison | FinValio",
+      seoTitle: "Rent vs. Buy 2026: The 5% Rule Explained | FinValio",
       seoDescription:
-        "Don't just compare rent to a mortgage payment. Learn the 5% rule, unrecoverable ownership costs, and how to compare long-term net worth.",
+        "Don't just compare rent to a mortgage payment. Learn the 5% rule, unrecoverable ownership costs, and 10-year net worth math.",
       excerpt:
         "Comparing monthly rent only to a mortgage payment ignores property tax, maintenance, closing fees, and down-payment opportunity cost.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Real Estate",
       sections: [
         {
           heading: "Unrecoverable Costs on Both Sides",
           paragraphs: [
             "Rent is an unrecoverable cost — you pay for shelter and build no equity. Yet homeownership carries its own unrecoverable costs: mortgage interest, property taxes, homeowners insurance, maintenance (~1% of home value/year), and the lost investment return on your down payment.",
-            "A quick benchmark known as the 5% Rule estimates unrecoverable annual ownership cost at ~5% of home value (1% property tax + 1% maintenance + 3% cost of capital). Multiply home price by 5% and divide by 12 to find the rough breakeven monthly rent.",
+            "The 5% Rule estimates unrecoverable annual ownership cost at ~5% of home value (1% property tax + 1% maintenance + 3% cost of capital). Multiply home price by 5% and divide by 12 to find the rough breakeven monthly rent.",
           ],
         },
         {
           heading: "When Buying Clearly Wins",
           paragraphs: [
-            "Homeownership shines when you plan to stay at least 7–10 years, lock in a manageable fixed mortgage rate, buy in a market with a reasonable price-to-rent ratio, and value the stability of capping your core housing payment against decades of rent inflation.",
+            "Homeownership shines when you plan to stay at least 7–10 years, lock in a manageable fixed mortgage rate, buy in a market with a price-to-rent ratio under 18, and value capping your core housing payment against decades of rent inflation.",
           ],
+          bullets: [
+            "Always factor in 3%–6% selling & closing friction when evaluating short holding horizons.",
+            "Renting only wins financially if you actually invest the down payment and monthly savings.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How long do I need to own a home to break even?",
+          answer:
+            "Due to upfront closing costs and eventual agent fees when selling, most buyers need 5 to 8 years for home equity to beat renting and investing.",
+        },
+        {
+          question: "What is a good price-to-rent ratio for buyers?",
+          answer:
+            "A price-to-rent ratio (home price ÷ annual rent) of 15 or lower strongly favors buying; 21+ typically favors renting.",
         },
       ],
     },
     tr: {
       slug: "ev-almak-mi-kiralamak-mi-finansal-analiz",
-      title: "2026'da Ev Almak mı Kiralamak mı? Kira Çarpanı ve Fırsat Maliyeti Analizi",
-      seoTitle: "Ev Almak mı Kiralamak mı 2026? Kira Çarpanı ve Yatırım Kıyaslaması | FinValio",
+      title: "2026'da Ev Almak mı Kiralamak mı? Kira Çarpanı ve TÜFE Analizi",
+      seoTitle: "Ev Almak mı Kiralamak mı 2026? Kira Çarpanı | FinValio",
       seoDescription:
-        "Kira çarpanı, peşinatın fırsat maliyeti, konut kredisi faizleri ve 10 yıllık net servet kıyaslamasıyla doğru konut kararını verin.",
+        "Kasım 2026 %31,23 TÜFE kira artışı, kira çarpanı, peşinatın fırsat maliyeti ve 10 yıllık net servet kıyaslaması.",
       excerpt:
         "Sadece aylık kira ile kredi taksitini kıyaslamak yanıltıcıdır. Peşinatın bileşik getirisi ve konut değer artışıyla gerçek hesabı yapın.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "Konut & Kira",
       sections: [
         {
-          heading: "Geri Dönmeyen Maliyetler ve Fırsat Maliyeti",
+          heading: "Geri Dönmeyen Maliyetler, TÜFE Kira Sınırı ve Fırsat Maliyeti",
           paragraphs: [
-            "Kirada otururken ödenen kira geri dönmeyen bir giderdir; ancak ev satın alırken de kredi faizi, tapu harcı, bakım/aidat ve peşinat olarak bağlanan sermayenin alternatif yatırım getirisi (fırsat maliyeti) vardır.",
-            "Gerçek kıyaslama, aylık ödemeleri değil 10 yıl sonundaki toplam net serveti karşılaştırmaktır: Ev sahibinin (Ev Değeri − Kalan Kredi − Satış Masrafı) rakamı ile kiracının (Yatırımda Büyüyen Peşinat + Aylık Nakit Farkı) portföyü kıyaslanmalıdır.",
+            "Kirada otururken ödenen kira geri dönmeyen bir giderdir; ancak ev satın alırken de kredi faizi, %4 tapu harcı, bakım/aidat ve peşinat olarak bağlanan sermayenin alternatif yatırım getirisi (fırsat maliyeti) vardır. Kasım 2026 itibarıyla 12 aylık TÜFE yasal kira artış tavanı %31,23 olarak uygulanmaktadır.",
+            "Gerçek kıyaslama aylık ödemeleri değil 10 yıl sonundaki toplam net serveti karşılaştırmaktır: Ev sahibinin (Ev Değeri − Kalan Kredi − Satış Masrafı) rakamı ile kiracının (Yatırımda Büyüyen Peşinat + Aylık Nakit Farkı) portföyü kıyaslanmalıdır.",
           ],
         },
         {
           heading: "Kira Çarpanı ve Vade Kriteri",
           paragraphs: [
-            "Aynı evde en az 7-10 yıl oturmayı planlıyorsanız, kira çarpanı 180 ayın altındaysa ve geliriniz kredi taksitini zorlanmadan karşılıyorsa konut sahipliği uzun vadede enflasyona karşı güçlü bir koruma sağlar. Kısa vadeli planlarda ve yüksek kredi faizi ortamında sermayeyi likit tutmak daha avantajlı olabilir.",
+            "Aynı evde en az 7–10 yıl oturmayı planlıyorsanız, kira çarpanı 180 ayın (15 yıl) altındaysa ve geliriniz kredi taksitini zorlanmadan karşılıyorsa konut sahipliği uzun vadede enflasyona karşı güçlü bir koruma sağlar.",
           ],
+          bullets: [
+            "150–180 ay altı kira çarpanı satın alma lehine güçlü sinyaldir.",
+            "Yüksek mevduat faizi dönemlerinde peşinatın alternatif getirisi mutlaka hesaba katılmalıdır.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Kasım 2026 yasal kira artış oranı yüzde kaçtır?",
+          answer:
+            "TÜİK 12 aylık TÜFE ortalamasına göre Kasım 2026 konut ve işyeri kira artış tavanı %31,23'tür.",
+        },
+        {
+          question: "Kira çarpanı nasıl hesaplanır?",
+          answer:
+            "Konutun satış fiyatını aylık kira bedeline bölerek ay cinsinden kira çarpanını (veya yıllık kiraya bölerek yıl cinsinden amortisman süresini) bulabilirsiniz.",
         },
       ],
     },
@@ -427,13 +616,13 @@ export const GUIDES: GuideDefinition[] = [
     relatedCalculatorId: "raises-2027",
     en: {
       slug: "2027-irs-tax-brackets-and-social-security-cola-guide",
-      title: "2027 IRS Tax Brackets, Standard Deduction & +3.6% Social Security COLA Guide",
-      seoTitle: "2027 IRS Tax Brackets, $16,600 Standard Deduction & 3.6% SSA COLA | FinValio",
+      title: "2027 IRS Tax Brackets, Standard Deduction & +3.6% Social Security COLA",
+      seoTitle: "2027 IRS Tax Brackets & 3.6% SSA COLA Guide | FinValio",
       seoDescription:
-        "Complete breakdown of newly released 2027 IRS federal income tax brackets, $192,300 Social Security wage base, and +3.6% COLA increase starting January 2027.",
+        "Official 2027 IRS federal brackets, $16,600/$33,200 standard deductions, $192,300 SS wage base, and +3.6% COLA starting Jan 2027.",
       excerpt:
         "Everything changing in January 2027 for US taxpayers and retirees — widened tax brackets, higher deductions, and the official +3.6% COLA raise.",
-      readTimeMin: 5,
+      readTimeMin: 6,
       categoryLabel: "2027 Tax Updates",
       sections: [
         {
@@ -455,13 +644,25 @@ export const GUIDES: GuideDefinition[] = [
           ],
         },
       ],
+      faqs: [
+        {
+          question: "When does the 3.6% 2027 Social Security COLA begin?",
+          answer:
+            "The 3.6% increase applies to Social Security benefits payable in January 2027 (and December 31, 2026 for SSI recipients).",
+        },
+        {
+          question: "How much extra Social Security tax will high earners pay in 2027?",
+          answer:
+            "Because the wage base rose by $7,800 (from $184,500 to $192,300), earners at or above $192,300 pay $483.60 more in employee Social Security tax in 2027.",
+        },
+      ],
     },
     tr: {
       slug: "2027-ocak-zamlari-yeniden-degerleme-ve-asgari-ucret-rehberi",
-      title: "Ocak 2027 Rehberi: %27,83 Yeniden Değerleme, Memur-Emekli Zammı ve 2027 Asgari Ücret",
-      seoTitle: "Ocak 2027 Memur, Emekli Zammı, Asgari Ücret ve %27,83 YDO Rehberi | FinValio",
+      title: "Ocak 2027 Rehberi: %27,83 YDO, Memur-Emekli Zammı ve 2027 Asgari Ücret",
+      seoTitle: "Ocak 2027 Zam, Asgari Ücret & %27,83 YDO | FinValio",
       seoDescription:
-        "Resmî Gazete'de kesinleşen %27,83 2027 Yeniden Değerleme Oranı (IMEI 69.358 TL, pasaport 17.142 TL), 4 aylık kesinleşen %6,27 memur zammı ve 2027 asgari ücret takvimi.",
+        "Resmî Gazete %27,83 2027 YDO (IMEI 69.358 TL, pasaport 17.142 TL), 4 aylık %6,27 memur zammı ve 2027 asgari ücret takvimi.",
       excerpt:
         "1 Ocak 2027 itibarıyla değişecek tüm resmi rakamlar: %27,83 YDO harçları, 4 aylık kesinleşen memur/emekli farkı, yeni kıdem tavanı ve asgari ücret takvimi.",
       readTimeMin: 6,
@@ -470,13 +671,13 @@ export const GUIDES: GuideDefinition[] = [
         {
           heading: "Resmî Gazete ile Kesinleşti: 2027 Yeniden Değerleme Oranı %27,83",
           paragraphs: [
-            "TÜİK'in açıkladığı Ekim ayı 12 aylık ortalama Yİ-ÜFE verisiyle 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşti. Cumhurbaşkanı indirim veya artış yetkisini kullanmazsa 1 Ocak 2027'den itibaren tüm vergi ve harçlar bu oranda artacak.",
+            "24 Kasım 2026 tarihli Resmî Gazete'de yayımlanan tebliğ ile 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşti. Cumhurbaşkanı indirim veya artış yetkisini kullanmazsa 1 Ocak 2027'den itibaren tüm vergi ve harçlar bu oranda artacak.",
           ],
           bullets: [
             "IMEI Kayıt Ücreti: 54.258 TL → ~69.358 TL",
             "10 Yıllık Pasaport Harcı: ~17.142 TL (1 Yıllık: ~5.245 TL, 3 Yıllık: ~12.164 TL)",
             "B Sınıfı Ehliyet Harcı: ~8.634 TL | Yurt Dışı Çıkış Harcı: 1.250 TL → ~1.598 TL",
-            "MTV (Motorlu Taşıtlar Vergisi): 2026 tutarı üzerine %27,83 baz artış.",
+            "Kira Geliri İstisnası: ~74.141 TL | MTV: 2026 tutarı üzerine %27,83 baz artış.",
           ],
         },
         {
@@ -485,6 +686,470 @@ export const GUIDES: GuideDefinition[] = [
             "Temmuz–Ekim 2026 dönemi 4 aylık TÜİK verileriyle memur ve memur emeklileri için %1,21 enflasyon farkı + %5 toplu sözleşme zammıyla toplam %6,27 artış şimdiden kesinleşti. 3 Aralık 2026'da Kasım, Ocak başında ise Aralık enflasyonu açıklandığında 6 aylık kesin zam oranı ve 2027 kıdem tazminatı tavanı netleşecek.",
             "Asgari Ücret Tespit Komisyonu ise Aralık ayı toplantıları sonucunda 2026'da 28.075,50 TL net (33.030 TL brüt) olan asgari ücretin 2027 tutarını 31 Aralık'a kadar duyuracak.",
           ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2027 pasaport veya IMEI harcını yılbaşından önce ödemek avantajlı mı?",
+          answer:
+            "Evet. Harç tutarı başvuru/ödeme yılının tarifesinden alındığı için 31 Aralık 2026'ya kadar yapılan işlemlerde 2026 tarifesi geçerli olur ve %27,83 artıştan etkilenmezsiniz.",
+        },
+        {
+          question: "Kasım 2026 enflasyonu ne zaman açıklanacak?",
+          answer:
+            "TÜİK Kasım 2026 enflasyon verisi 3 Aralık 2026 saat 10:00'da açıklanacaktır; FinValio otomatik olarak güncelleyecektir.",
+        },
+      ],
+    },
+  },
+  // --- 5 NEW GUIDES COVERING EVERY REMAINING CALCULATOR (12/12 COVERAGE!) ---
+  {
+    id: "deposit-stopaj-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "deposit",
+    en: {
+      slug: "hysa-cd-and-term-deposit-tax-guide",
+      title: "High-Yield Savings (HYSA), CDs & Term Deposit After-Tax Yield Guide",
+      seoTitle: "HYSA, CD & Term Deposit After-Tax Yield Guide | FinValio",
+      seoDescription:
+        "How withholding taxes erode advertised CD and savings rates, CD laddering tactics, and ACT/365 rollover compounding explained.",
+      excerpt:
+        "Headline APY is only half the story. Learn how taxes, rollover frequency, and CD laddering determine your true after-tax cash yield.",
+      readTimeMin: 6,
+      categoryLabel: "Savings & Yield",
+      sections: [
+        {
+          heading: "Gross Rate vs. Effective After-Tax APY",
+          paragraphs: [
+            "Whether you hold a US High-Yield Savings Account (HYSA), a 6-month CD, or a 32-day Turkish TL deposit, interest income is taxed at ordinary or withholding rates. A 5.0% gross CD taxed at a 24% marginal bracket delivers an actual net yield of just 3.80%.",
+            "Comparing cash yields after tax against expected inflation tells you whether your emergency fund is preserving purchasing power or quietly losing value.",
+          ],
+        },
+        {
+          heading: "CD Laddering vs. Short-Term Rollovers",
+          paragraphs: [
+            "Short 32-day rollovers maximize compounding when interest rates stay flat or rise. When central banks are expected to cut rates over the next 6–12 months, splitting capital across 3-month, 6-month, and 12-month maturities (a CD ladder) locks in higher rates while keeping periodic liquidity.",
+          ],
+          bullets: [
+            "Always verify day-count basis (ACT/365 vs. ACT/360) and early-withdrawal penalty clauses.",
+            "In high-tax US states (CA/NY), Treasury Bills (T-Bills) are exempt from state and local income tax — often beating bank CDs after tax.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Are CD earnings taxed every year or only at maturity?",
+          answer:
+            "For CDs lasting longer than one year, IRS rules generally tax accrued interest annually on Form 1099-INT even if you don't withdraw it until maturity.",
+        },
+        {
+          question: "How much cash should stay in high-yield deposits?",
+          answer:
+            "Most financial planners recommend keeping 3 to 6 months of essential living expenses in liquid HYSA or short-term deposits before investing excess cash for long-term growth.",
+        },
+      ],
+    },
+    tr: {
+      slug: "2026-mevduat-faizi-stopaj-ve-vade-yenileme-rehberi",
+      title: "2026 Mevduat Faizi, Stopaj Oranları ve Bileşik Vade Yenileme Rehberi",
+      seoTitle: "2026 Mevduat Faizi, Stopaj & Vade Rehberi | FinValio",
+      seoDescription:
+        "32 gün, 92 gün ve 181 gün TL mevduatta stopaj kesintisi, bileşik vade yenileme avantajı ve faiz indirimi dönemlerinde vade seçimi.",
+      excerpt:
+        "Bankaların açıkladığı brüt faiz yerine elinize geçecek net kazancı nasıl hesaplarsınız? 32 gün vs. uzun vade ve stopaj stratejileri.",
+      readTimeMin: 6,
+      categoryLabel: "Mevduat & Birikim",
+      sections: [
+        {
+          heading: "32 Günlük Bileşik Yenileme mi, 181 Gün Sabit Oran mı?",
+          paragraphs: [
+            "TL mevduatta faiz oranları sabit kalıyorsa 32 günlük vade her ay net faizi anaparaya eklediği için bileşik getiriyle yıllık efektif kazancı birkaç puan yukarı taşır. Ancak TCMB'nin faiz indirim döngüsünde olduğu dönemlerde 32 günlük yenileme oranları her ay düşebilir.",
+            "Bu nedenle faiz indirimi bekleniyorsa 92 veya 181 günlük daha uzun vadelerle mevcut yüksek faizi sabitlemek — ya da parayı farklı vadelere bölmek (vade merdiveni) — çok daha güvenli sonuç verir.",
+          ],
+        },
+        {
+          heading: "Stopaj Kesintisi ve Para Piyasası Fonları (PPF) Kıyaslaması",
+          paragraphs: [
+            "Vadeli mevduatta brüt faiz üzerinden vadeye göre değişen oranlarda stopaj kesilir ve banka tarafından doğrudan vergi dairesine ödenir. Günlük nakit esnekliği arayan yatırımcılar ise Para Piyasası Fonları (PPF) ile vade bozma riski olmadan günlük bileşik getiri elde edebilir.",
+          ],
+          bullets: [
+            "365 gün formülü: Brüt Faiz = Anapara × Faiz × (Gün / 365).",
+            "Vade bitiş gününün hafta sonuna gelmemesi için 32 yerine 33–34 gün seçmek boşta gün kaybını önler.",
+            "Mevduat net getirinizi her zaman yıllık enflasyonla karşılaştırıp reel kazancınızı ölçün.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Mevduat faizinde vade bozulursa ne olur?",
+          answer:
+            "Vade dolmadan parayı çekerseniz bankalar genellikle o dönem için vadesiz (sıfır veya çok düşük) faiz uygular ve beklenen faiz kazancı silinir.",
+        },
+        {
+          question: "Mevduat gelirini ayrıca gelir vergisi beyannamesinde bildirmem gerekir mi?",
+          answer:
+            "Hayır. Türkiye'de banka mevduat faizleri kaynakta stopaj yoluyla nihai olarak vergilendirilir; bireysel yatırımcılar için ayrıca beyanname gerekmez.",
+        },
+      ],
+    },
+  },
+  {
+    id: "debt-payoff-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "debt",
+    en: {
+      slug: "debt-avalanche-vs-snowball-payoff-guide",
+      title: "Debt Avalanche vs. Snowball: Escaping the Credit Card Minimum Trap",
+      seoTitle: "Debt Avalanche vs. Snowball Payoff Guide | FinValio",
+      seoDescription:
+        "How credit card minimum payments trap borrowers for years, and step-by-step math comparing Debt Avalanche vs. Debt Snowball.",
+      excerpt:
+        "Learn why paying off a 24% APR card is the highest guaranteed return you can earn — and pick the payoff order you will actually finish.",
+      readTimeMin: 6,
+      categoryLabel: "Loans & Credit",
+      sections: [
+        {
+          heading: "Why Minimum Credit Card Payments Keep You in Debt for Decades",
+          paragraphs: [
+            "Credit card issuers typically set minimum monthly payments around 2%–3% of your statement balance. At a 24.99% APR, nearly 2.08% of your balance is consumed by new interest every single month — leaving almost nothing to shrink principal.",
+            "Paying just $150–$350 above your minimums and rolling freed payments forward cuts payoff timelines by 50%–70% and eliminates thousands of dollars in compounding interest.",
+          ],
+        },
+        {
+          heading: "Avalanche vs. Snowball: Which Should You Choose?",
+          paragraphs: [
+            "Both methods pay minimums on every account on time, then throw 100% of extra cash at a single target debt. Avalanche targets the highest APR first (lowest total interest cost). Snowball targets the smallest balance first (quickest visible progress).",
+          ],
+          bullets: [
+            "Choose Avalanche if your rates differ widely (e.g., 28% credit card vs. 9% personal loan).",
+            "Choose Snowball if you have 4+ small debts and need quick wins to stay motivated.",
+            "Consider a 0% APR balance transfer card only if you stop adding new balances and clear it before the promo expires.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does paying off credit cards hurt or help my credit score?",
+          answer:
+            "Lowering credit utilization below 30% (and ideally under 10%) is one of the fastest ways to boost your credit score. Keep old zero-annual-fee cards open after paying them off.",
+        },
+        {
+          question: "Should I build an emergency fund before paying off credit cards?",
+          answer:
+            "Keep a starter buffer ($1,000–$2,000) so unexpected repairs don't push you back onto cards, then aggressively attack all high-APR debt before building a full 6-month fund.",
+        },
+      ],
+    },
+    tr: {
+      slug: "kredi-karti-asgari-odeme-tuzagi-ve-borc-kapatma-rehberi",
+      title: "Kredi Kartı Asgari Ödeme Tuzağı ve Borç Kapatma Planı (Çığ vs. Kartopu)",
+      seoTitle: "Kredi Kartı & Borç Kapatma Stratejisi 2026 | FinValio",
+      seoDescription:
+        "Kredi kartı ve KMH borçlarını en az faizle nasıl kapatırsınız? Çığ (Avalanche) ve Kartopu (Snowball) yöntemleri adım adım rehberi.",
+      excerpt:
+        "Sadece asgari ödeme yapmak borcu neden yıllarca bitirmez? KMH ve kart borçlarını en hızlı sıfırlama stratejilerini öğrenin.",
+      readTimeMin: 6,
+      categoryLabel: "Kredi & Borç",
+      sections: [
+        {
+          heading: "Kredi Kartı ve KMH Borçları Neden Kartopu Gibi Büyür?",
+          paragraphs: [
+            "Kredi kartı dönem borcunun yalnızca asgaris (%20–%40) ödendiğinde kalan tutara aylık akdi faiz + %15 KKDF + %15 BSMV işler. KMH (ek hesap) kullanımında ise günlük faiz işlediği için yıllık efektif maliyet çok yüksek seviyelere ulaşır.",
+            "Borç kapatma planında ilk kural, yeni taksitli harcamayı durdurmak ve mevcut tüm borçları faiz oranına göre tek bir tabloda listelemektir.",
+          ],
+        },
+        {
+          heading: "Çığ (Avalanche) ve Kartopu (Snowball) Yöntemini Uygulama",
+          paragraphs: [
+            "Çığ yönteminde tüm kartların asgarisi zamanında ödendikten sonra artan bütçenin tamamı en yüksek faizli borca (genellikle KMH veya yüksek faizli kart) yatırılır. O borç sıfırlandığında onun asgari tutarı da sıradaki borca eklenir.",
+          ],
+          bullets: [
+            "Önce KMH (ek hesap) ve en yüksek faizli kredi kartını hedefleyin.",
+            "Aylık bütçeniz yetmiyorsa kredi kartı taksitlendirme veya tek çatı altında düşük faizli borç kapatma kredisini toplam geri ödeme üzerinden kıyaslayın.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Kredi kartının asgarisini 3 ay üst üste ödemezsem ne olur?",
+          answer:
+            "Bir takvim yılında 3 kez asgari ödeme yapılmazsa kart nakit çekime, ardından kullanıma kapatılır ve 90 gün gecikme sonunda yasal takip süreci başlayabilir.",
+        },
+        {
+          question: "Borç kapatma kredisi çekmek her zaman mantıklı mı?",
+          answer:
+            "Yalnızca yeni kredinin vergiler dahil (KKDF+BSMV) toplam faiz yükü mevcut kart faizlerinden düşükse ve kart limitlerini tekrar doldurmayacaksanız mantıklıdır.",
+        },
+      ],
+    },
+  },
+  {
+    id: "ecommerce-profit-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "ecommerce",
+    en: {
+      slug: "ecommerce-unit-economics-fba-etsy-shopify-guide",
+      title: "E-Commerce Unit Economics: Amazon FBA, Etsy & Shopify Profit Guide",
+      seoTitle: "Amazon FBA, Etsy & Shopify Profit Guide | FinValio",
+      seoDescription:
+        "Calculate real e-commerce net margin after referral fees, FBA shipping, PPC ads, and return costs — plus breakeven ROAS math.",
+      excerpt:
+        "High sales revenue means nothing if shipping, returns, and PPC eat your margin. Master breakeven ROAS and marketplace unit economics.",
+      readTimeMin: 6,
+      categoryLabel: "E-Commerce",
+      sections: [
+        {
+          heading: "The Hidden Margin Killers in Online Retail",
+          paragraphs: [
+            "Many sellers price products using a simple 3× COGS rule of thumb, forgetting marketplace referral fees (6.5%–15%), payment processing (2.9% + $0.30), fulfillment/dimensional weight shipping, PPC ads, and return friction.",
+            "In apparel and footwear, a 15%–25% return rate can cut net margin in half once outbound + return labels and damaged unsellable inventory are counted.",
+          ],
+        },
+        {
+          heading: "Mastering Breakeven ROAS Before Scaling Ads",
+          paragraphs: [
+            "Breakeven ROAS equals Sale Price divided by Profit Before Ads. If a $50 product nets $20 before ad spend, your Breakeven ROAS is 2.50× — meaning any campaign generating under $2.50 in revenue per $1 of ad spend actively loses money on every order.",
+          ],
+          bullets: [
+            "Target at least 20%–30% net profit margin after ads to absorb seasonal Q4 CPC spikes.",
+            "Raise Average Order Value (AOV) via bundles to dilute fixed shipping and payment fees.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is a healthy ROAS for Shopify or Amazon PPC?",
+          answer:
+            "It depends entirely on your profit margin before ads. A 50% pre-ad margin breaks even at 2.0× ROAS, while a 25% pre-ad margin requires 4.0× ROAS just to break even.",
+        },
+        {
+          question: "Is Etsy or Shopify more profitable per order?",
+          answer:
+            "Etsy charges ~6.5% transaction + 3% payment + listing fees but brings built-in buyer traffic; Shopify has lower transaction fees (~2.9% + $0.30) but requires higher paid ad spend per acquisition.",
+        },
+      ],
+    },
+    tr: {
+      slug: "trendyol-hepsiburada-e-ticaret-kar-marji-ve-roas-rehberi",
+      title: "Trendyol & Hepsiburada E-Ticaret Kâr Marjı, KDV ve ROAS Rehberi",
+      seoTitle: "Trendyol & Hepsiburada Kâr & ROAS Rehberi | FinValio",
+      seoDescription:
+        "Pazaryerlerinde komisyon, kargo baremi, net ödenecek KDV, iade maliyeti ve başabaş ROAS hesaplayarak zarar etmeden satış yapın.",
+      excerpt:
+        "Ciro yaparken zarar etmeyin: Trendyol, Hepsiburada ve Amazon TR'de gerçek birim kâr, net KDV ve reklam başabaş ROAS matematiği.",
+      readTimeMin: 6,
+      categoryLabel: "E-Ticaret",
+      sections: [
+        {
+          heading: "Pazaryerinde Kârı Eriten 4 Gizli Kalem",
+          paragraphs: [
+            "E-ticarete yeni başlayan satıcıların en sık yaptığı hata yalnızca alış fiyatı + komisyon + kargo hesabı yapıp ödenecek net KDV, platform hizmet bedeli, reklam maliyeti ve iade kargo yükünü unutmasıdır.",
+            "Özellikle 250–400 TL altı düşük sepet tutarlı ürünlerde sabit kargo baremleri ve iade oranları kâr marjını hızla eksiye düşürür. Çoklu paket (2'li/3'lü set) satışı kargo yükünü bölmenin en etkili yoludur.",
+          ],
+        },
+        {
+          heading: "Ödenecek Net KDV ve Başabaş ROAS Nasıl Hesaplanır?",
+          paragraphs: [
+            "Satış fiyatınız KDV dahil 650 TL ise devlete borçlandığınız çıkış KDV'sinden; ürün alış faturası, pazaryeri komisyon faturası ve kargo faturasındaki giriş KDV'leri düşülür. Kalan fark her ay ödeyeceğiniz net KDV'dir.",
+          ],
+          bullets: [
+            "Komisyon oranı her zaman KDV dahil satış fiyatı üzerinden kesilir.",
+            "Başabaş ROAS = Satış Fiyatı ÷ Reklam Öncesi Kâr. Reklamlarınız bu eşik altında kalıyorsa reklamı optimize etmeden bütçe artırmayın.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Trendyol'da ideal net kâr marjı yüzde kaç olmalıdır?",
+          answer:
+            "Tüm giderler, net KDV, reklam ve iade payı düşüldükten sonra %15–%25 net kâr marjı sağlıklı, %25 üzeri ise ölçeklenmeye çok uygun kabul edilir.",
+        },
+        {
+          question: "İade gelen ürünün komisyonu iade edilir mi?",
+          answer:
+            "Evet, iptal/iade edilen siparişin pazaryeri komisyonu satıcıya iade edilir; ancak gidiş-dönüş kargo bedeli ve paketleme maliyeti satıcının üzerinde kalır.",
+        },
+      ],
+    },
+  },
+  {
+    id: "bes-401k-match-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "retirement-match",
+    en: {
+      slug: "401k-employer-match-and-bes-30-percent-guide",
+      title: "Maximizing 401(k) Employer Match & Turkey BES 30% State Match (2026)",
+      seoTitle: "401(k) Match & Turkey BES 30% Guide 2026 | FinValio",
+      seoDescription:
+        "How 401(k) employer matching doubles retirement savings, Roth vs. Traditional 401(k), and Turkey's 118,908 TL 2026 BES state match cap.",
+      excerpt:
+        "Why capturing 100% of employer 401(k) match or Turkey's 30% BES state match is an unbeatable risk-free boost to retirement wealth.",
+      readTimeMin: 6,
+      categoryLabel: "Retirement",
+      sections: [
+        {
+          heading: "Why Employer 401(k) Match Is Unbeatable Free Money",
+          paragraphs: [
+            "If your employer matches 100% of your contributions up to 4% of salary, putting in 4% yields an immediate 100% return on day one — before market compounding even begins. Over a 25-year career, that free match alone often compounds into $150,000–$300,000+ of extra retirement wealth.",
+          ],
+        },
+        {
+          heading: "Turkey's 2026 BES 30% State Match & Vesting Schedule",
+          paragraphs: [
+            "Under Turkey's Bireysel Emeklilik Sistemi (BES), the government matches 30% of personal contributions up to 30% of the annual gross minimum wage — equal to 118,908 TL in 2026 (at 33,030 TL monthly gross minimum wage).",
+          ],
+          bullets: [
+            "BES Vesting: 0% (<3 yrs), 15% (3–6 yrs), 35% (6–10 yrs), 60% (10+ yrs), 100% (10+ yrs & age 56).",
+            "Always review fund allocations annually rather than leaving contributions in default low-yield money-market funds.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Should I pick Traditional or Roth 401(k)?",
+          answer:
+            "If you expect to be in a higher tax bracket in retirement than today, Roth 401(k) locks in tax-free growth; if your current marginal tax bracket is high (24%+), pre-tax Traditional 401(k) saves more upfront.",
+        },
+        {
+          question: "Does employer 401(k) match count toward my employee deferral cap?",
+          answer:
+            "No. Employer matching contributions sit on top of your individual IRS annual employee deferral limit.",
+        },
+      ],
+    },
+    tr: {
+      slug: "2026-bes-devlet-katkisi-ve-fon-yonetimi-rehberi",
+      title: "2026 BES %30 Devlet Katkısı (118.908 TL Tavan) ve Fon Yönetimi Rehberi",
+      seoTitle: "2026 BES %30 Devlet Katkısı & Fon Rehberi | FinValio",
+      seoDescription:
+        "2026 yılı 118.908 TL BES devlet katkısı üst limiti, 3-6-10 yıl ve 56 yaş hak ediş kademeleri ve doğru BES fon dağılımı rehberi.",
+      excerpt:
+        "2026 BES devlet katkısı limitinden tam yararlanmanın, yıl sonu ek katkı stratejisinin ve fon dağılımıyla reel getiri yakalamanın yolları.",
+      readTimeMin: 6,
+      categoryLabel: "Emeklilik & BES",
+      sections: [
+        {
+          heading: "2026 Yılında 118.908 TL Devlet Katkısından Tam Yararlanma",
+          paragraphs: [
+            "Bireysel Emeklilik Sistemi'nde (BES) devlet, yatırdığınız her 100 TL'ye ek 30 TL (%30) katkı sağlar. 2026 yılında brüt asgari ücret 33.030 TL (yıllık 396.360 TL) olduğu için bir katılımcının alabileceği yıllık maksimum devlet katkısı 118.908 TL'dir.",
+            "Yıl içinde bu limite ulaşamadıysanız Aralık ayında tek seferlik ek katkı payı yatırarak o yılın %30 hakkını tam doldurabilirsiniz.",
+          ],
+        },
+        {
+          heading: "BES Fon Değişikliği Hakkı ve Hak Ediş Kuralları",
+          paragraphs: [
+            "BES'te yüksek getiri elde etmenin sırrı yalnızca %30 devlet katkısı değil, yılda 12 kez sunulan fon dağılım değişikliği hakkını aktif kullanarak enflasyon üstü getiri üreten hisse, altın ve döviz/eurobond fonlarını dengelemektir.",
+          ],
+          bullets: [
+            "3 yıldan önce çıkış: %0 devlet katkısı | 3–6 yıl: %15 | 6–10 yıl: %35 | 10+ yıl: %60 | 10 yıl + 56 yaş: %100.",
+            "Devlet katkısı tavanı kişi başınadır; eş ve 18 yaş altı çocuklar adına ayrı sözleşme açılarak aile toplam limiti büyütülebilir.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "BES'ten çıkmadan acil nakit ihtiyacında kısmen para çekilebilir mi?",
+          answer:
+            "Evet, güncel BES yönetmeliği kapsamında evlilik, konut alımı, eğitim ve doğal afet gibi belirli hallerde sistemden çıkmadan kısmi çekim hakkı tanınmaktadır.",
+        },
+        {
+          question: "2027'de asgari ücret artınca BES devlet katkısı tavanı da artacak mı?",
+          answer:
+            "Evet. Tavan doğrudan yıllık brüt asgari ücretin %30'una bağlı olduğu için 2027 asgari ücret zammı oranında otomatik yükselecektir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "inflation-vat-freelance-guide",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "inflation-vat",
+    en: {
+      slug: "inflation-vat-and-freelance-pricing-guide",
+      title: "Inflation Decay, VAT Math & How to Price Your Freelance Hourly Rate",
+      seoTitle: "Inflation, VAT & Freelance Hourly Rate Guide | FinValio",
+      seoDescription:
+        "How inflation erodes idle cash, extracting VAT from gross invoices, and pricing freelance consulting rates without undercharging.",
+      excerpt:
+        "Stop dividing target salary by 2,080 hours. Learn the exact formula for taxes, non-billable time, overhead, and inflation protection.",
+      readTimeMin: 6,
+      categoryLabel: "Business & Tax",
+      sections: [
+        {
+          heading: "Why Freelancers Underprice Their Time by 30%–40%",
+          paragraphs: [
+            "New consultants routinely take a $100,000 target salary and divide by 2,080 hours (~$48/hr). That formula misses three massive realities: self-employment taxes, non-billable hours (sales, admin, holidays leave ~1,300–1,450 real billable hours), and software/insurance overhead.",
+            "Pricing properly with our Freelance Hourly Rate calculator ensures your actual take-home net income matches — or exceeds — a full-time corporate role.",
+          ],
+        },
+        {
+          heading: "VAT Inclusive vs. Exclusive & Cash Inflation Protection",
+          paragraphs: [
+            "When extracting 20% VAT from a tax-inclusive total, always divide by 1.20 (never subtract 20%). Similarly, raise your freelance retainer rates annually at least in line with inflation so your real hourly purchasing power never erodes.",
+          ],
+          bullets: [
+            "Set aside 25%–35% of every client invoice into a dedicated tax savings account immediately.",
+            "Build annual inflation clauses (3%–5% USD/EUR) into long-term consulting contracts.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How many billable hours per year should a solo consultant budget?",
+          answer:
+            "Plan conservatively for 1,250 to 1,450 billable hours per year (roughly 46 weeks × 28–31 billable hours) to cover unpaid vacations, sick days, and business development.",
+        },
+        {
+          question: "How do I avoid losing purchasing power on business cash reserves?",
+          answer:
+            "Keep operating cash above 2 months of expenses in a high-yield business savings account or short-term Treasury bills instead of a 0% checking account.",
+        },
+      ],
+    },
+    tr: {
+      slug: "enflasyon-kdv-tevkifat-ve-freelance-fiyatlama-rehberi",
+      title: "Enflasyon, KDV Tevkifatı ve Freelance Saatlik Ücret Fiyatlama Rehberi",
+      seoTitle: "KDV Tevkifat, Enflasyon & Freelance Rehberi | FinValio",
+      seoDescription:
+        "KDV dahil/hariç fatura, 5/10–9/10 KDV tevkifatı, şahıs şirketi giderleri ve freelance saatlik ücret belirleme rehberi.",
+      excerpt:
+        "Şahıs şirketi veya serbest çalışan olarak doğru fatura kesme, KDV tevkifatını hatasız hesaplama ve gerçek saatlik ücretinizi bulma.",
+      readTimeMin: 6,
+      categoryLabel: "İş & Vergi",
+      sections: [
+        {
+          heading: "KDV Tevkifatı Faturanızı ve Nakit Akışınızı Nasıl Etkiler?",
+          paragraphs: [
+            "Belirli hizmet sektörlerinde (yazılım, danışmanlık, reklam, yapım işleri vb.) alıcı, hesaplanan KDV'nin tamamını satıcıya ödemek yerine belirli bir oranını (örneğin 5/10 veya 9/10) doğrudan vergi dairesine yatırır. Fatura toplamınız bu tutar kadar düşer ancak KDV yükümlülüğünüz de aynı oranda azalır.",
+            "Yurt dışına yazılım, tasarım ve mühendislik hizmeti ihraç eden serbest çalışanlar ise hizmet ihracatı kapsamında %0 KDV ve %80 gelir vergisi istisnası avantajlarını mali müşavirleriyle değerlendirebilir.",
+          ],
+        },
+        {
+          heading: "Freelance Saatlik Ücrette Unutulan Maliyetler",
+          paragraphs: [
+            "Hedeflediğiniz aylık net geliri sadece çalışma saatine bölmek sizi zarara sokar. Aylık Bağ-Kur primi, mali müşavir ücreti, yazılım lisansları, ekipman amortismanı, gelir vergisi dilimleri ve faturalanamayan müşteri görüşmesi saatleri mutlaka saatlik fiyatınıza yansıtılmalıdır.",
+          ],
+          bullets: [
+            "KDV dahil tutardan matrah bulurken her zaman (1 + KDV oranı) ile bölün (%20 KDV için ÷ 1,20).",
+            "Uzun süreli sözleşmelerde enflasyon/kur güncelleme maddesi eklemek alım gücünüzü korur.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "KDV tevkifatında alıcı tevkif ettiği KDV'yi ne zaman öder?",
+          answer:
+            "Alıcı, tevkif ettiği KDV tutarını KDV2 beyannamesi ile ertesi ay doğrudan vergi dairesine beyan edip öder.",
+        },
+        {
+          question: "Genç girişimci istisnası freelance çalışanlar için geçerli mi?",
+          answer:
+            "29 yaş altı ve ilk kez kendi adına şahıs şirketi kuran serbest çalışanlar belirli yıllık kazanç sınırına kadar 3 yıl gelir vergisi istisnasından yararlanabilir; güncel tutarları mali müşavirinizle teyit ediniz.",
         },
       ],
     },

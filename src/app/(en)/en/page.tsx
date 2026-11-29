@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "en",
-  title: "FinValio | 2026 Salary, Tax, Mortgage, Compound & FIRE Calculators",
+  title: "FinValio — Free 2026–2027 Salary, Tax & Loan Calculators",
   description:
-    "Free, ultra-fast 2026 financial calculators for US IRS & Turkey take-home pay, mortgages, compound interest, high-yield savings, severance, and FIRE retirement.",
+    "Free 2026–2027 financial calculators for US IRS & Turkey salary, mortgage payoff, compound growth, 401(k), FIRE, e-commerce profit, and 3.6% COLA.",
   enPath: "/en",
   trPath: "/tr",
 });

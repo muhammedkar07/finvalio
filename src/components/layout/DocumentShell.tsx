@@ -31,6 +31,11 @@ export function DocumentShell({
     <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href={`${SITE_CONFIG.basePath}/icon.svg`} type="image/svg+xml" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href={`${SITE_CONFIG.basePath}/apple-touch-icon.png`}
+        />
         {SITE_CONFIG.adsense.clientId ? (
           <meta name="google-adsense-account" content={SITE_CONFIG.adsense.clientId} />
         ) : null}

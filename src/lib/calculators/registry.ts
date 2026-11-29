@@ -80,7 +80,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "salary-paycheck-calculator",
       name: "2026 Salary & Take-Home Pay Calculator",
       shortName: "Salary & Tax (2026)",
-      seoTitle: "2026 Salary & Take-Home Pay Calculator (US IRS & Turkey) | FinValio",
+      seoTitle: "Salary Calculator 2026: US IRS & Turkey | FinValio",
       seoDescription:
         "Calculate your exact 2026 net take-home pay with official IRS federal brackets, FICA caps, 401(k) deductions, or Turkey 12-month gross-to-net payroll.",
       tagline: "Exact 2026 federal tax, FICA, 401(k), state tax & 12-month Turkish payroll breakdown.",
@@ -133,7 +133,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "brutten-nete-maas-hesaplama",
       name: "2026 Brüt-Net Maaş Hesaplama (12 Aylık)",
       shortName: "Brüt-Net Maaş (2026)",
-      seoTitle: "2026 Brüt-Net ve Net-Brüt Maaş Hesaplama | 12 Aylık Vergi Dilimli | FinValio",
+      seoTitle: "Maaş Hesaplama 2026: Brüt-Net 12 Aylık | FinValio",
       seoDescription:
         "2026 güncel gelir vergisi dilimleri (190K-5.3M TL), 33.030 TL asgari ücret vergi istisnası ve SGK tavanıyla 12 aylık brütten nete ve netten brüte maaş hesaplama.",
       tagline: "2026 GİB vergi dilimleri, asgari ücret istisnası, işveren maliyeti ve 12 aylık detaylı bordro.",
@@ -193,7 +193,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "loan-mortgage-calculator",
       name: "Loan & Mortgage Amortization Calculator",
       shortName: "Loan & Mortgage",
-      seoTitle: "Loan & Mortgage Calculator with Extra Payments & CSV Schedule | FinValio",
+      seoTitle: "Mortgage & Loan Calculator 2026 (CSV) | FinValio",
       seoDescription:
         "Calculate monthly mortgage or personal loan payments, total interest, extra payment payoff savings, KKDF/BSMV tax impact, and export full CSV schedules.",
       tagline: "Interactive amortization schedule, extra-payment interest savings, and CSV export.",
@@ -244,7 +244,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "kredi-ve-konut-kredisi-hesaplama",
       name: "Kredi ve Konut Kredisi Hesaplama (KKDF & BSMV)",
       shortName: "Kredi & Konut Kredisi",
-      seoTitle: "Kredi ve Konut Kredisi Hesaplama 2026 | KKDF, BSMV ve Ödeme Planı | FinValio",
+      seoTitle: "Kredi Hesaplama 2026: KKDF, BSMV & Konut | FinValio",
       seoDescription:
         "İhtiyaç, taşıt ve konut kredisi aylık taksit, toplam geri ödeme, KKDF (%15) ve BSMV (%15) vergi maliyeti, erken ödeme tasarrufu ve Excel/CSV ödeme planı.",
       tagline: "İhtiyaç, taşıt ve konut kredisi için KKDF/BSMV destekli tam ödeme planı ve CSV dışa aktarma.",
@@ -303,7 +303,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "compound-interest-calculator",
       name: "Compound Interest & Investment Calculator",
       shortName: "Compound Interest",
-      seoTitle: "Compound Interest Calculator with Inflation & Monthly Deposits | FinValio",
+      seoTitle: "Compound Interest Calculator (Inflation) | FinValio",
       seoDescription:
         "Project investment growth with monthly contributions, compounding frequency, and inflation-adjusted real purchasing power curves.",
       tagline: "Visualize nominal vs. inflation-adjusted real wealth growth over 1–60 years.",
@@ -348,7 +348,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "bilesik-getiri-ve-yatirim-hesaplama",
       name: "Bileşik Getiri ve Yatırım Büyüme Hesaplama",
       shortName: "Bileşik Getiri",
-      seoTitle: "Bileşik Getiri ve Düzenli Yatırım Hesaplama (Enflasyon Düzeltmeli) | FinValio",
+      seoTitle: "Bileşik Getiri Hesaplama 2026 (Reel) | FinValio",
       seoDescription:
         "Başlangıç sermayesi, aylık düzenli ekleme ve enflasyon etkisine göre yatırımınızın 1-60 yıllık nominal ve reel büyümesini grafikle hesaplayın.",
       tagline: "Düzenli aylık birikimin nominal ve enflasyondan arındırılmış reel büyüme projeksiyonu.",
@@ -400,7 +400,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "deposit-hysa-yield-calculator",
       name: "Deposit, CD & High-Yield Savings Calculator",
       shortName: "Deposit & HYSA",
-      seoTitle: "High-Yield Savings (HYSA), CD & Term Deposit Tax Calculator | FinValio",
+      seoTitle: "Deposit, CD & HYSA Yield Calculator | FinValio",
       seoDescription:
         "Calculate net after-tax interest on term deposits, CDs, and High-Yield Savings Accounts with withholding tax and multi-cycle rollover compounding.",
       tagline: "Exact term-day net interest after withholding tax plus automatic rollover compounding.",
@@ -446,7 +446,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "mevduat-faizi-ve-stopaj-hesaplama",
       name: "Mevduat Faizi ve Stopaj Hesaplama (Vade Yenilemeli)",
       shortName: "Mevduat & Stopaj",
-      seoTitle: "Mevduat Faizi ve Stopaj Hesaplama 2026 | 32 Günlük Net Getiri | FinValio",
+      seoTitle: "Mevduat Faizi Hesaplama 2026 (Stopajlı) | FinValio",
       seoDescription:
         "32 gün, 92 gün, 181 gün ve 1 yıl vadeli mevduat net faiz kazancı, güncel stopaj kesintisi ve bileşik vade yenileme tablosunu anında hesaplayın.",
       tagline: "Vade gününe göre net faiz, stopaj kesintisi ve çok dönemli bileşik yenileme simülasyonu.",
@@ -499,7 +499,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "severance-notice-pay-calculator",
       name: "Severance & Notice Pay Calculator (2026)",
       shortName: "Severance Pay (2026)",
-      seoTitle: "2026 Severance & Notice Pay Calculator (Global & Turkey Cap) | FinValio",
+      seoTitle: "Severance Pay Calculator 2026 (Global/TR) | FinValio",
       seoDescription:
         "Estimate your net severance package, unused PTO payout, and taxes — includes official 2026 Turkey Kıdem Tazminatı cap (73,729.87 TL) and notice weeks.",
       tagline: "Global severance + PTO package estimator and official 2026 Turkey Kıdem/İhbar engine.",
@@ -545,7 +545,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "kidem-ve-ihbar-tazminati-hesaplama",
       name: "2026 Kıdem ve İhbar Tazminatı Hesaplama",
       shortName: "Kıdem & İhbar (2026)",
-      seoTitle: "2026 Kıdem ve İhbar Tazminatı Hesaplama | 73.729,87 TL Güncel Tavan | FinValio",
+      seoTitle: "Kıdem Tazminatı Hesaplama 2026 (73.729₺) | FinValio",
       seoDescription:
         "2026 Temmuz-Aralık güncel 73.729,87 TL kıdem tazminatı tavanı, giydirilmiş brüt ücret, damga vergisi ve 2-8 haftalık ihbar tazminatını anında hesaplayın.",
       tagline: "2026 güncel 73.729,87 TL tavanı, giydirilmiş brüt maaş ve ihbar haftalarıyla kesin net hesap.",
@@ -604,7 +604,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "fire-retirement-calculator",
       name: "FIRE & Early Retirement Calculator",
       shortName: "FIRE & Retirement",
-      seoTitle: "FIRE & Early Retirement Calculator (4% Rule & Coast FIRE) | FinValio",
+      seoTitle: "FIRE & Early Retirement Calculator (4%) | FinValio",
       seoDescription:
         "Calculate your exact FIRE number, Coast FIRE milestone, years to financial independence, and inflation-adjusted retirement portfolio projection.",
       tagline: "4% safe withdrawal rule, Coast FIRE target, and real-dollar independence timeline.",
@@ -650,7 +650,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "emeklilik-ve-finansal-ozgurluk-fire-hesaplama",
       name: "Emeklilik ve Finansal Özgürlük (FIRE) Hesaplama",
       shortName: "FIRE & Emeklilik",
-      seoTitle: "Finansal Özgürlük (FIRE) ve Erken Emeklilik Hesaplama | %4 Kuralı | FinValio",
+      seoTitle: "FIRE & Erken Emeklilik Hesaplama (%4) | FinValio",
       seoDescription:
         "%4 güvenli çekim kuralı, Coast FIRE hedefi ve enflasyondan arındırılmış reel getiriyle finansal özgürlüğe ulaşacağınız yaşı hemen hesaplayın.",
       tagline: "%4 güvenli çekim kuralı, hedef portföy ve erken emeklilik yaşı projeksiyonu.",
@@ -703,7 +703,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "rent-vs-buy-calculator",
       name: "Rent vs. Buy & Rent Increase Calculator",
       shortName: "Rent vs. Buy",
-      seoTitle: "Rent vs. Buy Home Calculator & Legal Rent Increase Estimator | FinValio",
+      seoTitle: "Rent vs. Buy & Rent Increase Calculator | FinValio",
       seoDescription:
         "Compare buying a home vs. renting and investing the difference over 5-30 years, plus instant CPI rent increase calculations.",
       tagline: "True 5–30 year buyer vs. renter net worth comparison plus annual rent increase math.",
@@ -749,7 +749,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "kira-artis-orani-ve-ev-alma-hesaplama",
       name: "Kira Artış Oranı (TÜFE) ve Ev Almak mı Kiralamak mı?",
       shortName: "Kira Artışı & Konut",
-      seoTitle: "Kira Artış Oranı (TÜFE) Hesaplama ve Ev Almak mı Kiralamak mı? | FinValio",
+      seoTitle: "Kira Artış Oranı (TÜFE) & Ev Alma 2026 | FinValio",
       seoDescription:
         "12 aylık TÜFE ortalamasına göre yasal kira zammı hesaplama ve peşinatı yatırımda değerlendirme vs. konut kredisi ile ev alma net servet kıyaslaması.",
       tagline: "Yasal TÜFE kira zammı hesabı ve 5-30 yıllık Ev Almak mı Kiralamak mı servet simülasyonu.",
@@ -801,7 +801,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "inflation-vat-freelance-calculator",
       name: "Inflation, VAT & Freelance Rate Calculator",
       shortName: "Inflation, VAT & Rate",
-      seoTitle: "Inflation Purchasing Power, VAT/Sales Tax & Freelance Hourly Rate | FinValio",
+      seoTitle: "Inflation, VAT & Freelance Rate Calc | FinValio",
       seoDescription:
         "Measure cash purchasing power loss from inflation, compute VAT inclusive/exclusive invoices with withholding, and price your freelance hourly rate.",
       tagline: "Three essential tools: purchasing power decay, VAT/withholding invoice math & freelance pricing.",
@@ -847,7 +847,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "enflasyon-kdv-ve-freelance-ucret-hesaplama",
       name: "Enflasyon, KDV/Tevkifat ve Freelance Ücret Hesaplama",
       shortName: "Enflasyon, KDV & Freelance",
-      seoTitle: "Enflasyon Alım Gücü, KDV Tevkifat ve Freelance Saatlik Ücret Hesaplama | FinValio",
+      seoTitle: "Enflasyon, KDV Tevkifat & Freelance Calc | FinValio",
       seoDescription:
         "Paranın enflasyon karşısındaki reel alım gücü kaybını, %1-%10-%20 KDV dahil/hariç ve tevkifatlı faturayı, ayrıca hedef net gelire göre freelance saatlik ücreti hesaplayın.",
       tagline: "Enflasyon alım gücü grafiği, KDV & Tevkifat fatura hesabı ve freelance fiyatlandırma aracı.",
@@ -900,7 +900,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "debt-payoff-calculator",
       name: "Credit Card & Debt Payoff Calculator (Snowball vs. Avalanche)",
       shortName: "Debt Payoff",
-      seoTitle: "Credit Card & Debt Payoff Calculator: Snowball vs. Avalanche | FinValio",
+      seoTitle: "Debt Payoff Calculator: Snowball/Avalanche | FinValio",
       seoDescription:
         "Compare Debt Avalanche vs. Debt Snowball payoff timelines, calculate credit card minimum payment traps, and see how much interest extra payments save.",
       tagline: "Compare Avalanche vs. Snowball payoff methods across all your credit cards and loans.",
@@ -945,7 +945,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "kredi-karti-ve-borc-kapatma-hesaplama",
       name: "Kredi Kartı ve Borç Kapatma Planlayıcı (Çığ vs. Kartopu)",
       shortName: "Borç & Kart Kapatma",
-      seoTitle: "Kredi Kartı Borç Kapatma Hesaplama 2026 | Çığ ve Kartopu Yöntemi | FinValio",
+      seoTitle: "Kredi Kartı & Borç Kapatma Hesaplama | FinValio",
       seoDescription:
         "Birden fazla kredi kartı, KMH ve kredi borcunu en az faizle nasıl kapatacağınızı Çığ (Avalanche) ve Kartopu (Snowball) yöntemleriyle karşılaştırın.",
       tagline: "Kredi kartı asgari ödeme tuzağından çıkış ve en düşük faizli borç kapatma simülasyonu.",
@@ -997,7 +997,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "ecommerce-profit-calculator",
       name: "E-Commerce Profit, Margin & Commission Calculator",
       shortName: "E-Commerce Profit",
-      seoTitle: "Amazon FBA, Etsy, Shopify & Trendyol Profit Margin Calculator | FinValio",
+      seoTitle: "E-Commerce Profit Calc: FBA, Etsy, Shopify | FinValio",
       seoDescription:
         "Calculate exact net profit, margin, ROI, VAT, shipping, ad spend, and breakeven ROAS for Amazon FBA, Etsy, Shopify, Trendyol, and Hepsiburada.",
       tagline: "One-click presets for Amazon FBA, Etsy, Shopify, Trendyol & Hepsiburada net profit & ROAS.",
@@ -1043,7 +1043,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "e-ticaret-kar-ve-komisyon-hesaplama",
       name: "E-Ticaret Kâr, Komisyon ve ROAS Hesaplama (Trendyol / HB / Amazon)",
       shortName: "E-Ticaret Kâr & Komisyon",
-      seoTitle: "Trendyol, Hepsiburada ve Amazon Kâr-Komisyon Hesaplama 2026 | FinValio",
+      seoTitle: "Trendyol, HB & Amazon Kâr Hesaplama 2026 | FinValio",
       seoDescription:
         "Trendyol, Hepsiburada, Amazon FBA, Etsy ve Shopify için komisyon, kargo, KDV, reklam, iade maliyeti, net kâr marjı ve başabaş ROAS hesaplayıcı.",
       tagline: "Trendyol, Hepsiburada, Amazon FBA, Etsy ve Shopify için net kâr, KDV ve başabaş ROAS.",
@@ -1096,7 +1096,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "401k-retirement-match-calculator",
       name: "401(k) Employer Match & Turkey BES 30% State Match Calculator",
       shortName: "401(k) & BES Match",
-      seoTitle: "2026 401(k) Employer Match & Turkey BES 30% State Match Calculator | FinValio",
+      seoTitle: "401(k) Match & BES 30% Calculator 2026 | FinValio",
       seoDescription:
         "Project your 401(k) retirement balance with free employer matching, or simulate Turkey's 2026 BES 30% state contribution (118,908 TL annual cap) and vesting tiers.",
       tagline: "Maximize free employer 401(k) match ($) or Turkey's 2026 BES 30% state match (₺).",
@@ -1141,7 +1141,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "bes-devlet-katkisi-ve-emeklilik-hesaplama",
       name: "2026 BES %30 Devlet Katkısı ve 401(k) Emeklilik Hesaplama",
       shortName: "BES %30 & 401(k)",
-      seoTitle: "2026 BES %30 Devlet Katkısı Hesaplama (118.908 TL Tavan) | FinValio",
+      seoTitle: "BES %30 Devlet Katkısı Hesaplama 2026 | FinValio",
       seoDescription:
         "2026 yılı 118.908 TL yıllık üst limitli BES %30 devlet katkısı, 3-6-10 yıl ve 56 yaş hak ediş oranları ile bileşik fon birikiminizi hemen hesaplayın.",
       tagline: "2026 güncel 118.908 TL devlet katkısı tavanı, hak ediş oranları ve fon büyüme grafiği.",
@@ -1194,7 +1194,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "2027-pay-raise-cola-calculator",
       name: "2027 IRS Tax Savings, 3.6% SSA COLA & Turkey 2027 Raise Hub",
       shortName: "2027 Raises & COLA",
-      seoTitle: "2027 IRS Tax Savings, 3.6% Social Security COLA & Turkey 2027 Raises | FinValio",
+      seoTitle: "2027 IRS Tax & 3.6% SSA COLA Calculator | FinValio",
       seoDescription:
         "Calculate your 2027 Social Security +3.6% COLA increase, compare 2026 vs. 2027 official IRS tax brackets ($16,600 / $33,200 std. deduction), and Turkey 2027 raises.",
       tagline: "Official 2027 IRS brackets ($16.6K/$33.2K), +3.6% SSA COLA & Turkey Jan 2027 raises + 27.83% fees.",
@@ -1240,7 +1240,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "2027-memur-emekli-asgari-ucret-zam-hesaplama",
       name: "Ocak 2027 Memur, Emekli, Asgari Ücret Zammı & %27,83 YDO (MTV/Pasaport/IMEI)",
       shortName: "2027 Zam & %27,83 Harçlar",
-      seoTitle: "Ocak 2027 Memur, Emekli, Asgari Ücret Zammı & %27,83 MTV/Pasaport/IMEI | FinValio",
+      seoTitle: "Ocak 2027 Zam, Asgari Ücret & %27,83 YDO | FinValio",
       seoDescription:
         "Ocak 2027 memur (%5 + enflasyon farkı), SSK/Bağ-Kur emekli zammı, 2027 asgari ücret senaryoları, 2027 kıdem tavanı ve Resmî Gazete %27,83 MTV, pasaport, ehliyet, IMEI harç hesaplama.",
       tagline: "2027 Resmî Gazete %27,83 YDO harçları, 4 aylık kesinleşen %6,27 memur zammı, emekli ve asgari ücret.",

@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "en",
-  title: "Privacy & Cookie Policy (GDPR, KVKK & Google AdSense) | FinValio",
+  title: "Privacy & Cookie Policy (GDPR & AdSense) | FinValio",
   description:
     "How FinValio protects calculator privacy, manages Google AdSense cookies, and honors GDPR and KVKK user rights.",
   enPath: "/en/privacy",

@@ -42,7 +42,7 @@ export function AdSlot({ placement, locale, className = "" }: AdSlotProps) {
     }
   }, [isConfigured]);
 
-  // Never render empty placeholder boxes in production (helps AdSense approval)
+  // Never render empty placeholder boxes in production until slot IDs are configured
   if (!isConfigured && !isDev) {
     return null;
   }
@@ -50,7 +50,9 @@ export function AdSlot({ placement, locale, className = "" }: AdSlotProps) {
   return (
     <aside
       aria-label={UI_TEXT[locale].adLabel}
-      className={`no-print my-6 w-full ${className}`}
+      className={`finvalio-ad-slot no-print my-6 w-full ${
+        placement === "sidebar" ? "lg:sticky lg:top-20" : ""
+      } ${className}`}
     >
       <div className="mb-1.5 text-center text-[11px] font-medium tracking-wider text-slate-400 uppercase dark:text-slate-500">
         {UI_TEXT[locale].adLabel}
@@ -73,8 +75,8 @@ export function AdSlot({ placement, locale, className = "" }: AdSlotProps) {
             </span>
             <p className="mt-1">
               {locale === "tr"
-                ? "Üretimde yalnızca .env içinde AdSense kimliği tanımlandığında görünür (CLS korumalı)."
-                : "Hidden in production until AdSense IDs are set in .env (CLS-reserved slot)."}
+                ? "Üretimde yalnızca .env içinde slot ID tanımlandığında görünür (CLS korumalı)."
+                : "Hidden in production until AdSense slot IDs are set (CLS-reserved)."}
             </p>
           </div>
         )}

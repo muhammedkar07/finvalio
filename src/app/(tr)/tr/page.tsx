@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "tr",
-  title: "FinValio | 2026 Maaş, Kıdem Tazminatı, Kredi, Mevduat ve Finans Hesaplama",
+  title: "FinValio — 2026–2027 Maaş, Kredi & Finans Hesaplama",
   description:
-    "2026 brütten nete maaş, 73.729,87 TL tavanlı kıdem tazminatı, KKDF/BSMV'li kredi, mevduat stopaj, TÜFE kira artışı ve bileşik getiri hesaplama merkezi.",
+    "2026–2027 brüt-net maaş, Ocak 2027 zam & %27,83 YDO, kıdem tazminatı, KKDF/BSMV kredi, mevduat, BES %30 ve e-ticaret kâr hesaplama merkezi.",
   enPath: "/en",
   trPath: "/tr",
 });

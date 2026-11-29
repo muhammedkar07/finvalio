@@ -1,6 +1,8 @@
 "use client";
 
-import { Download, Printer, RotateCcw } from "lucide-react";
+import { useState } from "react";
+import { Check, Download, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { CURRENCY_META, UI_TEXT, type CurrencyCode, type Locale } from "@/lib/i18n";
 
 interface NumberFieldProps {
@@ -148,13 +150,48 @@ export function CalcActionBar({
   onReset: () => void;
   onExportCsv?: () => void;
 }) {
+  const [copied, setCopied] = useState(false);
   const t = UI_TEXT[locale];
+  const isTr = locale === "tr";
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      trackEvent("copy_share_link", { path: window.location.pathname });
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard blocked
+    }
+  };
+
+  const handleWhatsAppShare = () => {
+    const url = window.location.href;
+    const text = `${document.title} — ${url}`;
+    trackEvent("share_whatsapp", { path: window.location.pathname });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
+
+  const handleXShare = () => {
+    const url = window.location.href;
+    const text = document.title;
+    trackEvent("share_x", { path: window.location.pathname });
+    window.open(
+      `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
     <div className="no-print flex flex-wrap items-center gap-2">
       {onExportCsv ? (
         <button
           type="button"
-          onClick={onExportCsv}
+          onClick={() => {
+            trackEvent("result_export_csv", { path: window.location.pathname });
+            onExportCsv();
+          }}
           className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
         >
           <Download className="h-3.5 w-3.5" />
@@ -163,7 +200,35 @@ export function CalcActionBar({
       ) : null}
       <button
         type="button"
-        onClick={() => window.print()}
+        onClick={handleCopyLink}
+        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+      >
+        {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Link2 className="h-3.5 w-3.5" />}
+        {copied ? t.copied : t.copyLink}
+      </button>
+      <button
+        type="button"
+        onClick={handleWhatsAppShare}
+        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-900 dark:bg-slate-900 dark:text-emerald-400"
+        title={isTr ? "WhatsApp'ta Paylaş" : "Share on WhatsApp"}
+      >
+        <Share2 className="h-3.5 w-3.5" />
+        WhatsApp
+      </button>
+      <button
+        type="button"
+        onClick={handleXShare}
+        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        title={isTr ? "X'te Paylaş" : "Share on X"}
+      >
+        X
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          trackEvent("print_report", { path: window.location.pathname });
+          window.print();
+        }}
         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
       >
         <Printer className="h-3.5 w-3.5" />
@@ -171,7 +236,10 @@ export function CalcActionBar({
       </button>
       <button
         type="button"
-        onClick={onReset}
+        onClick={() => {
+          trackEvent("calculator_reset", { path: window.location.pathname });
+          onReset();
+        }}
         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         <RotateCcw className="h-3.5 w-3.5" />

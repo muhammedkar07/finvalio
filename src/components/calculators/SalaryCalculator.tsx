@@ -46,8 +46,8 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
   const [trExemption, setTrExemption] = useState<boolean>(true);
   const [trIncentive, setTrIncentive] = useState<boolean>(true);
 
-  // US 2026 / 2027 state
-  const [usTaxYear, setUsTaxYear] = useState<UsTaxYear>(2027);
+  // US 2026 / 2027 state (default 2026 to match active tax year)
+  const [usTaxYear, setUsTaxYear] = useState<UsTaxYear>(2026);
   const [usGross, setUsGross] = useState<number>(95000);
   const [usStatus, setUsStatus] = useState<UsFilingStatus>("single");
   const [us401k, setUs401k] = useState<number>(6);

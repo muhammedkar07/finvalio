@@ -95,6 +95,7 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            aria-label={t.searchPlaceholder}
             placeholder={t.searchPlaceholder}
             className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 shadow-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
@@ -105,6 +106,7 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
             <button
               key={cat}
               type="button"
+              aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                 category === cat
@@ -117,6 +119,14 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
+
+      {filtered.length === 0 ? (
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+          {locale === "tr"
+            ? `"${query}" aramasıyla eşleşen hesaplayıcı bulunamadı. Farklı bir anahtar kelime deneyin veya filtreyi sıfırlayın.`
+            : `No calculators matched "${query}". Try a different keyword or reset the category filter.`}
+        </div>
+      ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {filtered.map((calc) => {

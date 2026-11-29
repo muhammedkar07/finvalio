@@ -30,13 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify 2026 financial math engine
+      - name: Verify 2026-2027 financial math engine
         run: npm run test:math
 
       - name: Build static Next.js site
         env:
-          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'false' }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://muhammedkar07.github.io/finvalio' }}
+          CUSTOM_DOMAIN_VAR: ${{ vars.CUSTOM_DOMAIN || '' }}
+          SITE_URL_VAR: ${{ vars.NEXT_PUBLIC_SITE_URL || '' }}
           NEXT_PUBLIC_ADSENSE_CLIENT_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '' }}
           NEXT_PUBLIC_ADSENSE_SLOT_TOP: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_TOP || '' }}
           NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT || '' }}
@@ -44,11 +44,15 @@ jobs:
           NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || '' }}
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID || '' }}
         run: |
-          if [ "$CUSTOM_DOMAIN" = "true" ]; then
+          if [ -f "public/CNAME" ] || [ "$CUSTOM_DOMAIN_VAR" = "true" ]; then
+            DOMAIN=$(tr -d '[:space:]' < public/CNAME 2>/dev/null || echo "finvalio.com")
             export NEXT_PUBLIC_BASE_PATH=""
+            export NEXT_PUBLIC_SITE_URL="${SITE_URL_VAR:-https://${DOMAIN}}"
           else
             export NEXT_PUBLIC_BASE_PATH="/finvalio"
+            export NEXT_PUBLIC_SITE_URL="${SITE_URL_VAR:-https://muhammedkar07.github.io/finvalio}"
           fi
+          echo "Building for $NEXT_PUBLIC_SITE_URL (basePath='$NEXT_PUBLIC_BASE_PATH')"
           npm run build
 
       - name: Add .nojekyll for Next.js _next assets

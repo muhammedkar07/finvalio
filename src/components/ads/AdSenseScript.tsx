@@ -7,21 +7,48 @@ export function AdSenseScript() {
 
   return (
     <>
-      {/* Google Consent Mode v2 default state (privacy-first until user consents) */}
+      {/* Google Consent Mode v2: Region-aware defaults (EEA/UK/CH strict denied; US/TR granted unless user opts out) */}
       <Script id="google-consent-default" strategy="beforeInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           var saved = null;
           try { saved = localStorage.getItem('finvalio_consent'); } catch (e) {}
-          var granted = saved === 'all' ? 'granted' : 'denied';
-          gtag('consent', 'default', {
-            ad_storage: granted,
-            ad_user_data: granted,
-            ad_personalization: granted,
-            analytics_storage: granted,
-            wait_for_update: 500
-          });
+
+          if (saved === 'essential') {
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied'
+            });
+          } else if (saved === 'all') {
+            gtag('consent', 'default', {
+              ad_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted',
+              analytics_storage: 'granted'
+            });
+          } else {
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500,
+              region: [
+                'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR',
+                'HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK',
+                'SI','ES','SE','IS','LI','NO','GB','CH'
+              ]
+            });
+            gtag('consent', 'default', {
+              ad_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted',
+              analytics_storage: 'granted'
+            });
+          }
         `}
       </Script>
 

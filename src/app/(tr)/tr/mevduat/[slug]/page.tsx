@@ -33,12 +33,28 @@ export async function generateMetadata({
     withholdingTaxPct: 15,
     renewalCycles: 1,
   });
-  const url = `${SITE_CONFIG.url}/tr/mevduat/${slug}`;
+  const url = `${SITE_CONFIG.url}/tr/mevduat/${slug}/`;
+  const ogImage = `${SITE_CONFIG.url}/og/finvalio-og.png`;
 
   return {
-    title: `${formatted} TL 32 Günlük Mevduat Faizi Ne Kadar Getirir? (2026 Stopajlı) | FinValio`,
-    description: `${formatted} TL mevduatın %35–%48 faiz oranlarıyla 32, 92 ve 181 günlük stopaj sonrası net getirisi: %42 faizde 32 günde net ${formatNumber(sample.firstTermNetInterest, "tr", 0)} TL kazanç.`,
-    alternates: { canonical: url },
+    title: `${formatted} TL 32 Gün Mevduat Faizi 2026 | FinValio`,
+    description: `${formatted} TL mevduatın %35–%48 faizle 32, 92 ve 181 günlük stopaj sonrası net kazancı: %42 faizde 32 günde net ${formatNumber(sample.firstTermNetInterest, "tr", 0)} TL.`,
+    alternates: {
+      canonical: url,
+      languages: {
+        tr: url,
+        en: `${SITE_CONFIG.url}/en/calculators/deposit-hysa-yield-calculator/`,
+      },
+    },
+    openGraph: {
+      title: `${formatted} TL 32 Günlük Mevduat Faizi 2026`,
+      description: `%42 faiz ve %15 stopajda 32 günlük net kazanç: ${formatNumber(sample.firstTermNetInterest, "tr", 0)} TL.`,
+      url,
+      locale: "tr_TR",
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", images: [ogImage] },
   };
 }
 
@@ -168,6 +184,19 @@ export default async function TrDepositScenarioPage({
         </div>
       </section>
 
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+          {formatted} TL Mevduatta Bileşik Yenileme ve Reel Getiri Analizi
+        </h2>
+        <p className="mt-2.5 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <strong>{formatted} TL</strong> anaparayı %42 brüt faiz (%15 stopaj) ile 32 günlük vadede tuttuğunuzda
+          ilk dönem net <strong>{formatCurrency(ref42.d32.firstTermNetInterest, "TRY")}</strong> kazanç elde edilir.
+          Faizi çekmeden her 32 günde bir anaparaya ekleyerek 1 yıl boyunca yenilediğinizde bileşik etkiyle efektif yıllık
+          net getiri <strong>%{ref42.d32.effectiveAnnualNetYieldPct.toFixed(2)}</strong> seviyesine yükselir. Bankalar arası
+          hoş geldin faizi farkı %3–%5 puan olduğunda yıllık kazançta ciddi fark oluştuğu için vade yenileme günlerini mutlaka takip edin.
+        </p>
+      </section>
+
       <AdSlot placement="inContent" locale="tr" />
 
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -200,6 +229,8 @@ export default async function TrDepositScenarioPage({
           ))}
         </div>
       </section>
+
+      <AdSlot placement="bottom" locale="tr" />
     </div>
   );
 }

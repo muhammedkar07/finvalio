@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Calculator, ChevronRight } from "lucide-react";
+import { ArrowRight, Calculator, Calendar, ChevronRight, ShieldCheck } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { SITE_CONFIG } from "@/config/site";
+import { SITE_CONFIG, TR_2026_CONSTANTS } from "@/config/site";
+import rates from "@/data/rates.json";
 import { calculateTrSalary } from "@/lib/calculators";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n";
 import {
@@ -42,18 +43,30 @@ export async function generateMetadata({
   const res = calculateTrSalary({ mode: "gross-to-net", monthlyAmount: amount });
   const avgNet = formatNumber(res.averageMonthlyNet, "tr", 0);
   const janNet = formatNumber(res.months[0].net, "tr", 0);
-  const url = `${SITE_CONFIG.url}/tr/maas/${slug}`;
+  const url = `${SITE_CONFIG.url}/tr/maas/${slug}/`;
+  const ogImage = `${SITE_CONFIG.url}/og/finvalio-og.png`;
 
   return {
-    title: `${formatted} TL Brüt Ne Kadar Net Eder? (2026 12 Aylık Tablo) | FinValio`,
-    description: `2026 yılında aylık ${formatted} TL brüt maaşın Ocak neti ${janNet} TL, 12 aylık ortalama neti ${avgNet} TL'dir. Güncel vergi dilimleri, SGK ve işveren maliyeti tablosu.`,
-    alternates: { canonical: url },
+    title: `${formatted} TL Brüt Kaç Net? 2026 Tablosu | FinValio`,
+    description: `2026 ${formatted} TL brüt maaşın Ocak neti ${janNet} TL, 12 aylık ortalama neti ${avgNet} TL. Vergi dilimleri, SGK ve işveren maliyeti.`,
+    alternates: {
+      canonical: url,
+      languages: {
+        tr: url,
+        en: `${SITE_CONFIG.url}/en/calculators/salary-paycheck-calculator/`,
+      },
+    },
     openGraph: {
-      title: `${formatted} TL Brüt Maaş Kaç TL Net Eder? (2026)`,
-      description: `Ocak: ${janNet} TL • Yıllık Ortalama Net: ${avgNet} TL — 2026 12 aylık tam bordro.`,
+      title: `${formatted} TL Brüt Kaç TL Net Eder? (2026)`,
+      description: `Ocak: ${janNet} TL • 12 Aylık Ortalama Net: ${avgNet} TL — 2026 tam bordro.`,
       url,
       locale: "tr_TR",
       type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImage],
     },
   };
 }
@@ -252,6 +265,36 @@ export default async function TrSalaryScenarioPage({
         </div>
       </section>
 
+      {/* Unique Tier Analysis (E-E-A-T & Anti-Thin Content) */}
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+            <ShieldCheck className="h-3.5 w-3.5" /> FinValio 2026 Bordro Analizi
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Calendar className="h-3.5 w-3.5" /> Son Güncelleme: {rates.lastUpdated}
+          </span>
+        </div>
+        <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+          {formatted} TL Brüt Maaş İçin 2026 Bütçe &amp; Vergi Dilimi Değerlendirmesi
+        </h2>
+        <div className="mt-3 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <p>
+            Aylık <strong>{formatted} TL brüt</strong> maaş, 2026 brüt asgari ücretinin (33.030 TL) tam{" "}
+            <strong>{(amount / TR_2026_CONSTANTS.minWageGross).toFixed(2)} katı</strong> seviyesindedir.
+            Yıl başındaki Ocak neti ({formatCurrency(res.months[0].net, "TRY")}) ile Aralık neti (
+            {formatCurrency(res.months[11].net, "TRY")}) arasında vergi dilimi geçişi nedeniyle aylık{" "}
+            <strong>{formatCurrency(res.months[0].net - res.months[11].net, "TRY")}</strong> fark oluşur.
+          </p>
+          <p>
+            50/30/20 kişisel bütçe kuralına göre aylık ortalama{" "}
+            <strong>{formatCurrency(res.averageMonthlyNet, "TRY")}</strong> net gelirin yaklaşık{" "}
+            <strong>{formatCurrency(res.averageMonthlyNet * 0.2, "TRY", 0)}</strong> tutarını düzenli
+            tasarrufa/yatırıma (veya %30 devlet katkılı BES&apos;e) ayırmak uzun vadeli reel servet inşası için güçlü bir hedeftir.
+          </p>
+        </div>
+      </section>
+
       <AdSlot placement="inContent" locale="tr" />
 
       {/* FAQ */}
@@ -288,6 +331,8 @@ export default async function TrSalaryScenarioPage({
           ))}
         </div>
       </section>
+
+      <AdSlot placement="bottom" locale="tr" />
     </div>
   );
 }

@@ -82,6 +82,15 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
+/* Collapse unfilled AdSense wrappers automatically */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+.finvalio-ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+
 @media print {
   .no-print {
     display: none !important;

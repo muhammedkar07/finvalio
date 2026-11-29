@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronRight, HelpCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, Calendar, CheckCircle2, ChevronRight, HelpCircle, ShieldCheck } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { CalculatorRenderer } from "@/components/calculators/CalculatorRenderer";
+import rates from "@/data/rates.json";
 import {
   CATEGORY_LABELS,
   getCalculatorById,
@@ -41,7 +42,9 @@ export function CalculatorShell({
           {locale === "tr" ? "Ana Sayfa" : "Home"}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span>{CATEGORY_LABELS[calc.category][locale]}</span>
+        <Link href={STATIC_ROUTES.calculators[locale]} className="hover:text-emerald-600">
+          {locale === "tr" ? "Hesaplayıcılar" : "Calculators"}
+        </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="font-semibold text-slate-800 dark:text-slate-200">{content.shortName}</span>
       </nav>
@@ -62,6 +65,24 @@ export function CalculatorShell({
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
           {content.intro}
         </p>
+        {/* E-E-A-T Trust & Verification Bar */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            {locale === "tr" ? "FinValio Finans Araştırma Ekibi" : "Verified by FinValio Research Team"}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5" />
+            {locale === "tr" ? `Son Güncelleme: ${rates.lastUpdated}` : `Last Updated: ${rates.lastUpdated}`}
+          </span>
+          <span>
+            {locale === "tr" ? "Kaynaklar: " : "Sources: "}
+            <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a>,{" "}
+            <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a>,{" "}
+            <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a>,{" "}
+            <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a>
+          </span>
+        </div>
       </header>
 
       {/* Top Ad Slot (safely separated from interactive controls) */}

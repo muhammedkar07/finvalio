@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Calendar, CheckCircle2, ChevronRight, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  Calculator,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  HelpCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { getCalculatorById, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl, type GuideDefinition } from "@/lib/guides";
@@ -53,6 +62,10 @@ export function GuideDetailView({
             {g.excerpt}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              Muhammed Kar • {isTr ? "FinValio Editoryal Ekibi" : "FinValio Research Team"}
+            </span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
               {isTr ? "Güncelleme:" : "Updated:"} {guide.updatedAt}
@@ -118,6 +131,45 @@ export function GuideDetailView({
         </div>
 
         <AdSlot placement="inContent" locale={locale} />
+
+        {/* FAQ Section with FAQPage Schema */}
+        {g.faqs && g.faqs.length > 0 ? (
+          <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-4 flex items-center gap-2">
+              <HelpCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+                {isTr ? "Sıkça Sorulan Sorular" : "Frequently Asked Questions"}
+              </h2>
+            </div>
+            <div className="divide-y divide-slate-200 dark:divide-slate-800">
+              {g.faqs.map((faq, idx) => (
+                <details key={idx} className="group py-3.5 first:pt-1 last:pb-1" open={idx === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900 dark:text-white">
+                    <span>{faq.question}</span>
+                    <span className="text-lg font-light text-slate-400 transition group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* Official Sources Footer */}
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+          {isTr ? "Resmî Referanslar: " : "Official References: "}
+          <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a> •{" "}
+          <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a> •{" "}
+          <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">Resmî Gazete</a> •{" "}
+          <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a> •{" "}
+          <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a>
+        </div>
+
+        <AdSlot placement="bottom" locale={locale} />
 
         {/* More guides */}
         <section className="mt-10">

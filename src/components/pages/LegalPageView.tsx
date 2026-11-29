@@ -16,8 +16,12 @@ export function LegalPageView({
   locale: Locale;
 }) {
   const isTr = locale === "tr";
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMsg, setContactMsg] = useState("");
   const [contactSent, setContactSent] = useState(false);
   const [consentResetDone, setConsentResetDone] = useState(false);
+  const supportEmail = "applemuhammed07@gmail.com";
 
   const resetCookieConsent = () => {
     try {
@@ -66,6 +70,26 @@ export function LegalPageView({
               ))}
             </ul>
             <h2 className="pt-2 text-lg font-bold text-slate-950 dark:text-white">
+              {isTr ? "Editoryal Ekip, Doğrulama ve Düzeltme Politikası" : "Editorial Team, Fact-Check & Corrections Policy"}
+            </h2>
+            <p>
+              {isTr
+                ? "FinValio Finans Araştırma ve Yazılım Ekibi (Editör: Muhammed Kar, kurucu & geliştirici), her hesaplama formülünü otomatik birim testleri (npm run test:math) ile doğrular. TÜİK, GİB, Resmî Gazete, IRS ve SSA kaynaklarından yeni resmi oranlar yayımlandığında 24–72 saat içinde güncellenir ve her sayfanın üst kısmında 'Son Güncelleme' tarihi şeffaf biçimde gösterilir. Hata veya mevzuat değişikliği bildirimleri İletişim sayfamız üzerinden alınarak 1–2 iş günü içinde incelenir."
+                : "The FinValio Financial Research & Engineering Team (Editor: Muhammed Kar, Founder & Lead Developer) validates every calculator formula with automated unit tests prior to every deployment. Official releases from IRS, SSA, Turkey GİB, TÜİK, and Resmî Gazete are reviewed and reflected within 24–72 hours with transparent 'Last Updated' timestamps on every page."}
+            </p>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+              <p className="font-bold text-slate-900 dark:text-white">
+                {isTr ? "Birincil Resmî Referans Kaynaklarımız:" : "Primary Official Government References:"}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-3 text-emerald-700 dark:text-emerald-400">
+                <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline">GİB (gib.gov.tr)</a>
+                <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline">TÜİK (tuik.gov.tr)</a>
+                <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer" className="underline">Resmî Gazete</a>
+                <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline">IRS (irs.gov)</a>
+                <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline">SSA (ssa.gov)</a>
+              </div>
+            </div>
+            <h2 className="pt-2 text-lg font-bold text-slate-950 dark:text-white">
               {isTr ? "Nasıl Ücretsiz Kalıyoruz?" : "How We Keep FinValio Free"}
             </h2>
             <p>
@@ -99,10 +123,10 @@ export function LegalPageView({
                 {isTr ? "Doğrudan E-posta" : "Direct Email"}
               </p>
               <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                href={`mailto:${supportEmail}?subject=FinValio%20Contact`}
                 className="font-semibold text-emerald-700 underline dark:text-emerald-400"
               >
-                {SITE_CONFIG.contactEmail}
+                {supportEmail}
               </a>
             </div>
           </div>
@@ -110,46 +134,63 @@ export function LegalPageView({
           {contactSent ? (
             <div className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-sm font-medium text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
               {isTr
-                ? "Mesajınız e-posta istemciniz için hazırlandı veya kaydedildi. Genellikle 1-2 iş günü içinde yanıt veriyoruz."
-                : "Thank you! Your message has been queued. We typically reply within 1–2 business days."}
+                ? `E-posta uygulamanız ${supportEmail} alıcısıyla açıldı. Uygulamanız açılmadıysa doğrudan ${supportEmail} adresine yazabilirsiniz — genellikle 1–2 iş günü içinde dönüş yapıyoruz.`
+                : `Your email client opened addressed to ${supportEmail}. If it didn't launch automatically, email ${supportEmail} directly — we usually respond within 1–2 business days.`}
             </div>
           ) : (
             <form
               className="mt-6 space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
+                const subject = encodeURIComponent(`[FinValio] ${contactName || "Message"}`);
+                const body = encodeURIComponent(
+                  `Name: ${contactName}\nEmail: ${contactEmail}\n\n${contactMsg}`
+                );
+                window.location.href = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
                 setContactSent(true);
               }}
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label htmlFor="contact-name" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
                     {isTr ? "Adınız Soyadınız" : "Your Name"}
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     required
                     type="text"
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label htmlFor="contact-email" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
                     {isTr ? "E-posta Adresiniz" : "Email Address"}
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     required
                     type="email"
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label htmlFor="contact-message" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
                   {isTr ? "Konu / Mesajınız" : "Message"}
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={4}
+                  value={contactMsg}
+                  onChange={(e) => setContactMsg(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
@@ -157,7 +198,7 @@ export function LegalPageView({
                 type="submit"
                 className="rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
-                {isTr ? "Mesajı Gönder" : "Send Message"}
+                {isTr ? "E-posta ile Gönder" : "Send via Email"}
               </button>
             </form>
           )}

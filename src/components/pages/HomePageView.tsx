@@ -57,13 +57,13 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#calculators"
+              <Link
+                href={STATIC_ROUTES.calculators[locale]}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-400"
               >
                 {t.hero.ctaPrimary}
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
               <Link
                 href={STATIC_ROUTES.guides[locale]}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
@@ -242,7 +242,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {GUIDES.map((guide) => {
+            {GUIDES.slice(0, 6).map((guide) => {
               const g = guide[locale];
               return (
                 <Link
@@ -273,6 +273,96 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        {/* Homepage Quick FAQ + FAQPage JSON-LD (People Also Ask & Featured Snippets) */}
+        <section className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: (isTr
+                  ? [
+                      {
+                        q: "2026 yılı brüt ve net asgari ücret ne kadardır?",
+                        a: "2026 yılında aylık brüt asgari ücret 33.030 TL, net asgari ücret 28.075,50 TL'dir. Tüm çalışanların maaşında bu tutara denk gelen gelir ve damga vergisi istisnası uygulanır.",
+                      },
+                      {
+                        q: "2027 Yeniden Değerleme Oranı (YDO) yüzde kaç olarak kesinleşti?",
+                        a: "Resmî Gazete'de yayımlanan tebliğe göre 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşmiştir.",
+                      },
+                      {
+                        q: "FinValio hesaplayıcıları ücretsiz mi ve verilerim kaydediliyor mu?",
+                        a: "FinValio üzerindeki tüm 12 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
+                      },
+                    ]
+                  : [
+                      {
+                        q: "What are the 2026 and 2027 US IRS standard deductions?",
+                        a: "For 2026, the IRS standard deduction is $16,100 (Single), $32,200 (Married Filing Jointly), and $24,150 (Head of Household). For 2027, it increases to $16,600, $33,200, and $24,925.",
+                      },
+                      {
+                        q: "What is the official 2027 Social Security COLA?",
+                        a: "The Social Security Administration announced a +3.6% COLA effective January 2027, along with a $192,300 Social Security taxable wage base.",
+                      },
+                      {
+                        q: "Are FinValio calculators free and private?",
+                        a: "Yes. Every calculator on FinValio is 100% free with no login required, and all numbers stay locally in your browser.",
+                      },
+                    ]
+                ).map((item) => ({
+                  "@type": "Question",
+                  name: item.q,
+                  acceptedAnswer: { "@type": "Answer", text: item.a },
+                })),
+              }),
+            }}
+          />
+          <h2 className="text-xl font-extrabold text-slate-950 dark:text-white">
+            {isTr ? "Sıkça Sorulan Sorular (2026–2027)" : "Frequently Asked Questions (2026–2027)"}
+          </h2>
+          <div className="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
+            {(isTr
+              ? [
+                  {
+                    q: "2026 yılı brüt ve net asgari ücret ne kadardır?",
+                    a: "2026 yılında aylık brüt asgari ücret 33.030 TL, net asgari ücret 28.075,50 TL'dir. Tüm çalışanların maaşında bu tutara denk gelen gelir ve damga vergisi istisnası uygulanır.",
+                  },
+                  {
+                    q: "2027 Yeniden Değerleme Oranı (YDO) yüzde kaç olarak kesinleşti?",
+                    a: "Resmî Gazete'de yayımlanan tebliğe göre 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşmiştir.",
+                  },
+                  {
+                    q: "FinValio hesaplayıcıları ücretsiz mi ve verilerim kaydediliyor mu?",
+                    a: "FinValio üzerindeki tüm 12 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
+                  },
+                ]
+              : [
+                  {
+                    q: "What are the 2026 and 2027 US IRS standard deductions?",
+                    a: "For 2026, the IRS standard deduction is $16,100 (Single), $32,200 (Married Filing Jointly), and $24,150 (Head of Household). For 2027, it increases to $16,600, $33,200, and $24,925.",
+                  },
+                  {
+                    q: "What is the official 2027 Social Security COLA?",
+                    a: "The Social Security Administration announced a +3.6% COLA effective January 2027, along with a $192,300 Social Security taxable wage base.",
+                  },
+                  {
+                    q: "Are FinValio calculators free and private?",
+                    a: "Yes. Every calculator on FinValio is 100% free with no login required, and all numbers stay locally in your browser.",
+                  },
+                ]
+            ).map((item, idx) => (
+              <details key={idx} className="group py-3.5 first:pt-1 last:pb-1" open={idx === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900 dark:text-white">
+                  <span>{item.q}</span>
+                  <span className="text-lg font-light text-slate-400 transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
 

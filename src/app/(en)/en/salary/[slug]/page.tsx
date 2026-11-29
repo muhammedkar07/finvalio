@@ -31,12 +31,28 @@ export async function generateMetadata({
     healthInsuranceAnnual: 0,
     stateTaxRatePct: 0,
   });
-  const url = `${SITE_CONFIG.url}/en/salary/${slug}`;
+  const url = `${SITE_CONFIG.url}/en/salary/${slug}/`;
+  const ogImage = `${SITE_CONFIG.url}/og/finvalio-og.png`;
 
   return {
-    title: `$${fmt} a Year Is How Much After Taxes in 2026? (US IRS Breakdown) | FinValio`,
-    description: `Making $${fmt} a year in 2026 nets ${formatCurrency(single0.annualNet, "USD", 0)} (${formatCurrency(single0.monthlyNet, "USD", 0)}/mo) in a 0% tax state as a Single filer. Compare Single vs. Married and state tax impact.`,
-    alternates: { canonical: url },
+    title: `$${fmt} After Tax 2026: US Take-Home Pay | FinValio`,
+    description: `Making $${fmt}/yr in 2026 nets ${formatCurrency(single0.annualNet, "USD", 0)} (${formatCurrency(single0.monthlyNet, "USD", 0)}/mo) Single in 0% tax states. Compare Married & state rates.`,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: url,
+        tr: `${SITE_CONFIG.url}/tr/hesaplayicilar/brutten-nete-maas-hesaplama/`,
+      },
+    },
+    openGraph: {
+      title: `$${fmt} a Year After Taxes (2026 US Breakdown)`,
+      description: `Single 0% State: ${formatCurrency(single0.monthlyNet, "USD")}/mo net • IRS 2026 & FICA breakdown.`,
+      url,
+      locale: "en_US",
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", images: [ogImage] },
   };
 }
 
@@ -249,6 +265,27 @@ export default async function UsSalaryScenarioPage({
         </div>
       </section>
 
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+          Budgeting &amp; Tax Optimization Tips on a ${fmt} Salary (2026)
+        </h2>
+        <div className="mt-3 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <p>
+            On a <strong>${fmt}</strong> gross salary, your effective total federal + FICA tax rate in a 0% state tax
+            jurisdiction is <strong>{formatPercent(base.effectiveTotalTaxRate, "en", 1)}</strong>, leaving{" "}
+            <strong>{formatCurrency(base.monthlyNet, "USD")}</strong> per month. Under the 50/30/20 framework, aim to
+            keep housing + core essentials near{" "}
+            <strong>{formatCurrency(base.monthlyNet * 0.5, "USD", 0)}/mo</strong> and direct at least{" "}
+            <strong>{formatCurrency(base.monthlyNet * 0.2, "USD", 0)}/mo</strong> toward 401(k), Roth IRA, or index investing.
+          </p>
+          <p>
+            Contributing pre-tax dollars to a workplace 401(k) saves{" "}
+            <strong>{base.marginalFederalRate.toFixed(0)}¢</strong> in federal tax for every $1 contributed from your top
+            marginal bracket — plus any applicable state tax savings.
+          </p>
+        </div>
+      </section>
+
       <AdSlot placement="inContent" locale="en" />
 
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -283,6 +320,8 @@ export default async function UsSalaryScenarioPage({
           ))}
         </div>
       </section>
+
+      <AdSlot placement="bottom" locale="en" />
     </div>
   );
 }

@@ -42,10 +42,19 @@ export function formatPercent(rate: number, locale: Locale, decimals = 2): strin
   return `${formatNumber(safe, locale, decimals)}%`;
 }
 
-export type StaticPageId = "home" | "guides" | "about" | "contact" | "privacy" | "terms" | "disclaimer";
+export type StaticPageId =
+  | "home"
+  | "calculators"
+  | "guides"
+  | "about"
+  | "contact"
+  | "privacy"
+  | "terms"
+  | "disclaimer";
 
 export const STATIC_ROUTES: Record<StaticPageId, Record<Locale, string>> = {
   home: { en: "/en", tr: "/tr" },
+  calculators: { en: "/en/calculators", tr: "/tr/hesaplayicilar" },
   guides: { en: "/en/guides", tr: "/tr/rehberler" },
   about: { en: "/en/about", tr: "/tr/hakkimizda" },
   contact: { en: "/en/contact", tr: "/tr/iletisim" },
