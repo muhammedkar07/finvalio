@@ -5,12 +5,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
+  CreditCard,
   Flame,
   Home,
   Landmark,
   Percent,
   PiggyBank,
   Search,
+  ShieldCheck,
+  ShoppingBag,
   TrendingUp,
   Wallet,
 } from "lucide-react";
@@ -42,6 +45,12 @@ function CalcIcon({ name }: { name: CalculatorDefinition["icon"] }) {
       return <Home className={cls} />;
     case "percent":
       return <Percent className={cls} />;
+    case "credit-card":
+      return <CreditCard className={cls} />;
+    case "shopping-bag":
+      return <ShoppingBag className={cls} />;
+    case "shield-check":
+      return <ShieldCheck className={cls} />;
   }
 }
 

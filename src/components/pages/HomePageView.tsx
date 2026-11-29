@@ -4,8 +4,16 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { HomeToolsGrid } from "@/components/home/HomeToolsGrid";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl } from "@/lib/guides";
-import { STATIC_ROUTES, UI_TEXT, type Locale } from "@/lib/i18n";
+import { STATIC_ROUTES, UI_TEXT, formatNumber, type Locale } from "@/lib/i18n";
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/jsonld";
+import {
+  TR_DEPOSIT_AMOUNTS,
+  TR_SALARY_AMOUNTS,
+  US_SALARY_AMOUNTS,
+  getTrDepositSlug,
+  getTrSalarySlug,
+  getUsSalarySlug,
+} from "@/lib/scenarios";
 
 export function HomePageView({ locale }: { locale: Locale }) {
   const t = UI_TEXT[locale];
@@ -130,6 +138,63 @@ export function HomePageView({ locale }: { locale: Locale }) {
         </section>
 
         <AdSlot placement="inContent" locale={locale} />
+
+        {/* Popular 2026 Quick Reference Tables (High-Intent SEO Internal Links) */}
+        <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+          <span className="text-xs font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+            {isTr ? "En Çok Aranan 2026 Hazır Tablolar" : "Popular 2026 After-Tax Salary Tables"}
+          </span>
+          <h2 className="mt-1 text-xl font-extrabold text-slate-950 dark:text-white">
+            {isTr
+              ? "2026 Brüt-Net Maaş & 32 Günlük Mevduat Hızlı Bakış"
+              : "2026 US Salary After-Tax Quick Breakdowns"}
+          </h2>
+
+          {isTr ? (
+            <div className="mt-4 space-y-4">
+              <div>
+                <p className="mb-2 text-xs font-semibold text-slate-500">2026 Brüt Maaş → 12 Aylık Net Tablolar</p>
+                <div className="flex flex-wrap gap-2">
+                  {TR_SALARY_AMOUNTS.map((amt) => (
+                    <Link
+                      key={amt}
+                      href={`/tr/maas/${getTrSalarySlug(amt)}`}
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    >
+                      {formatNumber(amt, "tr", 0)} TL Brüt → Net
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 text-xs font-semibold text-slate-500">2026 32 Günlük Mevduat Faizi Tabloları</p>
+                <div className="flex flex-wrap gap-2">
+                  {TR_DEPOSIT_AMOUNTS.map((amt) => (
+                    <Link
+                      key={amt}
+                      href={`/tr/mevduat/${getTrDepositSlug(amt)}`}
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    >
+                      {formatNumber(amt, "tr", 0)} TL Mevduat
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {US_SALARY_AMOUNTS.map((amt) => (
+                <Link
+                  key={amt}
+                  href={`/en/salary/${getUsSalarySlug(amt)}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  ${formatNumber(amt, "en", 0)} After Tax (2026)
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
 
         {/* Featured Guides */}
         <section className="mt-14">

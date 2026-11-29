@@ -31,6 +31,12 @@ export function DocumentShell({
     <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href={`${SITE_CONFIG.basePath}/icon.svg`} type="image/svg+xml" />
+        {SITE_CONFIG.adsense.clientId ? (
+          <meta name="google-adsense-account" content={SITE_CONFIG.adsense.clientId} />
+        ) : null}
+        {SITE_CONFIG.googleSiteVerification ? (
+          <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
+        ) : null}
         <script
           dangerouslySetInnerHTML={{
             __html: `

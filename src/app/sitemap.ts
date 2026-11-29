@@ -3,6 +3,14 @@ import { SITE_CONFIG } from "@/config/site";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl } from "@/lib/guides";
 import { STATIC_ROUTES, type StaticPageId } from "@/lib/i18n";
+import {
+  TR_DEPOSIT_AMOUNTS,
+  TR_SALARY_AMOUNTS,
+  US_SALARY_AMOUNTS,
+  getTrDepositSlug,
+  getTrSalarySlug,
+  getUsSalarySlug,
+} from "@/lib/scenarios";
 
 export const dynamic = "force-static";
 
@@ -85,6 +93,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: { en: enUrl, tr: trUrl } },
       }
     );
+  }
+
+  for (const amount of TR_SALARY_AMOUNTS) {
+    entries.push({
+      url: `${SITE_CONFIG.url}/tr/maas/${getTrSalarySlug(amount)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const amount of TR_DEPOSIT_AMOUNTS) {
+    entries.push({
+      url: `${SITE_CONFIG.url}/tr/mevduat/${getTrDepositSlug(amount)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.82,
+    });
+  }
+
+  for (const amount of US_SALARY_AMOUNTS) {
+    entries.push({
+      url: `${SITE_CONFIG.url}/en/salary/${getUsSalarySlug(amount)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
   }
 
   return entries;

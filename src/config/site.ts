@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   foundedYear: 2026,
   dataYear: 2026,
   adsense: {
-    clientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
+    clientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-9884500911447849",
     slots: {
       top: process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOP || "",
       inContent: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT || "",
@@ -15,6 +15,9 @@ export const SITE_CONFIG = {
       bottom: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || "",
     },
   },
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+    "9iPW2WlQt9FOyRwRHhax6Pgzah71B_aKe5v6C6-FBHE",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
 } as const;
 

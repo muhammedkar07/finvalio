@@ -13,6 +13,10 @@ import {
   calculateInflation,
   calculateVat,
   calculateFreelanceRate,
+  calculateDebtPayoff,
+  calculateEcommerceProfit,
+  calculateTrBes,
+  calculateUs401k,
 } from "../src/lib/calculators";
 
 function approx(actual: number, expected: number, tol = 0.05, label = "") {
@@ -170,5 +174,56 @@ const fl = calculateFreelanceRate({
   billableHoursPerWeek: 30,
 });
 approx(fl.hourlyRate, 96.38, 0.05, "Freelance Hourly Rate");
+
+// 11. Debt Payoff Avalanche vs Snowball
+const debt = calculateDebtPayoff(
+  [
+    { id: "1", name: "Card A", balance: 8500, annualRatePct: 24.99, minPayment: 220 },
+    { id: "2", name: "Card B", balance: 3200, annualRatePct: 19.99, minPayment: 95 },
+  ],
+  300
+);
+assert.ok(debt.avalanche.totalInterest <= debt.snowball.totalInterest, "Avalanche <= Snowball");
+assert.ok(debt.interestSavedVsMin > 1000, "Extra payment saves debt interest");
+
+// 12. E-Commerce Profit
+const ecom = calculateEcommerceProfit({
+  salePrice: 650,
+  productCost: 210,
+  commissionPct: 21,
+  paymentFeePct: 0,
+  fixedOrderFee: 10.99,
+  shippingCost: 78,
+  adCostPerOrder: 45,
+  vatRatePct: 20,
+  vatIncludedInPrice: true,
+  returnRatePct: 6,
+});
+assert.ok(ecom.netProfit > 100 && ecom.breakevenRoas > 2, "Trendyol profit positive");
+
+// 13. 2026 TR BES 30% Cap (118,908 TL) & US 401(k)
+const bes = calculateTrBes({
+  monthlyContribution: 40000, // above 33,030 cap -> capped at 118,908 TL/yr
+  initialBalance: 0,
+  annualFundReturnPct: 30,
+  years: 10,
+  reachesAge56: true,
+});
+approx(bes.annualStateMatchCap, 118908, 1, "2026 BES State Match Cap");
+approx(bes.effectiveAnnualStateMatch, 118908, 1, "BES Cap Enforced");
+assert.equal(bes.vestingRatePct, 100);
+
+const k401 = calculateUs401k({
+  annualSalary: 95000,
+  currentBalance: 35000,
+  employeeContributionPct: 10,
+  employerMatchPct: 100,
+  employerMatchCapPct: 4,
+  annualReturnPct: 8,
+  years: 25,
+  annualSalaryGrowthPct: 3,
+});
+approx(k401.firstYearEmployerMatch, 3800, 1, "401k Year 1 Match");
+assert.ok(k401.endingBalance > 1000000, "401k 25yr compounding");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

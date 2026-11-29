@@ -8,7 +8,10 @@ export type CalculatorId =
   | "severance"
   | "fire"
   | "rent-buy"
-  | "inflation-vat";
+  | "inflation-vat"
+  | "debt"
+  | "ecommerce"
+  | "retirement-match";
 
 export type CalculatorCategory = "income" | "credit" | "investing" | "housing" | "business";
 
@@ -38,7 +41,18 @@ export interface LocalizedCalcContent {
 export interface CalculatorDefinition {
   id: CalculatorId;
   category: CalculatorCategory;
-  icon: "wallet" | "landmark" | "trending-up" | "piggy-bank" | "briefcase" | "flame" | "home" | "percent";
+  icon:
+    | "wallet"
+    | "landmark"
+    | "trending-up"
+    | "piggy-bank"
+    | "briefcase"
+    | "flame"
+    | "home"
+    | "percent"
+    | "credit-card"
+    | "shopping-bag"
+    | "shield-check";
   rpmTier: "high" | "very-high";
   relatedIds: CalculatorId[];
   en: LocalizedCalcContent;
@@ -870,6 +884,300 @@ export const CALCULATORS: CalculatorDefinition[] = [
           question: "Freelance çalışırken haftada kaç saat faturalanabilir kabul edilmeli?",
           answer:
             "Müşteri görüşmeleri, teklif hazırlama, muhasebe ve izin günleri düşünüldüğünde tam zamanlı çalışan bir freelancer için haftada ortalama 25-30 faturalanabilir saat (yılda ~46 hafta) gerçekçi bir bazdır.",
+        },
+      ],
+    },
+  },
+  {
+    id: "debt",
+    category: "credit",
+    icon: "credit-card",
+    rpmTier: "very-high",
+    relatedIds: ["loan", "salary", "compound"],
+    en: {
+      slug: "debt-payoff-calculator",
+      name: "Credit Card & Debt Payoff Calculator (Snowball vs. Avalanche)",
+      shortName: "Debt Payoff",
+      seoTitle: "Credit Card & Debt Payoff Calculator: Snowball vs. Avalanche | FinValio",
+      seoDescription:
+        "Compare Debt Avalanche vs. Debt Snowball payoff timelines, calculate credit card minimum payment traps, and see how much interest extra payments save.",
+      tagline: "Compare Avalanche vs. Snowball payoff methods across all your credit cards and loans.",
+      badge: "Snowball vs. Avalanche",
+      intro:
+        "Escape high-interest credit card debt with a clear mathematical roadmap. Enter your balances, APRs, and minimum payments to compare the Debt Avalanche (highest APR first) against Debt Snowball (smallest balance first) and the minimum-payment trap.",
+      formulaTitle: "Avalanche vs. Snowball Payoff Mechanics",
+      formulaExpression:
+        "Monthly Pool = Sum(Minimums) + Extra Budget   |   Rollover freed minimums into next priority balance",
+      methodologyPoints: [
+        "Debt Avalanche directs every extra dollar toward the debt with the highest interest rate (APR), mathematically minimizing total lifetime interest.",
+        "Debt Snowball targets the smallest balance first for rapid psychological wins while rolling freed minimum payments forward.",
+        "Paying only minimums keeps compounding interest working against you for years — even modest extra monthly payments collapse payoff timelines dramatically.",
+      ],
+      workedExampleTitle: "Example: $18,200 Total Credit Card & Loan Debt + $350/Month Extra Budget",
+      workedExampleSteps: [
+        "Three debts: $8,500 at 24.99%, $3,200 at 19.99%, and $6,500 at 11.50% (total minimums: $505/month).",
+        "Paying only minimums takes over 55 months and costs over $8,000 in interest.",
+        "Adding $350/month with the Debt Avalanche clears all three debts in ~26 months and saves thousands in interest.",
+      ],
+      workedExampleSummary:
+        "Always pay at least the minimum on every account on time, then concentrate 100% of extra cash on your single priority debt.",
+      faqs: [
+        {
+          question: "Which saves more money: Debt Avalanche or Debt Snowball?",
+          answer:
+            "Debt Avalanche always saves equal or more money because it eliminates your highest-APR balances first. Debt Snowball can still be effective if early quick wins help you stick to your plan.",
+        },
+        {
+          question: "Why is paying only the credit card minimum so expensive?",
+          answer:
+            "With credit card APRs commonly between 20% and 30%, most of a minimum payment goes strictly to monthly interest rather than reducing principal.",
+        },
+        {
+          question: "Should I pay off high-APR credit cards before investing?",
+          answer:
+            "Yes. Paying off a 24% APR credit card guarantees an immediate, tax-free, risk-free 24% return — far higher than typical stock market returns.",
+        },
+      ],
+    },
+    tr: {
+      slug: "kredi-karti-ve-borc-kapatma-hesaplama",
+      name: "Kredi Kartı ve Borç Kapatma Planlayıcı (Çığ vs. Kartopu)",
+      shortName: "Borç & Kart Kapatma",
+      seoTitle: "Kredi Kartı Borç Kapatma Hesaplama 2026 | Çığ ve Kartopu Yöntemi | FinValio",
+      seoDescription:
+        "Birden fazla kredi kartı, KMH ve kredi borcunu en az faizle nasıl kapatacağınızı Çığ (Avalanche) ve Kartopu (Snowball) yöntemleriyle karşılaştırın.",
+      tagline: "Kredi kartı asgari ödeme tuzağından çıkış ve en düşük faizli borç kapatma simülasyonu.",
+      badge: "Çığ vs. Kartopu",
+      intro:
+        "Birden fazla kredi kartı, KMH (ek hesap) veya tüketici krediniz varsa borçları hangi sırayla kapatmanız gerektiğini matematikle görün. Çığ (en yüksek faizli önce) ve Kartopu (en küçük bakiye önce) stratejilerinin size kaç ay ve kaç TL faiz kazandıracağını kıyaslayın.",
+      formulaTitle: "Borç Kapatma Stratejisi (Çığ vs. Kartopu) Mantığı",
+      formulaExpression:
+        "Aylık Ödeme Havuzu = Tüm Asgariler + Ekstra Bütçe   |   Kapanan borcun taksiti sıradaki borca aktarılır",
+      methodologyPoints: [
+        "Çığ Yöntemi (Avalanche): Tüm borçların asgarisi ödendikten sonra kalan ekstra bütçe en yüksek faizli borca (genellikle KMH veya kredi kartı) aktarılır; matematiksel olarak en az toplam faizi ödetir.",
+        "Kartopu Yöntemi (Snowball): En küçük bakiyeli borcu hızla sıfırlayarak motivasyon sağlar ve serbest kalan asgari ödemeyi bir sonraki borca ekler.",
+        "Yalnızca asgari ödeme yapmak kredi kartı akdi faizinin her ay anaparayı büyütmesine yol açar; bütçeye eklenen her küçük tutar kapanış süresini dramatik biçimde kısaltır.",
+      ],
+      workedExampleTitle: "Örnek: 160.000 TL Kart + KMH Borcu ve Aylık 10.000 TL Ekstra Bütçe",
+      workedExampleSteps: [
+        "İki kredi kartı (85.000 TL %54, 45.000 TL %48) ve bir KMH (30.000 TL %60) borcunun toplam asgarisi 31.000 TL'dir.",
+        "Sadece asgari ödeme yapıldığında borçların bitmesi yıllar sürer ve yüksek faiz yükü oluşur.",
+        "Çığ yöntemiyle her ay 10.000 TL ekstra ödenerek önce %60 faizli KMH kapatıldığında tüm borçlar çok daha kısa sürede ve ciddi faiz tasarrufuyla sıfırlanır.",
+      ],
+      workedExampleSummary:
+        "En pahalı borcu (KMH / kredi kartı) önce kapatmak, bulabileceğiniz en yüksek garantili ve risksiz finansal getiridir.",
+      faqs: [
+        {
+          question: "Çığ (Avalanche) yöntemi mi Kartopu (Snowball) yöntemi mi daha az faiz ödetir?",
+          answer:
+            "Çığ yöntemi her zaman en yüksek faiz oranlı borcu önce hedeflediği için matematiksel olarak en düşük toplam faizi ödetir.",
+        },
+        {
+          question: "Kredi kartı asgari ödeme tuzağı nedir?",
+          answer:
+            "Her ay yalnızca asgari tutarı ödediğinizde kalan dönem borcuna yüksek akdi faiz, KKDF ve BSMV işler; borç anaparası neredeyse erimez.",
+        },
+        {
+          question: "Yüksek faizli kart borcu varken yatırım yapmak mantıklı mı?",
+          answer:
+            "Genellikle hayır. Yıllık %50-60 maliyetli kart/KMH borcunu kapatmak, garantili ve vergisiz %50-60 net getiri elde etmekle eşdeğerdir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "ecommerce",
+    category: "business",
+    icon: "shopping-bag",
+    rpmTier: "very-high",
+    relatedIds: ["inflation-vat", "salary", "compound"],
+    en: {
+      slug: "ecommerce-profit-calculator",
+      name: "E-Commerce Profit, Margin & Commission Calculator",
+      shortName: "E-Commerce Profit",
+      seoTitle: "Amazon FBA, Etsy, Shopify & Trendyol Profit Margin Calculator | FinValio",
+      seoDescription:
+        "Calculate exact net profit, margin, ROI, VAT, shipping, ad spend, and breakeven ROAS for Amazon FBA, Etsy, Shopify, Trendyol, and Hepsiburada.",
+      tagline: "One-click presets for Amazon FBA, Etsy, Shopify, Trendyol & Hepsiburada net profit & ROAS.",
+      badge: "FBA / Etsy / Trendyol",
+      intro:
+        "Know your real unit economics before scaling ads. Model marketplace referral fees, payment processing, shipping/FBA fulfillment, VAT, ad spend per order, and return friction to see your true net profit, ROI, and breakeven ROAS.",
+      formulaTitle: "Unit Economics & Breakeven ROAS Formula",
+      formulaExpression:
+        "Net Profit = Sale Price − (COGS + Commission + Shipping + Ads + Net VAT + Return Cost)   |   BE ROAS = Price ÷ Profit Before Ads",
+      methodologyPoints: [
+        "Includes presets for Amazon FBA, Etsy, Shopify, Trendyol, and Hepsiburada with customizable fees.",
+        "Accounts for return-rate shipping friction — one of the most commonly overlooked profit killers in apparel and consumer e-commerce.",
+        "Calculates Breakeven ROAS so you know the exact minimum ad efficiency needed before every additional ad dollar loses money.",
+      ],
+      workedExampleTitle: "Example: $49.99 Amazon FBA Product ($12.50 COGS, 15% Fee, $5.85 FBA, $6.50 PPC)",
+      workedExampleSteps: [
+        "Amazon 15% referral fee: $7.50 + FBA fulfillment: $5.85 = $13.35 marketplace fees.",
+        "Product cost ($12.50) + PPC ad spend ($6.50) + 4% return friction (~$0.35) = $19.35.",
+        "Total unit costs: $32.70 → Net Profit per order: $17.29 (34.6% net margin, 138% ROI on COGS).",
+        "Breakeven ROAS is ~2.10x: any ad campaign delivering above 2.10x ROAS is net profitable.",
+      ],
+      workedExampleSummary:
+        "Healthy e-commerce brands aim for at least 20%–30% net margin after ads and returns to survive seasonal CPC spikes.",
+      faqs: [
+        {
+          question: "What is Breakeven ROAS and why does it matter?",
+          answer:
+            "Breakeven ROAS (Return on Ad Spend) is the minimum revenue multiple your ads must generate per dollar spent just to break even on product, shipping, and marketplace fees.",
+        },
+        {
+          question: "How is VAT handled in VAT-inclusive marketplaces like Turkey or Europe?",
+          answer:
+            "When retail prices include VAT, sellers collect output VAT from the buyer and deduct input VAT paid on product purchases, shipping, and marketplace commissions; only the net difference is remitted to the tax office.",
+        },
+        {
+          question: "What profit margin is considered good for Amazon FBA or Shopify?",
+          answer:
+            "After COGS, fulfillment, referral fees, returns, and advertising, a net profit margin of 15%–25% is solid and 25%+ is considered strong.",
+        },
+      ],
+    },
+    tr: {
+      slug: "e-ticaret-kar-ve-komisyon-hesaplama",
+      name: "E-Ticaret Kâr, Komisyon ve ROAS Hesaplama (Trendyol / HB / Amazon)",
+      shortName: "E-Ticaret Kâr & Komisyon",
+      seoTitle: "Trendyol, Hepsiburada ve Amazon Kâr-Komisyon Hesaplama 2026 | FinValio",
+      seoDescription:
+        "Trendyol, Hepsiburada, Amazon FBA, Etsy ve Shopify için komisyon, kargo, KDV, reklam, iade maliyeti, net kâr marjı ve başabaş ROAS hesaplayıcı.",
+      tagline: "Trendyol, Hepsiburada, Amazon FBA, Etsy ve Shopify için net kâr, KDV ve başabaş ROAS.",
+      badge: "Trendyol / HB / FBA",
+      intro:
+        "Pazaryerlerinde satış yaparken ciroya aldanmayın — sipariş başına gerçekten kaç TL net kâr ettiğinizi anında hesaplayın. Komisyon, kargo, hizmet bedeli, ödenecek net KDV, reklam maliyeti ve iade yükünü tek ekranda görün.",
+      formulaTitle: "Pazaryeri Net Kâr, Ödenecek KDV ve Başabaş ROAS Formülü",
+      formulaExpression:
+        "Net Kâr = Satış Fiyatı − (Alış + Komisyon + Kargo + Hizmet + Reklam + Net KDV + İade Yükü)",
+      methodologyPoints: [
+        "Trendyol, Hepsiburada, Amazon FBA, Etsy ve Shopify için tek tıkla hazır maliyet şablonları içerir.",
+        "Türkiye pazaryerlerinde satış fiyatına dahil KDV'den, ürün alış + kargo + komisyon faturalarındaki indirilecek KDV düşülerek gerçek ödenecek net KDV hesaplanır.",
+        "İade oranı kaydırıcısı sayesinde gidiş-dönüş kargo kaybının birim kârınıza gizli etkisini anında görürsünüz.",
+      ],
+      workedExampleTitle: "Örnek: 650 TL Trendyol Ürünü (210 TL Alış, %21 Komisyon, 78 TL Kargo, 45 TL Reklam)",
+      workedExampleSteps: [
+        "Trendyol %21 komisyon (136,50 TL) + 10,99 TL hizmet bedeli + 78 TL kargo = 225,49 TL pazaryeri & lojistik maliyeti.",
+        "210 TL alış + 45 TL reklam + indirilecek KDV sonrası net ödenecek KDV (~28,25 TL) + %6 iade kargo yükü (~7,68 TL) düşülür.",
+        "Sipariş başına net kâr: ~133,58 TL (%20,6 net kâr marjı, %63,6 ürün sermayesi ROI).",
+        "Başabaş ROAS ~3,64x: Reklam kampanyalarınız 3,64x ROAS üzerinde kaldıkça kârlı büyürsünüz.",
+      ],
+      workedExampleSummary:
+        "Kargo ve iade oranları düşük fiyatlı ürünlerde kâr marjını hızla eritir; fiyatlandırmayı her zaman net KDV ve iade yükü dahil yapın.",
+      faqs: [
+        {
+          question: "Trendyol ve Hepsiburada komisyonu KDV dahil fiyattan mı kesilir?",
+          answer:
+            "Evet. Türkiye pazaryerlerinde kategori komisyon oranı müşterinin ödediği KDV dahil satış fiyatı üzerinden hesaplanır ve size komisyon faturası (KDV dahil) olarak kesilir.",
+        },
+        {
+          question: "Başabaş ROAS ne demektir?",
+          answer:
+            "Harcadığınız her 1 TL reklam karşılığında zarar etmemek için üretmeniz gereken minimum satış tutarıdır. Örneğin başabaş ROAS 4x ise, 4x altındaki reklamlar sipariş başına zarar ettirir.",
+        },
+        {
+          question: "İade oranı kârı neden bu kadar düşürür?",
+          answer:
+            "İade edilen bir siparişte ürün elinize dönse bile gidiş-dönüş kargo ücretleri ve paketleme maliyetleri satıcıya yansır; özellikle tekstil gibi yüksek iadeli kategorilerde mutlaka hesaba katılmalıdır.",
+        },
+      ],
+    },
+  },
+  {
+    id: "retirement-match",
+    category: "investing",
+    icon: "shield-check",
+    rpmTier: "very-high",
+    relatedIds: ["fire", "compound", "salary"],
+    en: {
+      slug: "401k-retirement-match-calculator",
+      name: "401(k) Employer Match & Turkey BES 30% State Match Calculator",
+      shortName: "401(k) & BES Match",
+      seoTitle: "2026 401(k) Employer Match & Turkey BES 30% State Match Calculator | FinValio",
+      seoDescription:
+        "Project your 401(k) retirement balance with free employer matching, or simulate Turkey's 2026 BES 30% state contribution (118,908 TL annual cap) and vesting tiers.",
+      tagline: "Maximize free employer 401(k) match ($) or Turkey's 2026 BES 30% state match (₺).",
+      badge: "Free Match Optimizer",
+      intro:
+        "Never leave free retirement money on the table. Project how employer 401(k) matching compounds over decades in the US, or switch to Turkey's 2026 BES engine featuring the official 30% state match and 118,908 TL annual cap.",
+      formulaTitle: "Employer / State Match Compounding Rules",
+      formulaExpression:
+        "US 401(k) Match = Salary × min(Emp %, Match Cap %) × Match Rate   |   TR BES 2026 State Match = min(Contrib × 30%, 118,908 TL/yr)",
+      methodologyPoints: [
+        "In a US 401(k), contributing at least up to your employer's match cap delivers an instant 50%–100% risk-free return before market compounding even starts.",
+        "In Turkey's 2026 BES system, the government adds 30% on top of your contributions up to 30% of annual gross minimum wage (396,360 TL × 30% = 118,908 TL max free state match in 2026).",
+        "BES state match vesting scales with tenure: 15% after 3 years, 35% after 6 years, 60% after 10 years, and 100% at age 56 + 10 years.",
+      ],
+      workedExampleTitle: "Example: $95,000 Salary, 10% 401(k) Contribution + 100% Match up to 4% (8% Return, 25 Yrs)",
+      workedExampleSteps: [
+        "Year 1 employee contribution: $9,500/year; free employer match (4% of salary): $3,800/year.",
+        "With 3% annual salary growth and 8% compounded return over 25 years, total employer match alone adds over $138,000 in principal plus compounding.",
+        "Combined ending 401(k) balance surpasses $1.55 million.",
+      ],
+      workedExampleSummary:
+        "Capturing the full employer 401(k) match or Turkey's 30% BES state match is one of the highest-return moves in personal finance.",
+      faqs: [
+        {
+          question: "How much should I contribute to my 401(k) at minimum?",
+          answer:
+            "At the bare minimum, contribute enough to capture 100% of your employer's match — skipping matched dollars is equivalent to declining a guaranteed pay raise.",
+        },
+        {
+          question: "What is the maximum Turkey BES 30% state match in 2026?",
+          answer:
+            "Because the 2026 monthly gross minimum wage is 33,030 TL (396,360 TL annually), the maximum 30% BES state match for 2026 is 118,908 TL per participant.",
+        },
+        {
+          question: "When do I vest 100% of the BES state contribution?",
+          answer:
+            "You vest 15% after 3 years, 35% after 6 years, 60% after 10 years, and 100% upon retiring after at least 10 years in the system and reaching age 56.",
+        },
+      ],
+    },
+    tr: {
+      slug: "bes-devlet-katkisi-ve-emeklilik-hesaplama",
+      name: "2026 BES %30 Devlet Katkısı ve 401(k) Emeklilik Hesaplama",
+      shortName: "BES %30 & 401(k)",
+      seoTitle: "2026 BES %30 Devlet Katkısı Hesaplama (118.908 TL Tavan) | FinValio",
+      seoDescription:
+        "2026 yılı 118.908 TL yıllık üst limitli BES %30 devlet katkısı, 3-6-10 yıl ve 56 yaş hak ediş oranları ile bileşik fon birikiminizi hemen hesaplayın.",
+      tagline: "2026 güncel 118.908 TL devlet katkısı tavanı, hak ediş oranları ve fon büyüme grafiği.",
+      badge: "2026 Tavan: 118.908₺",
+      intro:
+        "Bireysel Emeklilik Sistemi'nde (BES) devletin yatırdığınız tutara eklediği %30 katkıyı ve fon getirilerinin 10–25 yılda oluşturacağı bileşik birikimi 2026 güncel tavanıyla hesaplayın. Hak ediş kademelerinin (3, 6, 10 yıl ve 56 yaş) elinize geçecek net paraya etkisini görün.",
+      formulaTitle: "2026 BES %30 Devlet Katkısı ve Hak Ediş Kuralları",
+      formulaExpression:
+        "Yıllık Maks. Devlet Katkısı (2026) = 33.030 TL × 12 × %30 = 118.908 TL   |   Hak Ediş: 3y %15 • 6y %35 • 10y %60 • 56 Yaş %100",
+      methodologyPoints: [
+        "2026 Yıllık Brüt Asgari Ücret 396.360 TL olduğu için bir katılımcı 2026 yılında en fazla 118.908 TL (%30) devlet katkısı alabilir (aylık ortalama 33.030 TL katkı payı ile tavan dolar).",
+        "Sistemden 3 yıldan önce çıkarsanız devlet katkısı hakkı %0'dır; 3-6 yıl arası %15, 6-10 yıl arası %35, 10 yıl sonrası %60, 10 yıl + 56 yaş emeklilikte %100'ü hak edilir.",
+        "Fon dağılımınızı enflasyon üstü getiri sunan hisse/altın/eurobond ağırlıklı fonlarla yönetmek uzun vadeli BES performansını katlar.",
+      ],
+      workedExampleTitle: "Örnek: 2026'da Aylık 6.000 TL BES Katkısı + 50.000 TL Başlangıç (%36 Fon Getirisi, 10 Yıl)",
+      workedExampleSteps: [
+        "Aylık 6.000 TL katkınıza devlet her ay 1.800 TL (%30) ekler (yıllık 21.600 TL devlet katkısı).",
+        "10 yıl boyunca cebinizden çıkan toplam tutar: 50.000 + 720.000 = 770.000 TL.",
+        "Devlet katkısı + bileşik fon getirisiyle 10 yıl sonunda sistemdeki toplam birikim 6,5 milyon TL bandını aşar.",
+        "56 yaş ve 10 yıl şartı sağlandığında devlet katkısı ve getirilerinin %100'ü hak edilir.",
+      ],
+      workedExampleSummary:
+        "BES'te yıl sonunda devlet katkısı tavanına yaklaşmak için tek seferlik toplu ek katkı payı yatırmak da %30 avantajından yararlanmanızı sağlar.",
+      faqs: [
+        {
+          question: "2026 yılında BES'ten maksimum ne kadar devlet katkısı alınabilir?",
+          answer:
+            "2026 yılında yıllık brüt asgari ücret 396.360 TL olduğundan, bunun %30'u olan 118.908 TL bir yıl içinde alınabilecek maksimum devlet katkısıdır.",
+        },
+        {
+          question: "BES devlet katkısı hak ediş süreleri nelerdir?",
+          answer:
+            "Sistemde en az 3 yıl kalındığında %15, 6 yılda %35, 10 yılda %60 ve 10 yıl kalıp 56 yaşını doldurarak emekli olunduğunda %100'ü hak edilir.",
+        },
+        {
+          question: "18 yaş altı çocuklar için de ayrı BES tavanı var mı?",
+          answer:
+            "Evet. Devlet katkısı üst limiti her bir T.C. kimlik numarası (katılımcı) için ayrı ayrı uygulanır; aile bireyleri adına ayrı sözleşme açılarak toplam katkı limiti artırılabilir.",
         },
       ],
     },

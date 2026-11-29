@@ -1,11 +1,14 @@
 "use client";
 
 import { CompoundCalculator } from "@/components/calculators/CompoundCalculator";
+import { DebtPayoffCalculator } from "@/components/calculators/DebtPayoffCalculator";
 import { DepositCalculator } from "@/components/calculators/DepositCalculator";
+import { EcommerceProfitCalculator } from "@/components/calculators/EcommerceProfitCalculator";
 import { FireCalculator } from "@/components/calculators/FireCalculator";
 import { InflationVatCalculator } from "@/components/calculators/InflationVatCalculator";
 import { LoanCalculator } from "@/components/calculators/LoanCalculator";
 import { RentBuyCalculator } from "@/components/calculators/RentBuyCalculator";
+import { RetirementMatchCalculator } from "@/components/calculators/RetirementMatchCalculator";
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
 import { SeveranceCalculator } from "@/components/calculators/SeveranceCalculator";
 import type { CalculatorId } from "@/lib/calculators/registry";
@@ -29,5 +32,11 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <RentBuyCalculator locale={locale} />;
     case "inflation-vat":
       return <InflationVatCalculator locale={locale} />;
+    case "debt":
+      return <DebtPayoffCalculator locale={locale} />;
+    case "ecommerce":
+      return <EcommerceProfitCalculator locale={locale} />;
+    case "retirement-match":
+      return <RetirementMatchCalculator locale={locale} />;
   }
 }
