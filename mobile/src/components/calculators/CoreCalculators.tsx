@@ -8,6 +8,7 @@ import {
   PillPresets,
   SegmentedTabs,
 } from "@/components/UiPrimitives";
+import { BankDepositComparison, BankLoanComparison } from "@/components/BankComparisonCard";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/theme/ThemeContext";
 import {
@@ -457,6 +458,15 @@ export function LoanMobileCalc({ locale }: CalcProps) {
             : []),
         ]}
       />
+
+      <BankLoanComparison
+        profile={profile}
+        principal={principal}
+        termMonths={months}
+        selectedRatePct={rate}
+        onSelectRate={setRate}
+        locale={locale}
+      />
     </View>
   );
 }
@@ -465,9 +475,9 @@ export function DepositMobileCalc({ locale }: CalcProps) {
   const isTr = locale === "tr";
   const { favorites, toggleFavorite, saveCalculation } = useApp();
   const [principal, setPrincipal] = useState(500000);
-  const [rate, setRate] = useState(42);
+  const [rate, setRate] = useState(43);
   const [days, setDays] = useState(32);
-  const [stopaj, setStopaj] = useState(15);
+  const [stopaj, setStopaj] = useState(17.5);
   const [cycles, setCycles] = useState(1);
 
   const res = useMemo(
@@ -483,9 +493,9 @@ export function DepositMobileCalc({ locale }: CalcProps) {
         onToggleFavorite={() => toggleFavorite("deposit")}
         onReset={() => {
           setPrincipal(500000);
-          setRate(42);
+          setRate(43);
           setDays(32);
-          setStopaj(15);
+          setStopaj(17.5);
           setCycles(1);
         }}
         onSave={() =>
@@ -503,8 +513,8 @@ export function DepositMobileCalc({ locale }: CalcProps) {
 
       <PillPresets selectedValue={days} onSelect={setDays} items={[{ label: "32 Gün", value: 32 }, { label: "92 Gün", value: 92 }, { label: "181 Gün", value: 181 }, { label: "365 Gün", value: 365 }]} />
       <FinSliderField label={isTr ? "Mevduat Anaparası (TL)" : "Deposit Principal"} value={principal} onChange={setPrincipal} min={10000} max={10000000} step={25000} prefix="₺" />
-      <FinSliderField label={isTr ? "Yıllık Brüt Faiz Oranı (%)" : "Gross Annual Rate (%)"} value={rate} onChange={setRate} min={1} max={65} step={0.5} suffix="%" />
-      <FinSliderField label={isTr ? "Stopaj Vergisi Oranı (%)" : "Withholding Tax (%)"} value={stopaj} onChange={setStopaj} min={0} max={35} step={0.5} suffix="%" />
+      <FinSliderField label={isTr ? "Yıllık Brüt Faiz Oranı (%)" : "Gross Annual Rate (%)"} value={rate} onChange={setRate} min={1} max={65} step={0.25} suffix="%" />
+      <FinSliderField label={isTr ? "Stopaj Vergisi Oranı (%)" : "Withholding Tax (%)"} value={stopaj} onChange={setStopaj} min={0} max={35} step={0.5} suffix="%" hint={isTr ? "Kasım 2026 ≤6 ay TL mevduat stopajı %17,5" : "Nov 2026 ≤6mo TR stopaj: 17.5%"} />
       <FinSliderField label={isTr ? "Bileşik Vade Yenileme Sayısı" : "Rollover Cycles"} value={cycles} onChange={setCycles} min={1} max={12} step={1} suffix={isTr ? "kez" : "x"} />
 
       <MetricCard highlight label={isTr ? "Toplam Net Faiz Kazancı" : "Total Net Interest"} value={formatCurrency(res.totalNetInterest, "TRY")} sublabel={`${isTr ? "Vade Sonu Bakiye" : "Ending Balance"}: ${formatCurrency(res.finalBalance, "TRY", 0)}`} />
@@ -512,6 +522,16 @@ export function DepositMobileCalc({ locale }: CalcProps) {
         <MetricCard half label={isTr ? "Stopaj Kesintisi" : "Tax Withheld"} value={formatCurrency(res.totalTaxPaid, "TRY")} />
         <MetricCard half label={isTr ? "Efektif Yıllık Net" : "Effective Net APY"} value={formatPercent(res.effectiveAnnualNetYieldPct, locale)} />
       </View>
+
+      <BankDepositComparison
+        principal={principal}
+        termDays={days}
+        stopajPct={stopaj}
+        cycles={cycles}
+        selectedRatePct={rate}
+        onSelectRate={setRate}
+        locale={locale}
+      />
     </View>
   );
 }

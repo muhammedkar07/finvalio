@@ -11,10 +11,14 @@ const ADMIN_TOKEN = process.env.FINVALIO_ADMIN_TOKEN || "";
 const RATES_GITHUB_URL =
   process.env.RATES_GITHUB_URL ||
   "https://raw.githubusercontent.com/muhammedkar07/finvalio/main/src/data/rates.json";
+const BANK_RATES_GITHUB_URL =
+  process.env.BANK_RATES_GITHUB_URL ||
+  "https://raw.githubusercontent.com/muhammedkar07/finvalio/main/src/data/bank-rates.json";
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DEVICES_FILE = path.join(DATA_DIR, "devices.json");
 const RATES_CACHE_FILE = path.join(DATA_DIR, "rates-cache.json");
+const BANK_RATES_CACHE_FILE = path.join(DATA_DIR, "bank-rates-cache.json");
 
 // Fallback default rates bundled in case of offline boot
 const FALLBACK_RATES = {
@@ -41,6 +45,8 @@ const FALLBACK_RATES = {
 let state = {
   rates: FALLBACK_RATES,
   ratesSyncedAt: null,
+  bankRates: null,
+  bankRatesSyncedAt: null,
   fx: {
     base: "TRY",
     usdTry: null,
@@ -98,6 +104,13 @@ try {
       state.ratesSyncedAt = cached.ratesSyncedAt || null;
     }
   }
+  if (fs.existsSync(BANK_RATES_CACHE_FILE)) {
+    const cached = JSON.parse(fs.readFileSync(BANK_RATES_CACHE_FILE, "utf8"));
+    if (cached?.bankRates) {
+      state.bankRates = cached.bankRates;
+      state.bankRatesSyncedAt = cached.bankRatesSyncedAt || null;
+    }
+  }
 } catch (err) {
   console.error("Failed loading rates cache:", err.message);
 }
@@ -141,6 +154,29 @@ async function syncRatesFromGitHub() {
     }
   } catch (err) {
     console.warn(`[rates] GitHub sync failed (keeping cached): ${err.message}`);
+  }
+}
+
+async function syncBankRatesFromGitHub() {
+  try {
+    const res = await fetch(BANK_RATES_GITHUB_URL, {
+      headers: { "User-Agent": "FinValio-API/1.0" },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const parsed = await res.json();
+    if (parsed?.tr?.deposits32Day) {
+      state.bankRates = parsed;
+      state.bankRatesSyncedAt = new Date().toISOString();
+      fs.writeFileSync(
+        BANK_RATES_CACHE_FILE,
+        JSON.stringify({ bankRates: state.bankRates, bankRatesSyncedAt: state.bankRatesSyncedAt }, null, 2),
+        "utf8"
+      );
+      console.log(`[bank-rates] Synced from GitHub (lastUpdated=${parsed.lastUpdated})`);
+    }
+  } catch (err) {
+    console.warn(`[bank-rates] GitHub sync failed (keeping cached): ${err.message}`);
   }
 }
 
@@ -320,6 +356,18 @@ const server = http.createServer(async (req, res) => {
     );
   }
 
+  if (req.method === "GET" && pathname === "/v1/bank-rates") {
+    return sendJson(
+      res,
+      200,
+      {
+        bankRates: state.bankRates,
+        syncedAt: state.bankRatesSyncedAt,
+      },
+      300
+    );
+  }
+
   if (req.method === "GET" && pathname === "/v1/announcements") {
     const locale = url.searchParams.get("locale") === "en" ? "en" : "tr";
     return sendJson(res, 200, { locale, items: state.announcements[locale] }, 300);
@@ -354,10 +402,11 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "POST" && pathname === "/v1/admin/sync-rates") {
     if (!isAuthorized(req)) return sendJson(res, 401, { error: "Unauthorized" });
-    await Promise.all([syncRatesFromGitHub(), syncLiveFx()]);
+    await Promise.all([syncRatesFromGitHub(), syncBankRatesFromGitHub(), syncLiveFx()]);
     return sendJson(res, 200, {
       ok: true,
       ratesLastUpdated: state.rates.lastUpdated,
+      bankRatesUpdated: state.bankRates?.lastUpdated || null,
       fx: state.fx,
     });
   }
@@ -386,9 +435,13 @@ const server = http.createServer(async (req, res) => {
 
 // Initial sync + periodic background refresh
 syncRatesFromGitHub();
+syncBankRatesFromGitHub();
 syncLiveFx();
 setInterval(syncLiveFx, 15 * 60 * 1000); // Every 15 minutes
-setInterval(syncRatesFromGitHub, 6 * 60 * 60 * 1000); // Every 6 hours
+setInterval(() => {
+  syncRatesFromGitHub();
+  syncBankRatesFromGitHub();
+}, 6 * 60 * 60 * 1000); // Every 6 hours
 
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`FinValio API listening on http://127.0.0.1:${PORT}`);

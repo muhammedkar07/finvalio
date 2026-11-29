@@ -40,6 +40,14 @@
         {
           "color": "#10B981"
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-9884500911447849~4083284343",
+          "iosAppId": "ca-app-pub-9884500911447849~6517875990",
+          "userTrackingUsageDescription": "FinValio uses this identifier to deliver relevant financial ads and keep all calculators 100% free."
+        }
       ]
     ],
     "extra": {

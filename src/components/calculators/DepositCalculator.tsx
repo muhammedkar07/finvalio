@@ -7,6 +7,7 @@ import {
   NumberField,
   StatCard,
 } from "@/components/calculators/CalcPrimitives";
+import { WebBankDepositComparison } from "@/components/calculators/BankComparisonTable";
 import { DonutChart } from "@/components/charts/DonutChart";
 import { calculateDeposit } from "@/lib/calculators";
 import { downloadCsv } from "@/lib/export";
@@ -267,6 +268,18 @@ export function DepositCalculator({ locale }: { locale: Locale }) {
             </table>
           </div>
         </div>
+
+        {currency === "TRY" ? (
+          <WebBankDepositComparison
+            principal={principal}
+            termDays={termDays}
+            stopajPct={taxPct}
+            cycles={cycles}
+            selectedRatePct={annualRate}
+            onSelectRate={setAnnualRate}
+            locale={locale}
+          />
+        ) : null}
       </div>
     </div>
   );

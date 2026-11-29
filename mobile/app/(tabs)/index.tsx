@@ -25,6 +25,7 @@ export default function HomeScreen() {
     locale,
     setLocale,
     rates,
+    bankRates,
     fx,
     announcements,
     favorites,
@@ -155,6 +156,38 @@ export default function HomeScreen() {
               </Text>
             </View>
           </View>
+        </View>
+
+        {/* Bank Rates Quick Compare Strip */}
+        <View style={styles.bankStripRow}>
+          <Pressable
+            onPress={() => openCalc("deposit")}
+            style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          >
+            <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
+              {isTr ? "EN YÜKSEK MEVDUAT" : "TOP TR DEPOSIT"}
+            </Text>
+            <Text style={[styles.bankStripVal, { color: colors.emeraldDark }]}>
+              %{bankRates.tr.deposits32Day[0]?.ratePct.toFixed(1).replace(".", ",")}
+            </Text>
+            <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
+              {bankRates.tr.deposits32Day[0]?.bank} • {isTr ? "Karşılaştır →" : "Compare →"}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => openCalc("loan")}
+            style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          >
+            <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
+              {isTr ? "EN UYGUN KONUT KREDİSİ" : "LOWEST TR MORTGAGE"}
+            </Text>
+            <Text style={[styles.bankStripVal, { color: colors.emeraldDark }]}>
+              %{bankRates.tr.housingLoans[0]?.monthlyRatePct.toFixed(2).replace(".", ",")}
+            </Text>
+            <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
+              {bankRates.tr.housingLoans[0]?.bank} • {isTr ? "Karşılaştır →" : "Compare →"}
+            </Text>
+          </Pressable>
         </View>
 
         {/* Dynamic Announcement Card from Oracle Cloud */}
@@ -311,6 +344,11 @@ const styles = StyleSheet.create({
   fxPill: { flex: 1, borderRadius: 12, padding: 10, alignItems: "center" },
   fxLabel: { fontSize: 10, fontWeight: "700" },
   fxVal: { fontSize: 15, fontWeight: "900", marginTop: 3, fontVariant: ["tabular-nums"] },
+  bankStripRow: { flexDirection: "row", gap: 10, marginBottom: 12 },
+  bankStripCard: { flex: 1, borderRadius: 16, borderWidth: 1, padding: 12 },
+  bankStripLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 0.3 },
+  bankStripVal: { fontSize: 20, fontWeight: "900", marginTop: 4, fontVariant: ["tabular-nums"] },
+  bankStripSub: { fontSize: 11, fontWeight: "700", marginTop: 3 },
   annCard: {
     borderRadius: 16,
     borderWidth: 1,

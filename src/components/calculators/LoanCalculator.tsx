@@ -7,6 +7,7 @@ import {
   NumberField,
   StatCard,
 } from "@/components/calculators/CalcPrimitives";
+import { WebBankLoanComparison } from "@/components/calculators/BankComparisonTable";
 import { AreaLineChart } from "@/components/charts/AreaLineChart";
 import { DonutChart } from "@/components/charts/DonutChart";
 import { calculateLoan } from "@/lib/calculators";
@@ -411,6 +412,21 @@ export function LoanCalculator({ locale }: { locale: Locale }) {
             </table>
           </div>
         </div>
+
+        <WebBankLoanComparison
+          loanKind={
+            currency === "TRY"
+              ? kkdfPct === 0 && bsmvPct === 0
+                ? "tr-housing"
+                : "tr-personal"
+              : "us-mortgage"
+          }
+          principal={principal}
+          termMonths={termMonths}
+          selectedRatePct={ratePct}
+          onSelectRate={setRatePct}
+          locale={locale}
+        />
       </div>
     </div>
   );

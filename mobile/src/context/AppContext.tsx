@@ -5,6 +5,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
 import bundledRates from "@/engine/data/rates.json";
+import bundledBankRates from "@/engine/data/bank-rates.json";
 import type { CalculatorId } from "@/engine/calculators/registry";
 import type { Locale } from "@/engine/i18n";
 
@@ -41,6 +42,7 @@ interface AppContextValue {
   locale: Locale;
   setLocale: (loc: Locale) => void;
   rates: typeof bundledRates;
+  bankRates: typeof bundledBankRates;
   fx: LiveFxData;
   announcements: AnnouncementItem[];
   isRefreshingLive: boolean;
@@ -103,6 +105,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("tr");
   const [rates, setRates] = useState<typeof bundledRates>(bundledRates);
+  const [bankRates, setBankRates] = useState<typeof bundledBankRates>(bundledBankRates);
   const [fx, setFx] = useState<LiveFxData>(DEFAULT_FX);
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>(DEFAULT_ANNOUNCEMENTS.tr);
   const [isRefreshingLive, setIsRefreshingLive] = useState(false);
@@ -135,6 +138,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (savedCache) {
           const parsed = JSON.parse(savedCache);
           if (parsed?.rates?.tr) setRates(parsed.rates);
+          if (parsed?.bankRates?.tr) setBankRates(parsed.bankRates);
           if (parsed?.fx) setFx(parsed.fx);
         }
         if (savedPush === "true") setPushEnabled(true);
@@ -149,19 +153,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const loc = targetLocale || locale;
       setIsRefreshingLive(true);
       try {
-        const [ratesRes, annRes] = await Promise.all([
+        const [ratesRes, bankRes, annRes] = await Promise.all([
           fetch(`${API_BASE}/v1/rates`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`${API_BASE}/v1/bank-rates`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
           fetch(`${API_BASE}/v1/announcements?locale=${loc}`)
             .then((r) => (r.ok ? r.json() : null))
             .catch(() => null),
         ]);
 
-        if (ratesRes?.rates?.tr) {
-          setRates(ratesRes.rates);
-          if (ratesRes.fx) setFx(ratesRes.fx);
+        const nextRates = ratesRes?.rates?.tr ? ratesRes.rates : rates;
+        const nextBankRates = bankRes?.bankRates?.tr ? bankRes.bankRates : bankRates;
+        const nextFx = ratesRes?.fx ? ratesRes.fx : fx;
+
+        if (ratesRes?.rates?.tr) setRates(ratesRes.rates);
+        if (bankRes?.bankRates?.tr) setBankRates(bankRes.bankRates);
+        if (ratesRes?.fx) setFx(ratesRes.fx);
+
+        if (ratesRes?.rates?.tr || bankRes?.bankRates?.tr) {
           AsyncStorage.setItem(
             KEYS.liveCache,
-            JSON.stringify({ rates: ratesRes.rates, fx: ratesRes.fx })
+            JSON.stringify({ rates: nextRates, bankRates: nextBankRates, fx: nextFx })
           ).catch(() => {});
         }
         if (Array.isArray(annRes?.items) && annRes.items.length > 0) {
@@ -272,6 +283,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         locale,
         setLocale,
         rates,
+        bankRates,
         fx,
         announcements,
         isRefreshingLive,

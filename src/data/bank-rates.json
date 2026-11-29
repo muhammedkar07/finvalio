@@ -1,0 +1,64 @@
+{
+  "lastUpdated": "2026-11-29",
+  "disclaimerTr": "Gösterge niteliğinde bilgilendirme oranlarıdır. Kesin faiz/kâr payı oranları müşteri profili, tutar, vade ve Findeks kredi notuna göre ilgili bankanın resmi ekranında belirlenir.",
+  "disclaimerEn": "Indicative benchmark rates for informational comparison only. Final APY or APR depends on credit profile, amount, term, and official lender terms.",
+  "tr": {
+    "tcmbPolicyRatePct": 36.0,
+    "nextPpkDate": "2026-12-10",
+    "defaultDepositStopajPct": 17.5,
+    "deposits32Day": [
+      { "id": "hadi", "bank": "Hadi Bank", "product": "Dijital Vadeli / Hoş Geldin", "ratePct": 45.0, "type": "welcome", "color": "#059669" },
+      { "id": "anadolubank", "bank": "Anadolubank", "product": "Renkli Hesap", "ratePct": 44.0, "type": "welcome", "color": "#0284C7" },
+      { "id": "fibabanka", "bank": "Fibabanka", "product": "Kiraz Hesap", "ratePct": 43.0, "type": "welcome", "color": "#2563EB" },
+      { "id": "turkiyefinans", "bank": "Türkiye Finans", "product": "Günlük Kâr Payı", "ratePct": 43.0, "type": "participation", "color": "#0D9488" },
+      { "id": "ing", "bank": "ING", "product": "Turuncu Hesap", "ratePct": 42.0, "type": "welcome", "color": "#EA580C" },
+      { "id": "alternatif", "bank": "Alternatif Bank", "product": "VOV Hesap", "ratePct": 42.0, "type": "welcome", "color": "#7C3AED" },
+      { "id": "odea", "bank": "Odeabank", "product": "Oksijen Hesap", "ratePct": 42.0, "type": "welcome", "color": "#0EA5E9" },
+      { "id": "qnb", "bank": "QNB", "product": "Kazandıran Günlük", "ratePct": 41.25, "type": "standard", "color": "#4F46E5" },
+      { "id": "denizbank", "bank": "DenizBank", "product": "E-Mevduat", "ratePct": 41.0, "type": "standard", "color": "#1D4ED8" },
+      { "id": "garanti", "bank": "Garanti BBVA", "product": "E-Vadeli Hesap", "ratePct": 39.5, "type": "standard", "color": "#15803D" },
+      { "id": "akbank", "bank": "Akbank", "product": "Vadeli Mevduat", "ratePct": 39.5, "type": "standard", "color": "#DC2626" },
+      { "id": "yapikredi", "bank": "Yapı Kredi", "product": "Dönüşüm / E-Mevduat", "ratePct": 39.0, "type": "standard", "color": "#1E40AF" },
+      { "id": "isbank", "bank": "İş Bankası", "product": "Dijital Vadeli", "ratePct": 38.0, "type": "standard", "color": "#1E3A8A" }
+    ],
+    "housingLoans": [
+      { "id": "akbank-konut", "bank": "Akbank", "product": "İlk Evim Konut Kredisi", "monthlyRatePct": 2.85, "color": "#DC2626" },
+      { "id": "albaraka-konut", "bank": "Albaraka Türk", "product": "Konut Finansmanı", "monthlyRatePct": 2.87, "color": "#EA580C" },
+      { "id": "kuveytturk-konut", "bank": "Kuveyt Türk", "product": "Konut Finansmanı", "monthlyRatePct": 2.87, "color": "#059669" },
+      { "id": "yapikredi-konut", "bank": "Yapı Kredi", "product": "Konut Kredisi", "monthlyRatePct": 2.88, "color": "#1E40AF" },
+      { "id": "ziraat-konut", "bank": "Ziraat Bankası", "product": "Konut Kredisi", "monthlyRatePct": 2.89, "color": "#B91C1C" },
+      { "id": "vakifkatilim-konut", "bank": "Vakıf Katılım", "product": "Konut Finansmanı", "monthlyRatePct": 2.94, "color": "#0284C7" },
+      { "id": "qnb-konut", "bank": "QNB", "product": "Standart Konut Kredisi", "monthlyRatePct": 2.99, "color": "#4F46E5" },
+      { "id": "vakifbank-konut", "bank": "VakıfBank", "product": "SarıPanjur Konut", "monthlyRatePct": 2.99, "color": "#CA8A04" },
+      { "id": "isbank-konut", "bank": "İş Bankası", "product": "Ev Kredisi", "monthlyRatePct": 3.1, "color": "#1E3A8A" },
+      { "id": "garanti-konut", "bank": "Garanti BBVA", "product": "Konut Kredisi", "monthlyRatePct": 3.13, "color": "#15803D" }
+    ],
+    "personalLoans": [
+      { "id": "qnb-ihtiyac", "bank": "QNB", "product": "Yeni Müşteri İhtiyaç", "monthlyRatePct": 2.84, "color": "#4F46E5" },
+      { "id": "getirfinans-ihtiyac", "bank": "GetirFinans", "product": "Dijital İhtiyaç Kredisi", "monthlyRatePct": 2.89, "color": "#7C3AED" },
+      { "id": "alternatif-ihtiyac", "bank": "Alternatif Bank", "product": "Dijital Kredi", "monthlyRatePct": 2.99, "color": "#9333EA" },
+      { "id": "odea-ihtiyac", "bank": "Odeabank", "product": "Nakit Hazır Kredi", "monthlyRatePct": 2.99, "color": "#0EA5E9" },
+      { "id": "anadolubank-ihtiyac", "bank": "Anadolubank", "product": "İhtiyaç Kredisi", "monthlyRatePct": 3.09, "color": "#0284C7" },
+      { "id": "on-ihtiyac", "bank": "ON Dijital", "product": "ON İhtiyaç Kredisi", "monthlyRatePct": 3.19, "color": "#059669" },
+      { "id": "ing-ihtiyac", "bank": "ING", "product": "Yeni Müşteri Kredisi", "monthlyRatePct": 3.29, "color": "#EA580C" },
+      { "id": "teb-ihtiyac", "bank": "CEPTETEB", "product": "Hoş Geldin Kredisi", "monthlyRatePct": 3.39, "color": "#16A34A" },
+      { "id": "denizbank-ihtiyac", "bank": "DenizBank", "product": "Mobil İhtiyaç Kredisi", "monthlyRatePct": 3.4, "color": "#1D4ED8" },
+      { "id": "garanti-ihtiyac", "bank": "Garanti BBVA", "product": "Dijital İhtiyaç", "monthlyRatePct": 3.59, "color": "#15803D" }
+    ]
+  },
+  "us": {
+    "fedBenchmarkRange": "3.75% – 4.00%",
+    "hysa": [
+      { "id": "sofi", "bank": "SoFi", "product": "High-Yield Savings (Direct Deposit)", "apyPct": 4.2, "color": "#0284C7" },
+      { "id": "marcus", "bank": "Marcus by Goldman Sachs", "product": "Online Savings", "apyPct": 4.0, "color": "#1E3A8A" },
+      { "id": "ally", "bank": "Ally Bank", "product": "Savings Account", "apyPct": 3.9, "color": "#7C3AED" },
+      { "id": "capitalone", "bank": "Capital One", "product": "360 Performance Savings", "apyPct": 3.9, "color": "#DC2626" },
+      { "id": "amex", "bank": "American Express", "product": "High Yield Savings", "apyPct": 3.85, "color": "#0369A1" }
+    ],
+    "mortgages": [
+      { "id": "us-30yr", "bank": "US National Avg", "product": "30-Year Fixed Mortgage", "aprPct": 6.25, "color": "#059669" },
+      { "id": "us-15yr", "bank": "US National Avg", "product": "15-Year Fixed Mortgage", "aprPct": 5.55, "color": "#0284C7" },
+      { "id": "us-fha", "bank": "FHA Benchmark", "product": "30-Year FHA Fixed", "aprPct": 5.95, "color": "#4F46E5" }
+    ]
+  }
+}

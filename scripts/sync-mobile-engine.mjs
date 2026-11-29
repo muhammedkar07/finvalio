@@ -30,8 +30,9 @@ function copyAndRewrite(srcRel, destRel) {
   fs.writeFileSync(destPath, content, "utf8");
 }
 
-// 1. Copy rates.json & config/site.ts
+// 1. Copy rates.json, bank-rates.json & config/site.ts
 copyAndRewrite("data/rates.json", "data/rates.json");
+copyAndRewrite("data/bank-rates.json", "data/bank-rates.json");
 copyAndRewrite("config/site.ts", "config/site.ts");
 copyAndRewrite("lib/i18n.ts", "i18n.ts");
 copyAndRewrite("lib/us-states.ts", "us-states.ts");
