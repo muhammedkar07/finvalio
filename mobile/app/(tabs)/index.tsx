@@ -11,7 +11,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import { ArrowRight, Bell, Globe, ShieldCheck, Sparkles, TrendingUp } from "lucide-react-native";
+import {
+  ArrowRight,
+  Bell,
+  Building2,
+  Globe,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react-native";
 import { AdMobBanner } from "@/components/AdMobBanner";
 import { CalcIcon } from "@/components/CalcIcon";
 import { useApp } from "@/context/AppContext";
@@ -43,12 +51,19 @@ export default function HomeScreen() {
       }
     })
     .filter(Boolean)
-    .slice(0, 6);
+    .slice(0, 5);
 
   const openCalc = (id: string) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     router.push(`/calculator/${id}`);
   };
+
+  const openBankRates = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    router.push("/bank-rates");
+  };
+
+  const topBankDeposit = bankRates.tr.deposits32Day[0];
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={["top"]}>
@@ -111,8 +126,8 @@ export default function HomeScreen() {
           </Text>
           <Text style={styles.heroDesc}>
             {isTr
-              ? `%27,83 Resmî Gazete YDO, 4 aylık %${rates.tr.jan2027Memur4MonthConfirmedTotalPct} memur zammı, 2026 brüt-net bordro ve 14 ücretsiz araç çevrimdışı cebinde.`
-              : `2026–2027 IRS brackets, +${rates.us.cola2027OfficialPct}% SSA COLA, all 50 US states & 14 offline-ready precision financial engines.`}
+              ? `%27,83 Resmî Gazete YDO, 4 aylık %${rates.tr.jan2027Memur4MonthConfirmedTotalPct} memur zammı, 2026 brüt-net bordro ve ${CALCULATORS.length + 1} ücretsiz araç çevrimdışı cebinde.`
+              : `2026–2027 IRS brackets, +${rates.us.cola2027OfficialPct}% SSA COLA, all 50 US states & ${CALCULATORS.length + 1} offline-ready precision financial tools.`}
           </Text>
 
           <Pressable onPress={() => openCalc("raises-2027")} style={styles.heroCta}>
@@ -158,44 +173,6 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Bank Rates Quick Compare Strip */}
-        <View style={styles.bankStripRow}>
-          <Pressable
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-              router.push("/bank-rates?tab=deposit");
-            }}
-            style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          >
-            <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
-              {isTr ? "EN YÜKSEK MEVDUAT" : "TOP TR DEPOSIT"}
-            </Text>
-            <Text style={[styles.bankStripVal, { color: colors.emeraldDark }]}>
-              %{bankRates.tr.deposits32Day[0]?.ratePct.toFixed(1).replace(".", ",")}
-            </Text>
-            <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
-              {bankRates.tr.deposits32Day[0]?.bank} • {isTr ? "13 Banka →" : "13 Banks →"}
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-              router.push("/bank-rates?tab=housing");
-            }}
-            style={[styles.bankStripCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          >
-            <Text style={[styles.bankStripLabel, { color: colors.textMuted }]}>
-              {isTr ? "EN UYGUN KONUT KREDİSİ" : "LOWEST TR MORTGAGE"}
-            </Text>
-            <Text style={[styles.bankStripVal, { color: colors.emeraldDark }]}>
-              %{bankRates.tr.housingLoans[0]?.monthlyRatePct.toFixed(2).replace(".", ",")}
-            </Text>
-            <Text numberOfLines={1} style={[styles.bankStripSub, { color: colors.textSecondary }]}>
-              {bankRates.tr.housingLoans[0]?.bank} • {isTr ? "10 Banka →" : "10 Banks →"}
-            </Text>
-          </Pressable>
-        </View>
-
         {/* Dynamic Announcement Card from Oracle Cloud */}
         {announcements.slice(0, 1).map((a) => (
           <Pressable
@@ -215,19 +192,43 @@ export default function HomeScreen() {
           </Pressable>
         ))}
 
-        {/* Pinned / Favorite Calculators */}
+        {/* Pinned / Favorite Calculators (includes Bank Deposit Rates as its own standalone tool card) */}
         <View style={styles.sectionHeader}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>
             {isTr ? "Hızlı Erişim & Favoriler" : "Quick Access & Favorites"}
           </Text>
           <Pressable onPress={() => router.push("/(tabs)/tools")}>
             <Text style={[styles.seeAll, { color: colors.emerald }]}>
-              {isTr ? `Tümü (${CALCULATORS.length})` : `All (${CALCULATORS.length})`}
+              {isTr ? `Tümü (${CALCULATORS.length + 1})` : `All (${CALCULATORS.length + 1})`}
             </Text>
           </Pressable>
         </View>
 
         <View style={styles.grid2}>
+          <Pressable
+            onPress={openBankRates}
+            style={[
+              styles.toolCard,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <View style={[styles.iconWrap, { backgroundColor: colors.emeraldSoft }]}>
+              <Building2 size={19} color={colors.emeraldDark} />
+            </View>
+            <Text numberOfLines={2} style={[styles.toolName, { color: colors.text }]}>
+              {isTr ? "Banka Mevduat Oranları" : "Bank Deposit Rates"}
+            </Text>
+            <Text numberOfLines={1} style={[styles.toolBadge, { color: colors.textMuted }]}>
+              {topBankDeposit
+                ? isTr
+                  ? `13 Banka • En yük. %${topBankDeposit.ratePct.toFixed(1).replace(".", ",")}`
+                  : `13 Banks • Up to ${topBankDeposit.ratePct.toFixed(1)}%`
+                : isTr
+                  ? "13 Banka • Güncel"
+                  : "Live Bank Rates"}
+            </Text>
+          </Pressable>
+
           {pinnedCalcs.map((calc) => {
             if (!calc) return null;
             const c = calc[locale];
@@ -262,7 +263,7 @@ export default function HomeScreen() {
           <Text style={[styles.trustText, { color: colors.textMuted }]}>
             {isTr
               ? "Verileriniz cihazınızda kalır. Tüm hesaplamalar internetsiz (offline) çalışır."
-              : "100% private on-device math. All 14 calculators work completely offline."}
+              : `100% private on-device math. All ${CALCULATORS.length + 1} financial tools work offline.`}
           </Text>
         </View>
       </ScrollView>
@@ -350,11 +351,6 @@ const styles = StyleSheet.create({
   fxPill: { flex: 1, borderRadius: 12, padding: 10, alignItems: "center" },
   fxLabel: { fontSize: 10, fontWeight: "700" },
   fxVal: { fontSize: 15, fontWeight: "900", marginTop: 3, fontVariant: ["tabular-nums"] },
-  bankStripRow: { flexDirection: "row", gap: 10, marginBottom: 12 },
-  bankStripCard: { flex: 1, borderRadius: 16, borderWidth: 1, padding: 12 },
-  bankStripLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 0.3 },
-  bankStripVal: { fontSize: 20, fontWeight: "900", marginTop: 4, fontVariant: ["tabular-nums"] },
-  bankStripSub: { fontSize: 11, fontWeight: "700", marginTop: 3 },
   annCard: {
     borderRadius: 16,
     borderWidth: 1,

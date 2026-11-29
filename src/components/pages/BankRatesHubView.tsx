@@ -509,7 +509,7 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                 <NumberField
-                  label="US High-Yield Savings Deposit ($)"
+                  label={isTr ? "ABD Yüksek Faizli Tasarruf Mevduatı ($)" : "US High-Yield Savings Deposit ($)"}
                   value={usDeposit}
                   onChange={setUsDeposit}
                   min={1000}
@@ -538,7 +538,7 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
 
               <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                 <NumberField
-                  label="US Mortgage Loan Principal ($)"
+                  label={isTr ? "ABD Konut Kredisi Tutarı ($)" : "US Mortgage Loan Principal ($)"}
                   value={usMortgage}
                   onChange={setUsMortgage}
                   min={100000}

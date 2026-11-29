@@ -87,6 +87,12 @@ export function HomePageView({ locale }: { locale: Locale }) {
                   {calc[locale].shortName}
                 </Link>
               ))}
+              <Link
+                href={STATIC_ROUTES.bankRates[locale]}
+                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-medium text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+              >
+                {isTr ? "Banka Mevduat Oranları" : "Bank Deposit Rates"}
+              </Link>
             </div>
           </div>
 
@@ -296,7 +302,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                       },
                       {
                         q: "FinValio hesaplayıcıları ücretsiz mi ve verilerim kaydediliyor mu?",
-                        a: "FinValio üzerindeki tüm 12 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
+                        a: "FinValio üzerindeki tüm 15 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
                       },
                     ]
                   : [
@@ -337,7 +343,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                   },
                   {
                     q: "FinValio hesaplayıcıları ücretsiz mi ve verilerim kaydediliyor mu?",
-                    a: "FinValio üzerindeki tüm 12 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
+                    a: "FinValio üzerindeki tüm 15 finans hesaplayıcısı %100 ücretsizdir ve tamamen kendi tarayıcınızda çalışır; maaş veya kredi rakamlarınız hiçbir sunucuya gönderilmez.",
                   },
                 ]
               : [

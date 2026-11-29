@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
 import {
   CalcActionBar,
   CurrencySelector,
@@ -413,28 +411,6 @@ export function LoanCalculator({ locale }: { locale: Locale }) {
             </table>
           </div>
         </div>
-
-        <Link
-          href={isTr ? "/tr/banka-faiz-oranlari" : "/en/bank-rates"}
-          className="flex items-center justify-between gap-4 rounded-2xl bg-[#0B1F3A] p-5 text-white transition hover:bg-slate-900 lg:col-span-12"
-        >
-          <div className="flex items-center gap-3">
-            <Building2 className="h-6 w-6 shrink-0 text-emerald-400" />
-            <div>
-              <p className="text-sm font-bold">
-                {isTr
-                  ? "Bankaların Güncel Konut & İhtiyaç Kredisi Oranlarını Karşılaştır"
-                  : "Compare Live Mortgage & Loan Rates"}
-              </p>
-              <p className="text-xs text-slate-300">
-                {isTr
-                  ? "En uygun aylık taksit veren bankaları ayrı karşılaştırma sayfasında görün."
-                  : "Open our dedicated Bank Rates page to compare lender benchmarks."}
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 shrink-0 text-emerald-400" />
-        </Link>
       </div>
     </div>
   );

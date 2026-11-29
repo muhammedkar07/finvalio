@@ -110,6 +110,11 @@ export function SeveranceCalculator({ locale }: { locale: Locale }) {
                 onChange={setYears}
                 min={0}
                 max={45}
+                helpText={
+                  isTr
+                    ? "Aynı işyerinde tamamladığınız tam çalışma yılı sayısıdır (kıdem tazminatı için en az 1 yıl şartı vardır)."
+                    : "Full completed years of service with the same employer (minimum 1 year required for Turkish severance)."
+                }
               />
               <NumberField
                 label={isTr ? "Ay" : "Months"}

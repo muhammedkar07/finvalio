@@ -30,13 +30,23 @@ export function CalculatorsHubView({ locale }: { locale: Locale }) {
     name: isTr
       ? "FinValio 2026–2027 Finans Hesaplayıcıları"
       : "FinValio 2026–2027 Financial Calculators",
-    numberOfItems: CALCULATORS.length,
-    itemListElement: CALCULATORS.map((calc, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: calc[locale].name,
-      url: `${SITE_CONFIG.url}${getCalculatorUrl(calc, locale)}/`,
-    })),
+    numberOfItems: CALCULATORS.length + 1,
+    itemListElement: [
+      ...CALCULATORS.map((calc, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: calc[locale].name,
+        url: `${SITE_CONFIG.url}${getCalculatorUrl(calc, locale)}/`,
+      })),
+      {
+        "@type": "ListItem",
+        position: CALCULATORS.length + 1,
+        name: isTr
+          ? "Bankaların Güncel Mevduat & Kredi Faiz Oranları"
+          : "Live Bank Deposit, HYSA & Loan Rates",
+        url: `${SITE_CONFIG.url}${STATIC_ROUTES.bankRates[locale]}/`,
+      },
+    ],
   };
 
   return (
@@ -59,7 +69,7 @@ export function CalculatorsHubView({ locale }: { locale: Locale }) {
       <header className="mb-8">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
           <Calculator className="h-3.5 w-3.5" />
-          {CALCULATORS.length} {isTr ? "Ücretsiz İnteraktif Araç" : "Free Interactive Tools"}
+          {CALCULATORS.length + 1} {isTr ? "Ücretsiz İnteraktif Araç" : "Free Interactive Tools"}
         </span>
         <h1 className="mt-3 text-3xl font-extrabold text-slate-950 sm:text-4xl dark:text-white">
           {isTr
@@ -107,6 +117,17 @@ export function CalculatorsHubView({ locale }: { locale: Locale }) {
                       </Link>
                     </li>
                   ))}
+                  {cat === "investing" ? (
+                    <li>
+                      <Link
+                        href={STATIC_ROUTES.bankRates[locale]}
+                        className="group flex items-center justify-between gap-2 text-sm font-semibold text-slate-800 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-400"
+                      >
+                        <span>{isTr ? "Banka Mevduat Oranları" : "Bank Deposit Rates"}</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+                      </Link>
+                    </li>
+                  ) : null}
                 </ul>
               </div>
             );

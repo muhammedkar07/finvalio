@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
+  Building2,
   CalendarClock,
   CreditCard,
   Flame,
@@ -25,9 +26,22 @@ import {
   type CalculatorCategory,
   type CalculatorDefinition,
 } from "@/lib/calculators/registry";
-import { UI_TEXT, type Locale } from "@/lib/i18n";
+import { STATIC_ROUTES, UI_TEXT, type Locale } from "@/lib/i18n";
 
-function CalcIcon({ name }: { name: CalculatorDefinition["icon"] }) {
+type GridIconName = CalculatorDefinition["icon"] | "building-2";
+
+interface GridToolCard {
+  id: string;
+  href: string;
+  category: CalculatorCategory;
+  icon: GridIconName;
+  shortName: string;
+  name: string;
+  tagline: string;
+  badge: string;
+}
+
+function CalcIcon({ name }: { name: GridIconName }) {
   const cls = "h-5 w-5";
   switch (name) {
     case "wallet":
@@ -54,6 +68,8 @@ function CalcIcon({ name }: { name: CalculatorDefinition["icon"] }) {
       return <ShieldCheck className={cls} />;
     case "calendar-clock":
       return <CalendarClock className={cls} />;
+    case "building-2":
+      return <Building2 className={cls} />;
   }
 }
 
@@ -61,6 +77,7 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | CalculatorCategory>("all");
   const t = UI_TEXT[locale];
+  const isTr = locale === "tr";
 
   const categories: ("all" | CalculatorCategory)[] = [
     "all",
@@ -71,20 +88,56 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
     "business",
   ];
 
+  const allTools = useMemo<GridToolCard[]>(() => {
+    const bankRatesTool: GridToolCard = {
+      id: "bank-rates",
+      href: STATIC_ROUTES.bankRates[locale],
+      category: "investing",
+      icon: "building-2",
+      shortName: isTr ? "Banka Mevduat Oranları" : "Bank Deposit Rates",
+      name: isTr
+        ? "Bankaların Güncel Mevduat & Kredi Faiz Oranları"
+        : "Live Bank Deposit, HYSA & Loan Rates",
+      tagline: isTr
+        ? "13 mevduat ve 10 konut/ihtiyaç kredisi bankasının güncel oranlarıyla net kazanç ve taksit karşılaştırma."
+        : "Compare live 2026 bank deposit, US HYSA, mortgage & personal loan rates side by side.",
+      badge: isTr ? "13 Banka • Güncel" : "Live Bank Rates",
+    };
+
+    const items: GridToolCard[] = [];
+    for (const c of CALCULATORS) {
+      const loc = c[locale];
+      items.push({
+        id: c.id,
+        href: getCalculatorUrl(c, locale),
+        category: c.category,
+        icon: c.icon,
+        shortName: loc.shortName,
+        name: loc.name,
+        tagline: loc.tagline,
+        badge: loc.badge,
+      });
+      // Place Bank Deposit Rates as its own standalone tool right beside Deposit & Stopaj
+      if (c.id === "deposit") {
+        items.push(bankRatesTool);
+      }
+    }
+    return items;
+  }, [isTr, locale]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CALCULATORS.filter((c) => {
-      if (category !== "all" && c.category !== category) return false;
+    return allTools.filter((item) => {
+      if (category !== "all" && item.category !== category) return false;
       if (!q) return true;
-      const loc = c[locale];
       return (
-        loc.name.toLowerCase().includes(q) ||
-        loc.shortName.toLowerCase().includes(q) ||
-        loc.tagline.toLowerCase().includes(q) ||
-        loc.badge.toLowerCase().includes(q)
+        item.name.toLowerCase().includes(q) ||
+        item.shortName.toLowerCase().includes(q) ||
+        item.tagline.toLowerCase().includes(q) ||
+        item.badge.toLowerCase().includes(q)
       );
     });
-  }, [query, category, locale]);
+  }, [query, category, allTools]);
 
   return (
     <div className="space-y-6">
@@ -122,45 +175,42 @@ export function HomeToolsGrid({ locale }: { locale: Locale }) {
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-          {locale === "tr"
+          {isTr
             ? `"${query}" aramasıyla eşleşen hesaplayıcı bulunamadı. Farklı bir anahtar kelime deneyin veya filtreyi sıfırlayın.`
             : `No calculators matched "${query}". Try a different keyword or reset the category filter.`}
         </div>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {filtered.map((calc) => {
-          const loc = calc[locale];
-          return (
-            <Link
-              key={calc.id}
-              href={getCalculatorUrl(calc, locale)}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-600"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-950/70 dark:text-emerald-400">
-                    <CalcIcon name={calc.icon} />
-                  </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    {loc.badge}
-                  </span>
+        {filtered.map((tool) => (
+          <Link
+            key={tool.id}
+            href={tool.href}
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-600"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-950/70 dark:text-emerald-400">
+                  <CalcIcon name={tool.icon} />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-950 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
-                  {loc.shortName}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  {loc.tagline}
-                </p>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {tool.badge}
+                </span>
               </div>
+              <h3 className="mt-4 text-base font-bold text-slate-950 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
+                {tool.shortName}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                {tool.tagline}
+              </p>
+            </div>
 
-              <div className="mt-4 flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                <span>{t.openCalculator}</span>
-                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-              </div>
-            </Link>
-          );
-        })}
+            <div className="mt-4 flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <span>{t.openCalculator}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

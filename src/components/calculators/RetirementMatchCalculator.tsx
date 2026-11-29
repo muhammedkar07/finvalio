@@ -265,7 +265,7 @@ export function RetirementMatchCalculator({ locale }: { locale: Locale }) {
                 suffix="%"
               />
               <NumberField
-                label={isTr ? "Süre (Yıl)" : "Years to Grow"}
+                label={isTr ? "Büyüme Süresi (Yıl)" : "Years to Grow"}
                 value={usYears}
                 onChange={setUsYears}
                 min={1}

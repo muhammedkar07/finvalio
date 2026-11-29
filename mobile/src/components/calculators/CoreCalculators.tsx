@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
-import { ArrowRight, Building2 } from "lucide-react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import {
   CalcHeaderActions,
   ComparisonBars,
@@ -178,8 +176,8 @@ export function Raises2027MobileCalc({ locale }: CalcProps) {
         </>
       ) : (
         <>
-          <FinSliderField label="Annual Gross Salary (2026 vs 2027 IRS)" value={usSalary} onChange={setUsSalary} min={30000} max={350000} step={2500} prefix="$" />
-          <FinSliderField label="2026 Monthly Social Security ($)" value={usBenefit} onChange={setUsBenefit} min={800} max={5000} step={25} prefix="$" hint="2027 SSA COLA: +3.6%" />
+          <FinSliderField label={isTr ? "Yıllık Brüt Maaş (2026 vs 2027 IRS)" : "Annual Gross Salary (2026 vs 2027 IRS)"} value={usSalary} onChange={setUsSalary} min={30000} max={350000} step={2500} prefix="$" />
+          <FinSliderField label={isTr ? "2026 Aylık SSA Emekli Maaşı ($)" : "2026 Monthly Social Security ($)"} value={usBenefit} onChange={setUsBenefit} min={800} max={5000} step={25} prefix="$" hint="2027 SSA COLA: +3.6%" />
           <MetricCard highlight label="2027 IRS Federal Tax Savings" value={formatCurrency(Math.max(0, us26.federalTax - us27.federalTax), "USD")} sublabel={`2027 Single Std. Deduction: $16,600`} />
           <MetricCard label="2027 Social Security (+3.6% COLA)" value={formatCurrency(cola.newMonthlyBenefit, "USD")} sublabel={`+${formatCurrency(cola.monthlyIncrease, "USD")}/mo`} />
         </>
@@ -344,8 +342,8 @@ export function SalaryMobileCalc({ locale }: CalcProps) {
               { id: "hoh", label: "Head of House" },
             ]}
           />
-          <FinSliderField label={`Annual Gross Salary (${selectedState.name})`} value={usGross} onChange={setUsGross} min={25000} max={400000} step={2500} prefix="$" />
-          <FinSliderField label="Pre-Tax 401(k) Contribution" value={us401k} onChange={setUs401k} min={0} max={25} step={1} suffix="%" />
+          <FinSliderField label={isTr ? `Yıllık Brüt Maaş (${selectedState.name})` : `Annual Gross Salary (${selectedState.name})`} value={usGross} onChange={setUsGross} min={25000} max={400000} step={2500} prefix="$" />
+          <FinSliderField label={isTr ? "Vergi Öncesi 401(k) Katkısı (%)" : "Pre-Tax 401(k) Contribution (%)"} value={us401k} onChange={setUs401k} min={0} max={25} step={1} suffix="%" />
 
           <MetricCard
             highlight
@@ -365,7 +363,6 @@ export function SalaryMobileCalc({ locale }: CalcProps) {
 
 export function LoanMobileCalc({ locale }: CalcProps) {
   const isTr = locale === "tr";
-  const router = useRouter();
   const { favorites, toggleFavorite, saveCalculation } = useApp();
   const [profile, setProfile] = useState<"tr-ihtiyac" | "tr-konut" | "us-mortgage">(
     isTr ? "tr-ihtiyac" : "us-mortgage"
@@ -441,7 +438,7 @@ export function LoanMobileCalc({ locale }: CalcProps) {
       />
 
       <FinSliderField label={isTr ? "Kredi Tutarı" : "Loan Principal"} value={principal} onChange={setPrincipal} min={25000} max={profile === "tr-konut" ? 15000000 : 1500000} step={profile === "tr-konut" ? 50000 : 5000} prefix={currency === "TRY" ? "₺" : "$"} />
-      <FinSliderField label={isMonthly ? (isTr ? "Aylık Faiz Oranı (%)" : "Monthly Rate (%)") : "Annual APR (%)"} value={rate} onChange={setRate} min={0.5} max={12} step={0.05} suffix="%" />
+      <FinSliderField label={isMonthly ? (isTr ? "Aylık Faiz Oranı (%)" : "Monthly Rate (%)") : (isTr ? "Yıllık Faiz Oranı (APR %)" : "Annual APR (%)")} value={rate} onChange={setRate} min={0.5} max={12} step={0.05} suffix="%" />
       <FinSliderField label={isTr ? "Vade (Ay)" : "Term (Months)"} value={months} onChange={setMonths} min={6} max={360} step={6} suffix={isTr ? "ay" : "mo"} />
       <FinSliderField label={isTr ? "Aylık Ekstra Ara Ödeme" : "Extra Monthly Principal"} value={extra} onChange={setExtra} min={0} max={Math.round(principal * 0.05)} step={250} prefix={currency === "TRY" ? "₺" : "$"} />
 
@@ -460,24 +457,12 @@ export function LoanMobileCalc({ locale }: CalcProps) {
             : []),
         ]}
       />
-
-      <Pressable
-        onPress={() => router.push(profile === "tr-konut" ? "/bank-rates?tab=housing" : "/bank-rates?tab=personal")}
-        style={styles.bankLinkBtn}
-      >
-        <Building2 size={18} color="#34D399" />
-        <Text style={styles.bankLinkText}>
-          {isTr ? "Bankaların Güncel Kredi Oranlarını Karşılaştır" : "Compare Live Bank Loan Rates"}
-        </Text>
-        <ArrowRight size={17} color="#FFFFFF" />
-      </Pressable>
     </View>
   );
 }
 
 export function DepositMobileCalc({ locale }: CalcProps) {
   const isTr = locale === "tr";
-  const router = useRouter();
   const { favorites, toggleFavorite, saveCalculation } = useApp();
   const [principal, setPrincipal] = useState(500000);
   const [rate, setRate] = useState(43);
@@ -527,17 +512,6 @@ export function DepositMobileCalc({ locale }: CalcProps) {
         <MetricCard half label={isTr ? "Stopaj Kesintisi" : "Tax Withheld"} value={formatCurrency(res.totalTaxPaid, "TRY")} />
         <MetricCard half label={isTr ? "Efektif Yıllık Net" : "Effective Net APY"} value={formatPercent(res.effectiveAnnualNetYieldPct, locale)} />
       </View>
-
-      <Pressable
-        onPress={() => router.push("/bank-rates?tab=deposit")}
-        style={styles.bankLinkBtn}
-      >
-        <Building2 size={18} color="#34D399" />
-        <Text style={styles.bankLinkText}>
-          {isTr ? "Bankaların Güncel Mevduat Oranlarını Karşılaştır (13 Banka)" : "Compare Live Bank Deposit Rates"}
-        </Text>
-        <ArrowRight size={17} color="#FFFFFF" />
-      </Pressable>
     </View>
   );
 }
@@ -652,7 +626,7 @@ export function SeveranceMobileCalc({ locale }: CalcProps) {
         <>
           <FinSliderField label={isTr ? "Aylık Brüt Maaş (TL)" : "Monthly Gross"} value={gross} onChange={setGross} min={33030} max={250000} step={1000} prefix="₺" />
           <FinSliderField label={isTr ? "Yol + Yemek + Düzenli Yan Hak" : "Monthly Extras"} value={extras} onChange={setExtras} min={0} max={40000} step={500} prefix="₺" />
-          <FinSliderField label={isTr ? "Çalışma Süresi (Yıl)" : "Years"} value={years} onChange={setYears} min={0} max={35} step={1} suffix={isTr ? "yıl" : "yr"} />
+          <FinSliderField label={isTr ? "Çalışma Süresi (Yıl)" : "Years of Service"} value={years} onChange={setYears} min={0} max={35} step={1} suffix={isTr ? "yıl" : "yr"} />
           <FinSliderField label={isTr ? "Ek Ay" : "Extra Months"} value={months} onChange={setMonths} min={0} max={11} step={1} suffix={isTr ? "ay" : "mo"} />
 
           <MetricCard highlight label={isTr ? "Toplam Net Kıdem + İhbar" : "Total Net Package"} value={formatCurrency(trRes.totalNetPayout, "TRY", 0)} sublabel={trRes.isCapApplied ? "2026 2. Yarı Tavanı (73.729,87 TL) uygulandı" : "Giydirilmiş brüt esas alındı"} />
@@ -663,9 +637,9 @@ export function SeveranceMobileCalc({ locale }: CalcProps) {
         </>
       ) : (
         <>
-          <FinSliderField label="Annual Salary ($)" value={usSal} onChange={setUsSal} min={30000} max={400000} step={5000} prefix="$" />
-          <FinSliderField label="Years of Service" value={years} onChange={setYears} min={1} max={30} step={1} suffix="yr" />
-          <FinSliderField label="Unused PTO Days" value={usPto} onChange={setUsPto} min={0} max={40} step={1} suffix="days" />
+          <FinSliderField label={isTr ? "Yıllık Brüt Maaş ($)" : "Annual Salary ($)"} value={usSal} onChange={setUsSal} min={30000} max={400000} step={5000} prefix="$" />
+          <FinSliderField label={isTr ? "Hizmet Süresi (Yıl)" : "Years of Service"} value={years} onChange={setYears} min={1} max={30} step={1} suffix={isTr ? "yıl" : "yr"} />
+          <FinSliderField label={isTr ? "Kullanılmamış İzin (Gün)" : "Unused PTO Days"} value={usPto} onChange={setUsPto} min={0} max={40} step={1} suffix={isTr ? "gün" : "days"} />
           <MetricCard highlight label="Estimated Net Severance Package" value={formatCurrency(glRes.totalNetPackage, "USD", 0)} sublabel={`Gross: ${formatCurrency(glRes.totalGrossPackage, "USD", 0)}`} />
         </>
       )}
@@ -793,21 +767,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
     overflow: "hidden",
-  },
-  bankLinkBtn: {
-    backgroundColor: "#0B1F3A",
-    borderRadius: 14,
-    padding: 14,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    marginTop: 4,
-    marginBottom: 12,
-  },
-  bankLinkText: {
-    flex: 1,
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "800",
   },
 });

@@ -381,9 +381,9 @@ export function RetirementMatchMobileCalc({ locale }: CalcProps) {
         </>
       ) : (
         <>
-          <FinSliderField label="Annual Salary ($)" value={usSal} onChange={setUsSal} min={30000} max={350000} step={2500} prefix="$" />
-          <FinSliderField label="Employee Contribution (%)" value={empPct} onChange={setEmpPct} min={1} max={25} step={1} suffix="%" />
-          <FinSliderField label="Years to Grow" value={years401k} onChange={setYears401k} min={5} max={40} step={1} suffix="yr" />
+          <FinSliderField label={isTr ? "Yıllık Brüt Maaş ($)" : "Annual Salary ($)"} value={usSal} onChange={setUsSal} min={30000} max={350000} step={2500} prefix="$" />
+          <FinSliderField label={isTr ? "Çalışan Katkı Oranı (%)" : "Employee Contribution (%)"} value={empPct} onChange={setEmpPct} min={1} max={25} step={1} suffix="%" />
+          <FinSliderField label={isTr ? "Büyüme Süresi (Yıl)" : "Years to Grow"} value={years401k} onChange={setYears401k} min={5} max={40} step={1} suffix={isTr ? "yıl" : "yr"} />
           <MetricCard highlight label="Projected 401(k) Ending Balance" value={formatCurrency(k401.endingBalance, "USD", 0)} sublabel={`Year 1 Employer Match: ${formatCurrency(k401.firstYearEmployerMatch, "USD", 0)}`} />
         </>
       )}
@@ -504,8 +504,8 @@ export function TitleDeedMtvMobileCalc({ locale }: CalcProps) {
         </>
       ) : (
         <>
-          <FinSliderField label="US Home Price ($)" value={usPrice} onChange={setUsPrice} min={100000} max={2500000} step={10000} prefix="$" />
-          <FinSliderField label="Down Payment (%)" value={usDown} onChange={setUsDown} min={3} max={50} step={1} suffix="%" />
+          <FinSliderField label={isTr ? "ABD Konut Satış Fiyatı ($)" : "US Home Price ($)"} value={usPrice} onChange={setUsPrice} min={100000} max={2500000} step={10000} prefix="$" />
+          <FinSliderField label={isTr ? "Peşinat Oranı (%)" : "Down Payment (%)"} value={usDown} onChange={setUsDown} min={3} max={50} step={1} suffix="%" />
           <MetricCard highlight label="Buyer Total Cash to Close" value={formatCurrency(usClose.totalCashToClose, "USD", 0)} sublabel={`Closing Fees (~3.2%): ${formatCurrency(usClose.buyerClosingCosts, "USD", 0)}`} />
           <MetricCard label="Seller Net Proceeds" value={formatCurrency(usClose.sellerNetProceeds, "USD", 0)} />
         </>
@@ -589,8 +589,8 @@ export function OvertimeLeaveMobileCalc({ locale }: CalcProps) {
         </>
       ) : (
         <>
-          <FinSliderField label="Hourly Rate ($)" value={usHourly} onChange={setUsHourly} min={10} max={180} step={1} prefix="$" />
-          <FinSliderField label="Overtime Hours (1.5×)" value={usOt} onChange={setUsOt} min={0} max={40} step={1} suffix="hrs" />
+          <FinSliderField label={isTr ? "Saatlik Brüt Ücret ($)" : "Hourly Rate ($)"} value={usHourly} onChange={setUsHourly} min={10} max={180} step={1} prefix="$" />
+          <FinSliderField label={isTr ? "Fazla Mesai Saati (1,5×)" : "Overtime Hours (1.5×)"} value={usOt} onChange={setUsOt} min={0} max={40} step={1} suffix={isTr ? "sa" : "hrs"} />
           <MetricCard highlight label="Weekly Net Pay (40h + OT)" value={formatCurrency(usRes.totalNetPay, "USD")} sublabel={`OT Earnings (1.5×): ${formatCurrency(usRes.overtimePay15x, "USD")}`} />
         </>
       )}

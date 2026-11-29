@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Check, Download, HelpCircle, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { getFieldHelp } from "@/lib/field-help";
@@ -18,13 +19,7 @@ interface NumberFieldProps {
   slider?: boolean;
   hint?: string;
   helpText?: string;
-}
-
-function detectLabelLocale(label: string): Locale {
-  if (/[ğüşöçıİĞÜŞÖÇ]/.test(label) || /\b(aylık|yıllık|tutar|oran|vade|maaş|faiz|kredi|vergi|kira|brüt|net|yaş|gün|saat)\b/i.test(label)) {
-    return "tr";
-  }
-  return "en";
+  locale?: Locale;
 }
 
 export function NumberField({
@@ -39,12 +34,15 @@ export function NumberField({
   slider = false,
   hint,
   helpText,
+  locale,
 }: NumberFieldProps) {
+  const pathname = usePathname() || "";
+  const resolvedLocale: Locale = locale ?? (pathname.startsWith("/tr") ? "tr" : "en");
   const safeVal = Number.isFinite(value) ? value : 0;
   const [focused, setFocused] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [draft, setDraft] = useState(String(safeVal));
-  const resolvedHelp = getFieldHelp(label, detectLabelLocale(label), helpText);
+  const resolvedHelp = getFieldHelp(label, resolvedLocale, helpText);
 
   useEffect(() => {
     if (!focused) {
