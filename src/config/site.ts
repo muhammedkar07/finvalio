@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   googleSiteVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
     "9iPW2WlQt9FOyRwRHhax6Pgzah71B_aKe5v6C6-FBHE",
-  gaId: process.env.NEXT_PUBLIC_GA_ID || "",
+  gaId: process.env.NEXT_PUBLIC_GA_ID || "G-DEQJPQK1QD",
 } as const;
 
 export const TR_2026_CONSTANTS = {
