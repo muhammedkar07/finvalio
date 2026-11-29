@@ -118,6 +118,31 @@ export function HomePageView({ locale }: { locale: Locale }) {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        {/* High-CTR Seasonal 2027 Traffic Banner */}
+        <Link
+          href={
+            isTr
+              ? "/tr/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama"
+              : "/en/calculators/2027-pay-raise-cola-calculator"
+          }
+          className="group mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-300/80 bg-gradient-to-r from-emerald-50 via-white to-sky-50 p-4 shadow-xs transition hover:border-emerald-500 sm:flex-row sm:items-center sm:px-6 dark:border-emerald-800/70 dark:from-emerald-950/50 dark:via-slate-900 dark:to-slate-900"
+        >
+          <div className="space-y-1">
+            <span className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white uppercase">
+              {isTr ? "YENİ • OCAK 2027 ÖZEL" : "NEW • 2027 OFFICIAL RATES"}
+            </span>
+            <p className="text-sm font-extrabold text-slate-950 sm:text-base dark:text-white">
+              {isTr
+                ? "2027 Asgari Ücret, Memur/Emekli Zammı, Kıdem Tavanı ve %27,83 YDO (MTV / Pasaport / IMEI) Hesapla"
+                : "2027 Official IRS Tax Brackets ($16.6K/$33.2K), +3.6% Social Security COLA & Turkey 2027 Hub"}
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-emerald-600">
+            {isTr ? "Hemen Hesapla" : "Calculate 2027"}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+
         <AdSlot placement="top" locale={locale} className="!mt-0" />
 
         {/* Calculators Directory */}

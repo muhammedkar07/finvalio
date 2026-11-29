@@ -11,7 +11,8 @@ export type CalculatorId =
   | "inflation-vat"
   | "debt"
   | "ecommerce"
-  | "retirement-match";
+  | "retirement-match"
+  | "raises-2027";
 
 export type CalculatorCategory = "income" | "credit" | "investing" | "housing" | "business";
 
@@ -52,7 +53,8 @@ export interface CalculatorDefinition {
     | "percent"
     | "credit-card"
     | "shopping-bag"
-    | "shield-check";
+    | "shield-check"
+    | "calendar-clock";
   rpmTier: "high" | "very-high";
   relatedIds: CalculatorId[];
   en: LocalizedCalcContent;
@@ -1178,6 +1180,110 @@ export const CALCULATORS: CalculatorDefinition[] = [
           question: "18 yaş altı çocuklar için de ayrı BES tavanı var mı?",
           answer:
             "Evet. Devlet katkısı üst limiti her bir T.C. kimlik numarası (katılımcı) için ayrı ayrı uygulanır; aile bireyleri adına ayrı sözleşme açılarak toplam katkı limiti artırılabilir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "raises-2027",
+    category: "income",
+    icon: "calendar-clock",
+    rpmTier: "very-high",
+    relatedIds: ["salary", "severance", "retirement-match"],
+    en: {
+      slug: "2027-pay-raise-cola-calculator",
+      name: "2027 IRS Tax Savings, 3.6% SSA COLA & Turkey 2027 Raise Hub",
+      shortName: "2027 Raises & COLA",
+      seoTitle: "2027 IRS Tax Savings, 3.6% Social Security COLA & Turkey 2027 Raises | FinValio",
+      seoDescription:
+        "Calculate your 2027 Social Security +3.6% COLA increase, compare 2026 vs. 2027 official IRS tax brackets ($16,600 / $33,200 std. deduction), and Turkey 2027 raises.",
+      tagline: "Official 2027 IRS brackets ($16.6K/$33.2K), +3.6% SSA COLA & Turkey Jan 2027 raises + 27.83% fees.",
+      badge: "NEW 2027 Official Data",
+      intro:
+        "Prepare your budget for January 2027 with newly released official figures. Compare your exact federal income tax under 2026 vs. 2027 IRS inflation-adjusted brackets, calculate your +3.6% 2027 Social Security COLA boost, or switch to Turkey's January 2027 wage, pension, and 27.83% fee calculator.",
+      formulaTitle: "2027 Official Inflation Adjustments (IRS, SSA & Turkey Resmî Gazete)",
+      formulaExpression:
+        "US 2027 COLA = Monthly Benefit × 1.036   |   2027 Std. Deduction: $16,600 Single / $33,200 Married   |   TR 2027 YDO: +27.83%",
+      methodologyPoints: [
+        "US 2027 IRS Standard Deduction rises to $16,600 (Single), $33,200 (Married Filing Jointly), and $24,925 (Head of Household), with all seven brackets widened for inflation.",
+        "US 2027 Social Security COLA is officially +3.6% effective January 2027, and the Social Security taxable wage base increases from $184,500 to $192,300.",
+        "Turkey's 2027 Statutory Revaluation Rate (Yeniden Değerleme Oranı) is officially 27.83% per Resmî Gazete, pushing IMEI fees to ~69,358 TL and 10-year passports to ~17,142 TL.",
+        "Turkey January 2027 civil servant raises combine the 5% H1 2027 collective agreement with 6-month CPI inflation differences (4-month cumulative raise already stands at 6.27%).",
+      ],
+      workedExampleTitle: "Example: $100,000 Single Earner (2026 vs. 2027 IRS) & $2,095 Social Security Benefit",
+      workedExampleSteps: [
+        "Under 2026 IRS rules, a Single filer making $100,000 pays ~$13,560 federal tax ($16,100 std. deduction).",
+        "Under 2027 IRS rules ($16,600 std. deduction + higher 10%/12% thresholds), federal tax drops by roughly $310 automatically without changing income.",
+        "A retiree receiving $2,095/month in 2026 receives a +3.6% COLA boost of +$75.42/month (+$905/year) starting January 2027.",
+      ],
+      workedExampleSummary:
+        "FinValio tracks official IRS, SSA, TÜİK, and Resmî Gazete releases in our centralized rates calendar so your 2027 calculations stay current automatically.",
+      faqs: [
+        {
+          question: "What is the official 2027 Social Security COLA percentage?",
+          answer:
+            "The Social Security Administration announced a 3.6% Cost-of-Living Adjustment (COLA) for 2027, increasing monthly benefits starting January 2027.",
+        },
+        {
+          question: "How much did the IRS standard deduction increase for 2027?",
+          answer:
+            "For tax year 2027, the standard deduction rises by $500 to $16,600 for Single filers, by $1,000 to $33,200 for Married Filing Jointly, and to $24,925 for Heads of Household.",
+        },
+        {
+          question: "What is the 2027 Social Security taxable wage base?",
+          answer:
+            "Earnings up to $192,300 are subject to the 6.2% Social Security payroll tax in 2027 (up from $184,500 in 2026).",
+        },
+      ],
+    },
+    tr: {
+      slug: "2027-memur-emekli-asgari-ucret-zam-hesaplama",
+      name: "Ocak 2027 Memur, Emekli, Asgari Ücret Zammı & %27,83 YDO (MTV/Pasaport/IMEI)",
+      shortName: "2027 Zam & %27,83 Harçlar",
+      seoTitle: "Ocak 2027 Memur, Emekli, Asgari Ücret Zammı & %27,83 MTV/Pasaport/IMEI | FinValio",
+      seoDescription:
+        "Ocak 2027 memur (%5 + enflasyon farkı), SSK/Bağ-Kur emekli zammı, 2027 asgari ücret senaryoları, 2027 kıdem tavanı ve Resmî Gazete %27,83 MTV, pasaport, ehliyet, IMEI harç hesaplama.",
+      tagline: "2027 Resmî Gazete %27,83 YDO harçları, 4 aylık kesinleşen %6,27 memur zammı, emekli ve asgari ücret.",
+      badge: "YENİ • Ocak 2027 Özel",
+      intro:
+        "Yılbaşı yaklaşırken milyonların merak ettiği tüm 2027 rakamları tek ekranda! Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı (IMEI, Pasaport, Ehliyet, MTV), 4 aylık verisi kesinleşen Ocak 2027 memur/emekli maaş zamları, yeni kıdem tazminatı tavanı ve 2027 asgari ücret senaryolarını anında hesaplayın.",
+      formulaTitle: "Ocak 2027 Memur, Emekli Zammı ve %27,83 Yeniden Değerleme Formülleri",
+      formulaExpression:
+        "Memur Zammı = [(1 + Enflasyon Farkı) × 1,05 − 1]   |   SSK/Bağ-Kur = 6 Aylık TÜFE   |   2027 Harç = 2026 Harç × 1,2783",
+      methodologyPoints: [
+        "Resmî Gazete 2027 Yeniden Değerleme Oranı %27,83 olarak kesinleşti: IMEI kayıt harcı ~69.358 TL, 10 yıllık pasaport ~17.142 TL, B sınıfı ehliyet ~8.634 TL, yurt dışı çıkış harcı ~1.598 TL.",
+        "Memur ve memur emeklileri 2027 ilk 6 ayı için %5 toplu sözleşme zammı + 6 aylık enflasyon farkı alır; Temmuz–Ekim 4 aylık verilere göre %1,21 fark ile şimdiden %6,27 artış kesinleşti.",
+        "Kıdem tazminatı tavanı doğrudan memur maaş katsayısına bağlıdır; 2026 2. yarı tavanı (73.729,87 TL) Ocak 2027 memur zam oranı kadar otomatik yükselecektir.",
+        "2027 asgari ücret artış senaryolarında (mevcut 28.075,50 TL net / 33.030 TL brüt) işveren maliyeti ve 2027 BES %30 devlet katkısı yeni yıllık üst limiti otomatik hesaplanır.",
+      ],
+      workedExampleTitle: "Örnek: %25 Asgari Ücret Senaryosu & %13,5 6 Aylık Enflasyonda Ocak 2027 Memur Zammı",
+      workedExampleSteps: [
+        "2026 net 28.075,50 TL asgari ücrete %25 zam senaryosunda 2027 brüt 41.287,50 TL, net asgari ücret ise 35.094,38 TL olur; yıllık BES %30 devlet katkısı tavanı 148.635 TL'ye çıkar.",
+        "6 aylık enflasyon %13,5 gerçekleşirse SSK ve Bağ-Kur emeklileri doğrudan %13,5 zam alır (22.500 TL → 25.537,50 TL).",
+        "Aynı %13,5 enflasyon senaryosunda memur enflasyon farkı %2,25 + %5 toplu sözleşme = %7,36 toplam zam oluşur; 2027 kıdem tazminatı tavanı ~79.160 TL seviyesine yükselir.",
+      ],
+      workedExampleSummary:
+        "TÜİK Kasım (3 Aralık 2026) ve Aralık (Ocak başı 2027) verileri ile Asgari Ücret Komisyonu kararları açıklandığı anda FinValio oran motoru güncellenir.",
+      faqs: [
+        {
+          question: "2027 Yeniden Değerleme Oranı yüzde kaç olarak kesinleşti?",
+          answer:
+            "TÜİK Ekim Yİ-ÜFE 12 aylık ortalamasına göre 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşmiş ve Resmî Gazete'de yayımlanmıştır.",
+        },
+        {
+          question: "2027 IMEI kayıt ücreti ve 10 yıllık pasaport harcı ne kadar oldu?",
+          answer:
+            "%27,83 yeniden değerleme oranıyla 2026'da 54.258 TL olan IMEI kayıt ücreti ~69.358 TL'ye, 10 yıllık pasaport harcı ise ~17.142 TL seviyesine yükselmektedir (Cumhurbaşkanı yetkisiyle değişiklik yapılmazsa).",
+        },
+        {
+          question: "Ocak 2027 memur ve emekli maaş zammı ne zaman kesinleşecek?",
+          answer:
+            "3 Aralık 2026'da 5 aylık (Kasım), Ocak 2027'nin ilk iş günlerinde ise 6 aylık (Aralık) TÜİK enflasyon verisinin açıklanmasıyla kesin memur, emekli zam oranları ve 2027 kıdem tazminatı tavanı netleşecektir.",
+        },
+        {
+          question: "2027 asgari ücreti ne zaman açıklanır?",
+          answer:
+            "Asgari Ücret Tespit Komisyonu Aralık ayı boyunca toplanır ve 1 Ocak 2027'den itibaren geçerli olacak yeni asgari ücreti en geç 31 Aralık 2026 tarihine kadar duyurur.",
         },
       ],
     },

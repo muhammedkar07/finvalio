@@ -1,6 +1,8 @@
 import { US_2026_CONSTANTS } from "@/config/site";
+import rates from "@/data/rates.json";
 
 export type UsFilingStatus = "single" | "married" | "hoh";
+export type UsTaxYear = 2026 | 2027;
 
 export interface UsSalaryInput {
   annualGross: number;
@@ -8,9 +10,11 @@ export interface UsSalaryInput {
   retirement401kPct: number;
   healthInsuranceAnnual: number;
   stateTaxRatePct: number;
+  taxYear?: UsTaxYear;
 }
 
 export interface UsSalaryResult {
+  taxYear: UsTaxYear;
   annualGross: number;
   preTax401k: number;
   preTaxHealth: number;
@@ -32,33 +36,42 @@ export interface UsSalaryResult {
 }
 
 export function calculateUsSalary(input: UsSalaryInput): UsSalaryResult {
+  const taxYear: UsTaxYear = input.taxYear === 2027 ? 2027 : 2026;
+  const yearData = taxYear === 2027 ? rates.us.tax2027 : rates.us.tax2026;
+
   const gross = Math.max(0, input.annualGross);
-  const preTax401k = Math.min(gross, gross * (Math.max(0, Math.min(100, input.retirement401kPct)) / 100));
-  const preTaxHealth = Math.min(Math.max(0, gross - preTax401k), Math.max(0, input.healthInsuranceAnnual));
-  const standardDeduction = US_2026_CONSTANTS.standardDeduction[input.filingStatus];
+  const preTax401k = Math.min(
+    gross,
+    gross * (Math.max(0, Math.min(100, input.retirement401kPct)) / 100)
+  );
+  const preTaxHealth = Math.min(
+    Math.max(0, gross - preTax401k),
+    Math.max(0, input.healthInsuranceAnnual)
+  );
+  const standardDeduction = yearData.standardDeduction[input.filingStatus];
 
   const federalTaxableIncome = Math.max(0, gross - preTax401k - preTaxHealth - standardDeduction);
 
-  const brackets = US_2026_CONSTANTS.brackets[input.filingStatus];
+  const brackets = yearData.brackets[input.filingStatus];
   let federalTax = 0;
   let lower = 0;
   let marginalRate: number = brackets[0].rate;
 
   for (const b of brackets) {
+    const upper = b.limit === null ? Infinity : b.limit;
     if (federalTaxableIncome > lower) {
-      const taxableInBracket = Math.min(federalTaxableIncome, b.limit) - lower;
+      const taxableInBracket = Math.min(federalTaxableIncome, upper) - lower;
       federalTax += taxableInBracket * b.rate;
       marginalRate = b.rate;
     }
-    lower = b.limit;
-    if (federalTaxableIncome <= b.limit) break;
+    lower = upper;
+    if (federalTaxableIncome <= upper) break;
   }
 
   // FICA (401k is subject to FICA; Sec. 125 health premiums are exempt)
   const ficaWages = Math.max(0, gross - preTaxHealth);
   const socialSecurityTax =
-    Math.min(ficaWages, US_2026_CONSTANTS.socialSecurityWageBase) *
-    US_2026_CONSTANTS.socialSecurityRate;
+    Math.min(ficaWages, yearData.socialSecurityWageBase) * US_2026_CONSTANTS.socialSecurityRate;
 
   const addMedThreshold = US_2026_CONSTANTS.additionalMedicareThreshold[input.filingStatus];
   const medicareTax =
@@ -72,6 +85,7 @@ export function calculateUsSalary(input: UsSalaryInput): UsSalaryResult {
   const annualNet = Math.max(0, gross - preTax401k - preTaxHealth - totalTaxes);
 
   return {
+    taxYear,
     annualGross: gross,
     preTax401k,
     preTaxHealth,

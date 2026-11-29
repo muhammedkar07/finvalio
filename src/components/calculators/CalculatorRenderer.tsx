@@ -7,6 +7,7 @@ import { EcommerceProfitCalculator } from "@/components/calculators/EcommercePro
 import { FireCalculator } from "@/components/calculators/FireCalculator";
 import { InflationVatCalculator } from "@/components/calculators/InflationVatCalculator";
 import { LoanCalculator } from "@/components/calculators/LoanCalculator";
+import { Raises2027Calculator } from "@/components/calculators/Raises2027Calculator";
 import { RentBuyCalculator } from "@/components/calculators/RentBuyCalculator";
 import { RetirementMatchCalculator } from "@/components/calculators/RetirementMatchCalculator";
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
@@ -38,5 +39,7 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <EcommerceProfitCalculator locale={locale} />;
     case "retirement-match":
       return <RetirementMatchCalculator locale={locale} />;
+    case "raises-2027":
+      return <Raises2027Calculator locale={locale} />;
   }
 }

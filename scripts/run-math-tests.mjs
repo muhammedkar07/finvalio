@@ -18,7 +18,7 @@ function resolveTsFile(specifier, fromDir) {
     return null;
   }
 
-  const candidates = [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts")];
+  const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.json`, path.join(base, "index.ts")];
   for (const c of candidates) {
     if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
   }
@@ -28,6 +28,11 @@ function resolveTsFile(specifier, fromDir) {
 function loadTsModule(filePath) {
   const abs = path.resolve(filePath);
   if (cache.has(abs)) return cache.get(abs).exports;
+  if (abs.endsWith(".json")) {
+    const data = JSON.parse(fs.readFileSync(abs, "utf8"));
+    cache.set(abs, { exports: data });
+    return data;
+  }
 
   const source = fs.readFileSync(abs, "utf8");
   const { outputText } = ts.transpileModule(source, {

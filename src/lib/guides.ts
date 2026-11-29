@@ -420,6 +420,75 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "january-2027-updates",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    relatedCalculatorId: "raises-2027",
+    en: {
+      slug: "2027-irs-tax-brackets-and-social-security-cola-guide",
+      title: "2027 IRS Tax Brackets, Standard Deduction & +3.6% Social Security COLA Guide",
+      seoTitle: "2027 IRS Tax Brackets, $16,600 Standard Deduction & 3.6% SSA COLA | FinValio",
+      seoDescription:
+        "Complete breakdown of newly released 2027 IRS federal income tax brackets, $192,300 Social Security wage base, and +3.6% COLA increase starting January 2027.",
+      excerpt:
+        "Everything changing in January 2027 for US taxpayers and retirees — widened tax brackets, higher deductions, and the official +3.6% COLA raise.",
+      readTimeMin: 5,
+      categoryLabel: "2027 Tax Updates",
+      sections: [
+        {
+          heading: "2027 IRS Inflation Adjustments Save Workers Money Automatically",
+          paragraphs: [
+            "For tax year 2027, the IRS raised the standard deduction to $16,600 for Single filers (+$500), $33,200 for Married Filing Jointly (+$1,000), and $24,925 for Heads of Household. Every marginal bracket threshold from 10% through 37% also shifted upward to prevent bracket creep.",
+            "High earners should note that the Social Security payroll tax cap (6.2%) increases from $184,500 in 2026 to $192,300 in 2027.",
+          ],
+        },
+        {
+          heading: "Official +3.6% Social Security COLA Takes Effect January 2027",
+          paragraphs: [
+            "Roughly 72 million Americans will receive a 3.6% Cost-of-Living Adjustment (COLA) in 2027 — raising the average retired worker's monthly benefit by around $75/month to approximately $2,170/month.",
+          ],
+          bullets: [
+            "2027 Single 12% bracket tops out at $52,025 (up from $50,400 in 2026).",
+            "2027 Married Joint 22% bracket tops out at $218,250 (up from $211,400).",
+            "Use our 2027 Pay Raise & COLA Calculator above to compare exact 2026 vs. 2027 net pay.",
+          ],
+        },
+      ],
+    },
+    tr: {
+      slug: "2027-ocak-zamlari-yeniden-degerleme-ve-asgari-ucret-rehberi",
+      title: "Ocak 2027 Rehberi: %27,83 Yeniden Değerleme, Memur-Emekli Zammı ve 2027 Asgari Ücret",
+      seoTitle: "Ocak 2027 Memur, Emekli Zammı, Asgari Ücret ve %27,83 YDO Rehberi | FinValio",
+      seoDescription:
+        "Resmî Gazete'de kesinleşen %27,83 2027 Yeniden Değerleme Oranı (IMEI 69.358 TL, pasaport 17.142 TL), 4 aylık kesinleşen %6,27 memur zammı ve 2027 asgari ücret takvimi.",
+      excerpt:
+        "1 Ocak 2027 itibarıyla değişecek tüm resmi rakamlar: %27,83 YDO harçları, 4 aylık kesinleşen memur/emekli farkı, yeni kıdem tavanı ve asgari ücret takvimi.",
+      readTimeMin: 6,
+      categoryLabel: "Ocak 2027 Özel",
+      sections: [
+        {
+          heading: "Resmî Gazete ile Kesinleşti: 2027 Yeniden Değerleme Oranı %27,83",
+          paragraphs: [
+            "TÜİK'in açıkladığı Ekim ayı 12 aylık ortalama Yİ-ÜFE verisiyle 2027 yılı Yeniden Değerleme Oranı %27,83 olarak kesinleşti. Cumhurbaşkanı indirim veya artış yetkisini kullanmazsa 1 Ocak 2027'den itibaren tüm vergi ve harçlar bu oranda artacak.",
+          ],
+          bullets: [
+            "IMEI Kayıt Ücreti: 54.258 TL → ~69.358 TL",
+            "10 Yıllık Pasaport Harcı: ~17.142 TL (1 Yıllık: ~5.245 TL, 3 Yıllık: ~12.164 TL)",
+            "B Sınıfı Ehliyet Harcı: ~8.634 TL | Yurt Dışı Çıkış Harcı: 1.250 TL → ~1.598 TL",
+            "MTV (Motorlu Taşıtlar Vergisi): 2026 tutarı üzerine %27,83 baz artış.",
+          ],
+        },
+        {
+          heading: "Ocak 2027 Memur, Emekli Zammı ve Kıdem Tazminatı Tavanı Takvimi",
+          paragraphs: [
+            "Temmuz–Ekim 2026 dönemi 4 aylık TÜİK verileriyle memur ve memur emeklileri için %1,21 enflasyon farkı + %5 toplu sözleşme zammıyla toplam %6,27 artış şimdiden kesinleşti. 3 Aralık 2026'da Kasım, Ocak başında ise Aralık enflasyonu açıklandığında 6 aylık kesin zam oranı ve 2027 kıdem tazminatı tavanı netleşecek.",
+            "Asgari Ücret Tespit Komisyonu ise Aralık ayı toplantıları sonucunda 2026'da 28.075,50 TL net (33.030 TL brüt) olan asgari ücretin 2027 tutarını 31 Aralık'a kadar duyuracak.",
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

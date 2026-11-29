@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
+  CalendarClock,
   CreditCard,
   Flame,
   Home,
@@ -51,6 +52,8 @@ function CalcIcon({ name }: { name: CalculatorDefinition["icon"] }) {
       return <ShoppingBag className={cls} />;
     case "shield-check":
       return <ShieldCheck className={cls} />;
+    case "calendar-clock":
+      return <CalendarClock className={cls} />;
   }
 }
 

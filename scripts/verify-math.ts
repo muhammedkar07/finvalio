@@ -17,6 +17,10 @@ import {
   calculateEcommerceProfit,
   calculateTrBes,
   calculateUs401k,
+  calculateTrMinWage2027,
+  calculateTrMemur2027,
+  calculateTrYdo2027,
+  calculateUsCola2027,
 } from "../src/lib/calculators";
 
 function approx(actual: number, expected: number, tol = 0.05, label = "") {
@@ -225,5 +229,27 @@ const k401 = calculateUs401k({
 });
 approx(k401.firstYearEmployerMatch, 3800, 1, "401k Year 1 Match");
 assert.ok(k401.endingBalance > 1000000, "401k 25yr compounding");
+
+// 14. 2027 TR Min Wage, Memur, YDO 27.83% & US 2027 IRS / 3.6% COLA
+const mw27 = calculateTrMinWage2027(25);
+approx(mw27.newNet, 35094.375, 0.1, "2027 +25% Min Wage Net");
+
+const memur27 = calculateTrMemur2027({ currentMonthlyNet: 64500, sixMonthInflationPct: 13.5 });
+assert.ok(memur27.totalRaisePct > 7 && memur27.estimated2027SeveranceCap > 78500, "2027 Memur & Severance Cap");
+
+const ydo27 = calculateTrYdo2027();
+approx(ydo27.rows[0].fee2027, 69358, 2, "2027 IMEI 27.83%");
+
+const us27 = calculateUsSalary({
+  annualGross: 100000,
+  filingStatus: "single",
+  retirement401kPct: 0,
+  healthInsuranceAnnual: 0,
+  stateTaxRatePct: 0,
+  taxYear: 2027,
+});
+assert.equal(us27.standardDeduction, 16600);
+const cola27 = calculateUsCola2027(2095);
+approx(cola27.monthlyIncrease, 75.42, 0.05, "2027 SSA 3.6% COLA");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

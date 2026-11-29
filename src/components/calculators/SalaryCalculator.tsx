@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { CalcActionBar, NumberField, StatCard } from "@/components/calculators/CalcPrimitives";
 import { DonutChart } from "@/components/charts/DonutChart";
-import { calculateTrSalary, calculateUsSalary, type UsFilingStatus } from "@/lib/calculators";
+import { calculateTrSalary, calculateUsSalary, type UsFilingStatus, type UsTaxYear } from "@/lib/calculators";
 import { downloadCsv } from "@/lib/export";
 import { formatCurrency, formatPercent, type Locale } from "@/lib/i18n";
 
@@ -46,7 +46,8 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
   const [trExemption, setTrExemption] = useState<boolean>(true);
   const [trIncentive, setTrIncentive] = useState<boolean>(true);
 
-  // US 2026 state
+  // US 2026 / 2027 state
+  const [usTaxYear, setUsTaxYear] = useState<UsTaxYear>(2027);
   const [usGross, setUsGross] = useState<number>(95000);
   const [usStatus, setUsStatus] = useState<UsFilingStatus>("single");
   const [us401k, setUs401k] = useState<number>(6);
@@ -72,8 +73,9 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
         retirement401kPct: us401k,
         healthInsuranceAnnual: usHealth,
         stateTaxRatePct: usStateTax,
+        taxYear: usTaxYear,
       }),
-    [usGross, usStatus, us401k, usHealth, usStateTax]
+    [usGross, usStatus, us401k, usHealth, usStateTax, usTaxYear]
   );
 
   const isTr = locale === "tr";
@@ -402,6 +404,23 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
         /* US 2026 IRS Mode */
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="grid grid-cols-2 gap-2">
+              {([2026, 2027] as const).map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setUsTaxYear(yr)}
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    usTaxYear === yr
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                  }`}
+                >
+                  {yr} {isTr ? "IRS Dilimleri" : "IRS Brackets"}
+                </button>
+              ))}
+            </div>
+
             <NumberField
               label={isTr ? "Yıllık Brüt Maaş (USD)" : "Annual Gross Salary (USD)"}
               value={usGross}

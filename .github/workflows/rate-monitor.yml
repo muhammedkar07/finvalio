@@ -1,0 +1,51 @@
+name: Weekly Official Tax & Wage Rate Monitor
+
+on:
+  schedule:
+    # Every Monday & Thursday at 07:30 UTC (10:30 Istanbul — right after 10:00 TÜİK releases!)
+    - cron: "30 7 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check official TR & US rate calendar
+        id: monitor
+        run: node scripts/check-rates.mjs
+
+      - name: Open update reminder issue if official update window is active
+        if: steps.monitor.outputs.action_needed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const summary = process.env.EVENTS_SUMMARY || 'Scheduled periodic audit (>45 days since last rate update).';
+            const title = `Official Rate Update Needed (${new Date().toISOString().slice(0, 10)})`;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'rate-update'
+            });
+            if (existing.data.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body: `### Scheduled Turkey / US Rate Check\n\nOfficial financial/tax release window detected:\n\n${summary}\n\n**How to update:**\n1. Verify official values from TÜİK / GİB / Resmî Gazete / IRS.\n2. Update \`src/data/rates.json\` and \`src/config/site.ts\`.\n3. Run \`npm run test:math\` and push to \`main\` — GitHub Pages redeploys automatically in ~50s.`,
+              });
+            }
+        env:
+          EVENTS_SUMMARY: ${{ steps.monitor.outputs.events_summary }}

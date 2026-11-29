@@ -10,3 +10,4 @@ export * from "./inflation-vat";
 export * from "./debt";
 export * from "./ecommerce";
 export * from "./retirement-match";
+export * from "./raises-2027";
