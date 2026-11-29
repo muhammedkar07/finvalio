@@ -35,6 +35,7 @@ copyAndRewrite("data/rates.json", "data/rates.json");
 copyAndRewrite("data/bank-rates.json", "data/bank-rates.json");
 copyAndRewrite("config/site.ts", "config/site.ts");
 copyAndRewrite("lib/i18n.ts", "i18n.ts");
+copyAndRewrite("lib/field-help.ts", "field-help.ts");
 copyAndRewrite("lib/us-states.ts", "us-states.ts");
 copyAndRewrite("lib/guides.ts", "guides.ts");
 

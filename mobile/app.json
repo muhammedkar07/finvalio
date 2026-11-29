@@ -4,7 +4,16 @@
     "slug": "finvalio",
     "owner": "muhammedkars-team",
     "scheme": "finvalio",
-    "version": "1.0.0",
+    "version": "1.0.1",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/0d3be1c6-5a1f-42f0-9360-3cf262b9833b",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",

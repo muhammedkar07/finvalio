@@ -9,8 +9,10 @@ import {
 } from "react-native";
 import Slider from "@react-native-community/slider";
 import * as Haptics from "expo-haptics";
-import { Bookmark, Check, Heart, RotateCcw, Share2 } from "lucide-react-native";
+import { Bookmark, Check, Heart, HelpCircle, RotateCcw, Share2 } from "lucide-react-native";
 import Svg, { Rect } from "react-native-svg";
+import { useApp } from "@/context/AppContext";
+import { getFieldHelp } from "@/engine/field-help";
 import { maybeShowInterstitial } from "@/lib/interstitial";
 import { useTheme } from "@/theme/ThemeContext";
 import type { Locale } from "@/engine/i18n";
@@ -25,6 +27,7 @@ export function FinSliderField({
   prefix = "",
   suffix = "",
   hint,
+  helpText,
 }: {
   label: string;
   value: number;
@@ -35,10 +38,14 @@ export function FinSliderField({
   prefix?: string;
   suffix?: string;
   hint?: string;
+  helpText?: string;
 }) {
   const { colors } = useTheme();
+  const { locale } = useApp();
   const [focused, setFocused] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
   const [draft, setDraft] = useState(String(value));
+  const resolvedHelp = getFieldHelp(label, locale, helpText);
 
   useEffect(() => {
     if (!focused) {
@@ -70,7 +77,20 @@ export function FinSliderField({
   return (
     <View style={[styles.fieldWrap, { borderColor: colors.border, backgroundColor: colors.surface }]}>
       <View style={styles.fieldTopRow}>
-        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{label}</Text>
+        <Pressable
+          onPress={() => {
+            Haptics.selectionAsync().catch(() => {});
+            setShowHelp((v) => !v);
+          }}
+          hitSlop={6}
+          style={styles.labelWithHelp}
+        >
+          <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{label}</Text>
+          <HelpCircle
+            size={15}
+            color={showHelp ? colors.emerald : colors.textMuted}
+          />
+        </Pressable>
         <View style={[styles.inputBadge, { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}>
           {prefix ? <Text style={[styles.affix, { color: colors.textMuted }]}>{prefix}</Text> : null}
           <TextInput
@@ -93,6 +113,17 @@ export function FinSliderField({
           {suffix ? <Text style={[styles.affix, { color: colors.textMuted }]}>{suffix}</Text> : null}
         </View>
       </View>
+
+      {showHelp ? (
+        <View
+          style={[
+            styles.helpBubble,
+            { backgroundColor: colors.emeraldSoft, borderColor: colors.emeraldBorder },
+          ]}
+        >
+          <Text style={[styles.helpBubbleText, { color: colors.emeraldDark }]}>{resolvedHelp}</Text>
+        </View>
+      ) : null}
 
       <Slider
         style={styles.slider}
@@ -405,8 +436,26 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   fieldLabel: {
-    flex: 1,
+    flexShrink: 1,
     fontSize: 13,
+    fontWeight: "600",
+  },
+  labelWithHelp: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+  helpBubble: {
+    marginTop: 8,
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  helpBubbleText: {
+    fontSize: 11,
+    lineHeight: 16,
     fontWeight: "600",
   },
   inputBadge: {

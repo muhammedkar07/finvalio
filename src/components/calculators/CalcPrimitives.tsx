@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Download, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
+import { Check, Download, HelpCircle, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { getFieldHelp } from "@/lib/field-help";
 import { CURRENCY_META, UI_TEXT, type CurrencyCode, type Locale } from "@/lib/i18n";
 
 interface NumberFieldProps {
@@ -16,6 +17,14 @@ interface NumberFieldProps {
   suffix?: string;
   slider?: boolean;
   hint?: string;
+  helpText?: string;
+}
+
+function detectLabelLocale(label: string): Locale {
+  if (/[ğüşöçıİĞÜŞÖÇ]/.test(label) || /\b(aylık|yıllık|tutar|oran|vade|maaş|faiz|kredi|vergi|kira|brüt|net|yaş|gün|saat)\b/i.test(label)) {
+    return "tr";
+  }
+  return "en";
 }
 
 export function NumberField({
@@ -29,10 +38,13 @@ export function NumberField({
   suffix,
   slider = false,
   hint,
+  helpText,
 }: NumberFieldProps) {
   const safeVal = Number.isFinite(value) ? value : 0;
   const [focused, setFocused] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
   const [draft, setDraft] = useState(String(safeVal));
+  const resolvedHelp = getFieldHelp(label, detectLabelLocale(label), helpText);
 
   useEffect(() => {
     if (!focused) {
@@ -67,9 +79,26 @@ export function NumberField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">{label}</label>
+        <div className="flex items-center gap-1.5">
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">{label}</label>
+          <button
+            type="button"
+            onClick={() => setShowHelp((v) => !v)}
+            aria-label={label}
+            aria-expanded={showHelp}
+            title={resolvedHelp}
+            className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-600 dark:hover:bg-emerald-950 dark:hover:text-emerald-400"
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+          </button>
+        </div>
         {hint ? <span className="text-[11px] text-slate-400">{hint}</span> : null}
       </div>
+      {showHelp ? (
+        <p className="rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-3 py-2 text-[11px] leading-relaxed text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+          {resolvedHelp}
+        </p>
+      ) : null}
       <div className="relative flex items-center">
         {prefix ? (
           <span className="pointer-events-none absolute left-3 text-sm font-semibold text-slate-400">

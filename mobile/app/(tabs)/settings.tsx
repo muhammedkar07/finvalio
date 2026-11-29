@@ -165,7 +165,7 @@ export default function SettingsScreen() {
         </View>
 
         <Text style={[styles.version, { color: colors.textMuted }]}>
-          FinValio Mobile v1.0.0 • finvalio.com
+          FinValio Mobile v1.0.1 (OTA Ready) • finvalio.com
         </Text>
       </ScrollView>
     </SafeAreaView>
