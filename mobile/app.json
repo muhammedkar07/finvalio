@@ -2,6 +2,7 @@
   "expo": {
     "name": "FinValio",
     "slug": "finvalio",
+    "owner": "muhammedkars-team",
     "scheme": "finvalio",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -59,6 +60,14 @@
         "iosBannerId": "ca-app-pub-9884500911447849/5430483049",
         "androidInterstitialId": "ca-app-pub-9884500911447849/2474689205",
         "iosInterstitialId": "ca-app-pub-9884500911447849/4117401370"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "0d3be1c6-5a1f-42f0-9360-3cf262b9833b"
       }
     }
   }
