@@ -1,11 +1,20 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { MobileErrorBoundary } from "@/components/ErrorBoundary";
 import { AppProvider } from "@/context/AppContext";
+import { initAdsConsentAndSdk } from "@/lib/adsConsent";
+import { trackMobileEvent } from "@/lib/telemetry";
 import { ThemeProvider, useTheme } from "@/theme/ThemeContext";
 
 function RootNavigator() {
   const { colors } = useTheme();
+
+  useEffect(() => {
+    initAdsConsentAndSdk().catch(() => {});
+    trackMobileEvent("app_open", { screen: "root" });
+  }, []);
+
   return (
     <>
       <StatusBar style={colors.isDark ? "light" : "dark"} />
@@ -28,10 +37,12 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <ThemeProvider>
-      <AppProvider>
-        <RootNavigator />
-      </AppProvider>
-    </ThemeProvider>
+    <MobileErrorBoundary>
+      <ThemeProvider>
+        <AppProvider>
+          <RootNavigator />
+        </AppProvider>
+      </ThemeProvider>
+    </MobileErrorBoundary>
   );
 }

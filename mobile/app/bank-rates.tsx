@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import { ArrowRight, Building2, Info, ShieldCheck, TrendingUp } from "lucide-react-native";
+import { ArrowRight, Building2, ExternalLink, Info, ShieldCheck, TrendingUp } from "lucide-react-native";
 import { AdMobBanner } from "@/components/AdMobBanner";
 import { FinSliderField, PillPresets, SegmentedTabs } from "@/components/UiPrimitives";
 import { useApp } from "@/context/AppContext";
+import { trackMobileEvent } from "@/lib/telemetry";
 import { useTheme } from "@/theme/ThemeContext";
 import { calculateDeposit, calculateLoan } from "@/engine/calculators";
 import { formatCurrency } from "@/engine/i18n";
@@ -22,6 +23,10 @@ export default function BankRatesScreen() {
   const [tab, setTab] = useState<TabId>(
     initialTab === "housing" || initialTab === "personal" ? initialTab : "deposit"
   );
+
+  useEffect(() => {
+    trackMobileEvent("calculator_open", { calcId: "bank-rates", locale, screen: "bank-rates" });
+  }, [locale]);
 
   useEffect(() => {
     if (initialTab === "housing" || initialTab === "personal" || initialTab === "deposit") {
@@ -193,6 +198,7 @@ export default function BankRatesScreen() {
                   </View>
                   <Text numberOfLines={1} style={[styles.prodText, { color: colors.textMuted }]}>
                     {item.product} • {isTr ? "Sonu" : "End"}: {formatCurrency(item.finalBalance, "TRY", 0)}
+                    {"checkedAt" in item && item.checkedAt ? ` • ${item.checkedAt}` : ""}
                   </Text>
                 </View>
                 <View style={styles.rightCol}>
@@ -203,6 +209,14 @@ export default function BankRatesScreen() {
                     +{formatCurrency(item.netInterest, "TRY", 0)}
                   </Text>
                 </View>
+                {"sourceUrl" in item && item.sourceUrl ? (
+                  <Pressable
+                    hitSlop={8}
+                    onPress={() => Linking.openURL(String(item.sourceUrl)).catch(() => {})}
+                  >
+                    <ExternalLink size={14} color={colors.textMuted} />
+                  </Pressable>
+                ) : null}
               </Pressable>
             ))}
           </View>
@@ -274,6 +288,7 @@ export default function BankRatesScreen() {
                   </View>
                   <Text numberOfLines={1} style={[styles.prodText, { color: colors.textMuted }]}>
                     {item.product} • {isTr ? "Toplam" : "Total"}: {formatCurrency(item.total, "TRY", 0)}
+                    {"checkedAt" in item && item.checkedAt ? ` • ${item.checkedAt}` : ""}
                   </Text>
                 </View>
                 <View style={styles.rightCol}>
@@ -284,6 +299,14 @@ export default function BankRatesScreen() {
                     {formatCurrency(item.monthly, "TRY", 0)}/{isTr ? "ay" : "mo"}
                   </Text>
                 </View>
+                {"sourceUrl" in item && item.sourceUrl ? (
+                  <Pressable
+                    hitSlop={8}
+                    onPress={() => Linking.openURL(String(item.sourceUrl)).catch(() => {})}
+                  >
+                    <ExternalLink size={14} color={colors.textMuted} />
+                  </Pressable>
+                ) : null}
               </Pressable>
             ))}
           </View>

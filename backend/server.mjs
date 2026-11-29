@@ -19,6 +19,46 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const DEVICES_FILE = path.join(DATA_DIR, "devices.json");
 const RATES_CACHE_FILE = path.join(DATA_DIR, "rates-cache.json");
 const BANK_RATES_CACHE_FILE = path.join(DATA_DIR, "bank-rates-cache.json");
+const TELEMETRY_FILE = path.join(DATA_DIR, "telemetry.json");
+const ERRORS_FILE = path.join(DATA_DIR, "errors.json");
+
+const MAX_DEVICES = 100000;
+const MAX_ERROR_ENTRIES = 200;
+
+// Simple sliding-window per-IP rate limiter
+const rateBuckets = new Map();
+function isRateLimited(ip, bucketKey, maxReqs, windowMs) {
+  const now = Date.now();
+  const key = `${bucketKey}:${ip}`;
+  let entry = rateBuckets.get(key);
+  if (!entry || now > entry.resetAt) {
+    entry = { count: 0, resetAt: now + windowMs };
+    rateBuckets.set(key, entry);
+  }
+  entry.count += 1;
+  return entry.count > maxReqs;
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of rateBuckets.entries()) {
+    if (now > entry.resetAt) rateBuckets.delete(key);
+  }
+}, 5 * 60 * 1000);
+
+function getClientIp(req) {
+  const xff = req.headers["x-forwarded-for"];
+  if (typeof xff === "string" && xff.trim()) {
+    return xff.split(",")[0].trim();
+  }
+  return req.socket?.remoteAddress || "unknown";
+}
+
+function atomicWriteJson(filePath, obj) {
+  const tmp = `${filePath}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(obj, null, 2), "utf8");
+  fs.renameSync(tmp, filePath);
+}
 
 // Fallback default rates bundled in case of offline boot
 const FALLBACK_RATES = {
@@ -95,7 +135,23 @@ let state = {
   },
 };
 
-// Load cached rates from disk on boot
+// Strictly anonymous aggregate telemetry counters (ZERO PII)
+let telemetry = {
+  totalEvents: 0,
+  byEvent: {},
+  byCalc: {},
+  byPlatform: {},
+  byLocale: {},
+  byDay: {},
+  updatedAt: null,
+};
+let telemetryDirty = false;
+
+// Deduplicated anonymous crash/error log (capped at MAX_ERROR_ENTRIES)
+let errorLog = [];
+let errorDirty = false;
+
+// Load persisted caches from disk on boot
 try {
   if (fs.existsSync(RATES_CACHE_FILE)) {
     const cached = JSON.parse(fs.readFileSync(RATES_CACHE_FILE, "utf8"));
@@ -111,8 +167,16 @@ try {
       state.bankRatesSyncedAt = cached.bankRatesSyncedAt || null;
     }
   }
+  if (fs.existsSync(TELEMETRY_FILE)) {
+    const loaded = JSON.parse(fs.readFileSync(TELEMETRY_FILE, "utf8"));
+    if (loaded && typeof loaded.totalEvents === "number") telemetry = loaded;
+  }
+  if (fs.existsSync(ERRORS_FILE)) {
+    const loaded = JSON.parse(fs.readFileSync(ERRORS_FILE, "utf8"));
+    if (Array.isArray(loaded)) errorLog = loaded.slice(0, MAX_ERROR_ENTRIES);
+  }
 } catch (err) {
-  console.error("Failed loading rates cache:", err.message);
+  console.error("Failed loading disk caches:", err.message);
 }
 
 // Persistent device store for Expo Push Notifications
@@ -129,15 +193,73 @@ try {
 }
 
 function saveDevices() {
-  const tmp = `${DEVICES_FILE}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify([...devicesMap.values()], null, 2), "utf8");
-  fs.renameSync(tmp, DEVICES_FILE);
+  atomicWriteJson(DEVICES_FILE, [...devicesMap.values()]);
+}
+
+function flushTelemetry() {
+  try {
+    if (telemetryDirty) {
+      atomicWriteJson(TELEMETRY_FILE, telemetry);
+      telemetryDirty = false;
+    }
+    if (errorDirty) {
+      atomicWriteJson(ERRORS_FILE, errorLog);
+      errorDirty = false;
+    }
+  } catch (err) {
+    console.warn("[telemetry] Flush failed:", err.message);
+  }
+}
+setInterval(flushTelemetry, 30 * 1000);
+
+function recordTelemetryEvent({ event, calcId, platform, locale }) {
+  const day = new Date().toISOString().slice(0, 10);
+  telemetry.totalEvents += 1;
+  telemetry.byEvent[event] = (telemetry.byEvent[event] || 0) + 1;
+  if (calcId) telemetry.byCalc[calcId] = (telemetry.byCalc[calcId] || 0) + 1;
+  telemetry.byPlatform[platform] = (telemetry.byPlatform[platform] || 0) + 1;
+  telemetry.byLocale[locale] = (telemetry.byLocale[locale] || 0) + 1;
+  telemetry.byDay[day] = (telemetry.byDay[day] || 0) + 1;
+  // Prune day counters older than 90 days
+  const days = Object.keys(telemetry.byDay).sort();
+  if (days.length > 90) {
+    for (const old of days.slice(0, days.length - 90)) delete telemetry.byDay[old];
+  }
+  telemetry.updatedAt = new Date().toISOString();
+  telemetryDirty = true;
+}
+
+function recordErrorEvent({ platform, version, path: errPath, message, stack }) {
+  const now = new Date().toISOString();
+  const key = `${platform}|${errPath}|${message}`;
+  const existing = errorLog.find((e) => e.key === key);
+  if (existing) {
+    existing.count += 1;
+    existing.lastSeen = now;
+    if (version) existing.version = version;
+  } else {
+    errorLog.unshift({
+      key,
+      platform,
+      version: version || "unknown",
+      path: errPath,
+      message,
+      stack: stack || "",
+      count: 1,
+      firstSeen: now,
+      lastSeen: now,
+    });
+    if (errorLog.length > MAX_ERROR_ENTRIES) {
+      errorLog.length = MAX_ERROR_ENTRIES;
+    }
+  }
+  errorDirty = true;
 }
 
 async function syncRatesFromGitHub() {
   try {
     const res = await fetch(RATES_GITHUB_URL, {
-      headers: { "User-Agent": "FinValio-API/1.0" },
+      headers: { "User-Agent": "FinValio-API/1.1" },
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -145,11 +267,10 @@ async function syncRatesFromGitHub() {
     if (parsed?.tr && parsed?.us) {
       state.rates = parsed;
       state.ratesSyncedAt = new Date().toISOString();
-      fs.writeFileSync(
-        RATES_CACHE_FILE,
-        JSON.stringify({ rates: state.rates, ratesSyncedAt: state.ratesSyncedAt }, null, 2),
-        "utf8"
-      );
+      atomicWriteJson(RATES_CACHE_FILE, {
+        rates: state.rates,
+        ratesSyncedAt: state.ratesSyncedAt,
+      });
       console.log(`[rates] Synced from GitHub (lastUpdated=${parsed.lastUpdated})`);
     }
   } catch (err) {
@@ -160,7 +281,7 @@ async function syncRatesFromGitHub() {
 async function syncBankRatesFromGitHub() {
   try {
     const res = await fetch(BANK_RATES_GITHUB_URL, {
-      headers: { "User-Agent": "FinValio-API/1.0" },
+      headers: { "User-Agent": "FinValio-API/1.1" },
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -168,11 +289,10 @@ async function syncBankRatesFromGitHub() {
     if (parsed?.tr?.deposits32Day) {
       state.bankRates = parsed;
       state.bankRatesSyncedAt = new Date().toISOString();
-      fs.writeFileSync(
-        BANK_RATES_CACHE_FILE,
-        JSON.stringify({ bankRates: state.bankRates, bankRatesSyncedAt: state.bankRatesSyncedAt }, null, 2),
-        "utf8"
-      );
+      atomicWriteJson(BANK_RATES_CACHE_FILE, {
+        bankRates: state.bankRates,
+        bankRatesSyncedAt: state.bankRatesSyncedAt,
+      });
       console.log(`[bank-rates] Synced from GitHub (lastUpdated=${parsed.lastUpdated})`);
     }
   } catch (err) {
@@ -181,7 +301,9 @@ async function syncBankRatesFromGitHub() {
 }
 
 function extractTcmbRate(xml, code) {
-  const blockMatch = xml.match(new RegExp(`<Currency[^>]*CurrencyCode="${code}"[^>]*>([\\s\\S]*?)<\\/Currency>`));
+  const blockMatch = xml.match(
+    new RegExp(`<Currency[^>]*CurrencyCode="${code}"[^>]*>([\\s\\S]*?)<\\/Currency>`)
+  );
   if (!blockMatch) return null;
   const selling = blockMatch[1].match(/<ForexSelling>([0-9.]+)<\/ForexSelling>/);
   const buying = blockMatch[1].match(/<ForexBuying>([0-9.]+)<\/ForexBuying>/);
@@ -192,7 +314,7 @@ function extractTcmbRate(xml, code) {
 async function syncLiveFx() {
   try {
     const res = await fetch("https://www.tcmb.gov.tr/kurlar/today.xml", {
-      headers: { "User-Agent": "FinValio-API/1.0" },
+      headers: { "User-Agent": "FinValio-API/1.1" },
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) throw new Error(`TCMB HTTP ${res.status}`);
@@ -216,7 +338,6 @@ async function syncLiveFx() {
     console.warn(`[fx] TCMB fetch failed, trying fallback: ${err.message}`);
   }
 
-  // Fallback open FX API (updates daily, zero API key)
   try {
     const res = await fetch("https://open.er-api.com/v6/latest/USD", {
       signal: AbortSignal.timeout(10000),
@@ -242,7 +363,7 @@ async function syncLiveFx() {
   }
 }
 
-function sendJson(res, status, data, cacheSeconds = 0) {
+function sendJson(res, status, data, cacheSeconds = 0, extraHeaders = {}) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
@@ -251,11 +372,13 @@ function sendJson(res, status, data, cacheSeconds = 0) {
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Cache-Control": cacheSeconds > 0 ? `public, max-age=${cacheSeconds}` : "no-store",
     "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    ...extraHeaders,
   });
   res.end(body);
 }
 
-function readJsonBody(req, maxBytes = 65536) {
+function readJsonBody(req, maxBytes = 32768) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -289,7 +412,12 @@ function isAuthorized(req) {
 
 async function sendExpoPush({ title, body, locale, data }) {
   const targets = [...devicesMap.values()]
-    .filter((d) => (!locale || d.locale === locale) && typeof d.token === "string" && d.token.startsWith("ExponentPushToken["))
+    .filter(
+      (d) =>
+        (!locale || d.locale === locale) &&
+        typeof d.token === "string" &&
+        d.token.startsWith("ExponentPushToken[")
+    )
     .map((d) => ({
       to: d.token,
       sound: "default",
@@ -321,6 +449,7 @@ async function sendExpoPush({ title, body, locale, data }) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  const clientIp = getClientIp(req);
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
@@ -337,9 +466,12 @@ const server = http.createServer(async (req, res) => {
       status: "ok",
       uptimeSec: Math.round(process.uptime()),
       ratesLastUpdated: state.rates.lastUpdated,
+      bankRatesLastUpdated: state.bankRates?.lastUpdated || null,
       ratesSyncedAt: state.ratesSyncedAt,
       fxUpdatedAt: state.fx.updatedAt,
       registeredDevices: devicesMap.size,
+      trackedEvents: telemetry.totalEvents,
+      trackedErrors: errorLog.length,
     });
   }
 
@@ -374,11 +506,17 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && pathname === "/v1/devices/register") {
+    if (isRateLimited(clientIp, "register", 15, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { error: "Too many requests" }, 0, { "Retry-After": "600" });
+    }
     try {
       const body = await readJsonBody(req);
       const token = String(body.token || "").trim();
-      if (!token || token.length < 16 || token.length > 200) {
-        return sendJson(res, 400, { error: "Invalid push token" });
+      if (!token || token.length < 16 || token.length > 200 || !token.startsWith("ExponentPushToken[")) {
+        return sendJson(res, 400, { error: "Invalid Expo push token" });
+      }
+      if (!devicesMap.has(token) && devicesMap.size >= MAX_DEVICES) {
+        return sendJson(res, 503, { error: "Device registry capacity reached" });
       }
       const locale = body.locale === "en" ? "en" : "tr";
       const platform = body.platform === "ios" ? "ios" : "android";
@@ -400,33 +538,88 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (req.method === "POST" && pathname === "/v1/admin/sync-rates") {
-    if (!isAuthorized(req)) return sendJson(res, 401, { error: "Unauthorized" });
-    await Promise.all([syncRatesFromGitHub(), syncBankRatesFromGitHub(), syncLiveFx()]);
-    return sendJson(res, 200, {
-      ok: true,
-      ratesLastUpdated: state.rates.lastUpdated,
-      bankRatesUpdated: state.bankRates?.lastUpdated || null,
-      fx: state.fx,
-    });
+  if (req.method === "POST" && pathname === "/v1/telemetry/event") {
+    if (isRateLimited(clientIp, "telemetry", 60, 60 * 1000)) {
+      return sendJson(res, 429, { error: "Too many requests" }, 0, { "Retry-After": "60" });
+    }
+    try {
+      const body = await readJsonBody(req, 4096);
+      const event = String(body.event || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 48);
+      if (!event) return sendJson(res, 400, { error: "Invalid event" });
+      const calcId = body.calcId
+        ? String(body.calcId).replace(/[^a-z0-9_-]/gi, "").slice(0, 40)
+        : undefined;
+      const platform = ["android", "ios", "web"].includes(body.platform) ? body.platform : "unknown";
+      const locale = body.locale === "en" ? "en" : "tr";
+      recordTelemetryEvent({ event, calcId, platform, locale });
+      return sendJson(res, 202, { ok: true });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
   }
 
-  if (req.method === "POST" && pathname === "/v1/admin/push") {
-    if (!isAuthorized(req)) return sendJson(res, 401, { error: "Unauthorized" });
+  if (req.method === "POST" && pathname === "/v1/telemetry/error") {
+    if (isRateLimited(clientIp, "errors", 20, 60 * 1000)) {
+      return sendJson(res, 429, { error: "Too many requests" }, 0, { "Retry-After": "60" });
+    }
     try {
-      const body = await readJsonBody(req);
-      if (!body.title || !body.body) {
-        return sendJson(res, 400, { error: "title and body are required" });
-      }
-      const result = await sendExpoPush({
-        title: String(body.title),
-        body: String(body.body),
-        locale: body.locale === "en" || body.locale === "tr" ? body.locale : undefined,
-        data: body.data || {},
-      });
-      return sendJson(res, 200, { ok: true, ...result });
+      const body = await readJsonBody(req, 8192);
+      const message = String(body.message || "").trim().slice(0, 300);
+      if (!message) return sendJson(res, 400, { error: "message required" });
+      const platform = ["android", "ios", "web"].includes(body.platform) ? body.platform : "unknown";
+      const errPath = String(body.path || "/").slice(0, 120);
+      const version = String(body.version || "").slice(0, 32);
+      const stack = String(body.stack || "").slice(0, 600);
+      recordErrorEvent({ platform, version, path: errPath, message, stack });
+      return sendJson(res, 202, { ok: true });
     } catch (err) {
-      return sendJson(res, 500, { error: err.message });
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (pathname.startsWith("/v1/admin/")) {
+    if (isRateLimited(clientIp, "admin", 20, 60 * 1000)) {
+      return sendJson(res, 429, { error: "Too many admin requests" }, 0, { "Retry-After": "60" });
+    }
+    if (!isAuthorized(req)) return sendJson(res, 401, { error: "Unauthorized" });
+
+    if (req.method === "GET" && pathname === "/v1/admin/stats") {
+      flushTelemetry();
+      return sendJson(res, 200, {
+        ok: true,
+        uptimeSec: Math.round(process.uptime()),
+        registeredDevices: devicesMap.size,
+        telemetry,
+        recentErrors: errorLog.slice(0, 30),
+      });
+    }
+
+    if (req.method === "POST" && pathname === "/v1/admin/sync-rates") {
+      await Promise.all([syncRatesFromGitHub(), syncBankRatesFromGitHub(), syncLiveFx()]);
+      return sendJson(res, 200, {
+        ok: true,
+        ratesLastUpdated: state.rates.lastUpdated,
+        bankRatesUpdated: state.bankRates?.lastUpdated || null,
+        fx: state.fx,
+      });
+    }
+
+    if (req.method === "POST" && pathname === "/v1/admin/push") {
+      try {
+        const body = await readJsonBody(req);
+        if (!body.title || !body.body) {
+          return sendJson(res, 400, { error: "title and body are required" });
+        }
+        const result = await sendExpoPush({
+          title: String(body.title),
+          body: String(body.body),
+          locale: body.locale === "en" || body.locale === "tr" ? body.locale : undefined,
+          data: body.data || {},
+        });
+        return sendJson(res, 200, { ok: true, ...result });
+      } catch (err) {
+        return sendJson(res, 500, { error: err.message });
+      }
     }
   }
 
@@ -437,11 +630,16 @@ const server = http.createServer(async (req, res) => {
 syncRatesFromGitHub();
 syncBankRatesFromGitHub();
 syncLiveFx();
-setInterval(syncLiveFx, 15 * 60 * 1000); // Every 15 minutes
+setInterval(syncLiveFx, 15 * 60 * 1000);
 setInterval(() => {
   syncRatesFromGitHub();
   syncBankRatesFromGitHub();
-}, 6 * 60 * 60 * 1000); // Every 6 hours
+}, 6 * 60 * 60 * 1000);
+
+process.on("SIGTERM", () => {
+  flushTelemetry();
+  process.exit(0);
+});
 
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`FinValio API listening on http://127.0.0.1:${PORT}`);

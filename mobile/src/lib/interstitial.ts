@@ -1,11 +1,12 @@
 import { Platform } from "react-native";
 import Constants from "expo-constants";
+import { canRequestAds, getNonPersonalizedOnly } from "@/lib/adsConsent";
 
 /**
  * Policy-compliant Google AdMob Interstitial Manager.
  * - Strict 3-minute minimum cooldown between interstitials so UX stays 5-star and AdMob policy-safe.
- * - Never crashes in Expo Go (only activates inside native EAS builds where react-native-google-mobile-ads is linked).
- * - Automatically uses Google Test IDs during __DEV__ builds to prevent invalid traffic policy violations.
+ * - Respects Google UMP & iOS ATT consent state before requesting any ad.
+ * - Never crashes in Expo Go; automatically uses Google Test IDs during __DEV__.
  */
 const COOLDOWN_MS = 3 * 60 * 1000;
 let lastShownAt = 0;
@@ -14,6 +15,7 @@ export function maybeShowInterstitial(): void {
   const now = Date.now();
   if (now - lastShownAt < COOLDOWN_MS) return;
   if (Constants.appOwnership === "expo") return;
+  if (!canRequestAds()) return;
 
   const admobCfg = (Constants.expoConfig?.extra?.admob || {}) as {
     androidInterstitialId?: string;
@@ -31,7 +33,7 @@ export function maybeShowInterstitial(): void {
 
     const unitId = __DEV__ && TestIds?.INTERSTITIAL ? TestIds.INTERSTITIAL : prodUnitId;
     const interstitial = InterstitialAd.createForAdRequest(unitId, {
-      requestNonPersonalizedAdsOnly: false,
+      requestNonPersonalizedAdsOnly: getNonPersonalizedOnly(),
     });
 
     const unsubLoaded = interstitial.addAdEventListener(AdEventType.LOADED, () => {

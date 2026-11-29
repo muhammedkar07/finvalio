@@ -8,6 +8,12 @@ import { STATIC_ROUTES, UI_TEXT, type Locale } from "@/lib/i18n";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    __tcfapi?: (...args: unknown[]) => void;
+    googlefc?: {
+      callbackQueue?: Array<() => void>;
+      showRevocationMessage?: () => void;
+      ccpa?: unknown;
+    };
   }
 }
 
@@ -15,12 +21,23 @@ export function CookieConsent({ locale }: { locale: Locale }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("finvalio_consent");
-      if (!saved) setVisible(true);
-    } catch {
-      // Ignore storage failures
-    }
+    // Wait briefly so Google Certified CMP (AdSense Funding Choices) initializes first for EEA/UK/CH visitors.
+    // If Google's official TCF CMP is active on the page, suppress the secondary banner to avoid double modals.
+    const timer = window.setTimeout(() => {
+      try {
+        const hasGoogleCmp =
+          typeof window.__tcfapi === "function" ||
+          typeof window.googlefc?.showRevocationMessage === "function";
+        if (hasGoogleCmp) return;
+
+        const saved = localStorage.getItem("finvalio_consent");
+        if (!saved) setVisible(true);
+      } catch {
+        // Ignore storage failures
+      }
+    }, 900);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const choose = (choice: "all" | "essential") => {

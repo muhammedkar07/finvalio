@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "@/config/site";
 import rates from "@/data/rates.json";
 import { calculateUsSalary } from "@/lib/calculators";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n";
+import { US_STATE_GUIDES } from "@/lib/us-state-guides";
 import {
   TOP_US_STATE_SLUGS,
   US_STATES,
@@ -71,6 +72,16 @@ export default async function UsStatePaycheckPage({
 
   const at100k = rows.find((r) => r.gross === 100000)!.single;
   const at100kMarried = rows.find((r) => r.gross === 100000)!.married;
+  const at100k2027 = calculateUsSalary({
+    annualGross: 100000,
+    filingStatus: "single",
+    retirement401kPct: 0,
+    healthInsuranceAnnual: 0,
+    stateTaxRatePct: at100k.stateEffectiveRatePct,
+    taxYear: 2027,
+  });
+  const irs2027Savings = Math.max(0, at100k2027.annualNet - at100k.annualNet);
+  const editorial = US_STATE_GUIDES[info.slug];
   const zeroTax100k = calculateUsSalary({
     annualGross: 100000,
     filingStatus: "single",
@@ -315,25 +326,40 @@ export default async function UsStatePaycheckPage({
             <strong>{formatCurrency(at100kMarried.annualNet, "USD", 0)}/year</strong> (
             {formatCurrency(at100kMarried.monthlyNet, "USD")}/month).
           </p>
-          <p>
-            <strong>Cost of Living Context:</strong> {info.name}&apos;s relative cost of living index is{" "}
-            <strong>{info.colIndex}</strong> (where 100 equals the US national average). That means a $100,000 paycheck
-            in {info.name} has roughly the local purchasing power of{" "}
-            <strong>{formatCurrency((100000 * 100) / info.colIndex, "USD", 0)}</strong> in an average-cost US metro.
-          </p>
-          {info.taxType !== "none" ? (
-            <p>
-              <strong>Pre-Tax 401(k) &amp; HSA Advantage:</strong> Every $1,000 contributed to a traditional 401(k) or
-              HSA lowers both your federal taxable income (saving $220 in the 22% bracket) and—in most states—your{" "}
-              {info.name} state tax bill as well.
-            </p>
+          {editorial ? (
+            <>
+              <p>
+                <strong>Local Taxes &amp; Payroll Withholdings ({info.code}):</strong>{" "}
+                {editorial.localAndPayrollNotes}
+              </p>
+              <p>
+                <strong>401(k), HSA &amp; Retirement Tax Treatment:</strong>{" "}
+                {editorial.retirementAndDeductionNotes}
+              </p>
+              <p>
+                <strong>Job Hubs &amp; Purchasing Power ({editorial.majorMetros}):</strong>{" "}
+                {editorial.relocationAndEconomyNotes} With a relative cost of living index of{" "}
+                <strong>{info.colIndex}</strong> (US avg = 100), a $100,000 gross salary in {info.name} carries
+                roughly <strong>{formatCurrency((100000 * 100) / info.colIndex, "USD", 0)}</strong> in
+                national-average purchasing power.
+              </p>
+            </>
           ) : (
             <p>
-              <strong>Roth vs. Traditional Strategy in {info.name}:</strong> Because {info.name} has 0% state income tax,
-              many earners favor Roth 401(k) or Roth IRA contributions while living in {info.code}, locking in zero state
-              tax permanently even if they retire in a higher-tax state later.
+              <strong>Cost of Living Context:</strong> {info.name}&apos;s relative cost of living index is{" "}
+              <strong>{info.colIndex}</strong> (where 100 equals the US national average). That means a $100,000
+              paycheck in {info.name} has roughly the local purchasing power of{" "}
+              <strong>{formatCurrency((100000 * 100) / info.colIndex, "USD", 0)}</strong> in an average-cost US metro.
             </p>
           )}
+          <p>
+            <strong>2026 vs. 2027 Federal IRS Paycheck Preview:</strong> Under the official 2027 IRS inflation
+            adjustments ($16,600 Single / $33,200 Married standard deduction and wider federal brackets), a $100,000
+            Single earner in {info.name} is projected to keep{" "}
+            <strong>{formatCurrency(at100k2027.annualNet, "USD", 0)}/year</strong> ({formatCurrency(at100k2027.monthlyNet, "USD")}/month)
+            — saving approximately <strong>+{formatCurrency(irs2027Savings, "USD", 0)}/year</strong> in federal tax
+            compared to 2026.
+          </p>
         </div>
       </section>
 

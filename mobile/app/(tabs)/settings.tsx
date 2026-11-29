@@ -1,14 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import { Bell, ExternalLink, Globe, Moon, RefreshCw, ShieldCheck } from "lucide-react-native";
 import { SegmentedTabs } from "@/components/UiPrimitives";
 import { useApp } from "@/context/AppContext";
+import {
+  isPrivacyOptionsRequired,
+  openAdPrivacyOptions,
+  subscribeAdsConsent,
+} from "@/lib/adsConsent";
 import { useTheme, type ThemeMode } from "@/theme/ThemeContext";
 
 export default function SettingsScreen() {
   const { colors, mode, setMode } = useTheme();
+  const [showPrivacyOptions, setShowPrivacyOptions] = useState(isPrivacyOptionsRequired());
+
+  useEffect(() => {
+    setShowPrivacyOptions(isPrivacyOptionsRequired());
+    return subscribeAdsConsent(() => setShowPrivacyOptions(isPrivacyOptionsRequired()));
+  }, []);
   const {
     locale,
     setLocale,
@@ -139,6 +150,20 @@ export default function SettingsScreen() {
               {isTr ? "Gizlilik & Yasal Bilgiler" : "Privacy & Legal"}
             </Text>
           </View>
+          {showPrivacyOptions ? (
+            <Pressable
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => {});
+                openAdPrivacyOptions().catch(() => {});
+              }}
+              style={[styles.linkRow, { borderTopColor: colors.border }]}
+            >
+              <Text style={[styles.linkText, { color: colors.emeraldDark }]}>
+                {isTr ? "Reklam Gizliliği Tercihlerini Yönet (GDPR)" : "Manage Ad Privacy Options (GDPR)"}
+              </Text>
+              <ShieldCheck size={15} color={colors.emerald} />
+            </Pressable>
+          ) : null}
           {[
             {
               label: isTr ? "Gizlilik Politikası (finvalio.com)" : "Privacy Policy",

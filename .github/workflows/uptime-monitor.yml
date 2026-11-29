@@ -1,0 +1,69 @@
+name: FinValio Uptime & Health Monitor
+
+on:
+  schedule:
+    # Run every 3 hours (free unlimited minutes on public repo)
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Web & Oracle Cloud API endpoints
+        id: probe
+        run: |
+          node -e '
+            const endpoints = [
+              { name: "Web TR Home", url: "https://finvalio.com/tr/", mustInclude: "FinValio" },
+              { name: "Web EN Home", url: "https://finvalio.com/en/", mustInclude: "FinValio" },
+              { name: "Web Bank Rates", url: "https://finvalio.com/tr/banka-faiz-oranlari/", mustInclude: "Mevduat" },
+              { name: "Oracle API Health", url: "https://api.finvalio.com/health", mustInclude: "\"status\":\"ok\"" },
+              { name: "Oracle API Bank Rates", url: "https://api.finvalio.com/v1/bank-rates", mustInclude: "deposits32Day" },
+            ];
+            (async () => {
+              const failures = [];
+              for (const ep of endpoints) {
+                try {
+                  const res = await fetch(ep.url, { signal: AbortSignal.timeout(15000) });
+                  const text = await res.text();
+                  if (!res.ok || !text.includes(ep.mustInclude)) {
+                    failures.push(`${ep.name} (${ep.url}): HTTP ${res.status}`);
+                  } else {
+                    console.log(`OK: ${ep.name} (${res.status})`);
+                  }
+                } catch (err) {
+                  failures.push(`${ep.name} (${ep.url}): ${err.message}`);
+                }
+              }
+              if (failures.length > 0) {
+                console.error("FAILURES:\n" + failures.join("\n"));
+                process.exit(1);
+              }
+            })();
+          '
+
+      - name: Open GitHub alert issue on downtime
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'uptime-alert',
+            });
+            if (openIssues.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: '🚨 FinValio Uptime Alert: Web or Oracle API health check failed',
+                body: `Automated health check failed at ${new Date().toISOString()}.\n\nCheck workflow logs: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+                labels: ['uptime-alert'],
+              });
+            }

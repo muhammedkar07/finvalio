@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { ShieldCheck } from "lucide-react-native";
 import { AdMobBanner } from "@/components/AdMobBanner";
 import { MobileCalculatorRenderer } from "@/components/calculators/MobileCalculatorRenderer";
 import { useApp } from "@/context/AppContext";
+import { trackMobileEvent } from "@/lib/telemetry";
 import { useTheme } from "@/theme/ThemeContext";
 import { getCalculatorById, type CalculatorId } from "@/engine/calculators/registry";
 
@@ -21,6 +22,10 @@ export default function CalculatorDetailScreen() {
     calc = getCalculatorById("salary");
   }
   const content = calc[locale];
+
+  useEffect(() => {
+    trackMobileEvent("calculator_open", { calcId: calc.id, locale, screen: "calculator" });
+  }, [calc.id, locale]);
 
   return (
     <ScrollView

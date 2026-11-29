@@ -383,7 +383,23 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
                                   {isTr ? "EN YÜKSEK" : "TOP"}
                                 </span>
                               ) : null}
-                              <p className="text-[11px] text-slate-500">{b.product}</p>
+                              <p className="text-[11px] text-slate-500">
+                                {b.product}
+                                {"checkedAt" in b && b.checkedAt ? ` • ${isTr ? "Kontrol" : "Checked"}: ${b.checkedAt}` : ""}
+                                {"sourceUrl" in b && b.sourceUrl ? (
+                                  <>
+                                    {" • "}
+                                    <a
+                                      href={b.sourceUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer nofollow"
+                                      className="font-semibold text-emerald-700 underline hover:text-emerald-800 dark:text-emerald-400"
+                                    >
+                                      {isTr ? "Resmî Kaynak ↗" : "Source ↗"}
+                                    </a>
+                                  </>
+                                ) : null}
+                              </p>
                             </div>
                           </div>
                         </td>
@@ -484,7 +500,23 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
                                   {isTr ? "EN UYGUN" : "LOWEST"}
                                 </span>
                               ) : null}
-                              <p className="text-[11px] text-slate-500">{b.product}</p>
+                              <p className="text-[11px] text-slate-500">
+                                {b.product}
+                                {"checkedAt" in b && b.checkedAt ? ` • ${isTr ? "Kontrol" : "Checked"}: ${b.checkedAt}` : ""}
+                                {"sourceUrl" in b && b.sourceUrl ? (
+                                  <>
+                                    {" • "}
+                                    <a
+                                      href={b.sourceUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer nofollow"
+                                      className="font-semibold text-emerald-700 underline hover:text-emerald-800 dark:text-emerald-400"
+                                    >
+                                      {isTr ? "Resmî Kaynak ↗" : "Source ↗"}
+                                    </a>
+                                  </>
+                                ) : null}
+                              </p>
                             </div>
                           </div>
                         </td>
@@ -523,7 +555,23 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
                     <div key={h.id} className="flex items-center justify-between py-2.5 text-xs">
                       <div>
                         <p className="font-bold text-slate-900 dark:text-white">{h.bank}</p>
-                        <p className="text-slate-500">{h.product}</p>
+                        <p className="text-slate-500">
+                          {h.product}
+                          {"checkedAt" in h && h.checkedAt ? ` • ${h.checkedAt}` : ""}
+                          {"sourceUrl" in h && h.sourceUrl ? (
+                            <>
+                              {" • "}
+                              <a
+                                href={h.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                              >
+                                {isTr ? "Kaynak ↗" : "Official ↗"}
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
                       </div>
                       <div className="text-right tabular-nums">
                         <p className="font-extrabold text-emerald-700 dark:text-emerald-400">{h.apyPct.toFixed(2)}% APY</p>
@@ -560,7 +608,23 @@ export function BankRatesHubView({ locale }: { locale: Locale }) {
                       <div key={m.id} className="flex items-center justify-between py-2.5 text-xs">
                         <div>
                           <p className="font-bold text-slate-900 dark:text-white">{m.product}</p>
-                          <p className="text-slate-500">{m.bank}</p>
+                          <p className="text-slate-500">
+                            {m.bank}
+                            {"checkedAt" in m && m.checkedAt ? ` • ${m.checkedAt}` : ""}
+                            {"sourceUrl" in m && m.sourceUrl ? (
+                              <>
+                                {" • "}
+                                <a
+                                  href={m.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer nofollow"
+                                  className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                                >
+                                  {isTr ? "Kaynak ↗" : "Official ↗"}
+                                </a>
+                              </>
+                            ) : null}
+                          </p>
                         </div>
                         <div className="text-right tabular-nums">
                           <p className="font-extrabold text-emerald-700 dark:text-emerald-400">{m.aprPct.toFixed(2)}% APR</p>

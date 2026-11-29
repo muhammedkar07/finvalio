@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { CookieConsent } from "@/components/ads/CookieConsent";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SITE_CONFIG } from "@/config/site";
@@ -59,7 +60,9 @@ export function DocumentShell({
         <AdSenseScript />
         <div className="flex min-h-screen flex-col">
           <Header locale={locale} />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <ErrorBoundary locale={locale}>{children}</ErrorBoundary>
+          </main>
           <Footer locale={locale} />
         </div>
         <CookieConsent locale={locale} />

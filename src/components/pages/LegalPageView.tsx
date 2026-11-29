@@ -26,6 +26,16 @@ export function LegalPageView({
   const resetCookieConsent = () => {
     try {
       localStorage.removeItem("finvalio_consent");
+      const gfc = (
+        window as unknown as {
+          googlefc?: { callbackQueue?: Array<() => void>; showRevocationMessage?: () => void };
+        }
+      ).googlefc;
+      if (gfc?.showRevocationMessage) {
+        gfc.showRevocationMessage();
+      } else if (gfc?.callbackQueue) {
+        gfc.callbackQueue.push(() => gfc.showRevocationMessage?.());
+      }
       setConsentResetDone(true);
     } catch {
       // ignore
@@ -234,22 +244,33 @@ export function LegalPageView({
 
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">
               {isTr
-                ? "2. Google AdSense ve Üçüncü Taraf Reklam Çerezleri"
-                : "2. Google AdSense & Third-Party Advertising Cookies"}
+                ? "2. Google AdSense, Google AdMob ve Reklam Onay Yönetimi (CMP / UMP / ATT)"
+                : "2. Google AdSense, Google AdMob & Advertising Consent (CMP / UMP / ATT)"}
             </h2>
             <p>
               {isTr
-                ? "Sitemizde reklam göstermek için Google AdSense kullanabiliriz. Google dahil üçüncü taraf tedarikçiler, kullanıcının sitemize veya internetteki diğer web sitelerine yaptığı önceki ziyaretlere dayalı reklamlar yayınlamak için çerezler (DART/reklam çerezleri) kullanır. Kullanıcılar Google Reklam Ayarları (https://adssettings.google.com) üzerinden kişiselleştirilmiş reklamları devre dışı bırakabilirler. Google'ın iş ortağı sitelerindeki verileri nasıl kullandığı hakkında daha fazla bilgi için: https://policies.google.com/technologies/partner-sites."
-                : "We may display advertisements via Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or learn how Google uses information from partner sites at https://policies.google.com/technologies/partner-sites."}
+                ? "Web sitemizde Google AdSense, mobil uygulamamızda (Android/iOS) Google AdMob kullanıyoruz. Google ve iş ortakları, önceki ziyaretlerinize veya cihaz reklam kimliğinize dayalı reklamlar sunmak için çerezler veya mobil tanımlayıcılar kullanabilir. Avrupa Ekonomik Alanı (AEA), Birleşik Krallık ve İsviçre kullanıcıları için Google sertifikalı Onay Yönetim Platformu (CMP / TCF v2.2) ve mobilde Google UMP SDK kullanılır; iOS cihazlarda ayrıca Apple App Tracking Transparency (ATT) izni sorulur. Kişiselleştirilmiş reklamları dilediğiniz zaman Google Reklam Ayarları (https://adssettings.google.com) üzerinden kapatabilirsiniz. Ayrıntılar: https://policies.google.com/technologies/partner-sites."
+                : "We use Google AdSense on the web and Google AdMob inside our mobile apps (Android/iOS). Google and third-party vendors may use cookies or mobile advertising identifiers to serve personalized or non-personalized ads. For EEA, UK, and Swiss users, we implement Google's certified Consent Management Platform (TCF v2.2) on the web and Google UMP SDK on mobile, along with Apple App Tracking Transparency (ATT) on iOS. Manage personalized ads anytime at https://adssettings.google.com and learn how Google uses partner data at https://policies.google.com/technologies/partner-sites."}
             </p>
 
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">
-              {isTr ? "3. KVKK ve GDPR Kapsamında Haklarınız" : "3. Your GDPR & KVKK Privacy Rights"}
+              {isTr
+                ? "3. Analitik, Hata Takibi ve Anlık Bildirimler"
+                : "3. Analytics, Crash Diagnostics & Push Notifications"}
             </h2>
             <p>
               {isTr
-                ? "6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği GDPR mevzuatı uyarınca, isteğe bağlı reklam ve analiz çerezlerine verdiğiniz onayı dilediğiniz zaman geri çekebilirsiniz. Çerez tercihlerinizi aşağıdan anında sıfırlayabilir veya contact@finvalio.com adresinden bize ulaşabilirsiniz."
-                : "Under the EU General Data Protection Regulation (GDPR) and Turkish Law No. 6698 (KVKK), you have the right to withdraw consent for non-essential cookies at any time, request access or deletion of any email correspondence, and manage consent preferences directly below."}
+                ? "Hizmet kalitesini artırmak ve hesaplayıcı hatalarını tespit etmek amacıyla web sitemizde Google Analytics 4 (IP anonimleştirme açık) ve Microsoft Clarity, mobil uygulamamızda ise kişisel veri içermeyen anonim ekran kullanım sayaçları ve hata bildirimleri (api.finvalio.com) kullanılmaktadır. Mobil uygulamada isteğe bağlı olarak 2027 zam ve faiz bildirimlerini açarsanız, yalnızca anonim Expo Push cihaz jetonu (token) bildirim göndermek amacıyla kaydedilir ve Ayarlar ekranından istediğiniz zaman kapatılabilir."
+                : "To improve usability and detect technical issues, our website uses Google Analytics 4 (with IP anonymization) and Microsoft Clarity, while our mobile app collects strictly anonymous aggregate calculator usage counts and crash diagnostics via api.finvalio.com (zero personal financial inputs are ever transmitted). If you opt in to mobile rate alerts, only your anonymous Expo Push Token is stored to deliver official tax and bank rate notifications."}
+            </p>
+
+            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+              {isTr ? "4. KVKK ve GDPR Kapsamında Haklarınız" : "4. Your GDPR & KVKK Privacy Rights"}
+            </h2>
+            <p>
+              {isTr
+                ? `6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği GDPR mevzuatı uyarınca, isteğe bağlı reklam ve analiz çerezlerine verdiğiniz onayı dilediğiniz zaman geri çekebilirsiniz. Çerez tercihlerinizi aşağıdan anında sıfırlayabilir veya ${supportEmail} adresinden bize ulaşabilirsiniz.`
+                : `Under the EU General Data Protection Regulation (GDPR) and Turkish Law No. 6698 (KVKK), you have the right to withdraw consent for non-essential cookies at any time, request access or deletion of any email correspondence via ${supportEmail}, and manage consent preferences directly below.`}
             </p>
 
             <div className="pt-2">
