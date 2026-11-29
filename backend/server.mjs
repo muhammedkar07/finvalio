@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4000);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const SOCIAL_MEDIA_DIR = process.env.SOCIAL_MEDIA_DIR || path.join(__dirname, "social-media");
 const ADMIN_TOKEN = process.env.FINVALIO_ADMIN_TOKEN || "";
 const RATES_GITHUB_URL =
   process.env.RATES_GITHUB_URL ||
@@ -503,6 +504,30 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && pathname === "/v1/announcements") {
     const locale = url.searchParams.get("locale") === "en" ? "en" : "tr";
     return sendJson(res, 200, { locale, items: state.announcements[locale] }, 300);
+  }
+
+  // Public HTTPS social media assets generated daily by social-bot (fetched natively by Instagram Graph API)
+  if (req.method === "GET" && pathname.startsWith("/social/")) {
+    const allowed = {
+      "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
+      "/social/weekly-post.png": { file: "weekly-post.png", mime: "image/png" },
+      "/social/today-copy.json": { file: "today-copy.json", mime: "application/json; charset=utf-8" },
+    };
+    const match = allowed[pathname];
+    if (match) {
+      const fullPath = path.join(SOCIAL_MEDIA_DIR, match.file);
+      if (fs.existsSync(fullPath)) {
+        const buf = fs.readFileSync(fullPath);
+        res.writeHead(200, {
+          "Content-Type": match.mime,
+          "Content-Length": buf.length,
+          "Cache-Control": "no-cache",
+          "Access-Control-Allow-Origin": "*",
+        });
+        return res.end(buf);
+      }
+    }
+    return sendJson(res, 404, { error: "Social asset not generated yet" });
   }
 
   if (req.method === "POST" && pathname === "/v1/devices/register") {
