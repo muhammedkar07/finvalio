@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Download, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { CURRENCY_META, UI_TEXT, type CurrencyCode, type Locale } from "@/lib/i18n";
@@ -30,6 +30,40 @@ export function NumberField({
   slider = false,
   hint,
 }: NumberFieldProps) {
+  const safeVal = Number.isFinite(value) ? value : 0;
+  const [focused, setFocused] = useState(false);
+  const [draft, setDraft] = useState(String(safeVal));
+
+  useEffect(() => {
+    if (!focused) {
+      setDraft(String(safeVal));
+    }
+  }, [safeVal, focused]);
+
+  const handleTextChange = (raw: string) => {
+    // Allow Turkish comma or dot decimal, digits only
+    let cleaned = raw.replace(",", ".").replace(/[^0-9.]/g, "");
+    // Keep only first decimal point
+    const firstDot = cleaned.indexOf(".");
+    if (firstDot !== -1) {
+      cleaned =
+        cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, "");
+    }
+    // Strip leading zeros before another digit (e.g. "05" -> "5", keep "0" and "0.5")
+    cleaned = cleaned.replace(/^0+(?=\d)/, "");
+
+    setDraft(cleaned);
+
+    if (cleaned === "" || cleaned === ".") {
+      onChange(0);
+      return;
+    }
+    const parsed = parseFloat(cleaned);
+    if (Number.isFinite(parsed)) {
+      onChange(parsed);
+    }
+  };
+
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
@@ -43,15 +77,20 @@ export function NumberField({
           </span>
         ) : null}
         <input
-          type="number"
-          value={Number.isFinite(value) ? value : 0}
-          min={min}
-          max={max}
-          step={step}
-          onChange={(e) => {
-            const parsed = parseFloat(e.target.value);
-            onChange(Number.isFinite(parsed) ? parsed : 0);
+          type="text"
+          inputMode="decimal"
+          placeholder="0"
+          value={draft}
+          onFocus={(e) => {
+            setFocused(true);
+            if (draft === "0") setDraft("");
+            else e.currentTarget.select();
           }}
+          onBlur={() => {
+            setFocused(false);
+            setDraft(String(safeVal));
+          }}
+          onChange={(e) => handleTextChange(e.target.value)}
           className={`tabular-nums w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 shadow-xs transition outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white ${
             prefix ? "pl-8" : "pl-3.5"
           } ${suffix ? "pr-12" : "pr-3.5"}`}
@@ -68,8 +107,12 @@ export function NumberField({
           min={min}
           max={max}
           step={step}
-          value={Math.min(max, Math.max(min, value))}
-          onChange={(e) => onChange(parseFloat(e.target.value))}
+          value={Math.min(max, Math.max(min, safeVal))}
+          onChange={(e) => {
+            const v = parseFloat(e.target.value);
+            onChange(v);
+            setDraft(String(v));
+          }}
           className="w-full"
         />
       ) : null}

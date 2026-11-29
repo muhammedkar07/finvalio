@@ -37,15 +37,30 @@ export function FinSliderField({
   hint?: string;
 }) {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
   const [draft, setDraft] = useState(String(value));
 
   useEffect(() => {
-    setDraft(String(value));
-  }, [value]);
+    if (!focused) {
+      setDraft(String(value));
+    }
+  }, [value, focused]);
 
   const commitText = (text: string) => {
-    setDraft(text);
-    const cleaned = text.replace(",", ".").replace(/[^0-9.-]/g, "");
+    let cleaned = text.replace(",", ".").replace(/[^0-9.]/g, "");
+    const firstDot = cleaned.indexOf(".");
+    if (firstDot !== -1) {
+      cleaned =
+        cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, "");
+    }
+    // Strip leading zeros before another digit ("05" -> "5", keep "0" and "0.5")
+    cleaned = cleaned.replace(/^0+(?=\d)/, "");
+
+    setDraft(cleaned);
+    if (cleaned === "" || cleaned === ".") {
+      onChange(0);
+      return;
+    }
     const parsed = Number(cleaned);
     if (Number.isFinite(parsed)) {
       onChange(Math.max(0, parsed));
@@ -60,6 +75,16 @@ export function FinSliderField({
           {prefix ? <Text style={[styles.affix, { color: colors.textMuted }]}>{prefix}</Text> : null}
           <TextInput
             value={draft}
+            placeholder="0"
+            placeholderTextColor={colors.textMuted}
+            onFocus={() => {
+              setFocused(true);
+              if (draft === "0") setDraft("");
+            }}
+            onBlur={() => {
+              setFocused(false);
+              setDraft(String(value));
+            }}
             onChangeText={commitText}
             keyboardType="decimal-pad"
             selectTextOnFocus
@@ -81,6 +106,7 @@ export function FinSliderField({
         onValueChange={(v) => {
           const rounded = step < 1 ? Number(v.toFixed(2)) : Math.round(v);
           onChange(rounded);
+          setDraft(String(rounded));
         }}
         onSlidingComplete={() => {
           Haptics.selectionAsync().catch(() => {});
