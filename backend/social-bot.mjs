@@ -21,6 +21,7 @@ const ENV_FILE = process.env.SOCIAL_ENV_FILE || "/opt/finvalio-api/social.env";
 const API_BASE = process.env.FINVALIO_LOCAL_API || "http://127.0.0.1:4000";
 const MEDIA_DIR = process.env.SOCIAL_MEDIA_DIR || "/opt/finvalio-api/social-media";
 const RENDER_SCRIPT = process.env.RENDER_SOCIAL_SCRIPT || "/opt/finvalio-api/render-social-card.py";
+const MARKET_CLOSE_SCRIPT = process.env.MARKET_CLOSE_SCRIPT || "/opt/finvalio-api/market-close.py";
 const LOG_FILE = path.join(MEDIA_DIR, "publish-log.json");
 const FEEDS_STATE_FILE = path.join(MEDIA_DIR, "feeds-state.json");
 
@@ -402,9 +403,85 @@ function appendLog(entry) {
   fs.writeFileSync(LOG_FILE, JSON.stringify(logs.slice(0, 60), null, 2), "utf8");
 }
 
+function publishMarketCloseToRss(marketData) {
+  const state = loadFeedsState();
+  const dateStr = marketData.istanbulDate;
+  const nowIso = new Date().toISOString();
+
+  const upsert = (list, item) => {
+    const filtered = list.filter((x) => x.guid !== item.guid);
+    return [item, ...filtered].slice(0, 12);
+  };
+
+  // Copy today-market-story.png to unique dated filename so Zapier/Buffer never cache stale graphics
+  const datedFile = `story-close-${dateStr}.png`;
+  const src = path.join(MEDIA_DIR, "today-market-story.png");
+  const dst = path.join(MEDIA_DIR, datedFile);
+  let imageBytes = 0;
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, dst);
+    imageBytes = fs.statSync(dst).size;
+    pruneOldDatedImages("story-close");
+  }
+
+  state.x = upsert(state.x, {
+    guid: `finvalio-x-close-${dateStr}`,
+    title: `FinValio Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})`,
+    link: `${WEB_BASE}/`,
+    description: marketData.xTweet,
+    pubDate: nowIso,
+  });
+
+  state.igStory = upsert(state.igStory, {
+    guid: `finvalio-ig-story-close-${dateStr}`,
+    title: `FinValio Gün Sonu Piyasa Hikâyesi (${dateStr})`,
+    link: `${WEB_BASE}/`,
+    description: `📊 Gün Sonu Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})\n🌐 ${WEB_BASE}/\n📱 Android: ${APP_URL}`,
+    imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
+    imageBytes,
+    pubDate: nowIso,
+  });
+
+  fs.writeFileSync(FEEDS_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
+
+  writeRssXml("rss-x.xml", {
+    title: "FinValio Günlük X Akışı",
+    description: "FinValio günlük 2026-2027 maaş, vergi, banka faizi ve gün sonu piyasa X gönderileri",
+    link: `${WEB_BASE}/`,
+    items: state.x,
+  });
+  writeRssXml("rss-ig-story.xml", {
+    title: "FinValio Günlük Instagram Hikâye Akışı",
+    description: "FinValio günlük 9:16 finans özeti ve gün sonu borsa hikâye görselleri",
+    link: `${WEB_BASE}/`,
+    items: state.igStory,
+  });
+
+  return { datedImageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`, xWeightedLength: marketData.xWeightedLength };
+}
+
 async function main() {
   const modeIdx = process.argv.indexOf("--run");
   const mode = modeIdx !== -1 ? process.argv[modeIdx + 1] : "preview";
+
+  // Dedicated Mode: Verified End-of-Day Market Close & Tier-1 Financial News (Mon-Fri 18:30 TRT)
+  if (mode === "market-close" || mode === "market-close-preview") {
+    if (!fs.existsSync(MARKET_CLOSE_SCRIPT)) {
+      throw new Error(`Missing ${MARKET_CLOSE_SCRIPT}`);
+    }
+    execFileSync("python3", [MARKET_CLOSE_SCRIPT], { stdio: "inherit" });
+    const marketData = JSON.parse(fs.readFileSync(path.join(MEDIA_DIR, "today-market-close.json"), "utf8"));
+    let result = { mode, ok: true, headlines: marketData.news?.length || 0, xWeightedLength: marketData.xWeightedLength };
+    if (mode === "market-close") {
+      const rssRes = publishMarketCloseToRss(marketData);
+      result = { ...result, ...rssRes };
+    } else {
+      console.log("[market-close-preview] Generated live market story & JSON (RSS untouched)");
+    }
+    appendLog({ ...result, topic: "Gün Sonu Piyasa & Doğrulanmış Finans" });
+    console.log("Result:", JSON.stringify(result));
+    return;
+  }
 
   // 1. Render fresh live PNG graphics via Python/Pillow
   if (fs.existsSync(RENDER_SCRIPT)) {
