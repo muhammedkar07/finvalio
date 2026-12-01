@@ -1,0 +1,337 @@
+#!/usr/bin/env node
+/**
+ * FinValio Daily 20:00 TRT Analytics & System Health Email Reporter (Oracle Cloud VM)
+ *
+ * Pure Node 22 zero-dependency TLS SMTP client (smtp.gmail.com:465) — $0/month, 0 Zapier tasks!
+ * Reads credentials from /opt/finvalio-api/report.env (chmod 600):
+ *   SMTP_HOST=smtp.gmail.com
+ *   SMTP_PORT=465
+ *   SMTP_USER=applemuhammed07@gmail.com
+ *   SMTP_PASS=<16-char Gmail App Password>
+ *   REPORT_TO=applemuhammed07@gmail.com
+ *
+ * Usage:
+ *   node daily-report.mjs --preview   (generate HTML & print text summary without sending)
+ *   node daily-report.mjs --send      (send daily HTML email via Gmail SMTP)
+ */
+import fs from "node:fs";
+import path from "node:path";
+import tls from "node:tls";
+
+const ENV_FILE = process.env.REPORT_ENV_FILE || "/opt/finvalio-api/report.env";
+const DATA_DIR = process.env.FINVALIO_DATA_DIR || "/opt/finvalio-api/data";
+const SOCIAL_DIR = process.env.SOCIAL_MEDIA_DIR || "/opt/finvalio-api/social-media";
+const API_BASE = process.env.FINVALIO_LOCAL_API || "http://127.0.0.1:4000";
+
+function loadEnv(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) continue;
+    const eq = t.indexOf("=");
+    if (eq === -1) continue;
+    const k = t.slice(0, eq).trim();
+    const v = t.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+    if (!process.env[k]) process.env[k] = v;
+  }
+}
+loadEnv(ENV_FILE);
+
+function readJsonSafe(filePath, fallback) {
+  try {
+    if (fs.existsSync(filePath)) return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {}
+  return fallback;
+}
+
+function getIstanbulDateStr(offsetDays = 0) {
+  const ms = Date.now() + 3 * 60 * 60 * 1000 + offsetDays * 86400 * 1000;
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+function formatTrDate(isoDate) {
+  const months = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+  ];
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
+function fmtDelta(today, yesterday) {
+  if (!yesterday && !today) return "—";
+  if (!yesterday && today > 0) return "+%100 (yeni)";
+  const pct = ((today - yesterday) / yesterday) * 100;
+  const sign = pct >= 0 ? "+" : "";
+  return `${sign}%${pct.toFixed(0)} düne göre`;
+}
+
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function buildReportData() {
+  const today = getIstanbulDateStr(0);
+  const yesterday = getIstanbulDateStr(-1);
+
+  const telemetry = readJsonSafe(path.join(DATA_DIR, "telemetry.json"), {});
+  const errors = readJsonSafe(path.join(DATA_DIR, "errors.json"), []);
+  const devices = readJsonSafe(path.join(DATA_DIR, "devices.json"), []);
+  const publishLog = readJsonSafe(path.join(SOCIAL_DIR, "publish-log.json"), []);
+
+  const emptyDay = {
+    total: 0,
+    webViews: 0,
+    mobileOpens: 0,
+    calcUses: 0,
+    byEvent: {},
+    byCalc: {},
+    bySource: {},
+    byLocale: {},
+  };
+
+  const tDay = telemetry.byDayDetail?.[today] || {
+    ...emptyDay,
+    total: telemetry.byDay?.[today] || 0,
+  };
+  const yDay = telemetry.byDayDetail?.[yesterday] || {
+    ...emptyDay,
+    total: telemetry.byDay?.[yesterday] || 0,
+  };
+
+  // Errors seen today (Istanbul date)
+  const todayErrors = (Array.isArray(errors) ? errors : []).filter((e) => {
+    if (!e?.lastSeen) return false;
+    const istDay = new Date(new Date(e.lastSeen).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+    return istDay === today;
+  });
+
+  // Social posts published today (excluding preview runs)
+  const todaySocial = (Array.isArray(publishLog) ? publishLog : []).filter((p) => {
+    if (!p?.ts || String(p.mode || "").includes("preview")) return false;
+    const istDay = new Date(new Date(p.ts).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+    return istDay === today;
+  });
+
+  const topCalcs = Object.entries(tDay.byCalc || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+  const topSources = Object.entries(tDay.bySource || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+
+  return {
+    today,
+    todayLabel: formatTrDate(today),
+    yesterday,
+    tDay,
+    yDay,
+    totalAllTime: telemetry.totalEvents || 0,
+    registeredDevices: Array.isArray(devices) ? devices.length : 0,
+    todayErrors,
+    todaySocial,
+    topCalcs,
+    topSources,
+  };
+}
+
+function renderHtmlEmail(r, health) {
+  const calcRows = r.topCalcs.length
+    ? r.topCalcs
+        .map(
+          ([name, count]) =>
+            `<tr><td style="padding:8px 12px;border-bottom:1px solid #1e3a5f;color:#e2e8f0;font-size:14px;">${escapeHtml(name)}</td><td style="padding:8px 12px;border-bottom:1px solid #1e3a5f;color:#34d399;font-weight:700;text-align:right;font-size:14px;">${count}</td></tr>`
+        )
+        .join("")
+    : `<tr><td colspan="2" style="padding:12px;color:#94a3b8;font-size:13px;">Bugün henüz hesaplayıcı kullanımı kaydedilmedi.</td></tr>`;
+
+  const sourceBadges = r.topSources.length
+    ? r.topSources
+        .map(
+          ([src, cnt]) =>
+            `<span style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;background:#0f2942;border:1px solid #1e4d6b;color:#a7f3d0;font-size:12px;font-weight:600;">${escapeHtml(src)}: ${cnt}</span>`
+        )
+        .join("")
+    : `<span style="color:#94a3b8;font-size:13px;">Henüz kaynak verisi yok (yeni ziyaretlerde otomatik dolacak).</span>`;
+
+  const socialRows = r.todaySocial.length
+    ? r.todaySocial
+        .map(
+          (s) =>
+            `<li style="margin:4px 0;color:#cbd5e1;font-size:13px;"><strong>${escapeHtml(s.mode)}</strong> — ${escapeHtml(s.topic || "Paylaşım")} (${s.ok ? "✅ Başarılı" : "❌ Hata"})</li>`
+        )
+        .join("")
+    : `<li style="color:#94a3b8;font-size:13px;">Bugün saat 20:00 itibarıyla kayıtlı otomatik paylaşım yok.</li>`;
+
+  const errBadge =
+    r.todayErrors.length === 0
+      ? `<span style="color:#34d399;font-weight:700;">0 Hata ✅</span>`
+      : `<span style="color:#fb7185;font-weight:700;">${r.todayErrors.length} Hata ⚠️</span>`;
+
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>FinValio Günlük Rapor</title></head>
+<body style="margin:0;padding:20px;background:#050f1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f1f5f9;">
+  <div style="max-width:620px;margin:0 auto;background:#0b1f3a;border:1px solid #1e3a5f;border-radius:16px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#064e3b,#0b1f3a);padding:24px 28px;border-bottom:2px solid #10b981;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#6ee7b7;text-transform:uppercase;">FİNVALİO • GÜNLÜK ÖZET RAPORU</div>
+      <div style="font-size:24px;font-weight:800;color:#ffffff;margin-top:6px;">${escapeHtml(r.todayLabel)} — 20:00 TRT</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">finvalio.com · Android App · Sosyal Medya Otomasyonu</div>
+    </div>
+
+    <div style="padding:24px 28px;">
+      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:10px 10px;margin:-10px;">
+        <tr>
+          <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Web Ziyareti (Bugün)</div>
+            <div style="font-size:30px;font-weight:800;color:#34d399;margin-top:4px;">${r.tDay.webViews}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${escapeHtml(fmtDelta(r.tDay.webViews, r.yDay.webViews))}</div>
+          </td>
+          <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Araç Kullanımı (Bugün)</div>
+            <div style="font-size:30px;font-weight:800;color:#38bdf8;margin-top:4px;">${r.tDay.calcUses}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${escapeHtml(fmtDelta(r.tDay.calcUses, r.yDay.calcUses))}</div>
+          </td>
+        </tr>
+        <tr>
+          <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Mobil Uygulama Açılışı</div>
+            <div style="font-size:26px;font-weight:800;color:#ffffff;margin-top:4px;">${r.tDay.mobileOpens}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Kayıtlı Bildirim Cihazı: ${r.registeredDevices}</div>
+          </td>
+          <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Sistem & Hata Durumu</div>
+            <div style="font-size:20px;font-weight:800;margin-top:8px;">${errBadge}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:6px;">API: ${health?.ok ? "Aktif ✅" : "Kontrol Et ⚠️"}</div>
+          </td>
+        </tr>
+      </table>
+
+      <h3 style="margin:24px 0 10px;font-size:15px;color:#ffffff;">🧮 Bugün En Çok Kullanılan Araçlar</h3>
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:#09192f;border:1px solid #1e3a5f;border-radius:10px;border-collapse:collapse;">
+        ${calcRows}
+      </table>
+
+      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">🌐 Trafik Kaynakları (Bugün)</h3>
+      <div>${sourceBadges}</div>
+
+      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">📣 Bugünkü Sosyal Medya Paylaşımları</h3>
+      <ul style="margin:0;padding-left:18px;">${socialRows}</ul>
+
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid #1e3a5f;font-size:12px;color:#94a3b8;">
+        Detaylı grafikler: <a href="https://analytics.google.com/" style="color:#34d399;">Google Analytics 4</a> •
+        <a href="https://clarity.microsoft.com/" style="color:#34d399;">Clarity</a> •
+        <a href="https://finvalio.com/tr/" style="color:#34d399;">finvalio.com</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+// Pure Node 22 TLS SMTP sender (Gmail SMTP 465, zero npm dependencies!)
+function sendSmtpEmail({ host, port, user, pass, to, subject, html }) {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect({ host, port, servername: host, timeout: 15000 });
+    let buf = "";
+    let step = 0;
+
+    const encodedSubject = `=?UTF-8?B?${Buffer.from(subject, "utf8").toString("base64")}?=`;
+    const bodyBase64 = Buffer.from(html, "utf8").toString("base64").replace(/.{76}/g, "$&\r\n");
+    const message = [
+      `From: FinValio Rapor <${user}>`,
+      `To: <${to}>`,
+      `Subject: ${encodedSubject}`,
+      `Date: ${new Date().toUTCString()}`,
+      `MIME-Version: 1.0`,
+      `Content-Type: text/html; charset=UTF-8`,
+      `Content-Transfer-Encoding: base64`,
+      ``,
+      bodyBase64,
+      `.`,
+    ].join("\r\n");
+
+    const cmds = [
+      `EHLO finvalio.com`,
+      `AUTH LOGIN`,
+      Buffer.from(user, "utf8").toString("base64"),
+      Buffer.from(pass, "utf8").toString("base64"),
+      `MAIL FROM:<${user}>`,
+      `RCPT TO:<${to}>`,
+      `DATA`,
+      message,
+      `QUIT`,
+    ];
+
+    socket.on("data", (chunk) => {
+      buf += chunk.toString("utf8");
+      const lines = buf.split("\r\n");
+      if (!buf.endsWith("\r\n")) return;
+      const lastLine = lines[lines.length - 2] || "";
+      if (/^\d{3}-/.test(lastLine)) return; // multiline response still arriving
+      buf = "";
+
+      const code = Number(lastLine.slice(0, 3));
+      if (code >= 400) {
+        socket.destroy();
+        return reject(new Error(`SMTP error at step ${step}: ${lastLine}`));
+      }
+      if (step < cmds.length) {
+        socket.write(cmds[step] + "\r\n");
+        step += 1;
+      } else {
+        socket.end();
+        resolve({ ok: true, to, subject });
+      }
+    });
+
+    socket.on("error", reject);
+    socket.on("timeout", () => {
+      socket.destroy();
+      reject(new Error("SMTP connection timeout"));
+    });
+  });
+}
+
+async function main() {
+  const isSend = process.argv.includes("--send");
+  let health = null;
+  try {
+    health = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(4000) }).then((r) => r.json());
+  } catch {}
+
+  const report = buildReportData();
+  const html = renderHtmlEmail(report, health);
+  const subject = `📊 FinValio Günlük Rapor (${report.todayLabel}): ${report.tDay.webViews} Ziyaret · ${report.tDay.calcUses} Araç`;
+
+  fs.mkdirSync(SOCIAL_DIR, { recursive: true });
+  fs.writeFileSync(path.join(SOCIAL_DIR, "last-daily-report.html"), html, "utf8");
+
+  if (!isSend) {
+    console.log("PREVIEW OK:", subject);
+    console.log(JSON.stringify({ today: report.today, webViews: report.tDay.webViews, calcUses: report.tDay.calcUses, mobileOpens: report.tDay.mobileOpens, errors: report.todayErrors.length, socialToday: report.todaySocial.length }, null, 2));
+    return;
+  }
+
+  const user = process.env.SMTP_USER || "";
+  const pass = process.env.SMTP_PASS || "";
+  const to = process.env.REPORT_TO || user;
+  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT || 465);
+
+  if (!user || !pass || !to) {
+    console.log("[daily-report] Skipping send: SMTP_USER/SMTP_PASS not set in", ENV_FILE);
+    return;
+  }
+
+  const res = await sendSmtpEmail({ host, port, user, pass, to, subject, html });
+  console.log("[daily-report] Sent:", JSON.stringify(res));
+}
+
+main().catch((err) => {
+  console.error("[daily-report] Failed:", err.message);
+  process.exit(1);
+});

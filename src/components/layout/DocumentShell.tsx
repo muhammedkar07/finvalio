@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { CookieConsent } from "@/components/ads/CookieConsent";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { TelemetryTracker } from "@/components/TelemetryTracker";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SITE_CONFIG } from "@/config/site";
@@ -71,6 +72,7 @@ export function DocumentShell({
       </head>
       <body className="min-h-screen font-sans antialiased">
         <AdSenseScript />
+        <TelemetryTracker locale={locale} />
         <div className="flex min-h-screen flex-col">
           <Header locale={locale} />
           <main className="flex-1">

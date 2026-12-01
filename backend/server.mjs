@@ -213,18 +213,48 @@ function flushTelemetry() {
 }
 setInterval(flushTelemetry, 30 * 1000);
 
-function recordTelemetryEvent({ event, calcId, platform, locale }) {
-  const day = new Date().toISOString().slice(0, 10);
+function recordTelemetryEvent({ event, calcId, platform, locale, source }) {
+  const day = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
   telemetry.totalEvents += 1;
   telemetry.byEvent[event] = (telemetry.byEvent[event] || 0) + 1;
   if (calcId) telemetry.byCalc[calcId] = (telemetry.byCalc[calcId] || 0) + 1;
   telemetry.byPlatform[platform] = (telemetry.byPlatform[platform] || 0) + 1;
   telemetry.byLocale[locale] = (telemetry.byLocale[locale] || 0) + 1;
   telemetry.byDay[day] = (telemetry.byDay[day] || 0) + 1;
-  // Prune day counters older than 90 days
+
+  if (!telemetry.byDayDetail || typeof telemetry.byDayDetail !== "object") {
+    telemetry.byDayDetail = {};
+  }
+  if (!telemetry.byDayDetail[day]) {
+    telemetry.byDayDetail[day] = {
+      total: 0,
+      webViews: 0,
+      mobileOpens: 0,
+      calcUses: 0,
+      byEvent: {},
+      byCalc: {},
+      bySource: {},
+      byLocale: {},
+    };
+  }
+  const d = telemetry.byDayDetail[day];
+  d.total += 1;
+  if (platform === "web") d.webViews += 1;
+  if (platform !== "web" && event === "app_open") d.mobileOpens += 1;
+  if (calcId || event === "calculator_open") d.calcUses += 1;
+  d.byEvent[event] = (d.byEvent[event] || 0) + 1;
+  if (calcId) d.byCalc[calcId] = (d.byCalc[calcId] || 0) + 1;
+  if (source) d.bySource[source] = (d.bySource[source] || 0) + 1;
+  d.byLocale[locale] = (d.byLocale[locale] || 0) + 1;
+
+  // Prune day counters older than 90 days (60 days for detail buckets)
   const days = Object.keys(telemetry.byDay).sort();
   if (days.length > 90) {
     for (const old of days.slice(0, days.length - 90)) delete telemetry.byDay[old];
+  }
+  const detailDays = Object.keys(telemetry.byDayDetail).sort();
+  if (detailDays.length > 60) {
+    for (const old of detailDays.slice(0, detailDays.length - 60)) delete telemetry.byDayDetail[old];
   }
   telemetry.updatedAt = new Date().toISOString();
   telemetryDirty = true;
@@ -590,7 +620,10 @@ const server = http.createServer(async (req, res) => {
         : undefined;
       const platform = ["android", "ios", "web"].includes(body.platform) ? body.platform : "unknown";
       const locale = body.locale === "en" ? "en" : "tr";
-      recordTelemetryEvent({ event, calcId, platform, locale });
+      const source = body.source
+        ? String(body.source).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24)
+        : undefined;
+      recordTelemetryEvent({ event, calcId, platform, locale, source });
       return sendJson(res, 202, { ok: true });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
