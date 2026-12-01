@@ -56,6 +56,8 @@ export function buildMetadata(options: {
     },
     twitter: {
       card: "summary_large_image",
+      site: SITE_CONFIG.social.handle,
+      creator: SITE_CONFIG.social.handle,
       title: options.title,
       description: options.description,
       images: [ogImageUrl],

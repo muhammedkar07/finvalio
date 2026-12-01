@@ -46,6 +46,19 @@ export function DocumentShell({
           <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
         ) : null}
         <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE_CONFIG.name,
+              url: SITE_CONFIG.url,
+              logo: `${SITE_CONFIG.url}/apple-touch-icon.png`,
+              sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.x],
+            }),
+          }}
+        />
+        <script
           dangerouslySetInnerHTML={{
             __html: `
               try {

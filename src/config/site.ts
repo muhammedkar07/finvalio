@@ -4,6 +4,11 @@ export const SITE_CONFIG = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://finvalio.com").replace(/\/$/, ""),
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   contactEmail: "contact@finvalio.com",
+  social: {
+    handle: "@finvalio",
+    instagram: "https://www.instagram.com/finvalio/",
+    x: "https://x.com/finvalio",
+  },
   foundedYear: 2026,
   dataYear: 2026,
   adsense: {
