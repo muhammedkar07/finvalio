@@ -27,7 +27,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd()) }}
@@ -40,23 +40,39 @@ export function HomePageView({ locale }: { locale: Locale }) {
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-[#0B1F3A] via-[#0F294D] to-[#0B1F3A] text-white dark:border-slate-800">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(16,185,129,0.20),transparent_48%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-20">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-0.5 text-[11px] font-semibold text-emerald-300 sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
+              <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span>{t.hero.badge}</span>
             </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:mt-5 sm:text-5xl">
               {t.hero.title}{" "}
               <span className="text-emerald-400">{t.hero.highlight}</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-lg">
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Mobile compact 1-line trust strip */}
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-emerald-300/95 sm:hidden">
+              <span className="inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3 w-3" />
+                {isTr ? "2026–2027 Resmî" : "2026–2027 Official"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Lock className="h-3 w-3" />
+                {isTr ? "Üyelik Yok" : "No Sign-Up"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <FileSpreadsheet className="h-3 w-3" />
+                {isTr ? "15 Ücretsiz Araç" : "15 Free Tools"}
+              </span>
+            </div>
+
+            <div className="mt-7 hidden flex-wrap items-center gap-3 sm:flex">
               <Link
                 href={STATIC_ROUTES.calculators[locale]}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-400"
@@ -73,8 +89,8 @@ export function HomePageView({ locale }: { locale: Locale }) {
               </Link>
             </div>
 
-            {/* Popular shortcuts */}
-            <div className="mt-8 flex flex-wrap items-center gap-2 text-xs">
+            {/* Popular shortcuts (desktop/tablet; mobile already shows all 15 cards immediately below) */}
+            <div className="mt-8 hidden flex-wrap items-center gap-2 text-xs sm:flex">
               <span className="font-semibold text-slate-400">
                 {isTr ? "Popüler:" : "Popular:"}
               </span>
@@ -96,8 +112,8 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* Trust Pillars */}
-          <div className="mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
+          {/* Trust Pillars (desktop/tablet) */}
+          <div className="mt-12 hidden gap-4 border-t border-white/10 pt-8 sm:grid sm:grid-cols-3">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               <div>
@@ -123,7 +139,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-10">
         {/* High-CTR Seasonal 2027 Traffic Banner */}
         <Link
           href={
@@ -131,20 +147,20 @@ export function HomePageView({ locale }: { locale: Locale }) {
               ? "/tr/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama"
               : "/en/calculators/2027-pay-raise-cola-calculator"
           }
-          className="group mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-300/80 bg-gradient-to-r from-emerald-50 via-white to-sky-50 p-4 shadow-xs transition hover:border-emerald-500 sm:flex-row sm:items-center sm:px-6 dark:border-emerald-800/70 dark:from-emerald-950/50 dark:via-slate-900 dark:to-slate-900"
+          className="group mb-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-300/80 bg-gradient-to-r from-emerald-50 via-white to-sky-50 px-3.5 py-2.5 shadow-xs transition hover:border-emerald-500 sm:mb-6 sm:px-6 sm:py-4 dark:border-emerald-800/70 dark:from-emerald-950/50 dark:via-slate-900 dark:to-slate-900"
         >
-          <div className="space-y-1">
-            <span className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white uppercase">
+          <div className="min-w-0 space-y-0.5 sm:space-y-1">
+            <span className="inline-block rounded-full bg-emerald-600 px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-white uppercase sm:px-2.5 sm:text-[10px]">
               {isTr ? "YENİ • OCAK 2027 ÖZEL" : "NEW • 2027 OFFICIAL RATES"}
             </span>
-            <p className="text-sm font-extrabold text-slate-950 sm:text-base dark:text-white">
+            <p className="truncate text-xs font-extrabold text-slate-950 sm:whitespace-normal sm:text-base dark:text-white">
               {isTr
-                ? "2027 Asgari Ücret, Memur/Emekli Zammı, Kıdem Tavanı ve %27,83 YDO (MTV / Pasaport / IMEI) Hesapla"
-                : "2027 Official IRS Tax Brackets ($16.6K/$33.2K), +3.6% Social Security COLA & Turkey 2027 Hub"}
+                ? "2027 Asgari Ücret, Memur/Emekli Zammı & %27,83 YDO Hesapla"
+                : "2027 Official IRS Brackets, +3.6% COLA & Turkey 2027 Hub"}
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-emerald-600">
-            {isTr ? "Hemen Hesapla" : "Calculate 2027"}
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#0B1F3A] px-3 py-1.5 text-[11px] font-bold text-white transition group-hover:bg-emerald-600 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs">
+            {isTr ? "Hesapla" : "Open"}
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </Link>
@@ -153,15 +169,15 @@ export function HomePageView({ locale }: { locale: Locale }) {
 
         {/* Calculators Directory */}
         <section id="calculators" className="scroll-mt-20">
-          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="mb-3 flex flex-col justify-between gap-1 sm:mb-6 sm:flex-row sm:items-end sm:gap-2">
             <div>
-              <span className="text-xs font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+              <span className="text-[11px] font-bold tracking-wider text-emerald-700 uppercase sm:text-xs dark:text-emerald-400">
                 {isTr ? "FinValio Araç Seti" : "FinValio Calculator Suite"}
               </span>
-              <h2 className="mt-1 text-2xl font-extrabold text-slate-950 sm:text-3xl dark:text-white">
+              <h2 className="mt-0.5 text-lg font-extrabold text-slate-950 sm:mt-1 sm:text-3xl dark:text-white">
                 {isTr
-                  ? "2026 Finans, Maaş, Vergi ve Yatırım Hesaplayıcıları"
-                  : "2026 Salary, Tax, Loan & Investment Calculators"}
+                  ? "Hesaplama Araçları"
+                  : "Financial Calculators"}
               </h2>
             </div>
           </div>
