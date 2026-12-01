@@ -309,8 +309,26 @@ async function syncRatesFromGitHub() {
   }
 }
 
+let bankRatesFileMtime = 0;
+
+function maybeReloadBankRatesFromDisk() {
+  try {
+    if (!fs.existsSync(BANK_RATES_CACHE_FILE)) return;
+    const mtime = fs.statSync(BANK_RATES_CACHE_FILE).mtimeMs;
+    if (mtime > bankRatesFileMtime) {
+      const cached = JSON.parse(fs.readFileSync(BANK_RATES_CACHE_FILE, "utf8"));
+      if (cached?.bankRates?.tr?.deposits32Day) {
+        state.bankRates = cached.bankRates;
+        state.bankRatesSyncedAt = cached.bankRatesSyncedAt || new Date(mtime).toISOString();
+        bankRatesFileMtime = mtime;
+      }
+    }
+  } catch {}
+}
+
 async function syncBankRatesFromGitHub() {
   try {
+    maybeReloadBankRatesFromDisk();
     const res = await fetch(BANK_RATES_GITHUB_URL, {
       headers: { "User-Agent": "FinValio-API/1.1" },
       signal: AbortSignal.timeout(10000),
@@ -318,12 +336,21 @@ async function syncBankRatesFromGitHub() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const parsed = await res.json();
     if (parsed?.tr?.deposits32Day) {
+      const currentDate = String(state.bankRates?.lastUpdated || "");
+      const incomingDate = String(parsed.lastUpdated || "");
+      if (currentDate && incomingDate && currentDate > incomingDate) {
+        console.log(`[bank-rates] Keeping fresher local auto-updated rates (${currentDate} > GitHub ${incomingDate})`);
+        return;
+      }
       state.bankRates = parsed;
       state.bankRatesSyncedAt = new Date().toISOString();
       atomicWriteJson(BANK_RATES_CACHE_FILE, {
         bankRates: state.bankRates,
         bankRatesSyncedAt: state.bankRatesSyncedAt,
       });
+      bankRatesFileMtime = fs.existsSync(BANK_RATES_CACHE_FILE)
+        ? fs.statSync(BANK_RATES_CACHE_FILE).mtimeMs
+        : Date.now();
       console.log(`[bank-rates] Synced from GitHub (lastUpdated=${parsed.lastUpdated})`);
     }
   } catch (err) {
@@ -520,6 +547,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && pathname === "/v1/bank-rates") {
+    maybeReloadBankRatesFromDisk();
     return sendJson(
       res,
       200,
@@ -540,8 +568,10 @@ const server = http.createServer(async (req, res) => {
   if ((req.method === "GET" || req.method === "HEAD") && pathname.startsWith("/social/")) {
     const allowed = {
       "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
+      "/social/today-story.mp4": { file: "today-story.mp4", mime: "video/mp4" },
       "/social/today-x-card.png": { file: "today-x-card.png", mime: "image/png" },
       "/social/today-market-story.png": { file: "today-market-story.png", mime: "image/png" },
+      "/social/today-market-story.mp4": { file: "today-market-story.mp4", mime: "video/mp4" },
       "/social/today-market-x.png": { file: "today-market-x.png", mime: "image/png" },
       "/social/weekly-post.png": { file: "weekly-post.png", mime: "image/png" },
       "/social/today-copy.json": { file: "today-copy.json", mime: "application/json; charset=utf-8" },
@@ -553,8 +583,9 @@ const server = http.createServer(async (req, res) => {
       "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
-    if (!match && /^\/social\/(story|story-close|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.png$/.test(pathname)) {
-      match = { file: path.basename(pathname), mime: "image/png" };
+    if (!match && /^\/social\/(story|story-close|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
+      const ext = pathname.endsWith(".mp4") ? "video/mp4" : "image/png";
+      match = { file: path.basename(pathname), mime: ext };
     }
     if (match) {
       const fullPath = path.join(SOCIAL_MEDIA_DIR, match.file);

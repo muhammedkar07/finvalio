@@ -22,6 +22,7 @@ const API_BASE = process.env.FINVALIO_LOCAL_API || "http://127.0.0.1:4000";
 const MEDIA_DIR = process.env.SOCIAL_MEDIA_DIR || "/opt/finvalio-api/social-media";
 const RENDER_SCRIPT = process.env.RENDER_SOCIAL_SCRIPT || "/opt/finvalio-api/render-social-card.py";
 const MARKET_CLOSE_SCRIPT = process.env.MARKET_CLOSE_SCRIPT || "/opt/finvalio-api/market-close.py";
+const STORY_VIDEO_SCRIPT = process.env.STORY_VIDEO_SCRIPT || "/opt/finvalio-api/story-video.py";
 const LOG_FILE = path.join(MEDIA_DIR, "publish-log.json");
 const FEEDS_STATE_FILE = path.join(MEDIA_DIR, "feeds-state.json");
 
@@ -48,8 +49,13 @@ function loadFeedsState() {
 function writeRssXml(fileName, { title, description, link, items }) {
   const itemsXml = items
     .map((it) => {
-      const enc = it.imageUrl
-        ? `\n      <enclosure url="${xmlEscape(it.imageUrl)}" length="${it.imageBytes || 0}" type="image/png" />\n      <media:content url="${xmlEscape(it.imageUrl)}" medium="image" type="image/png" />`
+      const mediaUrl = it.videoUrl || it.imageUrl;
+      const isVideo = Boolean(it.videoUrl) || String(mediaUrl || "").endsWith(".mp4");
+      const mime = isVideo ? "video/mp4" : "image/png";
+      const medium = isVideo ? "video" : "image";
+      const bytes = isVideo ? (it.videoBytes || it.imageBytes || 0) : (it.imageBytes || 0);
+      const enc = mediaUrl
+        ? `\n      <enclosure url="${xmlEscape(mediaUrl)}" length="${bytes}" type="${mime}" />\n      <media:content url="${xmlEscape(mediaUrl)}" medium="${medium}" type="${mime}" />`
         : "";
       return `    <item>
       <title>${xmlEscape(it.title)}</title>
@@ -76,16 +82,32 @@ ${itemsXml}
   fs.writeFileSync(path.join(MEDIA_DIR, fileName), xml, "utf8");
 }
 
-function pruneOldDatedImages(prefix) {
+function pruneOldDatedImages(prefix, ext = ".png", keep = 14) {
   try {
     const files = fs
       .readdirSync(MEDIA_DIR)
-      .filter((f) => f.startsWith(`${prefix}-`) && f.endsWith(".png"))
+      .filter((f) => f.startsWith(`${prefix}-`) && f.endsWith(ext))
       .sort();
-    for (const old of files.slice(0, Math.max(0, files.length - 14))) {
+    for (const old of files.slice(0, Math.max(0, files.length - keep))) {
       fs.unlinkSync(path.join(MEDIA_DIR, old));
     }
   } catch {}
+}
+
+function buildStoryVideoSafe(inputPng, outputMp4, latestAliasMp4, mood = "morning") {
+  try {
+    if (!fs.existsSync(STORY_VIDEO_SCRIPT) || !fs.existsSync(inputPng)) return 0;
+    execFileSync("python3", [STORY_VIDEO_SCRIPT, inputPng, outputMp4, "--mood", mood], {
+      stdio: "inherit",
+    });
+    if (fs.existsSync(outputMp4)) {
+      if (latestAliasMp4) fs.copyFileSync(outputMp4, latestAliasMp4);
+      return fs.statSync(outputMp4).size;
+    }
+  } catch (err) {
+    console.warn(`[social-bot] Video story fallback to PNG (${err.message})`);
+  }
+  return 0;
 }
 
 function updateRssFeeds(mode, content) {
@@ -121,13 +143,23 @@ function updateRssFeeds(mode, content) {
 
   if (mode === "ig-story" || (mode === "preview" && state.igStory.length === 0)) {
     const datedFile = `story-${dateStr}.png`;
+    const datedVideoFile = `story-${dateStr}.mp4`;
     const src = path.join(MEDIA_DIR, "today-story.png");
     const dst = path.join(MEDIA_DIR, datedFile);
+    const dstVideo = path.join(MEDIA_DIR, datedVideoFile);
     let imageBytes = 0;
+    let videoBytes = 0;
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, dst);
       imageBytes = fs.statSync(dst).size;
-      pruneOldDatedImages("story");
+      pruneOldDatedImages("story", ".png", 7);
+      videoBytes = buildStoryVideoSafe(
+        src,
+        dstVideo,
+        path.join(MEDIA_DIR, "today-story.mp4"),
+        "morning"
+      );
+      pruneOldDatedImages("story", ".mp4", 3);
     }
     state.igStory = upsert(state.igStory, {
       guid: `finvalio-ig-story-${dateStr}`,
@@ -136,6 +168,8 @@ function updateRssFeeds(mode, content) {
       description: `📊 Günlük FinValio Finans Özeti (${dateStr})\n🌐 ${content.webUrl}\n📱 Android: ${content.appDownloadUrl}`,
       imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
       imageBytes,
+      videoUrl: videoBytes ? `${PUBLIC_MEDIA_BASE}/${datedVideoFile}` : undefined,
+      videoBytes,
       pubDate: nowIso,
     });
   }
@@ -475,15 +509,25 @@ function publishMarketCloseToRss(marketData) {
     return [item, ...filtered].slice(0, 12);
   };
 
-  // Copy today-market-story.png (9:16 IG) & today-market-x.png (16:9 X) to unique dated filenames
+  // Copy today-market-story.png (9:16 IG) & build 8s music MP4 Video Story + copy today-market-x.png (16:9 X)
   const datedFile = `story-close-${dateStr}.png`;
+  const datedVideoFile = `story-close-${dateStr}.mp4`;
   const src = path.join(MEDIA_DIR, "today-market-story.png");
   const dst = path.join(MEDIA_DIR, datedFile);
+  const dstVideo = path.join(MEDIA_DIR, datedVideoFile);
   let imageBytes = 0;
+  let videoBytes = 0;
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, dst);
     imageBytes = fs.statSync(dst).size;
-    pruneOldDatedImages("story-close");
+    pruneOldDatedImages("story-close", ".png", 7);
+    videoBytes = buildStoryVideoSafe(
+      src,
+      dstVideo,
+      path.join(MEDIA_DIR, "today-market-story.mp4"),
+      "market"
+    );
+    pruneOldDatedImages("story-close", ".mp4", 3);
   }
 
   const datedXFile = `x-close-${dateStr}.png`;
@@ -493,7 +537,7 @@ function publishMarketCloseToRss(marketData) {
   if (fs.existsSync(srcX)) {
     fs.copyFileSync(srcX, dstX);
     xImageBytes = fs.statSync(dstX).size;
-    pruneOldDatedImages("x-close");
+    pruneOldDatedImages("x-close", ".png", 7);
   }
 
   state.x = upsert(state.x, {
@@ -513,6 +557,8 @@ function publishMarketCloseToRss(marketData) {
     description: `📊 Gün Sonu Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})\n🌐 ${WEB_BASE}/\n📱 Android: ${APP_URL}`,
     imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
     imageBytes,
+    videoUrl: videoBytes ? `${PUBLIC_MEDIA_BASE}/${datedVideoFile}` : undefined,
+    videoBytes,
     pubDate: nowIso,
   });
 

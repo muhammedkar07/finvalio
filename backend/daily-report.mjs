@@ -316,14 +316,14 @@ async function main() {
     return;
   }
 
-  const user = process.env.SMTP_USER || "";
-  const pass = process.env.SMTP_PASS || "";
-  const to = process.env.REPORT_TO || user;
+  const user = (process.env.SMTP_USER || process.env.GMAIL_USER || "").trim();
+  const pass = (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
+  const to = (process.env.REPORT_TO || user).trim();
   const host = process.env.SMTP_HOST || "smtp.gmail.com";
   const port = Number(process.env.SMTP_PORT || 465);
 
   if (!user || !pass || !to) {
-    console.log("[daily-report] Skipping send: SMTP_USER/SMTP_PASS not set in", ENV_FILE);
+    console.log("[daily-report] Skipping send: SMTP_USER/SMTP_PASS (or GMAIL_USER/GMAIL_APP_PASSWORD) not set in", ENV_FILE);
     return;
   }
 
