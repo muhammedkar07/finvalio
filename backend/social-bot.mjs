@@ -176,21 +176,36 @@ function updateRssFeeds(mode, content) {
 
   if (mode === "ig-weekly" || (mode === "preview" && state.igWeekly.length === 0)) {
     const datedFile = `weekly-${dateStr}.png`;
+    const datedReelFile = `reel-${dateStr}.mp4`;
     const src = path.join(MEDIA_DIR, "weekly-post.png");
+    const storySrc = path.join(MEDIA_DIR, "today-story.png");
     const dst = path.join(MEDIA_DIR, datedFile);
+    const dstReel = path.join(MEDIA_DIR, datedReelFile);
     let imageBytes = 0;
+    let videoBytes = 0;
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, dst);
       imageBytes = fs.statSync(dst).size;
-      pruneOldDatedImages("weekly");
+      pruneOldDatedImages("weekly", ".png", 7);
+    }
+    if (fs.existsSync(storySrc)) {
+      videoBytes = buildStoryVideoSafe(
+        storySrc,
+        dstReel,
+        path.join(MEDIA_DIR, "today-reel.mp4"),
+        "morning"
+      );
+      pruneOldDatedImages("reel", ".mp4", 3);
     }
     state.igWeekly = upsert(state.igWeekly, {
-      guid: `finvalio-ig-weekly-${dateStr}`,
-      title: `FinValio Haftalık Finans Özeti (${dateStr})`,
+      guid: `finvalio-ig-reel-${dateStr}`,
+      title: `FinValio Finans Reels: ${content.topic} (${dateStr})`,
       link: content.webUrl,
       description: content.igWeeklyCaption,
       imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
       imageBytes,
+      videoUrl: videoBytes ? `${PUBLIC_MEDIA_BASE}/${datedReelFile}` : undefined,
+      videoBytes,
       pubDate: nowIso,
     });
   }
@@ -282,70 +297,70 @@ function buildDailyContent(rates, fx, bankRates) {
   const houseMonthly = rm > 0 ? (houseAmt * (rm * Math.pow(1 + rm, 120))) / (Math.pow(1 + rm, 120) - 1) : 0;
   const ydo = rates.tr.ydo2027OfficialPct;
   const cap = rates.tr.severanceCap2026H2;
-  const utm = (slug) => `?utm_source=x&utm_medium=social&utm_campaign=daily_${slug}`;
+  const bioHint = "Hesaplayıcı: finvalio.com (profil linkinde 👆)";
 
   const xTemplates = [
     // 0: FIRE & Tapu/MTV
     {
       topic: "FIRE & Tapu/MTV",
       tweet: [
-        `🔥 Erken emeklilik (FIRE) için kaç TL portföy gerekir?\n• %4 kuralı + BES %30 devlet katkısı\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\nSence hedef kaç yaş?\n🌐 ${WEB_BASE}/${utm("fire")}\n📱 ${APP_URL}\n#FinansalÖzgürlük #Yatırım`,
-        `📊 2026–2027 finans planını şansa bırakma!\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\n• En yüksek mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)}\n• Tapu harcı & FIRE tek ekranda!\n🌐 ${WEB_BASE}/${utm("fire")}\n📱 ${APP_URL}\n#Finans #Yatırım`,
-        `🏡 Ev alırken tapu harcı + dosya masrafını hesaba kattın mı?\n%4 tapu harcı, BES %30 ve FIRE planı ücretsiz:\n🌐 ${WEB_BASE}/hesaplayicilar/tapu-harci-ve-konut-alimi-maliyeti/${utm("tapu")}\n📱 ${APP_URL}\n#TapuHarcı #Emlak #Finans`,
+        `🔥 Erken emeklilik (FIRE) için kaç TL portföy gerekir?\n• %4 kuralı + BES %30 devlet katkısı\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\nSence hedef kaç yaş? 👇\n${bioHint}\n#FinansalÖzgürlük #Yatırım`,
+        `📊 2026–2027 finans planını şansa bırakma!\n• 2027 Resmî YDO: %${fmtTr(ydo, 2)}\n• En yüksek mevduat: ${topDep.bank} %${fmtTr(topDep.ratePct, 2)}\n• Tapu harcı & FIRE tek ekranda!\n${bioHint}\n#Finans #Yatırım`,
+        `🏡 Ev alırken tapu harcı (%4) + dosya masrafını hesaba kattın mı?\nSence 2027'de ev almak mı, mevduatta beklemek mi? 👇\n${bioHint}\n#TapuHarcı #Emlak #Finans`,
       ][v],
     },
     // 1: Bank Deposit Rates (dynamic principal!)
     {
       topic: "Banka Mevduat Oranları",
       tweet: [
-        `🏦 ${fmtTr(principal)} TL 32 günde net ne kazandırır?\n1️⃣ ${topDep.bank}: %${fmtTr(topDep.ratePct, 2)} → +₺${fmtTr(netDep)} net\n2️⃣ ${topDep2.bank}: %${fmtTr(topDep2.ratePct, 2)}\nSen hangi bankadasın?\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#MevduatFaizi #Ekonomi`,
-        `💰 13 bankanın güncel 32 günlük mevduat yarışı:\nLider ${topDep.bank} %${fmtTr(topDep.ratePct, 2)} ile ${fmtTr(principal)} TL'ye stopaj sonrası +₺${fmtTr(netDep)} net veriyor!\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#MevduatFaizi #BankaFaizleri`,
-        `📌 Stopaj (%17,5) sonrası gerçek mevduat getirini biliyor musun?\n${topDep.bank} %${fmtTr(topDep.ratePct, 2)} | ${topDep2.bank} %${fmtTr(topDep2.ratePct, 2)}\n13 bankayı kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("mevduat")}\n📱 ${APP_URL}\n#Mevduat #KişiselFinans`,
+        `🏦 ${fmtTr(principal)} TL 32 günde stopaj sonrası net ne kazandırır?\n1️⃣ ${topDep.bank}: %${fmtTr(topDep.ratePct, 2)} → +₺${fmtTr(netDep)} net\n2️⃣ ${topDep2.bank}: %${fmtTr(topDep2.ratePct, 2)}\nSen hangi bankadasın? 👇\n${bioHint}\n#MevduatFaizi #Ekonomi`,
+        `💰 15 bankanın güncel 32 günlük mevduat yarışı:\nLider ${topDep.bank} %${fmtTr(topDep.ratePct, 2)} ile ${fmtTr(principal)} TL'ye stopaj sonrası +₺${fmtTr(netDep)} net veriyor! Sence faizler düşer mi? 👇\n${bioHint}\n#MevduatFaizi #BankaFaizleri`,
+        `📌 Stopaj (%17,5) sonrası gerçek mevduat getirini biliyor musun?\n${topDep.bank} %${fmtTr(topDep.ratePct, 2)} | ${topDep2.bank} %${fmtTr(topDep2.ratePct, 2)}\nMevduat mı, altın mı? 👇\n${bioHint}\n#Mevduat #KişiselFinans`,
       ][v],
     },
     // 2: Jan 2027 Raises & YDO
     {
       topic: "Ocak 2027 Zam & YDO",
       tweet: [
-        `📈 Ocak 2027 yaklaşıyor!\n• Resmî YDO: %${fmtTr(ydo, 2)} (MTV, Pasaport, IMEI)\n• 4 aylık kesinleşen memur zammı: %${fmtTr(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 2)}\nBeklentin ne?\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#2027Zam #AsgariÜcret`,
-        `🗓️ 2027'de harçlar %${fmtTr(ydo, 2)} artıyor!\nYeni MTV, Pasaport, IMEI ve Ocak 2027 memur/emekli/asgari ücret zam simülasyonu:\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#2027Zam #MemurZammı #Emekli`,
-        `⚡ Ocak 2027'de maaşın ne kadar artacak?\nMemur, SSK/Bağ-Kur emekli ve asgari ücret senaryolarını 5 saniyede hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/${utm("zam2027")}\n📱 ${APP_URL}\n#AsgariÜcret #MemurZammı #YDO`,
+        `📈 Ocak 2027 yaklaşıyor!\n• Resmî YDO: %${fmtTr(ydo, 2)} (MTV, Pasaport, IMEI)\n• 4 aylık kesinleşen memur zammı: %${fmtTr(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 2)}\nSenin 2027 zam beklentin yüzde kaç? 👇\n${bioHint}\n#2027Zam #AsgariÜcret`,
+        `🗓️ 2027'de harçlar %${fmtTr(ydo, 2)} artıyor!\nYeni MTV, Pasaport, IMEI ve Ocak 2027 memur/emekli/asgari ücret zam tablosu hazır.\nSence asgari ücret kaç TL olmalı? 👇\n${bioHint}\n#2027Zam #MemurZammı #Emekli`,
+        `⚡ Ocak 2027'de maaşın ne kadar artacak?\nMemur, SSK/Bağ-Kur emekli ve asgari ücret senaryolarını 5 saniyede simüle et!\nBeklentini yoruma yaz 👇\n${bioHint}\n#AsgariÜcret #MemurZammı #YDO`,
       ][v],
     },
     // 3: 2026 Gross-to-Net Salary (dynamic gross!)
     {
       topic: "2026 Brüt-Net Maaş",
       tweet: [
-        `💼 ${fmtTr(grossScenario)} TL brüt maaş yıl sonuna doğru kaç TL net düşer?\nAsgari ücret istisnası + %15–%40 GİB dilimleriyle 12 aylık bordronu gör!\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#MaaşHesaplama #Bordro`,
-        `🧾 Bu ay vergi dilimi maaşını ne kadar etkiledi?\n12 aylık kümülatif gelir vergisi + SGK tablosunu üyelik açmadan hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#GelirVergisi #MaaşHesaplama`,
-        `📊 İş teklifi brüt mü? Sürpriz yaşama!\n${fmtTr(grossScenario)} TL brütte Ocak–Aralık net maaş değişimini 5 saniyede simüle et:\n🌐 ${WEB_BASE}/hesaplayicilar/brutten-nete-maas-hesaplama/${utm("maas")}\n📱 ${APP_URL}\n#Bordro #Kariyer #Finans`,
+        `💼 ${fmtTr(grossScenario)} TL brüt maaş yıl sonuna doğru kaç TL net düşer?\nAsgari ücret istisnası + %15–%40 GİB dilimleriyle 12 aylık bordronu gör!\nHangi ayda %27'ye girdin? 👇\n${bioHint}\n#MaaşHesaplama #Bordro`,
+        `🧾 Bu ay vergi dilimi maaşını ne kadar etkiledi?\n12 aylık kümülatif gelir vergisi + SGK tablosunu üyelik açmadan hesapla!\n${bioHint}\n#GelirVergisi #MaaşHesaplama`,
+        `📊 İş teklifi brüt mü? Sürpriz yaşama!\n${fmtTr(grossScenario)} TL brütte Ocak–Aralık net maaş değişimini 5 saniyede gör.\nBrüt mü net mi anlaşmalı? 👇\n${bioHint}\n#Bordro #Kariyer #Finans`,
       ][v],
     },
     // 4: Housing & Personal Loans (dynamic loan amount!)
     {
       topic: "Konut & İhtiyaç Kredisi",
       tweet: [
-        `🏠 ${fmtTr(houseAmt)} TL konut kredisi (120 ay) aylık taksiti ne?\n• En uygun: ${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} → ₺${fmtTr(houseMonthly)}/ay\n• İhtiyaç: ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)}\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#KonutKredisi #KrediFaizi`,
-        `🏦 20 bankanın güncel konut & ihtiyaç kredisi oranları!\nKonutta KKDF/BSMV %0, ihtiyaçta %30 vergi farkını net gör:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#İhtiyaçKredisi #KonutKredisi`,
-        `📉 Kredi çekmeden önce toplam geri ödemeyi gördün mü?\n${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} konut | ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)} ihtiyaç — 20 bankayı kıyasla:\n🌐 ${WEB_BASE}/banka-faiz-oranlari/${utm("kredi")}\n📱 ${APP_URL}\n#KrediHesaplama #Banka`,
+        `🏠 ${fmtTr(houseAmt)} TL konut kredisi (120 ay) aylık taksiti ne?\n• En uygun: ${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} → ₺${fmtTr(houseMonthly)}/ay\n• İhtiyaç: ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)}\nSence bu oranla ev alınır mı? 👇\n${bioHint}\n#KonutKredisi #KrediFaizi`,
+        `🏦 24 bankanın güncel konut & ihtiyaç kredisi oranları her sabah 08:00'de güncelleniyor!\nKonutta KKDF/BSMV %0, ihtiyaçta %30 vergi farkı var.\n${bioHint}\n#İhtiyaçKredisi #KonutKredisi`,
+        `📉 Kredi çekmeden önce toplam geri ödemeyi gördün mü?\n${topHouse.bank} %${fmtTr(topHouse.monthlyRatePct, 2)} konut | ${topPers.bank} %${fmtTr(topPers.monthlyRatePct, 2)} ihtiyaç.\nSen hangisini seçerdin? 👇\n${bioHint}\n#KrediHesaplama #Banka`,
       ][v],
     },
     // 5: 2026 Severance & Notice Pay
     {
       topic: "Kıdem & İhbar Tazminatı",
       tweet: [
-        `⚖️ 2026 2. Yarı Kıdem Tazminatı Tavanı: ₺${fmtTr(cap, 2)}\nYol, yemek ve ikramiyeyi ekleyip net kıdem + ihbar tazminatını hesapla!\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #ÇalışmaHayatı`,
-        `📋 Kıdem tazminatından gelir vergisi değil sadece %0,759 damga vergisi kesilir!\n2026 tavanıyla (₺${fmtTr(cap, 2)}) net alacağını hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #İhbar`,
-        `💼 İş değişikliği planlıyorsan giydirilmiş brütü unutma!\nYol + yemek + prim dahil kıdem & ihbar hesabını 5 saniyede yap:\n🌐 ${WEB_BASE}/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/${utm("kidem")}\n📱 ${APP_URL}\n#KıdemTazminatı #Kariyer`,
+        `⚖️ 2026 2. Yarı Kıdem Tazminatı Tavanı: ₺${fmtTr(cap, 2)}\nYol, yemek ve ikramiyeyi (giydirilmiş brüt) ekleyip net kıdem + ihbar tazminatını hesapla!\n${bioHint}\n#KıdemTazminatı #ÇalışmaHayatı`,
+        `📋 Kıdem tazminatından gelir vergisi değil sadece %0,759 damga vergisi kesilir!\n2026 tavanıyla (₺${fmtTr(cap, 2)}) net alacağını 5 saniyede gör.\n${bioHint}\n#KıdemTazminatı #İhbar`,
+        `💼 İş değişikliği planlıyorsan giydirilmiş brütü unutma!\nYol + yemek + prim dahil kıdem & ihbar hesabını ücretsiz yap.\n${bioHint}\n#KıdemTazminatı #Kariyer`,
       ][v],
     },
     // 6: E-Commerce Net Profit
     {
       topic: "E-Ticaret Kâr & ROAS",
       tweet: [
-        `🛒 Trendyol, Hepsiburada veya Amazon'da ciroya aldanma!\nKomisyon, kargo, KDV, reklam ve iade yükünü düşüp gerçek kârını gör.\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #TrendyolSatıcı`,
-        `📦 Pazaryerinde başabaş ROAS'ını biliyor musun?\nKargo + komisyon + hizmet bedeli + %6 iade etkisiyle net sipariş kârını hesapla:\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #KârHesaplama`,
-        `💡 Kâr ettiğini sanıp zarar eden satıcılardan olma!\nTrendyol, Hepsiburada, Amazon FBA & Etsy net kâr aracı ücretsiz:\n🌐 ${WEB_BASE}/hesaplayicilar/e-ticaret-kar-komisyon-hesaplama/${utm("eticaret")}\n📱 ${APP_URL}\n#ETicaret #Girişimcilik`,
+        `🛒 Trendyol, Hepsiburada veya Amazon'da ciroya aldanma!\nKomisyon, kargo, KDV, reklam ve iade yükünü düşüp gerçek kârını gör.\nSenin ortalama kâr marjın yüzde kaç? 👇\n${bioHint}\n#ETicaret #TrendyolSatıcı`,
+        `📦 Pazaryerinde başabaş ROAS'ını biliyor musun?\nKargo + komisyon + hizmet bedeli + %6 iade etkisiyle net sipariş kârını hesapla.\n${bioHint}\n#ETicaret #KârHesaplama`,
+        `💡 Kâr ettiğini sanıp zarar eden satıcılardan olma!\nTrendyol, Hepsiburada, Amazon FBA & Etsy net kâr aracı ücretsiz.\n${bioHint}\n#ETicaret #Girişimcilik`,
       ][v],
     },
   ];

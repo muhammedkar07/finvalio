@@ -178,7 +178,7 @@ def ensure_audio_track(mood: str) -> str:
     synthesize_track(track_idx, wav_path)
     subprocess.run(
         [
-            "ffmpeg", "-y", "-loglevel", "error",
+            "ffmpeg", "-nostdin", "-y", "-loglevel", "error",
             "-i", wav_path,
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
             m4a_path,
@@ -201,7 +201,7 @@ def render_story_mp4(input_png: str, output_mp4: str, mood: str = "morning"):
 
     # Razor-sharp 1080x1920 30fps H.264 + AAC 128k + subtle 0.35s fade-in + faststart
     cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
+        "ffmpeg", "-nostdin", "-y", "-loglevel", "error",
         "-loop", "1", "-framerate", "30", "-t", str(DURATION_SEC), "-i", input_png,
         "-i", audio_path,
         "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=#060d18,fade=t=in:st=0:d=0.35,format=yuv420p",

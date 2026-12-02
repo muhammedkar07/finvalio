@@ -569,6 +569,7 @@ const server = http.createServer(async (req, res) => {
     const allowed = {
       "/social/today-story.png": { file: "today-story.png", mime: "image/png" },
       "/social/today-story.mp4": { file: "today-story.mp4", mime: "video/mp4" },
+      "/social/today-reel.mp4": { file: "today-reel.mp4", mime: "video/mp4" },
       "/social/today-x-card.png": { file: "today-x-card.png", mime: "image/png" },
       "/social/today-market-story.png": { file: "today-market-story.png", mime: "image/png" },
       "/social/today-market-story.mp4": { file: "today-market-story.mp4", mime: "video/mp4" },
@@ -583,7 +584,7 @@ const server = http.createServer(async (req, res) => {
       "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
-    if (!match && /^\/social\/(story|story-close|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
+    if (!match && /^\/social\/(story|story-close|reel|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
       const ext = pathname.endsWith(".mp4") ? "video/mp4" : "image/png";
       match = { file: path.basename(pathname), mime: ext };
     }

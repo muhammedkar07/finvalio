@@ -123,6 +123,24 @@ function buildReportData() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6);
 
+  // Build 2 ready-to-paste daily smart reply templates using live bank rates (safe manual growth, 0 spam risk)
+  const bankCache = readJsonSafe(path.join(DATA_DIR, "bank-rates-cache.json"), {});
+  const trBanks = bankCache?.bankRates?.tr || {};
+  const topDep = (trBanks.deposits32Day || [])[0] || { bank: "Hadi Bank", ratePct: 45 };
+  const topHouse = (trBanks.housingLoans || [])[0] || { bank: "Kuveyt Türk", monthlyRatePct: 2.87 };
+  const topPers = (trBanks.personalLoans || [])[0] || { bank: "QNB", monthlyRatePct: 2.84 };
+  const net500k = Math.round(500000 * (topDep.ratePct / 100) * (32 / 365) * 0.825).toLocaleString("tr-TR");
+  const dayNum = Number(today.slice(-2)) || 1;
+  const xReplies = [
+    `Bugünkü güncel oranlarla 500.000 TL'nin 32 günlük stopaj (%17,5) sonrası net getirisi en yüksek ${topDep.bank} (%${topDep.ratePct}) ile yaklaşık ${net500k} TL'ye denk geliyor. Bankalar arası fark ciddi açıldı.`,
+    `Konut kredisinde bugün en düşük oran ${topHouse.bank} (%${topHouse.monthlyRatePct}), ihtiyaç kredisinde ${topPers.bank} (%${topPers.monthlyRatePct}) seviyesinde. KKDF/BSMV farkı toplam maliyeti çok değiştiriyor.`,
+    `2027 Resmî Yeniden Değerleme Oranı %27,83 olarak netleştiği için MTV, pasaport ve IMEI harçları doğrudan bu oranda artıyor — yıl bitmeden plan yapmak önemli.`,
+  ];
+  const igReplies = [
+    `Çok faydalı özet 👏 Bugünkü güncel banka oranlarıyla 500 bin TL mevduatta stopaj sonrası net getiri ${net500k} TL civarında; detayları kıyaslamak isteyenler profilimizdeki ücretsiz tablodan bakabilir.`,
+    `Elinize sağlık 🙌 Vergi dilimi + kredi/mevduat farkını net rakamla görmek karar vermeyi çok kolaylaştırıyor. Güncel 2026–2027 oranlarını her sabah 08:00'de ücretsiz güncelliyoruz.`,
+  ];
+
   return {
     today,
     todayLabel: formatTrDate(today),
@@ -135,6 +153,8 @@ function buildReportData() {
     todaySocial,
     topCalcs,
     topSources,
+    smartReplyX: xReplies[dayNum % xReplies.length],
+    smartReplyIg: igReplies[dayNum % igReplies.length],
   };
 }
 
@@ -220,6 +240,12 @@ function renderHtmlEmail(r, health) {
 
       <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">📣 Bugünkü Sosyal Medya Paylaşımları</h3>
       <ul style="margin:0;padding-left:18px;">${socialRows}</ul>
+
+      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">💬 Günün Hazır Akıllı Yorumları (X &amp; Instagram — 30 sn Büyüme)</h3>
+      <div style="background:#09192f;border:1px solid #1e3a5f;border-radius:10px;padding:12px 14px;font-size:12px;color:#cbd5e1;line-height:1.55;">
+        <div style="margin-bottom:8px;"><strong style="color:#34d399;">X (Ekonomi / Borsa / Faiz gündemi altına):</strong><br/>${escapeHtml(r.smartReplyX)}</div>
+        <div><strong style="color:#38bdf8;">Instagram (Finans / Maaş / Kredi Reels altına):</strong><br/>${escapeHtml(r.smartReplyIg)}</div>
+      </div>
 
       <div style="margin-top:24px;padding-top:16px;border-top:1px solid #1e3a5f;font-size:12px;color:#94a3b8;">
         Detaylı grafikler: <a href="https://analytics.google.com/" style="color:#34d399;">Google Analytics 4</a> •

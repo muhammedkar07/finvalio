@@ -540,12 +540,11 @@ def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datet
     if usd and eur:
         lines.append(f"• USD: ₺{fmt_tr(usd['price'], 2)} | EUR: ₺{fmt_tr(eur['price'], 2)}")
 
-    cta_path = critical["ctaPath"] if critical else "/"
-    web_link = f"{WEB_BASE}{cta_path}?utm_source=x&utm_medium=social&utm_campaign=market_close"
     tags = "#Enflasyon #2027Zam #YTD" if (critical and critical["kind"] == "tuik_inflation") else (
         "#TCMB #FaizKararı #YTD" if (critical and critical["kind"] == "tcmb_rate") else "#BIST100 #Altın #YTD"
     )
-    footer = f"\n\n🌐 {web_link}\n📱 {APP_URL}\n\n{tags}"
+    # Link-free high-reach format (avoids X external-link reach throttling)
+    footer = f"\n\n💬 Yarın yön ne olur? Hesaplayıcılar: finvalio.com (profil linkinde 👆)\n{tags}"
     header_block = "\n".join(lines)
 
     top = news[0] if news else None
