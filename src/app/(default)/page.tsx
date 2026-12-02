@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     images: [{ url: `${SITE_CONFIG.url}/og/finvalio-og.png`, width: 1200, height: 630 }],
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

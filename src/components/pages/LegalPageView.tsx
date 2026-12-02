@@ -212,6 +212,47 @@ export function LegalPageView({
               </button>
             </form>
           )}
+
+          <div className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 dark:border-slate-800">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+              <h2 className="text-sm font-bold text-slate-950 dark:text-white">
+                {isTr ? "Veri Doğrulama & Düzeltme Politikası" : "Data Verification & Correction Policy"}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {isTr
+                  ? "FinValio üzerindeki tüm 2026–2027 maaş, gelir vergisi dilimi, SGK tavanı, kıdem tavanı, stopaj ve banka faiz oranları Resmî Gazete, GİB, TÜİK, TCMB ve IRS kaynaklarına göre düzenli olarak denetlenir. Hatalı veya güncellenmesi gereken bir parametre fark ettiğinizde ilgili hesaplayıcı bağlantısı ve resmî kaynak referansıyla bize yazabilirsiniz; doğrulanan düzeltmeler en geç 24–48 saat içinde yayına alınır."
+                  : "All 2026–2027 salary, tax bracket, social security cap, withholding, and bank rate benchmarks on FinValio are audited against official IRS, GİB, TÜİK, and central bank publications. If you spot an outdated parameter or edge case, share the calculator URL and official reference; verified corrections are deployed within 24–48 hours."}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+              <h2 className="text-sm font-bold text-slate-950 dark:text-white">
+                {isTr ? "Resmî Kanallar & Yanıt Süresi" : "Official Channels & Response Time"}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {isTr
+                  ? "Editoryal talepler, telif/gizlilik (KVKK/GDPR) başvuruları ve iş birliği mesajları hafta içi 1–2 iş günü içinde yanıtlanır. Günlük piyasa ve mevzuat güncellemeleri için resmî sosyal medya hesaplarımızı takip edebilirsiniz: "
+                  : "Editorial inquiries, privacy/GDPR requests, and partnership messages are answered within 1–2 business days. Follow our official channels for daily market and tax updates: "}
+                <a
+                  href={SITE_CONFIG.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                >
+                  Instagram ({SITE_CONFIG.social.handle})
+                </a>
+                {" · "}
+                <a
+                  href={SITE_CONFIG.social.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                >
+                  X ({SITE_CONFIG.social.handle})
+                </a>
+                .
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     );

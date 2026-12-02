@@ -41,7 +41,14 @@ export function DocumentShell({
           href={`${SITE_CONFIG.basePath}/apple-touch-icon.png`}
         />
         {SITE_CONFIG.adsense.clientId ? (
-          <meta name="google-adsense-account" content={SITE_CONFIG.adsense.clientId} />
+          <>
+            <meta name="google-adsense-account" content={SITE_CONFIG.adsense.clientId} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsense.clientId}`}
+              crossOrigin="anonymous"
+            />
+          </>
         ) : null}
         {SITE_CONFIG.googleSiteVerification ? (
           <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />

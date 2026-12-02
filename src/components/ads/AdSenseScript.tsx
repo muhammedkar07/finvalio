@@ -2,7 +2,6 @@ import Script from "next/script";
 import { SITE_CONFIG } from "@/config/site";
 
 export function AdSenseScript() {
-  const clientId = SITE_CONFIG.adsense.clientId;
   const gaId = SITE_CONFIG.gaId;
   const clarityId = SITE_CONFIG.clarityId;
 
@@ -52,16 +51,6 @@ export function AdSenseScript() {
           }
         `}
       </Script>
-
-      {clientId ? (
-        <Script
-          id="google-adsense"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      ) : null}
 
       {gaId ? (
         <>
