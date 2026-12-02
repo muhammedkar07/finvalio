@@ -36,7 +36,6 @@ OUT_DIR = Path(os.environ.get("SOCIAL_MEDIA_DIR", "/opt/finvalio-api/social-medi
 ICON_PATH = Path(os.environ.get("FINVALIO_ICON_PATH", "/opt/finvalio-api/icon.png"))
 SEEN_FILE = OUT_DIR / "seen-headlines.json"
 WEB_BASE = os.environ.get("WEB_URL", "https://finvalio.com/tr").rstrip("/")
-APP_URL = os.environ.get("APP_DOWNLOAD_URL", "https://github.com/muhammedkar07/finvalio/releases/latest")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 TR_MONTHS_UPPER = [

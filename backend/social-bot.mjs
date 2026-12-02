@@ -165,7 +165,7 @@ function updateRssFeeds(mode, content) {
       guid: `finvalio-ig-story-${dateStr}`,
       title: `FinValio Günlük Hikâye (${dateStr})`,
       link: content.webUrl,
-      description: `📊 Günlük FinValio Finans Özeti (${dateStr})\n🌐 ${content.webUrl}\n📱 Android: ${content.appDownloadUrl}`,
+      description: `📊 Günlük FinValio Finans Özeti (${dateStr})\n🌐 ${content.webUrl}`,
       imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
       imageBytes,
       videoUrl: videoBytes ? `${PUBLIC_MEDIA_BASE}/${datedVideoFile}` : undefined,
@@ -249,8 +249,6 @@ function loadEnvFile(filePath) {
 loadEnvFile(ENV_FILE);
 
 const WEB_BASE = process.env.WEB_URL || "https://finvalio.com/tr";
-const APP_URL =
-  process.env.APP_DOWNLOAD_URL || "https://github.com/muhammedkar07/finvalio/releases/latest";
 const PUBLIC_MEDIA_BASE = process.env.PUBLIC_MEDIA_BASE || "https://api.finvalio.com/social";
 
 function fmtTr(n, dec = 0) {
@@ -376,9 +374,8 @@ function buildDailyContent(rates, fx, bankRates) {
     fx?.usdTry ? `• Canlı TCMB: USD ₺${fmtTr(fx.usdTry, 2)} | EUR ₺${fmtTr(fx.eurTry || 0, 2)}` : "",
     ``,
     `15 ücretsiz finans hesaplayıcısı — üyelik yok, veri toplama yok! 🔒`,
-    `🌐 Web: ${WEB_BASE}/`,
-    `📱 Android Uygulama İndir: ${APP_URL}`,
-    `(Tıklanabilir bağlantılar profil biyografimizde 👆)`,
+    `🌐 Web: finvalio.com/tr`,
+    `(Tıklanabilir bağlantı profil biyografimizde 👆)`,
     ``,
     `Kaydetmeyi ve arkadaşlarına göndermeyi unutma 💾`,
     `#finvalio #finans #mevduatfaizi #bankafaizleri #maaşhesaplama #2027zam #asgariücret #konutkredisi #kıdemtazminatı #kişiselfinans #yatırım #ekonomi`,
@@ -395,7 +392,6 @@ function buildDailyContent(rates, fx, bankRates) {
     igWeeklyImageUrl: `${PUBLIC_MEDIA_BASE}/weekly-post.png?v=${Date.now()}`,
     igWeeklyCaption,
     webUrl: `${WEB_BASE}/`,
-    appDownloadUrl: APP_URL,
   };
 }
 
@@ -569,7 +565,7 @@ function publishMarketCloseToRss(marketData) {
     guid: `finvalio-ig-story-close-${dateStr}`,
     title: `FinValio Gün Sonu Piyasa Hikâyesi (${dateStr})`,
     link: `${WEB_BASE}/`,
-    description: `📊 Gün Sonu Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})\n🌐 ${WEB_BASE}/\n📱 Android: ${APP_URL}`,
+    description: `📊 Gün Sonu Piyasa Kapanışı & Doğrulanmış Finans (${dateStr})\n🌐 finvalio.com/tr`,
     imageUrl: `${PUBLIC_MEDIA_BASE}/${datedFile}`,
     imageBytes,
     videoUrl: videoBytes ? `${PUBLIC_MEDIA_BASE}/${datedVideoFile}` : undefined,
