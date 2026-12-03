@@ -509,6 +509,13 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
   const clientIp = getClientIp(req);
 
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+
+  if (req.method === "GET" && pathname === "/robots.txt") {
+    res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" });
+    return res.end("User-agent: *\nDisallow: /\n");
+  }
+
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
