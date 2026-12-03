@@ -42,7 +42,7 @@ export function calculateTrMinWage2027(raisePct: number): TrMinWageScenarioResul
 export interface TrMemurRaiseInput {
   currentMonthlyNet: number;
   sixMonthInflationPct: number; // e.g., 13.5% expected 6-month CPI
-  previousCollectivePct?: number; // H2 2026 collective threshold (default ~11% -> 4m diff already 1.21%)
+  previousCollectivePct?: number; // H2 2026 collective threshold (official 8th term: 7% -> 5m diff 2.33%)
   collective2027H1Pct?: number; // Official 2027 H1 collective raise: 5%
   welfareBonusPct?: number; // Optional refah payı
 }
@@ -59,7 +59,7 @@ export interface TrMemurRaiseResult {
 export function calculateTrMemur2027(input: TrMemurRaiseInput): TrMemurRaiseResult {
   const current = Math.max(0, input.currentMonthlyNet);
   const cpi6m = Math.max(0, input.sixMonthInflationPct) / 100;
-  const prevThreshold = Math.max(0, input.previousCollectivePct ?? 11.0) / 100;
+  const prevThreshold = Math.max(0, input.previousCollectivePct ?? 7.0) / 100;
   const collective2027 = Math.max(0, input.collective2027H1Pct ?? rates.tr.jan2027MemurCollectivePct) / 100;
   const welfare = Math.max(0, input.welfareBonusPct ?? 0) / 100;
 

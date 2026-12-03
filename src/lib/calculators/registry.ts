@@ -1210,7 +1210,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
         "US 2027 IRS Standard Deduction rises to $16,600 (Single), $33,200 (Married Filing Jointly), and $24,925 (Head of Household), with all seven brackets widened for inflation.",
         "US 2027 Social Security COLA is officially +3.6% effective January 2027, and the Social Security taxable wage base increases from $184,500 to $192,300.",
         "Turkey's 2027 Statutory Revaluation Rate (Yeniden Değerleme Oranı) is officially 27.83% per Resmî Gazete, pushing IMEI fees to ~69,358 TL and 10-year passports to ~17,142 TL.",
-        "Turkey January 2027 civil servant raises combine the 5% H1 2027 collective agreement with 6-month CPI inflation differences (4-month cumulative raise already stands at 6.27%).",
+        "Turkey January 2027 civil servant raises combine the 5% H1 2027 collective agreement with 6-month CPI inflation differences (5-month cumulative raise already stands at 7.45%).",
       ],
       workedExampleTitle: "Example: $100,000 Single Earner (2026 vs. 2027 IRS) & $2,095 Social Security Benefit",
       workedExampleSteps: [
@@ -1245,16 +1245,16 @@ export const CALCULATORS: CalculatorDefinition[] = [
       seoTitle: "Ocak 2027 Zam, Asgari Ücret & %27,83 YDO | FinValio",
       seoDescription:
         "Ocak 2027 memur (%5 + enflasyon farkı), SSK/Bağ-Kur emekli zammı, 2027 asgari ücret senaryoları, 2027 kıdem tavanı ve Resmî Gazete %27,83 MTV, pasaport, ehliyet, IMEI harç hesaplama.",
-      tagline: "2027 Resmî Gazete %27,83 YDO harçları, 4 aylık kesinleşen %6,27 memur zammı, emekli ve asgari ücret.",
+      tagline: "2027 Resmî Gazete %27,83 YDO harçları, 5 aylık kesinleşen %7,45 memur zammı, emekli ve asgari ücret.",
       badge: "YENİ • Ocak 2027 Özel",
       intro:
-        "Yılbaşı yaklaşırken milyonların merak ettiği tüm 2027 rakamları tek ekranda! Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı (IMEI, Pasaport, Ehliyet, MTV), 4 aylık verisi kesinleşen Ocak 2027 memur/emekli maaş zamları, yeni kıdem tazminatı tavanı ve 2027 asgari ücret senaryolarını anında hesaplayın.",
+        "Yılbaşı yaklaşırken milyonların merak ettiği tüm 2027 rakamları tek ekranda! Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı (IMEI, Pasaport, Ehliyet, MTV), 5 aylık verisi kesinleşen Ocak 2027 memur/emekli maaş zamları, yeni kıdem tazminatı tavanı ve 2027 asgari ücret senaryolarını anında hesaplayın.",
       formulaTitle: "Ocak 2027 Memur, Emekli Zammı ve %27,83 Yeniden Değerleme Formülleri",
       formulaExpression:
         "Memur Zammı = [(1 + Enflasyon Farkı) × 1,05 − 1]   |   SSK/Bağ-Kur = 6 Aylık TÜFE   |   2027 Harç = 2026 Harç × 1,2783",
       methodologyPoints: [
         "Resmî Gazete 2027 Yeniden Değerleme Oranı %27,83 olarak kesinleşti: IMEI kayıt harcı ~69.358 TL, 10 yıllık pasaport ~17.142 TL, B sınıfı ehliyet ~8.634 TL, yurt dışı çıkış harcı ~1.598 TL.",
-        "Memur ve memur emeklileri 2027 ilk 6 ayı için %5 toplu sözleşme zammı + 6 aylık enflasyon farkı alır; Temmuz–Ekim 4 aylık verilere göre %1,21 fark ile şimdiden %6,27 artış kesinleşti.",
+        "Memur ve memur emeklileri 2027 ilk 6 ayı için %5 toplu sözleşme zammı + 6 aylık enflasyon farkı alır; Temmuz–Kasım 5 aylık verilere göre %2,33 fark ile şimdiden %7,45 artış kesinleşti.",
         "Kıdem tazminatı tavanı doğrudan memur maaş katsayısına bağlıdır; 2026 2. yarı tavanı (73.729,87 TL) Ocak 2027 memur zam oranı kadar otomatik yükselecektir.",
         "2027 asgari ücret artış senaryolarında (mevcut 28.075,50 TL net / 33.030 TL brüt) işveren maliyeti ve 2027 BES %30 devlet katkısı yeni yıllık üst limiti otomatik hesaplanır.",
       ],
@@ -1262,10 +1262,10 @@ export const CALCULATORS: CalculatorDefinition[] = [
       workedExampleSteps: [
         "2026 net 28.075,50 TL asgari ücrete %25 zam senaryosunda 2027 brüt 41.287,50 TL, net asgari ücret ise 35.094,38 TL olur; yıllık BES %30 devlet katkısı tavanı 148.635 TL'ye çıkar.",
         "6 aylık enflasyon %13,5 gerçekleşirse SSK ve Bağ-Kur emeklileri doğrudan %13,5 zam alır (22.500 TL → 25.537,50 TL).",
-        "Aynı %13,5 enflasyon senaryosunda memur enflasyon farkı %2,25 + %5 toplu sözleşme = %7,36 toplam zam oluşur; 2027 kıdem tazminatı tavanı ~79.160 TL seviyesine yükselir.",
+        "Aynı %13,5 enflasyon senaryosunda memur enflasyon farkı %6,07 + %5 toplu sözleşme = %11,38 toplam zam oluşur; 2027 kıdem tazminatı tavanı ~82.119 TL seviyesine yükselir.",
       ],
       workedExampleSummary:
-        "TÜİK Kasım (3 Aralık 2026) ve Aralık (Ocak başı 2027) verileri ile Asgari Ücret Komisyonu kararları açıklandığı anda FinValio oran motoru güncellenir.",
+        "TÜİK Kasım (3 Aralık 2026: 5 aylık %9,49 TÜFE) açıklandı; Aralık verisi (4 Ocak 2027) ve Asgari Ücret Komisyonu kararları açıklandığı anda FinValio oran motoru güncellenir.",
       faqs: [
         {
           question: "2027 Yeniden Değerleme Oranı yüzde kaç olarak kesinleşti?",

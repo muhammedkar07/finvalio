@@ -146,8 +146,8 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
         {isTr ? (
           <span>
             <strong>Güncel Resmi Veri ({rates.lastUpdated}):</strong> 2027 Yeniden Değerleme Oranı Resmî Gazete{" "}
-            <strong>%{rates.tr.ydo2027OfficialPct}</strong> • 4 Aylık Kesinleşen Memur Zammı{" "}
-            <strong>%{rates.tr.jan2027Memur4MonthConfirmedTotalPct}</strong> (%5 Toplu Sözleşme + %1,21 Fark) • 2026 Mevcut Net Asgari Ücret{" "}
+            <strong>%{rates.tr.ydo2027OfficialPct}</strong> • 5 Aylık Kesinleşen Memur Zammı{" "}
+            <strong>%{rates.tr.jan2027Memur4MonthConfirmedTotalPct}</strong> (%5 Toplu Sözleşme + %{rates.tr.jan2027Memur4MonthInflationDiffPct.toFixed(2).replace(".", ",")} Fark) • 2026 Mevcut Net Asgari Ücret{" "}
             <strong>28.075,50 TL</strong>.
           </span>
         ) : (
@@ -193,7 +193,11 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
               max={30}
               step={0.1}
               suffix="%"
-              hint={isTr ? "4 aylık fark şimdiden %1,21" : "4-mo diff already 1.21%"}
+              hint={
+                isTr
+                  ? `5 aylık fark şimdiden %${rates.tr.jan2027Memur4MonthInflationDiffPct.toFixed(2).replace(".", ",")}`
+                  : `5-mo diff already ${rates.tr.jan2027Memur4MonthInflationDiffPct}%`
+              }
               slider
             />
             <NumberField

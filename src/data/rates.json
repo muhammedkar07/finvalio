@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-03",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -8,11 +8,11 @@
     "severanceCap2026H2": 73729.87,
     "ydo2027OfficialPct": 27.83,
     "ydo2027Status": "official_resmi_gazete",
-    "legalRentIncreaseCapPct": 31.23,
-    "legalRentIncreaseMonth": "Kasım 2026",
+    "legalRentIncreaseCapPct": 31.13,
+    "legalRentIncreaseMonth": "Aralık 2026",
     "jan2027MemurCollectivePct": 5.0,
-    "jan2027Memur4MonthInflationDiffPct": 1.21,
-    "jan2027Memur4MonthConfirmedTotalPct": 6.27,
+    "jan2027Memur4MonthInflationDiffPct": 2.33,
+    "jan2027Memur4MonthConfirmedTotalPct": 7.45,
     "jan2027MemurProjectedTotalPct": 7.8,
     "jan2027SskBagkurProjectedTotalPct": 13.5,
     "fees2026": {

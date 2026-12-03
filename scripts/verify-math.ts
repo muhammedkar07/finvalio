@@ -29,6 +29,7 @@ import {
   calculateUsOvertime,
 } from "../src/lib/calculators";
 import { US_STATES, calculateUsStatePaycheck, getUsStateBySlug } from "../src/lib/us-states";
+import rates from "../src/data/rates.json";
 
 function approx(actual: number, expected: number, tol = 0.05, label = "") {
   assert.ok(
@@ -242,7 +243,16 @@ const mw27 = calculateTrMinWage2027(25);
 approx(mw27.newNet, 35094.375, 0.1, "2027 +25% Min Wage Net");
 
 const memur27 = calculateTrMemur2027({ currentMonthlyNet: 64500, sixMonthInflationPct: 13.5 });
-assert.ok(memur27.totalRaisePct > 7 && memur27.estimated2027SeveranceCap > 78500, "2027 Memur & Severance Cap");
+assert.ok(memur27.totalRaisePct > 11 && memur27.estimated2027SeveranceCap > 82000, "2027 Memur & Severance Cap");
+
+// 14b. Verify Dec 2026 TÜİK Nov 2026 official updates (5-mo CPI 9.49% -> ~2.33% diff / ~7.44% raise; Rent cap 31.13%)
+assert.equal(rates.tr.legalRentIncreaseCapPct, 31.13, "Dec 2026 Legal Rent Cap");
+assert.equal(rates.tr.legalRentIncreaseMonth, "Aralık 2026", "Dec 2026 Rent Month");
+assert.equal(rates.tr.jan2027Memur4MonthInflationDiffPct, 2.33, "5-Month Memur Inflation Diff");
+assert.equal(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 7.45, "5-Month Memur Total Raise");
+const memur5m = calculateTrMemur2027({ currentMonthlyNet: 64500, sixMonthInflationPct: 9.49 });
+approx(memur5m.inflationDiffPct, 2.33, 0.02, "5-Month Memur Diff Calc");
+approx(memur5m.totalRaisePct, 7.44, 0.02, "5-Month Memur Total Calc");
 
 const ydo27 = calculateTrYdo2027();
 approx(ydo27.rows[0].fee2027, 69358, 2, "2027 IMEI 27.83%");

@@ -4,6 +4,11 @@ export const SITE_CONFIG = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://finvalio.com").replace(/\/$/, ""),
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   contactEmail: "contact@finvalio.com",
+  social: {
+    handle: "@finvalio",
+    instagram: "https://www.instagram.com/finvalio/",
+    x: "https://x.com/finvalio",
+  },
   foundedYear: 2026,
   dataYear: 2026,
   adsense: {
@@ -69,12 +74,12 @@ export const US_2026_CONSTANTS = {
       { limit: 211400, rate: 0.22 },
       { limit: 403550, rate: 0.24 },
       { limit: 512450, rate: 0.32 },
-      { limit: 768150, rate: 0.35 },
+      { limit: 768700, rate: 0.35 },
       { limit: Infinity, rate: 0.37 },
     ],
     hoh: [
-      { limit: 17750, rate: 0.1 },
-      { limit: 67500, rate: 0.12 },
+      { limit: 17700, rate: 0.1 },
+      { limit: 67450, rate: 0.12 },
       { limit: 105700, rate: 0.22 },
       { limit: 201750, rate: 0.24 },
       { limit: 256200, rate: 0.32 },

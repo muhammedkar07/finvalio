@@ -571,7 +571,7 @@ export const GUIDES: GuideDefinition[] = [
       title: "2026'da Ev Almak mı Kiralamak mı? Kira Çarpanı ve TÜFE Analizi",
       seoTitle: "Ev Almak mı Kiralamak mı 2026? Kira Çarpanı | FinValio",
       seoDescription:
-        "Kasım 2026 %31,23 TÜFE kira artışı, kira çarpanı, peşinatın fırsat maliyeti ve 10 yıllık net servet kıyaslaması.",
+        "Aralık 2026 %31,13 TÜFE kira artışı, kira çarpanı, peşinatın fırsat maliyeti ve 10 yıllık net servet kıyaslaması.",
       excerpt:
         "Sadece aylık kira ile kredi taksitini kıyaslamak yanıltıcıdır. Peşinatın bileşik getirisi ve konut değer artışıyla gerçek hesabı yapın.",
       readTimeMin: 6,
@@ -580,7 +580,7 @@ export const GUIDES: GuideDefinition[] = [
         {
           heading: "Geri Dönmeyen Maliyetler, TÜFE Kira Sınırı ve Fırsat Maliyeti",
           paragraphs: [
-            "Kirada otururken ödenen kira geri dönmeyen bir giderdir; ancak ev satın alırken de kredi faizi, %4 tapu harcı, bakım/aidat ve peşinat olarak bağlanan sermayenin alternatif yatırım getirisi (fırsat maliyeti) vardır. Kasım 2026 itibarıyla 12 aylık TÜFE yasal kira artış tavanı %31,23 olarak uygulanmaktadır.",
+            "Kirada otururken ödenen kira geri dönmeyen bir giderdir; ancak ev satın alırken de kredi faizi, %4 tapu harcı, bakım/aidat ve peşinat olarak bağlanan sermayenin alternatif yatırım getirisi (fırsat maliyeti) vardır. Aralık 2026 itibarıyla 12 aylık TÜFE yasal kira artış tavanı %31,13 olarak uygulanmaktadır.",
             "Gerçek kıyaslama aylık ödemeleri değil 10 yıl sonundaki toplam net serveti karşılaştırmaktır: Ev sahibinin (Ev Değeri − Kalan Kredi − Satış Masrafı) rakamı ile kiracının (Yatırımda Büyüyen Peşinat + Aylık Nakit Farkı) portföyü kıyaslanmalıdır.",
           ],
         },
@@ -597,9 +597,9 @@ export const GUIDES: GuideDefinition[] = [
       ],
       faqs: [
         {
-          question: "Kasım 2026 yasal kira artış oranı yüzde kaçtır?",
+          question: "Aralık 2026 yasal kira artış oranı yüzde kaçtır?",
           answer:
-            "TÜİK 12 aylık TÜFE ortalamasına göre Kasım 2026 konut ve işyeri kira artış tavanı %31,23'tür.",
+            "TÜİK 12 aylık TÜFE ortalamasına göre Aralık 2026 konut ve işyeri kira artış tavanı %31,13'tür.",
         },
         {
           question: "Kira çarpanı nasıl hesaplanır?",
@@ -662,9 +662,9 @@ export const GUIDES: GuideDefinition[] = [
       title: "Ocak 2027 Rehberi: %27,83 YDO, Memur-Emekli Zammı ve 2027 Asgari Ücret",
       seoTitle: "Ocak 2027 Zam, Asgari Ücret & %27,83 YDO | FinValio",
       seoDescription:
-        "Resmî Gazete %27,83 2027 YDO (IMEI 69.358 TL, pasaport 17.142 TL), 4 aylık %6,27 memur zammı ve 2027 asgari ücret takvimi.",
+        "Resmî Gazete %27,83 2027 YDO (IMEI 69.358 TL, pasaport 17.142 TL), 5 aylık %7,45 memur zammı ve 2027 asgari ücret takvimi.",
       excerpt:
-        "1 Ocak 2027 itibarıyla değişecek tüm resmi rakamlar: %27,83 YDO harçları, 4 aylık kesinleşen memur/emekli farkı, yeni kıdem tavanı ve asgari ücret takvimi.",
+        "1 Ocak 2027 itibarıyla değişecek tüm resmi rakamlar: %27,83 YDO harçları, 5 aylık kesinleşen memur/emekli farkı, yeni kıdem tavanı ve asgari ücret takvimi.",
       readTimeMin: 6,
       categoryLabel: "Ocak 2027 Özel",
       sections: [
@@ -683,8 +683,8 @@ export const GUIDES: GuideDefinition[] = [
         {
           heading: "Ocak 2027 Memur, Emekli Zammı ve Kıdem Tazminatı Tavanı Takvimi",
           paragraphs: [
-            "Temmuz–Ekim 2026 dönemi 4 aylık TÜİK verileriyle memur ve memur emeklileri için %1,21 enflasyon farkı + %5 toplu sözleşme zammıyla toplam %6,27 artış şimdiden kesinleşti. 3 Aralık 2026'da Kasım, Ocak başında ise Aralık enflasyonu açıklandığında 6 aylık kesin zam oranı ve 2027 kıdem tazminatı tavanı netleşecek.",
-            "Asgari Ücret Tespit Komisyonu ise Aralık ayı toplantıları sonucunda 2026'da 28.075,50 TL net (33.030 TL brüt) olan asgari ücretin 2027 tutarını 31 Aralık'a kadar duyuracak.",
+            "Temmuz–Kasım 2026 dönemi 5 aylık TÜİK verileriyle (%9,49 kümülatif TÜFE) memur ve memur emeklileri için %2,33 enflasyon farkı + %5 toplu sözleşme zammıyla toplam %7,45 artış şimdiden kesinleşti. 4 Ocak 2027'de Aralık enflasyonu açıklandığında 6 aylık kesin zam oranı ve 2027 kıdem tazminatı tavanı netleşecek.",
+            "Asgari Ücret Tespit Komisyonu ise 9 Aralık 2026'da başlayacak toplantılar sonucunda 2026'da 28.075,50 TL net (33.030 TL brüt) olan asgari ücretin 2027 tutarını 31 Aralık'a kadar duyuracak.",
           ],
         },
       ],
@@ -695,9 +695,9 @@ export const GUIDES: GuideDefinition[] = [
             "Evet. Harç tutarı başvuru/ödeme yılının tarifesinden alındığı için 31 Aralık 2026'ya kadar yapılan işlemlerde 2026 tarifesi geçerli olur ve %27,83 artıştan etkilenmezsiniz.",
         },
         {
-          question: "Kasım 2026 enflasyonu ne zaman açıklanacak?",
+          question: "Aralık 2026 enflasyonu ne zaman açıklanacak?",
           answer:
-            "TÜİK Kasım 2026 enflasyon verisi 3 Aralık 2026 saat 10:00'da açıklanacaktır; FinValio otomatik olarak güncelleyecektir.",
+            "TÜİK Kasım 2026 enflasyonu 3 Aralık 2026'da açıklandı (%1,11 aylık, %31,13 kira tavanı); kesin 6 aylık zamları belirleyecek Aralık 2026 verisi 4 Ocak 2027 saat 10:00'da açıklanacaktır.",
         },
       ],
     },

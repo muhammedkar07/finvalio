@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-12-03",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -8,11 +8,11 @@
     "severanceCap2026H2": 73729.87,
     "ydo2027OfficialPct": 27.83,
     "ydo2027Status": "official_resmi_gazete",
-    "legalRentIncreaseCapPct": 31.23,
-    "legalRentIncreaseMonth": "Kasım 2026",
+    "legalRentIncreaseCapPct": 31.13,
+    "legalRentIncreaseMonth": "Aralık 2026",
     "jan2027MemurCollectivePct": 5.0,
-    "jan2027Memur4MonthInflationDiffPct": 1.21,
-    "jan2027Memur4MonthConfirmedTotalPct": 6.27,
+    "jan2027Memur4MonthInflationDiffPct": 2.33,
+    "jan2027Memur4MonthConfirmedTotalPct": 7.45,
     "jan2027MemurProjectedTotalPct": 7.8,
     "jan2027SskBagkurProjectedTotalPct": 13.5,
     "fees2026": {
@@ -48,12 +48,12 @@
           { "limit": 211400, "rate": 0.22 },
           { "limit": 403550, "rate": 0.24 },
           { "limit": 512450, "rate": 0.32 },
-          { "limit": 768150, "rate": 0.35 },
+          { "limit": 768700, "rate": 0.35 },
           { "limit": null, "rate": 0.37 }
         ],
         "hoh": [
-          { "limit": 17750, "rate": 0.1 },
-          { "limit": 67500, "rate": 0.12 },
+          { "limit": 17700, "rate": 0.1 },
+          { "limit": 67450, "rate": 0.12 },
           { "limit": 105700, "rate": 0.22 },
           { "limit": 201750, "rate": 0.24 },
           { "limit": 256200, "rate": 0.32 },
@@ -90,7 +90,7 @@
           { "limit": 109100, "rate": 0.22 },
           { "limit": 208300, "rate": 0.24 },
           { "limit": 264550, "rate": 0.32 },
-          { "limit": 661375, "rate": 0.35 },
+          { "limit": 661350, "rate": 0.35 },
           { "limit": null, "rate": 0.37 }
         ]
       }
