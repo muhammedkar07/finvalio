@@ -105,6 +105,13 @@
       "fieldsToUpdate": ["tr.jan2027Memur4MonthInflationDiffPct", "tr.jan2027Memur4MonthConfirmedTotalPct"]
     },
     {
+      "id": "tr-tcmb-ppk-dec-2026",
+      "date": "2026-12-10",
+      "country": "TR",
+      "title": "TCMB PPK Faiz Kararı (Aralık 2026 • 14:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
       "id": "tr-min-wage-2027",
       "date": "2026-12-28",
       "country": "TR",
@@ -116,14 +123,77 @@
       "date": "2027-01-04",
       "country": "TR",
       "title": "TÜİK Aralık 2026 Enflasyonu → Kesin Ocak 2027 Memur, Emekli Zammı & Kıdem Tavanı",
-      "fieldsToUpdate": ["tr.jan2027MemurProjectedTotalPct", "tr.jan2027SskBagkurProjectedTotalPct", "tr.severanceCap2026H2"]
+      "fieldsToUpdate": ["tr.jan2027MemurProjectedTotalPct", "tr.jan2027SskBagkurProjectedTotalPct", "tr.severanceCap2026H2", "tr.legalRentIncreaseCapPct"]
+    },
+    {
+      "id": "tr-tcmb-ppk-jan-2027",
+      "date": "2027-01-21",
+      "country": "TR",
+      "title": "TCMB PPK Faiz Kararı (Ocak 2027 • 14:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "tr-tuik-jan-2027",
+      "date": "2027-02-03",
+      "country": "TR",
+      "title": "TÜİK Ocak 2027 Enflasyon Verisi (10:00 TRT)",
+      "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "tr-tuik-feb-2027",
+      "date": "2027-03-03",
+      "country": "TR",
+      "title": "TÜİK Şubat 2027 Enflasyon Verisi (10:00 TRT)",
+      "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "tr-tcmb-ppk-mar-2027",
+      "date": "2027-03-18",
+      "country": "TR",
+      "title": "TCMB PPK Faiz Kararı (Mart 2027 • 14:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "tr-tuik-mar-2027",
+      "date": "2027-04-05",
+      "country": "TR",
+      "title": "TÜİK Mart 2027 Enflasyon Verisi (10:00 TRT)",
+      "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "tr-tcmb-ppk-apr-2027",
+      "date": "2027-04-22",
+      "country": "TR",
+      "title": "TCMB PPK Faiz Kararı (Nisan 2027 • 14:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "tr-tuik-apr-2027",
+      "date": "2027-05-03",
+      "country": "TR",
+      "title": "TÜİK Nisan 2027 Enflasyon Verisi (10:00 TRT)",
+      "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "tr-tuik-may-2027",
+      "date": "2027-06-03",
+      "country": "TR",
+      "title": "TÜİK Mayıs 2027 Enflasyon Verisi (10:00 TRT)",
+      "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "tr-tcmb-ppk-jun-2027",
+      "date": "2027-06-10",
+      "country": "TR",
+      "title": "TCMB PPK Faiz Kararı (Haziran 2027 • 14:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
     },
     {
       "id": "tr-jul-2027-final",
       "date": "2027-07-05",
       "country": "TR",
       "title": "Temmuz 2027 2. Yarı Memur/Emekli Zammı & Yeni Kıdem Tazminatı Tavanı",
-      "fieldsToUpdate": ["tr.severanceCap2026H2"]
+      "fieldsToUpdate": ["tr.severanceCap2026H2", "tr.legalRentIncreaseCapPct"]
     },
     {
       "id": "us-irs-2028",

@@ -109,10 +109,10 @@ let state = {
       {
         id: "memur-ocak-2027",
         badge: "OCAK 2027",
-        title: "4 Aylık Kesinleşen Memur Zammı %6,27 Oldu",
-        body: "3 Aralık TÜİK Kasım enflasyonu öncesi memur, emekli ve asgari ücret zam senaryolarını test edin.",
+        title: "5 Aylık Kesinleşen Memur Zammı %7,45 Oldu",
+        body: "Kasım TÜİK verisi (%9,49 5 aylık TÜFE) sonrası memur, emekli ve asgari ücret zam senaryolarını test edin.",
         targetCalc: "raises-2027",
-        updatedAt: "2026-11-29",
+        updatedAt: "2026-12-03",
       },
     ],
     en: [

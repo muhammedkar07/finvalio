@@ -509,8 +509,11 @@ def collect_verified_news(local_rates: dict, seen_rows: list[dict]) -> list[dict
 
 
 def x_weighted_len(text: str) -> int:
-    no_urls = re.sub(r"https?://\S+", "X" * 23, text)
-    return sum(2 if ord(ch) > 0xFFFF else 1 for ch in no_urls)
+    # Account for both https:// URLs and bare finvalio.com (wrapped as 23-char t.co),
+    # plus Zapier RSS expanding single \n into \n\n.
+    no_urls = re.sub(r"https?://\S+|finvalio\.com(?:/\S*)?", "X" * 23, text)
+    expanded = no_urls.replace("\n", "\n\n")
+    return sum(2 if ord(ch) > 0xFFFF else 1 for ch in expanded)
 
 
 def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datetime, bist_status: dict, critical: dict | None) -> str:
@@ -551,7 +554,7 @@ def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datet
         src_tag = f" ({top['shortSource']})"
         headline = top["title"]
         base_len = x_weighted_len(f"{header_block}\n\n🗞️ {src_tag}{footer}")
-        avail = 276 - base_len
+        avail = 268 - base_len
         if avail >= 28:
             if len(headline) <= avail:
                 h_cut = headline
