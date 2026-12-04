@@ -16,11 +16,13 @@ import json, re, sys, os
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
-         "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
+         "secret","revolutionary","mindblowing","epic","perfect","complete","everything",
+         "şok","bomba","inanılmaz","mucize","gizli","efsane","müthiş","harika","herşey"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+        "this","that","it","how","what","why",
+        "ve","veya","ile","için","bu","şu","bir","ne","nasıl","neden","da","de","mi","mı","mu","mü","shorts"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t): return re.findall(r"[a-zçğıöşü0-9'%₺]+", t.replace("İ", "i").replace("I", "ı").lower())
 
 def check(title, thumb=None):
     t = title.strip()

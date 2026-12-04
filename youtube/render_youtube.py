@@ -25,6 +25,16 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 ICON_PATH = ROOT / "public" / "icon-512.png"
 
+# Wire in FinValio's upgraded Turkish+English yt-script & yt-package linters
+sys.path.insert(0, str(ROOT / ".agent" / "skills" / "yt-script"))
+sys.path.insert(0, str(ROOT / ".agent" / "skills" / "yt-package"))
+try:
+    import hookscore as _hookscore
+    import title as _title_linter
+except Exception:
+    _hookscore = None
+    _title_linter = None
+
 FONT_BOLD = [
     r"C:\Windows\Fonts\segoeuib.ttf",
     r"C:\Windows\Fonts\arialbd.ttf",
@@ -326,6 +336,33 @@ def fmt_chapter_ts(sec: float) -> str:
     return f"{m:02d}:{s:02d}"
 
 
+def fmt_srt_ts(sec: float) -> str:
+    ms = int(round((sec - int(sec)) * 1000))
+    total_s = int(sec)
+    h = total_s // 3600
+    m = (total_s % 3600) // 60
+    s = total_s % 60
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def run_quality_gate(spec: dict) -> dict:
+    gate = {"hook": None, "packaging": None}
+    first_narration = (spec.get("scenes") or [{}])[0].get("narration", "")
+    if _hookscore and first_narration:
+        parts, verdict, formula, hits = _hookscore.score(first_narration)
+        gate["hook"] = {
+            "verdict": verdict,
+            "band": _hookscore.band(verdict),
+            "weakest": min(parts, key=parts.get),
+            "properties": parts,
+        }
+    yt_title = spec.get("ytTitle") or spec.get("title") or ""
+    thumb_text = spec.get("thumbText") or ""
+    if _title_linter and yt_title:
+        gate["packaging"] = _title_linter.check(yt_title, thumb_text or None)
+    return gate
+
+
 def synth_ambient_bed(wav_path: Path, duration_sec: float = 12.0, sr: int = 44100):
     """Synthesizes a warm, royalty-free fintech Rhodes pad loop (zero copyright risk)."""
     chords = [
@@ -378,7 +415,10 @@ async def build_video(spec_path: Path):
     W, H = (1080, 1920) if mode == "shorts" else (1920, 1080)
 
     chapters = []
+    chapter_durs = []
+    srt_blocks = []
     elapsed = 0.0
+    quality_gate = run_quality_gate(spec)
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
@@ -397,10 +437,19 @@ async def build_video(spec_path: Path):
             await synth_tts(sc["narration"], voice=voice, rate=rate, out_mp3=mp3)
             dur = get_audio_duration(mp3) + 0.35
 
-            chapters.append(f"{fmt_chapter_ts(elapsed)} {sc.get('chapter') or sc.get('headline', f'Bölüm {idx+1}')}")
+            start_ts = elapsed
+            chapters.append(f"{fmt_chapter_ts(start_ts)} {sc.get('chapter') or sc.get('headline', f'Bölüm {idx+1}')}")
+            chapter_durs.append(dur)
+            srt_blocks.append(f"{idx + 1}\n{fmt_srt_ts(start_ts)} --> {fmt_srt_ts(start_ts + dur - 0.1)}\n{sc.get('caption') or sc['narration']}\n")
             elapsed += dur
 
-            # Render crisp video segment with studio broadcast voice mastering
+            # Render crisp video segment with subtle Ken Burns zoom motion + studio broadcast voice mastering
+            frames_cnt = max(30, int(round(dur * 30)))
+            vf_motion = (
+                f"scale={W}:{H},zoompan=z='min(zoom+0.00045,1.055)':"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s={W}x{H}:fps=30,"
+                f"format=yuv420p,fade=t=in:st=0:d=0.18"
+            )
             voice_fx = (
                 "highpass=f=75,"
                 "equalizer=f=180:t=q:w=1.2:g=2.5,"
@@ -414,7 +463,7 @@ async def build_video(spec_path: Path):
                     "-loop", "1", "-i", str(png),
                     "-i", str(mp3),
                     "-t", f"{dur:.3f}",
-                    "-vf", f"scale={W}:{H},format=yuv420p,fade=t=in:st=0:d=0.18",
+                    "-vf", vf_motion,
                     "-af", voice_fx,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
@@ -465,8 +514,42 @@ async def build_video(spec_path: Path):
     chapters_path = out_dir / f"{slug}.chapters.txt"
     chapters_path.write_text("\n".join(chapters) + "\n", encoding="utf-8")
 
+    srt_path = out_dir / f"{slug}.srt"
+    srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
+
     thumb_path = out_dir / f"{slug}-thumb.png"
     render_thumbnail(spec, thumb_path)
+
+    chapters_valid = len(chapters) >= 3 and chapters[0].startswith("00:00") and all(d >= 10.0 for d in chapter_durs)
+
+    # Optional: Auto-extract up to 3 vertical 9:16 Shorts from a long-form video (--extract-shorts)
+    extracted_shorts = []
+    if mode == "long" and "--extract-shorts" in sys.argv:
+        short_candidates = [sc for sc in scenes if sc.get("shortWorthy")][:3]
+        for s_idx, sc in enumerate(short_candidates, start=1):
+            sub_spec = {
+                **spec,
+                "slug": f"{slug}-short-{s_idx}",
+                "mode": "shorts",
+                "scenes": [
+                    {**sc, "narration": sc.get("shortHook") or sc["narration"]},
+                    {
+                        "chapter": "FinValio ile Hesapla",
+                        "kicker": "ÜCRETSİZ HESAPLAYICI",
+                        "headline": "Tam Analiz ve Kendi Hesabın FinValio'da",
+                        "stat_label": "Web & YouTube",
+                        "big_stat": "finvalio.com",
+                        "sub_stat": "Videonun tamamı kanalımızda, hesaplayıcılar finvalio.com'da.",
+                        "accent": "emerald",
+                        "narration": "Bu hesabın tamamı kanalımızdaki uzun videoda. Kendi rakamınızı ücretsiz hesaplamak için finvalio.com'a bakabilirsiniz.",
+                    },
+                ],
+            }
+            tmp_spec = out_dir / f".tmp_{slug}_short_{s_idx}.json"
+            tmp_spec.write_text(json.dumps(sub_spec, ensure_ascii=False, indent=2), encoding="utf-8")
+            extracted_shorts.append(str(out_dir / f"{slug}-short-{s_idx}.mp4"))
+            await build_video(tmp_spec)
+            tmp_spec.unlink(missing_ok=True)
 
     print(json.dumps({
         "ok": True,
@@ -477,6 +560,10 @@ async def build_video(spec_path: Path):
         "sizeBytes": final_mp4.stat().st_size,
         "thumbnailPath": str(thumb_path),
         "chaptersPath": str(chapters_path),
+        "chaptersValid": chapters_valid,
+        "srtPath": str(srt_path),
+        "qualityGate": quality_gate,
+        "extractedShorts": extracted_shorts,
         "chapters": chapters,
     }, ensure_ascii=False, indent=2))
 

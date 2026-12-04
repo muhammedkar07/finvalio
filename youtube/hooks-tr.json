@@ -1,0 +1,26 @@
+{
+  "description": "21 YouTube kanca formülünün FinValio Türkçe kişisel finans & makro ekonomi uyarlaması",
+  "hooks": [
+    { "id": 1, "name": "Somut İstatistik", "template": "Resmî verilere göre {kurum} oranı %{oran} oldu — peki senin {kalem} ne kadar değişiyor?" },
+    { "id": 2, "name": "Gizli Maliyet", "template": "Çoğu kişi {konu} hesaplarken şu %{oran} kesintiyi unutuyor ve yılda {tutar} TL kaybediyor." },
+    { "id": 3, "name": "Doğrudan Karşılaştırma", "template": "{tutar} TL ile {secenekA} mı daha kârlı, yoksa {secenekB} mi? Resmî rakamlarla kıyaslayalım." },
+    { "id": 4, "name": "Zaman Baskısı / Son Tarih", "template": "{tarih} gelmeden şu {islem} yapılmazsa cebinden fazladan {tutar} TL çıkabilir." },
+    { "id": 5, "name": "Yaygın Yanılgı", "template": "Herkes {yanilgi} sanıyor ama 2026–2027 mevzuatına göre gerçek hesap bambaşka." },
+    { "id": 6, "name": "Soruyla Açılış", "template": "{tutar} TL brüt maaş alan biri yıl sonunda vergi dilimi yüzünden ne kadar net kaybediyor?" },
+    { "id": 7, "name": "Önce / Sonra", "template": "2026'da {eski} TL olan {kalem}, 2027 %{ydo} YDO ile {yeni} TL'ye çıkıyor." },
+    { "id": 8, "name": "Tek Rakamlı Şok Gerçek", "template": "Sadece {tutar} TL'lik tek bir fark, 10 yılda bileşik getiriyle {sonuc} TL'ye ulaşıyor." },
+    { "id": 9, "name": "Hata Uyarısı", "template": "{islem} yapmadan önce şu 3 rakama bakmazsanız fazladan vergi veya faiz ödeyebilirsiniz." },
+    { "id": 10, "name": "Kişiselleştirilmiş Senaryo", "template": "Eğer bugün {tutar} TL kiran veya {maas} TL maaşın varsa, bu resmi karar doğrudan seni etkiliyor." },
+    { "id": 11, "name": "Ters Köşe", "template": "Yüksek faiz her zaman yüksek net kazanç demek değil — stopaj sonrası gerçek tablo şöyle." },
+    { "id": 12, "name": "Sıralama / En İyiler", "template": "13 bankanın güncel 32 günlük mevduat oranlarını karşılaştırdık: en yüksek net getiriyi hangisi veriyor?" },
+    { "id": 13, "name": "Kısa Süreli Hesap Vaadi", "template": "45 saniyede kendi {konu} tutarını net olarak nasıl hesaplayacağını gösteriyorum." },
+    { "id": 14, "name": "Resmî Karar Özeti", "template": "{kurum} az önce kararını açıkladı — mevduat, kredi ve dolar/altın üzerindeki 3 anlık etki." },
+    { "id": 15, "name": "Kayıptan Kaçınma", "template": "Paran vadesizde duruyorsa her ay enflasyona karşı ortalama {tutar} TL alım gücü kaybediyorsun." },
+    { "id": 16, "name": "Tavan / Sınır Gerçeği", "template": "Kıdem tazminatında {tavan} TL tavanını aşan maaşlarda eline geçecek net rakam nasıl değişir?" },
+    { "id": 17, "name": "Adım Adım Formül", "template": "Karmaşık tablolara gerek yok: {konu} hesabının 2 adımlık resmi formülü şu." },
+    { "id": 18, "name": "Gelecek Projeksiyonu", "template": "Ocak 2027'de {kesim} zammı %{oran} olursa yeni taban maaş ve kıdem tavanı kaç TL olur?" },
+    { "id": 19, "name": "Vergi Dilimi Tuzağı", "template": "Yılın başında aldığın net maaş neden Ekim ayında düşüyor? İşte GİB vergi dilimi matematiği." },
+    { "id": 20, "name": "Piyasa Kapanış Özeti", "template": "Bugün BIST 100, gram altın ve dolar günü nasıl kapattı? 30 saniyede doğrulanmış piyasa özeti." },
+    { "id": 21, "name": "Araç / Çözüm Odaklı", "template": "Tek tek banka sitesi gezmek yerine tüm 2026–2027 oranlarını tek ekranda karşılaştırmanın yolu." }
+  ]
+}

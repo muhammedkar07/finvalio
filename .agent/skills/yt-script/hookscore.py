@@ -20,15 +20,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
 
 FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
-          "guys","hey","welcome","today","video","subscribe","channel"}
+          "guys","hey","welcome","today","video","subscribe","channel",
+          "merhaba","arkadaşlar","kanalıma","hoş","geldiniz","bugün","videoda","abone","olmayı","unutmayın"}
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","changer","secret",
-         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
-CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
-YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
-CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
+         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable",
+         "şok","bomba","inanılmaz","mucize","gizli","efsane","müthiş","harika","kesin","uçacak"}
+CONCRETE = re.compile(r"(?:%|₺|\$|€)?\b\d[\d.,]*\s?(?:%|tl|₺|\$|k|m|x|s|sn|dk|ay|yıl|gün|second|minute|hour|day|week|month|year)?\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|sen|senin|seni|siz|sizin|maaşın|maaşınız|kiran|kiranız|paran|paranız|cebinden|cebinizden|hesabın|hesabınız)\b", re.I)
+STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead|kayıp|kaybed|zarar|fazla|ceza|vergi|kesinti|eriyor|risk|dikkat|kaçır|öde|ödemeyin|tavan|sınır|zam|faiz|düş|art)\b", re.I)
+CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually|neden|nasıl|ne kadar|hangi|peki|ama|fakat|aslında|gerçek|kimse|kaç|mi|mı|mu|mü)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+def words(t): return re.findall(r"[a-zçğıöşü0-9'%$₺.]+", t.replace("İ", "i").replace("I", "ı").lower())
 
 def specificity(t):
     w = words(t)
