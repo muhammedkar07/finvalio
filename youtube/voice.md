@@ -20,6 +20,6 @@ Türkiye'de maaşlı çalışan, memur, emekli, kiracı/ev sahibi veya elindeki 
 * Yatırım/alım-satım tavsiyesi (her videoda kısa "YTD / bilgilendirme amaçlıdır" notu yer alır).
 
 ## Formatımız
-* **Günlük Otonom Shorts (9:16 Dikey, 25–45 sn):** Yüzsüz, Bloomberg/FinValio koyu lacivert + zümrüt/altın tasarım, büyük okunaklı Türkçe rakam kartları, senkronize altyazı ve doğal erkek finans spikeri sesi (`en-US-BrianMultilingualNeural` + stüdyo yayın EQ + telifsiz arka plan müziği).
+* **Günlük Otonom Shorts (9:16 Dikey, 25–45 sn):** Yüzsüz, Bloomberg/FinValio koyu lacivert + zümrüt/altın tasarım, büyük okunaklı Türkçe rakam kartları, senkronize altyazı ve doğal erkek haber spikeri sesi (`en-AU-WilliamMultilingualNeural` + stüdyo yayın EQ + telifsiz arka plan müziği).
 * **Haftalık Uzun Videolar (16:9 Yatay, 5–8 dk):** Çok sahneli veri analizi + FinValio hesaplayıcı senaryo tabloları + net özet + açıklamaya YouTube bölümleri (`chapters.py`) + aynı videodan 3 Shorts kesiti.
 * **Kanal:** FinValio (`finvalio1@gmail.com`) • Web: `https://finvalio.com/tr/`

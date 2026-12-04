@@ -443,7 +443,7 @@ def synth_ambient_bed(wav_path: Path, duration_sec: float = 12.0, sr: int = 4410
 async def build_video(spec_path: Path):
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     mode = spec.get("mode", "shorts")
-    voice = spec.get("voice", "en-US-BrianMultilingualNeural")
+    voice = spec.get("voice", "en-AU-WilliamMultilingualNeural")
     rate = spec.get("voiceRate", "+2%")
     slug = spec.get("slug", spec_path.stem)
     out_dir = ROOT / "youtube" / "output"
