@@ -1,0 +1,128 @@
+{
+  "slug": "finvalio-2027-zam-kira-mevduat-tam-rehberi",
+  "mode": "long",
+  "voice": "tr-TR-EmelNeural",
+  "voiceRate": "+4%",
+  "ytTitle": "2027 Zam, %31,13 Kira & Banka Faizi Canlı Hesaplama!",
+  "badge": "2026–2027 RESMÎ REHBER  •  CANLI HESAPLAMA",
+  "subtitle": "FinValio Canlı Hesaplama & Resmî Veri Rehberi",
+  "dateLabel": "4 ARALIK 2026",
+  "accent": "amber",
+  "thumbBadge": "CANLI HESAPLAMA",
+  "thumbText": "Ocak Maaşın Ne Olacak?",
+  "thumbStat": "%27,83",
+  "thumbStatLabel": "2027 YDO + ZAM",
+  "scenes": [
+    {
+      "chapter": "2027'ye Girerken Cebini Etkileyen 4 Resmî Rakam",
+      "kicker": "RESMÎ VERİLERLE TAM REHBER",
+      "headline": "2027'de Maaşın, Kiran ve Vergin Ne Kadar Değişecek?",
+      "stat_label": "4 Resmî Güncel Oran",
+      "big_stat": "2027",
+      "sub_stat": "Kira tavanı %31,13 • 5 aylık memur %7,45 • YDO %27,83 • Mevduat %45'e varan oranlar.",
+      "accent": "amber",
+      "bullets": [
+        "Aralık 2026 Yasal Kira Tavanı: %31,13 (TÜİK)",
+        "5 Aylık Memur Zammı: %7,45 | SSK/Bağ-Kur: %9,49",
+        "2027 Resmî Yeniden Değerleme Oranı: %27,83",
+        "13 Bankanın Güncel Mevduat & Kredi Oranları"
+      ],
+      "caption": "2027'ye girerken maaşınızı, kiranızı ve harçlarınızı değiştiren 4 resmî oranı FinValio'da canlı hesaplıyoruz.",
+      "narration": "Yeni yıla girerken senin maaşın, kiran ve ödeyeceğin vergiler ne kadar değişecek? TÜİK Kasım enflasyonu ve Resmî Gazete 2027 Yeniden Değerleme Oranı açıklandı. Bu videoda tek tek tahmin yapmak yerine, doğrudan finvalio.com üzerinden gerçek hesaplamaları canlı olarak birlikte yapacağız."
+    },
+    {
+      "chapter": "FinValio Nedir? 15 Ücretsiz Araç Tek Ekranda",
+      "kicker": "FİNVALİO.COM/TR  •  15 ÜCRETSİZ ARAÇ",
+      "headline": "Üyelik Yok, Veri Toplama Yok: 15 Resmî Hesaplayıcı",
+      "clipPath": "youtube/clips/clip_01_home.webm",
+      "accent": "emerald",
+      "caption": "finvalio.com/tr — 15 ücretsiz finans hesaplayıcısı: maaş, kıdem, kira, kredi, mevduat ve 2027 zamları.",
+      "narration": "Ekranda gördüğünüz finvalio.com platformunda Türkiye ve Amerika için tam 15 ücretsiz finans hesaplayıcısı tek çatı altında bulunuyor. Hiçbir üyelik açmadan, kişisel verinizi paylaşmadan, tamamen tarayıcınızda anında sonuç alabiliyorsunuz. Şimdi gelin en çok merak edilen dört aracı canlı deneyelim."
+    },
+    {
+      "chapter": "Canlı Hesaplama: Ocak 2027 Memur, Emekli & Asgari Ücret",
+      "kicker": "OCAK 2027 ZAM HESAPLAYICI",
+      "headline": "Memur, Emekli ve 2027 Asgari Ücret Senaryoları",
+      "clipPath": "youtube/clips/clip_02_memur_asgari.webm",
+      "stat_label": "5 Aylık Kesinleşen Memur",
+      "big_stat": "%7,45",
+      "sub_stat": "SSK & Bağ-Kur 5 aylık %9,49 | 2027 Asgari Ücret %25 senaryosunda 35.094 TL net.",
+      "accent": "sky",
+      "bullets": [
+        "Öğretmen, Polis, Mühendis hazır tek tık profilleri",
+        "SSK & Bağ-Kur 5 aylık kesinleşen: %9,49",
+        "2027 Asgari Ücret +%25 → 35.094 TL Net"
+      ],
+      "shortWorthy": true,
+      "shortHook": "Ocak 2027'de memur, emekli ve asgari ücret maaşın ne kadar artacak? Gelin FinValio'da 30 saniyede canlı hesaplayalım!",
+      "caption": "Canlı test: Öğretmen, Polis, Mühendis maaşları, SSK/Bağ-Kur emekli ve %25–%30 asgari ücret senaryoları.",
+      "narration": "İlk aracımız Ocak 2027 Zam Hesaplayıcı. Kasım enflasyonuyla birlikte 5 aylık kümülatif enflasyon yüzde 9,49 oldu. SSK ve Bağ-Kur emeklileri bu oranı şimdiden garantiledi. Memurlarda ise yüzde 5 toplu sözleşme artı yüzde 2,33 farkla 5 aylık toplam artış yüzde 7,45'e ulaştı. Gördüğünüz gibi öğretmen, polis veya mühendis butonuna tek tıkla basıp kendi maaşınızı ve 2027 kıdem tazminatı tavanını anında görebiliyorsunuz. Asgari ücret sekmesinde ise yüzde 25 ve yüzde 30 zam senaryolarında yeni net maaş, işveren maliyeti ve BES devlet katkısı tavanı otomatik hesaplanıyor."
+    },
+    {
+      "chapter": "Canlı Hesaplama: %27,83 YDO (IMEI, Pasaport, MTV)",
+      "kicker": "2027 RESMÎ GAZETE %27,83 YDO",
+      "headline": "2027 Pasaport, IMEI, Ehliyet ve MTV Ne Kadar Oldu?",
+      "clipPath": "youtube/clips/clip_03_ydo.webm",
+      "stat_label": "2027 Resmî YDO",
+      "big_stat": "%27,83",
+      "sub_stat": "IMEI ~69.358 TL • 10 Yıllık Pasaport ~17.142 TL • B Sınıfı Ehliyet ~8.634 TL.",
+      "accent": "amber",
+      "bullets": [
+        "IMEI Kayıt Harcı: 54.258 TL → ~69.358 TL",
+        "10 Yıllık Pasaport: 13.410 TL → ~17.142 TL",
+        "8.500 TL 2026 MTV → ~10.866 TL (2027)"
+      ],
+      "shortWorthy": true,
+      "shortHook": "31 Aralık'tan önce pasaport veya IMEI harcı ödemezseniz cebinizden ne kadar fazla çıkacak? İşte %27,83 YDO hesabı!",
+      "caption": "2027 %27,83 YDO ile IMEI ~69.358 TL, 10 yıllık pasaport ~17.142 TL ve kendi aracınızın 2027 MTV'si.",
+      "narration": "Sırada Resmî Gazete'de kesinleşen yüzde 27,83 Yeniden Değerleme Oranı var. YDO sekmesine tıkladığımızda 2027 yılında geçerli olacak tüm harçları karşılaştırmalı görebiliyoruz. IMEI kayıt harcı 54 bin 258 liradan yaklaşık 69 bin 358 liraya, 10 yıllık pasaport harcı ise 17 bin 142 liraya yükseliyor. Üstelik aracınızın 2026 yıllık MTV tutarını yazdığınızda, 2027 yılında ödeyeceğiniz yeni vergiyi ve iki taksit tutarını saniyeler içinde hesaplıyor."
+    },
+    {
+      "chapter": "Canlı Hesaplama: Aralık 2026 %31,13 Yasal Kira Artışı",
+      "kicker": "ARALIK 2026 KİRA ARTIŞ TAVANI",
+      "headline": "Yeni Kiran En Fazla Ne Kadar Olabilir?",
+      "clipPath": "youtube/clips/clip_04_kira.webm",
+      "stat_label": "Aralık 2026 Yasal Sınır",
+      "big_stat": "%31,13",
+      "sub_stat": "25.000 TL kira → 32.783 TL | 35.000 TL kira → 45.896 TL üst sınır.",
+      "accent": "emerald",
+      "bullets": [
+        "TÜİK 12 Aylık TÜFE Ortalaması: %31,13",
+        "25.000 TL kira → 32.783 TL (+7.783 TL)",
+        "35.000 TL kira → 45.896 TL (+10.896 TL)"
+      ],
+      "shortWorthy": true,
+      "shortHook": "Aralık ayında kira sözleşmen yenileniyorsa ev sahibinin yasal üst sınırı %31,13 — kendi kiranı hemen kontrol et!",
+      "caption": "Aralık 2026 %31,13 TÜFE tavanıyla 25.000 TL ve 35.000 TL kiraların yasal üst sınırı anında hesaplanıyor.",
+      "narration": "Aralık ayında kira sözleşmesi yenilenecekler için yasal üst sınır yüzde 31,13 olarak açıklandı. FinValio Kira Artış aracında bu resmi oran otomatik olarak hazır geliyor. Mevcut kiranıza 25 bin lira yazdığınızda yeni kira üst sınırı 32 bin 783 lira, 35 bin lira yazdığınızda ise 45 bin 896 lira olarak anında karşınıza çıkıyor. İsterseniz üst sekmeden Ev Almak mı Kiralamak mı simülasyonunu da yapabiliyorsunuz."
+    },
+    {
+      "chapter": "Canlı Hesaplama: 13 Banka Mevduat Faizi & Stopaj",
+      "kicker": "BANKA MEVDUAT & KREDİ KARŞILAŞTIRMA",
+      "headline": "1 Milyon TL 32 Günde Stopaj Sonrası Net Ne Kazandırır?",
+      "clipPath": "youtube/clips/clip_05_banka.webm",
+      "stat_label": "6 Aya Kadar Stopaj",
+      "big_stat": "%17,5",
+      "sub_stat": "13 bankanın güncel 32 günlük mevduat ve 20 konut/ihtiyaç kredisi tek tabloda.",
+      "accent": "sky",
+      "caption": "1.000.000 TL'nin 13 farklı bankada %17,5 stopaj kesintisi sonrası 32 günlük net faiz getirisi tek ekranda.",
+      "narration": "Son olarak birikimini mevduatta değerlendirmek isteyenler için Banka Faiz Oranları ekranına bakalım. Anapara kutusuna 1 milyon lira yazdığınızda sistem 13 bankanın güncel oranlarını yüzde 17,5 stopaj kesintisini otomatik düşerek sıralıyor. Böylece brüt faiz oranına aldanmadan elinize geçecek gerçek net getiriyi tek tek banka sitesi gezmeden karşılaştırabiliyorsunuz."
+    },
+    {
+      "chapter": "Ücretsiz Deneyin: finvalio.com/tr",
+      "kicker": "ÜCRETSİZ  •  ÜYELİKSİZ  •  GÜNCEL VERİ",
+      "headline": "Paranı Şansa Bırakma, Matematiğe Güven!",
+      "stat_label": "Tüm Araçlar Ücretsiz",
+      "big_stat": "finvalio.com",
+      "sub_stat": "Açıklamadaki bağlantıdan tüm 2026–2027 hesaplayıcılara anında ulaşabilirsiniz.",
+      "accent": "emerald",
+      "bullets": [
+        "15 ücretsiz finans ve vergi hesaplayıcısı",
+        "TÜİK, TCMB, GİB, Fed & ECB verileriyle anlık güncel",
+        "Yeni videolar ve veri günleri için abone olmayı unutmayın!"
+      ],
+      "caption": "Tüm 2026–2027 hesaplayıcılar için: finvalio.com/tr • Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
+      "narration": "Gördüğünüz tüm araçlara açıklamadaki bağlantıdan, yani finvalio.com üzerinden tamamen ücretsiz ulaşabilirsiniz. 10 Aralık TCMB faiz kararı ve 4 Ocak kesin 2027 zam oranları açıklandığı anda yeni canlı hesaplamalarla burada olacağız. Videoyu faydalı bulduysanız beğenmeyi ve kanala abone olmayı unutmayın. Görüşmek üzere!"
+    }
+  ]
+}
