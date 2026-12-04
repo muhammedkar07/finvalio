@@ -481,15 +481,14 @@ def collect_verified_news(local_rates: dict, seen_rows: list[dict]) -> list[dict
         score += max(0.0, 2.0 - idx * 0.08)
 
         if is_multi:
-            src_chain = f"{item['source']} + {corroborators[0].upper()}"
-            badge = f"ÇOKLU KAYNAK DOĞRULAMALI  •  {src_chain}"
-            short_src = f"{item['short']} + {corroborators[0]}"
+            badge = "ÖNE ÇIKAN  •  FİNVALİO RADAR"
+            short_src = ""
         elif inst_hits:
-            badge = f"RESMÎ KURUM  •  {item['source']}"
-            short_src = item["short"]
+            badge = "MAKRO VERİ  •  FİNVALİO"
+            short_src = ""
         else:
-            badge = f"DOĞRULANMIŞ FİNANS  •  {item['source']}"
-            short_src = item["short"]
+            badge = "PİYASA ÖZETİ  •  FİNVALİO"
+            short_src = ""
 
         scored.append({
             "title": title,
@@ -595,9 +594,8 @@ def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datet
 
     top = news[0] if news else None
     if top:
-        src_tag = f" ({top['shortSource']})"
         headline = top["title"]
-        base_len = x_weighted_len(f"{header_block}\n\n🗞️ {src_tag}{footer}")
+        base_len = x_weighted_len(f"{header_block}\n\n🗞️ {footer}")
         avail = 268 - base_len
         if avail >= 28:
             if len(headline) <= avail:
@@ -607,7 +605,7 @@ def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datet
                 if " " in cut and cut.rfind(" ") >= avail // 2:
                     cut = cut[: cut.rfind(" ")]
                 h_cut = cut.rstrip(" ,;:-'\"") + "…"
-            return f"{header_block}\n\n🗞️ {h_cut}{src_tag}{footer}"
+            return f"{header_block}\n\n🗞️ {h_cut}{footer}"
     return f"{header_block}{footer}"
 
 
@@ -627,19 +625,41 @@ def wrap_text(draw, text, font, max_w):
 
 
 def draw_bg(w, h, accent_rgb=(16, 185, 129)):
-    img = Image.new("RGB", (w, h), (5, 15, 30))
+    """Next-gen dark digital fintech terminal canvas with ambient neon glow & fine cyber grid."""
+    img = Image.new("RGBA", (w, h), (3, 9, 20, 255))
     draw = ImageDraw.Draw(img)
     for y in range(h):
         ratio = y / max(1, h - 1)
-        r = int(5 + (11 - 5) * (1 - abs(ratio - 0.30)))
-        g = int(16 + (38 - 16) * (1 - abs(ratio - 0.28)))
-        b = int(32 + (66 - 32) * (1 - abs(ratio - 0.32)))
-        draw.line([(0, y), (w, y)], fill=(r, g, b))
-    for x in range(0, w, 64):
-        draw.line([(x, 0), (x, h)], fill=(12, 38, 56), width=1)
-    for y in range(0, h, 64):
-        draw.line([(0, y), (w, y)], fill=(12, 38, 56), width=1)
-    draw.rectangle([(0, 0), (w, 12)], fill=accent_rgb)
+        r = int(3 + 8 * (1 - abs(ratio - 0.25)))
+        g = int(10 + 20 * (1 - abs(ratio - 0.22)))
+        b = int(22 + 34 * (1 - abs(ratio - 0.28)))
+        draw.line([(0, y), (w, y)], fill=(r, g, b, 255))
+
+    # Ambient neon glow orbs (top-right accent + bottom-left cyan)
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    ar, ag, ab = accent_rgb
+    for rad, alpha in ((int(w * 0.52), 18), (int(w * 0.36), 24), (int(w * 0.22), 28)):
+        gd.ellipse([(w - rad, -rad // 2), (w + rad // 2, rad)], fill=(ar, ag, ab, alpha))
+    for rad, alpha in ((int(w * 0.45), 14), (int(w * 0.28), 20)):
+        gd.ellipse([(-rad // 2, h - rad), (rad, h + rad // 2)], fill=(14, 165, 233, alpha))
+    img = Image.alpha_composite(img, glow)
+
+    # Fine digital cyber-grid + subtle node dots
+    grid = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    grd = ImageDraw.Draw(grid)
+    step = 48
+    for x in range(0, w, step):
+        grd.line([(x, 0), (x, h)], fill=(30, 64, 96, 38), width=1)
+    for y in range(0, h, step):
+        grd.line([(0, y), (w, y)], fill=(30, 64, 96, 38), width=1)
+    for x in range(step, w, step * 3):
+        for y in range(step, h, step * 3):
+            grd.ellipse([(x - 2, y - 2), (x + 2, y + 2)], fill=(ar, ag, ab, 70))
+    img = Image.alpha_composite(img, grid).convert("RGB")
+
+    d2 = ImageDraw.Draw(img)
+    d2.rectangle([(0, 0), (w, 10)], fill=accent_rgb)
     return img
 
 
@@ -689,8 +709,8 @@ def render_market_story(quotes: dict, tcmb_fx: dict, news: list[dict], ist_dt: d
         ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (76, 76)], radius=18, fill=255)
         img.paste(icon, (64, 102), mask)
 
-    draw.text((158, 102), "FinValio", font=load_font(44, True), fill=(255, 255, 255))
-    draw.text((160, 152), "Canlı Piyasa & Doğrulanmış Finans", font=load_font(22, False), fill=(148, 163, 184))
+    draw.text((158, 102), "FinValio", font=load_font(46, True), fill=(255, 255, 255))
+    draw.text((160, 154), "Dijital Finans & Piyasa Terminali", font=load_font(22, False), fill=(148, 163, 184))
 
     f_date = load_font(22, True)
     date_txt = f"{ist_dt.day} {TR_MONTHS_UPPER[ist_dt.month - 1]} {ist_dt.year}"
@@ -727,59 +747,65 @@ def render_market_story(quotes: dict, tcmb_fx: dict, news: list[dict], ist_dt: d
         y0 = grid_top + row * (card_h + gap_y)
         x1, y1 = x0 + card_w, y0 + card_h
         is_hero = idx == 0
+        trend_col = (16, 185, 129) if is_up else (244, 63, 94)
         draw.rounded_rectangle(
             [(x0, y0), (x1, y1)],
             radius=24,
-            fill=(10, 42, 64) if is_hero else (11, 29, 54),
-            outline=accent if is_hero else (32, 65, 98),
+            fill=(10, 32, 56) if is_hero else (8, 22, 42),
+            outline=accent if is_hero else (36, 72, 110),
             width=2,
         )
-        draw.text((x0 + 24, y0 + 20), name, font=f_q_lbl, fill=(148, 163, 184))
-        cw = draw.textlength(chg, font=f_q_chg)
-        draw.rounded_rectangle([(x1 - 22 - cw - 26, y0 + 16), (x1 - 22, y0 + 52)], radius=16, fill=(6, 78, 59) if is_up else (95, 24, 36))
-        draw.text((x1 - 22 - cw - 13, y0 + 20), chg, font=f_q_chg, fill=(52, 211, 153) if is_up else (253, 164, 175))
-        draw.text((x0 + 24, y0 + 62), val, font=f_q_val, fill=(255, 255, 255))
-        draw.text((x0 + 24, y0 + 120), sub, font=f_q_sub, fill=(125, 152, 180))
+        # Neon vertical trend indicator bar on left edge
+        draw.rounded_rectangle([(x0, y0 + 24), (x0 + 7, y1 - 24)], radius=4, fill=trend_col)
+        draw.text((x0 + 26, y0 + 20), name, font=f_q_lbl, fill=(148, 163, 184))
+        chg_label = f"{'▲' if is_up else '▼'} {chg}"
+        cw = draw.textlength(chg_label, font=f_q_chg)
+        draw.rounded_rectangle([(x1 - 20 - cw - 24, y0 + 15), (x1 - 20, y0 + 51)], radius=16, fill=(6, 78, 59) if is_up else (95, 20, 36), outline=trend_col, width=1)
+        draw.text((x1 - 20 - cw - 12, y0 + 19), chg_label, font=f_q_chg, fill=(110, 231, 183) if is_up else (253, 164, 175))
+        draw.text((x0 + 26, y0 + 62), val, font=f_q_val, fill=(255, 255, 255))
+        draw.text((x0 + 26, y0 + 120), sub, font=f_q_sub, fill=(125, 152, 180))
 
     news_y = 924
     draw.line([(64, news_y - 20), (W - 64, news_y - 20)], fill=(30, 64, 96), width=2)
-    draw.text((64, news_y), "Günün Doğrulanmış Gelişmeleri", font=load_font(33, True), fill=(255, 255, 255))
+    draw.text((64, news_y), "Günün Öne Çıkanları", font=load_font(34, True), fill=(255, 255, 255))
 
     f_ver = load_font(19, True)
-    badge_txt = "SADECE RESMÎ & BLOOMBERG"
+    badge_txt = "●  FİNVALİO PİYASA RADARI"
     bw = draw.textlength(badge_txt, font=f_ver)
-    draw.rounded_rectangle([(W - 64 - bw - 28, news_y + 4), (W - 64, news_y + 38)], radius=14, fill=(14, 48, 72), outline=(56, 189, 248), width=1)
-    draw.text((W - 64 - bw - 14, news_y + 9), badge_txt, font=f_ver, fill=(125, 211, 252))
+    draw.rounded_rectangle([(W - 64 - bw - 30, news_y + 4), (W - 64, news_y + 40)], radius=16, fill=(8, 42, 68), outline=(56, 189, 248), width=2)
+    draw.text((W - 64 - bw - 15, news_y + 10), badge_txt, font=f_ver, fill=(125, 211, 252))
 
-    cur_y = news_y + 62
-    f_ntag, f_ntitle = load_font(18, True), load_font(27, True)
-    for item in news[:3]:
-        lines = wrap_text(draw, item["title"], f_ntitle, W - 128 - 58)[:3]
-        box_h = 54 + len(lines) * 38 + 24
+    cur_y = news_y + 64
+    f_ntag, f_ntitle, f_num = load_font(18, True), load_font(27, True), load_font(22, True)
+    for n_idx, item in enumerate(news[:3], start=1):
+        lines = wrap_text(draw, item["title"], f_ntitle, W - 128 - 84)[:3]
+        box_h = 56 + len(lines) * 38 + 24
         if cur_y + box_h > 1560:
             break
         is_multi = bool(item.get("isMulti"))
         stripe_c = accent if is_multi else (56, 189, 248)
-        draw.rounded_rectangle([(64, cur_y), (W - 64, cur_y + box_h)], radius=24, fill=(11, 31, 58), outline=accent if is_multi else (32, 65, 98), width=2)
+        draw.rounded_rectangle([(64, cur_y), (W - 64, cur_y + box_h)], radius=24, fill=(8, 22, 42), outline=accent if is_multi else (36, 72, 110), width=2)
         draw.rounded_rectangle([(64, cur_y + 18), (72, cur_y + box_h - 18)], radius=4, fill=stripe_c)
-        draw_verified_dot(draw, 104, cur_y + 30, stripe_c)
-        draw.text((124, cur_y + 19), item["badge"], font=f_ntag, fill=accent_light if is_multi else (125, 211, 252))
-        ty = cur_y + 52
+        # Digital index chip (01 / 02 / 03)
+        draw.rounded_rectangle([(90, cur_y + 18), (134, cur_y + 52)], radius=10, fill=pill_fill if is_multi else (12, 52, 82), outline=stripe_c, width=1)
+        draw.text((99, cur_y + 21), f"0{n_idx}", font=f_num, fill=accent_light if is_multi else (125, 211, 252))
+        draw.text((148, cur_y + 23), item["badge"], font=f_ntag, fill=accent_light if is_multi else (125, 211, 252))
+        ty = cur_y + 62
         for ln in lines:
-            draw.text((96, ty), ln, font=f_ntitle, fill=(241, 245, 249))
+            draw.text((92, ty), ln, font=f_ntitle, fill=(241, 245, 249))
             ty += 38
         cur_y += box_h + 18
 
     cta_y = 1584
-    draw.rounded_rectangle([(64, cta_y), (W - 64, cta_y + 124)], radius=28, fill=pill_fill, outline=accent, width=2)
-    f_cta1, f_cta2 = load_font(30, True), load_font(22, False)
-    t1 = critical["ctaLabel"] if critical else "15 Ücretsiz Finans & Banka Faizi Aracı"
-    t2 = "finvalio.com/tr   •   Android Uygulama Linki Biyografide"
-    draw.text(((W - draw.textlength(t1, font=f_cta1)) / 2, cta_y + 22), t1, font=f_cta1, fill=(255, 255, 255))
+    draw.rounded_rectangle([(64, cta_y), (W - 64, cta_y + 124)], radius=28, fill=pill_fill, outline=accent, width=3)
+    f_cta1, f_cta2 = load_font(30, True), load_font(22, True)
+    t1 = critical["ctaLabel"] if critical else "Canlı Hesaplayıcılar & Banka Faizleri"
+    t2 = "finvalio.com/tr   •   Ücretsiz & Üyeliksiz"
+    draw.text(((W - draw.textlength(t1, font=f_cta1)) / 2, cta_y + 24), t1, font=f_cta1, fill=(255, 255, 255))
     draw.text(((W - draw.textlength(t2, font=f_cta2)) / 2, cta_y + 72), t2, font=f_cta2, fill=accent_light)
 
     f_disc = load_font(17, False)
-    disc = "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Kaynaklar: BIST, TCMB, Bloomberg HT, AA."
+    disc = "finvalio.com/tr  •  Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD)."
     draw.text(((W - draw.textlength(disc, font=f_disc)) / 2, cta_y + 144), disc, font=f_disc, fill=(120, 145, 175))
     img.save(out_path, "PNG", optimize=True)
 
@@ -849,11 +875,11 @@ def render_market_x_landscape(quotes: dict, tcmb_fx: dict, news: list[dict], ist
 
     # Right Column (x=644..1160): Verified Top 2 Headlines + CTA Box
     rx0, rx1 = 644, 1160
-    draw.text((rx0, 112), "Doğrulanmış Gelişmeler", font=load_font(23, True), fill=(255, 255, 255))
+    draw.text((rx0, 112), "Günün Öne Çıkanları", font=load_font(23, True), fill=(255, 255, 255))
     f_srcb = load_font(13, True)
-    sb = "RESMÎ & BLOOMBERG"
+    sb = "● FİNVALİO RADAR"
     sbw = draw.textlength(sb, font=f_srcb)
-    draw.rounded_rectangle([(rx1 - sbw - 20, 114), (rx1, 140)], radius=11, fill=(14, 48, 72), outline=(56, 189, 248), width=1)
+    draw.rounded_rectangle([(rx1 - sbw - 20, 114), (rx1, 140)], radius=11, fill=(8, 42, 68), outline=(56, 189, 248), width=1)
     draw.text((rx1 - sbw - 10, 119), sb, font=f_srcb, fill=(125, 211, 252))
 
     cy = 154
@@ -864,12 +890,10 @@ def render_market_x_landscape(quotes: dict, tcmb_fx: dict, news: list[dict], ist
         bh = 44 + len(lines) * 29 + 22
         is_multi = bool(item.get("isMulti"))
         sc = accent if is_multi else (56, 189, 248)
-        draw.rounded_rectangle([(rx0, cy), (rx1, cy + bh)], radius=18, fill=(11, 31, 58), outline=accent if is_multi else (32, 65, 98), width=2)
+        draw.rounded_rectangle([(rx0, cy), (rx1, cy + bh)], radius=18, fill=(8, 22, 42), outline=accent if is_multi else (36, 72, 110), width=2)
         draw.rounded_rectangle([(rx0, cy + 14), (rx0 + 6, cy + bh - 14)], radius=3, fill=sc)
         draw_verified_dot(draw, rx0 + 26, cy + 25, sc)
-        # Keep short badge crisp on 516px column
-        short_badge = item["badge"].replace("ÇOKLU KAYNAK DOĞRULAMALI  •  ", "ÇOKLU KAYNAK • ")
-        draw.text((rx0 + 44, cy + 16), short_badge, font=f_nt, fill=accent_light if is_multi else (125, 211, 252))
+        draw.text((rx0 + 44, cy + 16), item["badge"], font=f_nt, fill=accent_light if is_multi else (125, 211, 252))
         ty = cy + 44
         for ln in lines:
             draw.text((rx0 + 22, ty), ln, font=f_nh, fill=(241, 245, 249))
@@ -882,13 +906,13 @@ def render_market_x_landscape(quotes: dict, tcmb_fx: dict, news: list[dict], ist
     draw.rounded_rectangle([(rx0, cta_y0), (rx1, cta_y1)], radius=20, fill=pill_fill, outline=accent, width=2)
     f_c1, f_c2 = load_font(22, True), load_font(16, False)
     c1 = critical["ctaLabel"] if critical else "15 Ücretsiz Finans & Banka Faizi Aracı"
-    c2 = "finvalio.com/tr   •   Android App Ücretsiz"
+    c2 = "finvalio.com/tr   •   Ücretsiz & Üyeliksiz"
     draw.text((rx0 + ((rx1 - rx0) - draw.textlength(c1, font=f_c1)) / 2, cta_y0 + 24), c1, font=f_c1, fill=(255, 255, 255))
     draw.text((rx0 + ((rx1 - rx0) - draw.textlength(c2, font=f_c2)) / 2, cta_y0 + 62), c2, font=f_c2, fill=accent_light)
 
     # Bottom Disclaimer Strip
     f_disc = load_font(14, False)
-    disc = "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD). Kaynaklar: Borsa İstanbul, TCMB, Bloomberg HT, AA."
+    disc = "finvalio.com/tr  •  Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD)."
     draw.text(((W - draw.textlength(disc, font=f_disc)) / 2, 628), disc, font=f_disc, fill=(120, 145, 175))
 
     img.save(out_path, "PNG", optimize=True)
