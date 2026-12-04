@@ -266,6 +266,46 @@ def render_long_scene(scene: dict, meta: dict, idx: int, total: int, out_png: Pa
     img.save(out_png, "PNG")
 
 
+def render_overlay_bar(scene: dict, meta: dict, idx: int, total: int, out_png: Path):
+    """Transparent 1920x1080 RGBA broadcast overlay (top brand pill + lower-third caption + progress bar) for live site demo clips."""
+    W, H = 1920, 1080
+    accent, accent_light, pill_fill = ACCENTS.get(scene.get("accent", "emerald"), ACCENTS["emerald"])
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    # Top accent line
+    draw.rectangle([(0, 0), (W, 8)], fill=(*accent, 255))
+
+    # Top-right live demo badge
+    pill = f"CANLI HESAPLAMA  •  {scene.get('kicker') or 'FİNVALİO.COM/TR'}"
+    f_pill = load_font(20, True)
+    pw = draw.textlength(pill, font=f_pill)
+    draw.rounded_rectangle([(W - 44 - pw - 40, 26), (W - 44, 72)], radius=22, fill=(*pill_fill, 235), outline=(*accent, 255), width=2)
+    draw.text((W - 44 - pw - 20, 37), pill, font=f_pill, fill=(*accent_light, 255))
+
+    # Lower-third caption strip (semi-transparent navy)
+    caption = scene.get("caption") or scene.get("narration", "")
+    f_cap = load_font(30, True)
+    lines = wrap_text(draw, caption, f_cap, W - 260)[:2]
+    box_h = 34 + len(lines) * 42
+    y0 = H - box_h - 32
+    draw.rounded_rectangle([(44, y0), (W - 44, y0 + box_h)], radius=20, fill=(5, 16, 32, 228), outline=(*accent, 220), width=2)
+
+    # Small FinValio badge on left of lower third
+    paste_logo(img, 64, y0 + (box_h - 54) // 2, 54)
+    cy = y0 + 16
+    for cl in lines:
+        draw.text((138, cy), cl, font=f_cap, fill=(255, 255, 255, 255))
+        cy += 42
+
+    # Progress bar along bottom edge
+    bar_w = int((W - 88) * ((idx + 1) / max(1, total)))
+    draw.rectangle([(44, H - 14), (W - 44, H - 6)], fill=(20, 46, 76, 200))
+    draw.rectangle([(44, H - 14), (44 + bar_w, H - 6)], fill=(*accent, 255))
+
+    img.save(out_png, "PNG")
+
+
 def render_thumbnail(meta: dict, out_png: Path):
     W, H = 1280, 720
     accent, accent_light, pill_fill = ACCENTS.get(meta.get("accent", "amber"), ACCENTS["amber"])
@@ -403,8 +443,8 @@ def synth_ambient_bed(wav_path: Path, duration_sec: float = 12.0, sr: int = 4410
 async def build_video(spec_path: Path):
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     mode = spec.get("mode", "shorts")
-    voice = spec.get("voice", "tr-TR-EmelNeural")
-    rate = spec.get("voiceRate", "+4%")
+    voice = spec.get("voice", "en-US-BrianMultilingualNeural")
+    rate = spec.get("voiceRate", "+2%")
     slug = spec.get("slug", spec_path.stem)
     out_dir = ROOT / "youtube" / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -429,7 +469,13 @@ async def build_video(spec_path: Path):
             mp3 = tmp / f"scene_{idx:02d}.mp3"
             seg = tmp / f"seg_{idx:02d}.mp4"
 
-            if mode == "shorts":
+            clip_path = sc.get("clipPath")
+            clip_file = (ROOT / clip_path) if clip_path else None
+            use_live_clip = (mode == "long" and clip_file is not None and clip_file.exists())
+
+            if use_live_clip:
+                render_overlay_bar(sc, spec, idx, total, png)
+            elif mode == "shorts":
                 render_shorts_scene(sc, spec, idx, total, png)
             else:
                 render_long_scene(sc, spec, idx, total, png)
@@ -443,13 +489,6 @@ async def build_video(spec_path: Path):
             srt_blocks.append(f"{idx + 1}\n{fmt_srt_ts(start_ts)} --> {fmt_srt_ts(start_ts + dur - 0.1)}\n{sc.get('caption') or sc['narration']}\n")
             elapsed += dur
 
-            # Render crisp video segment with subtle Ken Burns zoom motion + studio broadcast voice mastering
-            frames_cnt = max(30, int(round(dur * 30)))
-            vf_motion = (
-                f"scale={W}:{H},zoompan=z='min(zoom+0.00045,1.055)':"
-                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s={W}x{H}:fps=30,"
-                f"format=yuv420p,fade=t=in:st=0:d=0.18"
-            )
             voice_fx = (
                 "highpass=f=75,"
                 "equalizer=f=180:t=q:w=1.2:g=2.5,"
@@ -457,21 +496,52 @@ async def build_video(spec_path: Path):
                 "acompressor=threshold=-18dB:ratio=2.8:attack=15:release=140,"
                 "loudnorm=I=-14:TP=-1.5:LRA=8"
             )
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-loglevel", "error",
-                    "-loop", "1", "-i", str(png),
-                    "-i", str(mp3),
-                    "-t", f"{dur:.3f}",
-                    "-vf", vf_motion,
-                    "-af", voice_fx,
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
-                    "-shortest",
-                    str(seg),
-                ],
-                check=True,
-            )
+
+            if use_live_clip:
+                # Composite real recorded FinValio website screen recording + transparent broadcast overlay + Emel audio
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-stream_loop", "-1", "-i", str(clip_file),
+                        "-loop", "1", "-i", str(png),
+                        "-i", str(mp3),
+                        "-t", f"{dur:.3f}",
+                        "-filter_complex",
+                        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30,format=rgba[bg];"
+                        f"[1:v]format=rgba[ov];"
+                        f"[bg][ov]overlay=0:0,format=yuv420p,fade=t=in:st=0:d=0.22[vout]",
+                        "-map", "[vout]", "-map", "2:a",
+                        "-af", voice_fx,
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+                        "-shortest",
+                        str(seg),
+                    ],
+                    check=True,
+                )
+            else:
+                # Render crisp graphic card with subtle Ken Burns zoom motion + studio broadcast voice mastering
+                frames_cnt = max(30, int(round(dur * 30)))
+                vf_motion = (
+                    f"scale={W}:{H},zoompan=z='min(zoom+0.00045,1.055)':"
+                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s={W}x{H}:fps=30,"
+                    f"format=yuv420p,fade=t=in:st=0:d=0.18"
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-loop", "1", "-i", str(png),
+                        "-i", str(mp3),
+                        "-t", f"{dur:.3f}",
+                        "-vf", vf_motion,
+                        "-af", voice_fx,
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+                        "-shortest",
+                        str(seg),
+                    ],
+                    check=True,
+                )
             seg_files.append(seg)
 
         concat_list = tmp / "concat.txt"
