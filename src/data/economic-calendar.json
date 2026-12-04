@@ -1,0 +1,95 @@
+{
+  "lastUpdated": "2026-12-04",
+  "timezone": "Europe/Istanbul (TRT, UTC+3)",
+  "sources": {
+    "US_BLS": "https://www.bls.gov/schedule/news_release/",
+    "US_FED": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "EU_ECB": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+    "TR_TCMB": "https://www.tcmb.gov.tr",
+    "TR_TUIK": "https://www.tuik.gov.tr",
+    "TR_HMB": "https://www.hmb.gov.tr"
+  },
+  "events": [
+    { "date": "2026-12-04", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Kasım 2026 Tarım Dışı İstihdam (NFP) & İşsizlik Oranı" },
+    { "date": "2026-12-09", "timeTrt": "14:00", "region": "TR", "institution": "ÇSGB", "kind": "tr_min_wage", "title": "2027 Asgari Ücret Tespit Komisyonu 1. Toplantısı" },
+    { "date": "2026-12-09", "timeTrt": "22:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı & Ekonomik Projeksiyonlar (Dot Plot)" },
+    { "date": "2026-12-10", "timeTrt": "14:00", "region": "TR", "institution": "TCMB", "kind": "tcmb_ppk", "title": "TCMB PPK Faiz Kararı (Aralık 2026)" },
+    { "date": "2026-12-10", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Kasım 2026 Enflasyon (CPI) Verisi" },
+    { "date": "2026-12-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "Hazine ve Maliye Bakanlığı Kasım 2026 Merkezi Yönetim Bütçe Dengesi" },
+    { "date": "2026-12-17", "timeTrt": "16:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı & Projeksiyonlar" },
+    { "date": "2026-12-28", "timeTrt": "09:00", "region": "TR", "institution": "HMB/GİB", "kind": "tr_tax_wage", "title": "2027 Asgari Ücret, GİB Gelir Vergisi Dilimleri & MTV Resmî Gazete" },
+
+    { "date": "2027-01-04", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Aralık 2026 Enflasyonu (Kesin Ocak 2027 Memur/Emekli Zammı & Kıdem Tavanı)" },
+    { "date": "2027-01-08", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Aralık 2026 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-01-13", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Aralık 2026 Enflasyon (CPI)" },
+    { "date": "2027-01-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "Hazine ve Maliye Bakanlığı 2026 Yılı Bütçe Gerçekleşmeleri" },
+    { "date": "2027-01-21", "timeTrt": "14:00", "region": "TR", "institution": "TCMB", "kind": "tcmb_ppk", "title": "TCMB PPK Faiz Kararı (Ocak 2027)" },
+    { "date": "2027-01-27", "timeTrt": "22:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Ocak 2027)" },
+
+    { "date": "2027-02-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Ocak 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-02-04", "timeTrt": "16:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı" },
+    { "date": "2027-02-05", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Ocak 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-02-11", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Ocak 2027 Enflasyon (CPI)" },
+    { "date": "2027-02-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "HMB Ocak 2027 Merkezi Yönetim Bütçe Dengesi" },
+
+    { "date": "2027-03-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Şubat 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-03-05", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Şubat 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-03-10", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Şubat 2027 Enflasyon (CPI)" },
+    { "date": "2027-03-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "HMB Şubat 2027 Merkezi Yönetim Bütçe Dengesi" },
+    { "date": "2027-03-17", "timeTrt": "21:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Mart 2027)" },
+    { "date": "2027-03-18", "timeTrt": "14:00", "region": "TR", "institution": "TCMB", "kind": "tcmb_ppk", "title": "TCMB PPK Faiz Kararı (Mart 2027)" },
+    { "date": "2027-03-18", "timeTrt": "16:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı & Projeksiyonlar" },
+
+    { "date": "2027-04-02", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Mart 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-04-05", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Mart 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-04-13", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Mart 2027 Enflasyon (CPI)" },
+    { "date": "2027-04-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "HMB Mart 2027 Merkezi Yönetim Bütçe Dengesi" },
+    { "date": "2027-04-22", "timeTrt": "14:00", "region": "TR", "institution": "TCMB", "kind": "tcmb_ppk", "title": "TCMB PPK Faiz Kararı (Nisan 2027)" },
+    { "date": "2027-04-28", "timeTrt": "21:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Nisan 2027)" },
+    { "date": "2027-04-29", "timeTrt": "15:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı" },
+
+    { "date": "2027-05-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Nisan 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-05-07", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Nisan 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-05-12", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Nisan 2027 Enflasyon (CPI)" },
+    { "date": "2027-05-17", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "HMB Nisan 2027 Merkezi Yönetim Bütçe Dengesi" },
+
+    { "date": "2027-06-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Mayıs 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-06-04", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Mayıs 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-06-09", "timeTrt": "21:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Haziran 2027)" },
+    { "date": "2027-06-10", "timeTrt": "14:00", "region": "TR", "institution": "TCMB", "kind": "tcmb_ppk", "title": "TCMB PPK Faiz Kararı (Haziran 2027)" },
+    { "date": "2027-06-10", "timeTrt": "15:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı & Projeksiyonlar" },
+    { "date": "2027-06-10", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Mayıs 2027 Enflasyon (CPI)" },
+    { "date": "2027-06-15", "timeTrt": "11:00", "region": "TR", "institution": "HMB", "kind": "tr_budget", "title": "HMB Mayıs 2027 Merkezi Yönetim Bütçe Dengesi" },
+
+    { "date": "2027-07-02", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Haziran 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-07-05", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Haziran 2027 Enflasyonu (Temmuz 2027 Memur/Emekli Zammı & Kıdem Tavanı)" },
+    { "date": "2027-07-14", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Haziran 2027 Enflasyon (CPI)" },
+    { "date": "2027-07-22", "timeTrt": "15:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı" },
+    { "date": "2027-07-28", "timeTrt": "21:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Temmuz 2027)" },
+
+    { "date": "2027-08-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Temmuz 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-08-06", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Temmuz 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-08-11", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Temmuz 2027 Enflasyon (CPI)" },
+
+    { "date": "2027-09-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Ağustos 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-09-03", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Ağustos 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-09-09", "timeTrt": "15:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı & Projeksiyonlar" },
+    { "date": "2027-09-14", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Ağustos 2027 Enflasyon (CPI)" },
+    { "date": "2027-09-15", "timeTrt": "21:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Eylül 2027)" },
+
+    { "date": "2027-10-04", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Eylül 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-10-08", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Eylül 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-10-14", "timeTrt": "15:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Eylül 2027 Enflasyon (CPI)" },
+    { "date": "2027-10-28", "timeTrt": "15:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı" },
+
+    { "date": "2027-11-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Ekim 2027 Enflasyon (TÜFE & 2028 YDO Yİ-ÜFE)" },
+    { "date": "2027-11-05", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Ekim 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-11-10", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Ekim 2027 Enflasyon (CPI)" },
+    { "date": "2027-11-17", "timeTrt": "22:00", "region": "US", "institution": "FED", "kind": "fed_fomc", "title": "Fed FOMC Faiz Kararı (Kasım 2027)" },
+
+    { "date": "2027-12-03", "timeTrt": "10:00", "region": "TR", "institution": "TÜİK", "kind": "tuik_cpi", "title": "TÜİK Kasım 2027 Enflasyon (TÜFE)" },
+    { "date": "2027-12-03", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_nfp", "title": "ABD Kasım 2027 Tarım Dışı İstihdam (NFP)" },
+    { "date": "2027-12-10", "timeTrt": "16:30", "region": "US", "institution": "BLS", "kind": "us_cpi", "title": "ABD Kasım 2027 Enflasyon (CPI)" },
+    { "date": "2027-12-16", "timeTrt": "16:15", "region": "EU", "institution": "ECB", "kind": "ecb_rate", "title": "Avrupa Merkez Bankası (ECB) Faiz Kararı & Projeksiyonlar" }
+  ]
+}

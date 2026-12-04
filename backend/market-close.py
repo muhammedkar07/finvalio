@@ -102,6 +102,7 @@ FONT_REG = [
 TR_FEEDS = [
     {"name": "BLOOMBERG HT", "short": "Bloomberg HT", "url": "https://www.bloomberght.com/rss", "tier": "media"},
     {"name": "AA EKONOMİ", "short": "AA", "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "tier": "official_wire"},
+    {"name": "TRT HABER EKONOMİ", "short": "TRT Haber", "url": "https://www.trthaber.com/ekonomi_articles.rss", "tier": "official_wire"},
 ]
 
 GLOBAL_CORROBORATION_FEEDS = [
@@ -109,6 +110,9 @@ GLOBAL_CORROBORATION_FEEDS = [
     {"name": "BLOOMBERG", "short": "Bloomberg", "url": "https://feeds.bloomberg.com/markets/news.rss"},
     {"name": "CNBC", "short": "CNBC", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"},
     {"name": "ECB", "short": "ECB", "url": "https://www.ecb.europa.eu/rss/press.html"},
+    {"name": "FED", "short": "Fed", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml"},
+    {"name": "FED", "short": "Fed", "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
+    {"name": "BLS", "short": "BLS", "url": "https://www.bls.gov/feed/bls_latest.rss"},
 ]
 
 NEGATIVE_TERMS = [
@@ -123,9 +127,9 @@ NEGATIVE_TERMS = [
 
 INSTITUTION_TERMS = [
     "tcmb", "merkez bankası", "karahan", "tüik", "hazine", "maliye", "şimşek",
-    "bddk", "spk", "bist", "borsa istanbul", "kap", "resmî gazete", "resmi gazete",
-    "gib", "gelir idaresi", "fed", "powell", "ecb", "lagarde", "imf", "oecd",
-    "dünya bankası", "moody", "fitch", "s&p", "opec", "sgk", "çalışma bakanlığı",
+    "hazine ve maliye", "bddk", "spk", "bist", "borsa istanbul", "kap", "resmî gazete", "resmi gazete",
+    "gib", "gelir idaresi", "fed", "fomc", "powell", "ecb", "avrupa merkez bankası", "lagarde",
+    "bls", "tarım dışı", "imf", "oecd", "dünya bankası", "moody", "fitch", "s&p", "opec", "sgk", "çalışma bakanlığı",
 ]
 
 FINANCE_TERMS = [
@@ -153,6 +157,10 @@ CONCEPT_BRIDGES = {
 
 CRITICAL_RATE_KWS = ["ppk", "politika faizi", "faiz kararı", "faizi sabit", "faiz indirdi", "faiz artırdı", "baz puan"]
 CRITICAL_INFLATION_KWS = ["tüik", "enflasyon açıklandı", "aylık enflasyon", "yıllık enflasyon", "tüfe", "enflasyon verisi", "enflasyon rakam"]
+CRITICAL_FED_KWS = ["fed faiz", "fomc", "powell", "federal reserve"]
+CRITICAL_ECB_KWS = ["ecb faiz", "avrupa merkez bankası", "lagarde", "euro bölgesi faiz"]
+CRITICAL_US_MACRO_KWS = ["tarım dışı istihdam", "abd enflasyon", "abd tüfe", "abd işsizlik", "nonfarm payrolls"]
+CRITICAL_HMB_KWS = ["merkezi yönetim bütçe", "hazine ve maliye bakanlığı", "bütçe dengesi", "stopaj kararı", "yeniden değerleme"]
 
 
 def load_font(size: int, bold: bool = False):
@@ -351,9 +359,9 @@ def is_already_seen(title_hash: str, toks: set[str], seen_rows: list[dict]) -> b
 
 
 def detect_critical_event(news: list[dict]) -> dict | None:
-    """Detects TÜİK Inflation Day or TCMB PPK Rate Decision Day from top verified headlines."""
+    """Detects TÜİK, TCMB PPK, Fed FOMC, ECB, US Macro (NFP/CPI) and HMB Budget/Tax days from verified headlines."""
     joined = " ".join(tr_lower(n["title"]) for n in news if not n.get("isFallback"))
-    if any(k in joined for k in CRITICAL_RATE_KWS):
+    if any(k in joined for k in CRITICAL_RATE_KWS) and ("tcmb" in joined or "merkez bankası" in joined or "ppk" in joined):
         return {
             "kind": "tcmb_rate",
             "pill": "KRİTİK VERİ GÜNÜ  •  TCMB FAİZ KARARI",
@@ -370,6 +378,42 @@ def detect_critical_event(news: list[dict]) -> dict | None:
             "ctaPath": "/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/",
             "ctaLabel": "Ocak 2027 Memur & Emekli Zammını Hesapla",
             "question": "Yeni enflasyon verisiyle Ocak 2027 zammı ne kadar olur?",
+        }
+    if any(k in joined for k in CRITICAL_FED_KWS):
+        return {
+            "kind": "fed_rate",
+            "pill": "KÜRESEL VERİ GÜNÜ  •  FED FAİZ KARARI",
+            "title": "Fed Kararı & Küresel Piyasalar",
+            "ctaPath": "/banka-faiz-oranlari/",
+            "ctaLabel": "Döviz, Altın & Güncel Faiz Oranları",
+            "question": "Fed kararı dolar ve altın fiyatlarını nasıl etkiler?",
+        }
+    if any(k in joined for k in CRITICAL_ECB_KWS):
+        return {
+            "kind": "ecb_rate",
+            "pill": "KÜRESEL VERİ GÜNÜ  •  ECB FAİZ KARARI",
+            "title": "Avrupa Merkez Bankası & Piyasa Özeti",
+            "ctaPath": "/banka-faiz-oranlari/",
+            "ctaLabel": "Güncel Döviz & Banka Oranları",
+            "question": "ECB kararı Euro/TL ve küresel piyasaları nasıl etkiler?",
+        }
+    if any(k in joined for k in CRITICAL_US_MACRO_KWS):
+        return {
+            "kind": "us_macro",
+            "pill": "KÜRESEL VERİ GÜNÜ  •  ABD MAKRO VERİSİ",
+            "title": "ABD Verisi & Küresel Piyasa Özeti",
+            "ctaPath": "/hesaplayicilar/bilesik-getiri-ve-yatirim-hesaplama/",
+            "ctaLabel": "Altın, Döviz & Yatırım Hesaplayıcıları",
+            "question": "ABD verisi sonrası ons altın ve dolar ne yöne gider?",
+        }
+    if any(k in joined for k in CRITICAL_HMB_KWS):
+        return {
+            "kind": "hmb_fiscal",
+            "pill": "RESMÎ VERİ GÜNÜ  •  HAZİNE VE MALİYE",
+            "title": "Bütçe, Vergi & Piyasa Özeti",
+            "ctaPath": "/hesaplayicilar/brutten-nete-maas-hesaplama/",
+            "ctaLabel": "2026–2027 Vergi & Maaş Hesaplayıcı",
+            "question": "Yeni mali veriler vergi ve piyasa beklentisini nasıl etkiler?",
         }
     return None
 
