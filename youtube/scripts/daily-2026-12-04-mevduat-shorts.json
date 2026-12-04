@@ -1,0 +1,71 @@
+{
+  "slug": "daily-2026-12-04-mevduat-shorts",
+  "mode": "shorts",
+  "voice": "tr-TR-EmelNeural",
+  "voiceRate": "+10%",
+  "ytTitle": "500.000 TL 32 Günde Net Ne Kazandırır? (%17,5 Stopaj) #Shorts",
+  "badge": "GÜNCEL BANKA ORANLARI  •  ARALIK 2026",
+  "subtitle": "13 Banka Mevduat & Stopaj Karşılaştırma",
+  "dateLabel": "4 ARALIK 2026",
+  "accent": "emerald",
+  "thumbBadge": "13 BANKA YARIŞI",
+  "thumbText": "En Yüksek Net Faiz!",
+  "thumbStat": "₺16.274",
+  "thumbStatLabel": "32 GÜN NET",
+  "scenes": [
+    {
+      "chapter": "500 Bin TL 32 Günde Net Kaç TL Getirir?",
+      "kicker": "ARALIK 2026 MEVDUAT YARIŞI",
+      "headline": "500.000 TL 32 Günde Stopaj Sonrası Net Ne Kazandırır?",
+      "stat_label": "En Yüksek 32 Günlük Oran",
+      "big_stat": "%45,00",
+      "sub_stat": "Brüt faize aldanma — 6 aya kadar vadede %17,5 stopaj kesilir!",
+      "accent": "emerald",
+      "caption": "500.000 TL'nin 32 günde %17,5 stopaj sonrası net getirisi ne kadar? İşte güncel tablo!",
+      "narration": "Senin 500 bin liran 32 günde stopaj sonrası net kaç lira kazandırıyor? Çoğu kişi sadece brüt faiz oranına bakıyor ama yüzde 17,5 stopaj kesintisini unutuyor."
+    },
+    {
+      "chapter": "En Yüksek Veren İlk 3 Banka",
+      "kicker": "13 BANKA GÜNCEL KARŞILAŞTIRMA",
+      "headline": "32 Günde En Yüksek Net Getiri Sıralaması",
+      "stat_label": "500.000 TL • Lider Net Kazanç",
+      "big_stat": "₺16.274",
+      "sub_stat": "Hadi Bank %45,00 ile lider; Anadolubank %44 ve Fibabanka %43 ile takipte.",
+      "accent": "amber",
+      "bullets": [
+        "1. Hadi Bank (%45,00) → 16.274 TL net",
+        "2. Anadolubank (%44,00) → 15.912 TL net",
+        "3. Fibabanka (%43,00) → 15.551 TL net"
+      ],
+      "caption": "500.000 TL için 32 günde net: Hadi Bank 16.274 TL, Anadolubank 15.912 TL, Fibabanka 15.551 TL.",
+      "narration": "13 bankanın güncel oranlarına göre yüzde 45 faizle 500 bin lirada 32 günde net 16 bin 274 lira kazanılıyor. Yüzde 44'te 15 bin 912 lira, yüzde 43'te ise 15 bin 551 lira net getiri oluşuyor."
+    },
+    {
+      "chapter": "1 Milyon TL & Stopaj Kuralı",
+      "kicker": "RESMÎ STOPAJ TARİFESİ (31 ARALIK'A KADAR)",
+      "headline": "1.000.000 TL'de 32 Günlük Net Getiri 32.548 TL!",
+      "stat_label": "1.000.000 TL • %45 Net",
+      "big_stat": "₺32.548",
+      "sub_stat": "Vade uzadıkça stopaj düşer: ≤6 ay %17,5 • ≤1 yıl %15 • >1 yıl %10.",
+      "accent": "sky",
+      "bullets": [
+        "6 aya kadar vade: %17,5 stopaj",
+        "1 yıla kadar vade: %15,0 stopaj",
+        "1 yıldan uzun vade: %10,0 stopaj"
+      ],
+      "caption": "1.000.000 TL %45 ile 32 günde 32.548 TL net getirir. Vade uzadıkça stopaj %10'a kadar düşer.",
+      "narration": "Aynı oranla 1 milyon lirada 32 günlük net kazanç 32 bin 548 liraya çıkıyor. Ayrıca unutmayın: 6 aydan uzun vadede stopaj yüzde 15'e, 1 yıldan uzun vadede ise yüzde 10'a düşüyor."
+    },
+    {
+      "chapter": "Kendi Tutarını FinValio'da Hesapla",
+      "kicker": "13 BANKA TEK EKRANDA",
+      "headline": "Kendi Anaparanı 5 Saniyede Karşılaştır",
+      "stat_label": "10 Aralık TCMB PPK Öncesi",
+      "big_stat": "finvalio.com",
+      "sub_stat": "Tüm banka mevduat & kredi oranları ücretsiz olarak finvalio.com'da.",
+      "accent": "emerald",
+      "caption": "10 Aralık TCMB faiz kararı öncesi kendi tutarınızı karşılaştırın: finvalio.com/tr",
+      "narration": "10 Aralık Merkez Bankası faiz kararı öncesi kendi tutarınızla 13 bankayı tek ekranda karşılaştırmak için finvalio.com adresini ücretsiz kullanabilirsiniz."
+    }
+  ]
+}
