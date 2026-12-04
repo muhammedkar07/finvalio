@@ -1,0 +1,70 @@
+{
+  "slug": "kasim-2026-enflasyon-kira-memur-shorts",
+  "mode": "shorts",
+  "voice": "tr-TR-EmelNeural",
+  "voiceRate": "+4%",
+  "badge": "KRİTİK VERİ  •  TÜİK KASIM 2026",
+  "subtitle": "Resmî Veri & Finans Hesaplama",
+  "dateLabel": "4 ARALIK 2026",
+  "accent": "amber",
+  "thumbBadge": "TÜİK RESMÎ VERİ",
+  "thumbText": "Aralık Kira & Ocak Memur Zammı Netleşti!",
+  "thumbStat": "%31,13",
+  "thumbStatLabel": "KİRA TAVANI",
+  "scenes": [
+    {
+      "chapter": "Kasım Enflasyonu Açıklandı",
+      "kicker": "TÜİK RESMÎ ENFLASYON VERİSİ",
+      "headline": "Aralık Kira Tavanı ve 5 Aylık Zam Netleşti!",
+      "stat_label": "Kasım 2026 Aylık TÜFE",
+      "big_stat": "%1,11",
+      "sub_stat": "Yıllık enflasyon %30,08 olarak açıklandı.",
+      "accent": "amber",
+      "caption": "TÜİK Kasım enflasyonu %1,11, yıllık %30,08 oldu. İşte yeni kira ve maaş hesabı!",
+      "narration": "TÜİK Kasım ayı enflasyonunu açıkladı... Aylık artış yüzde 1,11, yıllık enflasyon ise yüzde 30,08 oldu. Peki bu rakamlar kiranızı ve Ocak maaşınızı nasıl etkiliyor?"
+    },
+    {
+      "chapter": "Aralık 2026 Kira Artış Tavanı",
+      "kicker": "KONUT & İŞYERİ YASAL ÜST SINIR",
+      "headline": "Aralık Ayı Kira Zammı En Fazla Ne Kadar?",
+      "stat_label": "12 Aylık TÜFE Ortalaması",
+      "big_stat": "%31,13",
+      "sub_stat": "25.000 TL mevcut kira en fazla 32.783 TL olabilir.",
+      "accent": "emerald",
+      "bullets": [
+        "15.000 TL kira → 19.670 TL",
+        "25.000 TL kira → 32.783 TL",
+        "35.000 TL kira → 45.896 TL"
+      ],
+      "caption": "Aralık kira artış tavanı %31,13 — 25.000 TL kira en fazla 32.783 TL olabilir.",
+      "narration": "Aralık ayında sözleşmesi yenilenecek kiracılar için yasal üst sınır yüzde 31,13. Yani 25 bin liralık bir kira, en fazla 32 bin 783 liraya çıkabiliyor."
+    },
+    {
+      "chapter": "5 Aylık Memur ve Emekli Zammı",
+      "kicker": "OCAK 2027 KESİNLEŞEN 5 AYLIK TABLO",
+      "headline": "Memur ve Emeklide 5 Aylık Fark Belli Oldu",
+      "stat_label": "5 Aylık SSK & Bağ-Kur",
+      "big_stat": "%9,49",
+      "sub_stat": "Memur 5 aylık toplam: %7,45 (%5 + %2,33 fark).",
+      "accent": "sky",
+      "bullets": [
+        "SSK & Bağ-Kur (5 aylık): %9,49",
+        "Memur enflasyon farkı: %2,33",
+        "Memur toplam (5 aylık): %7,45"
+      ],
+      "caption": "SSK/Bağ-Kur 5 aylık %9,49 kesinleşti; memurda %5 + %2,33 fark = %7,45!",
+      "narration": "5 aylık kümülatif enflasyon yüzde 9,49'a ulaştı. SSK ve Bağ-Kur emeklileri bu oranı şimdiden garantiledi. Memurlarda ise yüzde 5 toplu sözleşme artı yüzde 2,33 farkla toplam zam yüzde 7,45 oldu."
+    },
+    {
+      "chapter": "FinValio ile Hemen Hesapla",
+      "kicker": "ÜCRETSİZ & ÜYELİKSİZ HESAPLAYICI",
+      "headline": "Kendi Maaşını ve Kiranı 5 Saniyede Hesapla",
+      "stat_label": "Kesin 6 Aylık Tarih",
+      "big_stat": "4 OCAK",
+      "sub_stat": "Tüm 2027 zam, kira ve mevduat araçları finvalio.com adresinde.",
+      "accent": "emerald",
+      "caption": "Kesin 6 aylık oran 4 Ocak 2027'de! Kendi hesabınız için: finvalio.com",
+      "narration": "Kesin 6 aylık zam, 4 Ocak 2027'de açıklanacak Aralık verisiyle netleşecek. Kendi maaşınızı ve kiranızı saniyeler içinde hesaplamak için finvalio.com'a bakabilirsiniz."
+    }
+  ]
+}

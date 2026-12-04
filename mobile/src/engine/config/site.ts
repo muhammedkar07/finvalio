@@ -8,6 +8,8 @@ export const SITE_CONFIG = {
     handle: "@finvalio",
     instagram: "https://www.instagram.com/finvalio/",
     x: "https://x.com/finvalio",
+    youtube: "https://www.youtube.com/@finvalio",
+    youtubeChannelId: "UCY0u6xATa2ClxBfEHXxyu7g",
   },
   foundedYear: 2026,
   dataYear: 2026,

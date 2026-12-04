@@ -12,6 +12,11 @@ export function buildOrganizationJsonLd() {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/icon.svg`,
+    sameAs: [
+      SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.x,
+      SITE_CONFIG.social.youtube,
+    ],
     foundingDate: "2026",
     email: "applemuhammed07@gmail.com",
     contactPoint: {
