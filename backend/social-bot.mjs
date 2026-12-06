@@ -84,9 +84,10 @@ ${itemsXml}
 
 function pruneOldDatedImages(prefix, ext = ".png", keep = 14) {
   try {
+    const re = new RegExp(`^${prefix}-\\d{4}-\\d{2}-\\d{2}\\${ext}$`);
     const files = fs
       .readdirSync(MEDIA_DIR)
-      .filter((f) => f.startsWith(`${prefix}-`) && f.endsWith(ext))
+      .filter((f) => re.test(f))
       .sort();
     for (const old of files.slice(0, Math.max(0, files.length - keep))) {
       fs.unlinkSync(path.join(MEDIA_DIR, old));

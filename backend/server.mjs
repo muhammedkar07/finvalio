@@ -587,11 +587,12 @@ const server = http.createServer(async (req, res) => {
       "/social/rss-x.xml": { file: "rss-x.xml", mime: "application/rss+xml; charset=utf-8" },
       "/social/rss-ig-story.xml": { file: "rss-ig-story.xml", mime: "application/rss+xml; charset=utf-8" },
       "/social/rss-ig-weekly.xml": { file: "rss-ig-weekly.xml", mime: "application/rss+xml; charset=utf-8" },
+      "/social/rss-yt-shorts.xml": { file: "rss-yt-shorts.xml", mime: "application/rss+xml; charset=utf-8" },
       "/social/promo-reels-9x16.mp4": { file: "promo-reels-9x16.mp4", mime: "video/mp4" },
       "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
-    if (!match && /^\/social\/(story|story-close|reel|x-daily|x-close|weekly)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
+    if (!match && /^\/social\/(story|story-close|reel|x-daily|x-close|weekly|yt-shorts)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
       const ext = pathname.endsWith(".mp4") ? "video/mp4" : "image/png";
       match = { file: path.basename(pathname), mime: ext };
     }
