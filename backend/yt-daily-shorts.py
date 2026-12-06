@@ -174,12 +174,14 @@ def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Pat
 
 
 def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict:
-    day_idx = ist_dt.timetuple().tm_yday % 5
+    day_idx = ist_dt.timetuple().tm_yday % 12
     tr = rates.get("tr", {})
     deps = sorted(bank.get("tr", {}).get("deposits32Day", []), key=lambda x: -x["ratePct"])
     houses = sorted(bank.get("tr", {}).get("housingLoans", []), key=lambda x: x["monthlyRatePct"])
     pers = sorted(bank.get("tr", {}).get("personalLoans", []), key=lambda x: x["monthlyRatePct"])
     stopaj = float(bank.get("tr", {}).get("defaultDepositStopajPct", 17.5))
+    if day_idx == 0 and len(deps) < 3:
+        day_idx = 1
 
     if day_idx == 0 and len(deps) >= 3:
         p = [500000, 1000000, 250000][ist_dt.isocalendar().week % 3]
@@ -380,54 +382,393 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
             ],
         }
 
-    # day_idx == 4: Housing & Personal Loans
-    h0 = houses[0] if houses else {"bank": "Akbank", "monthlyRatePct": 2.85}
-    p0 = pers[0] if pers else {"bank": "QNB", "monthlyRatePct": 3.49}
-    rm = h0["monthlyRatePct"] / 100.0
-    amt = 2000000
-    m_pay = amt * (rm * ((1 + rm) ** 120)) / (((1 + rm) ** 120) - 1)
+    if day_idx == 4:
+        # Housing & Personal Loans
+        h0 = houses[0] if houses else {"bank": "Ziraat Bankası", "monthlyRatePct": 2.89}
+        p0 = pers[0] if pers else {"bank": "Fenerpara", "monthlyRatePct": 2.49}
+        rm = h0["monthlyRatePct"] / 100.0
+        amt = 2000000
+        m_pay = amt * (rm * ((1 + rm) ** 120)) / (((1 + rm) ** 120) - 1)
+        return {
+            "title": f"2 Milyon TL Konut Kredisi Aylık Taksiti Ne? (%{fmt_tr(h0['monthlyRatePct'], 2)}) #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/konut-kredisi-hesaplama/",
+            "hashtags": "#Shorts #KonutKredisi #KrediFaizi #Emlak #FinValio",
+            "scenes": [
+                {
+                    "chapter": "En Uygun Konut Kredisi Oranı",
+                    "kicker": "GÜNÜN ARACI: KONUT KREDİSİ",
+                    "headline": "2 Milyon TL Konut Kredisinde Aylık Taksit Ne Kadar?",
+                    "stat_label": f"En Uygun: {h0['bank']}",
+                    "big_stat": f"%{fmt_tr(h0['monthlyRatePct'], 2)}",
+                    "sub_stat": "120 ay vadede KKDF ve BSMV konut kredisinde %0 uygulanır.",
+                    "accent": "sky",
+                    "caption": f"En uygun konut kredisi {h0['bank']} %{fmt_tr(h0['monthlyRatePct'], 2)}! İşte 120 ay taksiti.",
+                    "narration": f"2 milyon lira konut kredisi çekersen aylık taksitin ne kadar olur? Güncel banka oranlarına göre en uygun oran {h0['bank']} tarafında aylık yüzde {fmt_tr(h0['monthlyRatePct'], 2)}.",
+                },
+                {
+                    "chapter": "120 Ay Taksit & Vergi Farkı",
+                    "kicker": "KONUT vs İHTİYAÇ KREDİSİ",
+                    "headline": "Aylık Taksit ve %30 Vergi Farkı!",
+                    "stat_label": "2.000.000 TL • 120 Ay",
+                    "big_stat": f"₺{fmt_tr(m_pay)}",
+                    "sub_stat": f"İhtiyaç kredisinde en uygun oran {p0['bank']} %{fmt_tr(p0['monthlyRatePct'], 2)} (+%30 KKDF/BSMV).",
+                    "accent": "amber",
+                    "bullets": [
+                        f"Konut ({h0['bank']}): %{fmt_tr(h0['monthlyRatePct'], 2)} → ₺{fmt_tr(m_pay)}/ay",
+                        f"İhtiyaç ({p0['bank']}): %{fmt_tr(p0['monthlyRatePct'], 2)} (+%30 vergi)",
+                        "Konutta KKDF ve BSMV kesintisi %0!",
+                    ],
+                    "caption": f"2 milyon TL 120 ay taksit: ₺{fmt_tr(m_pay)}/ay. İhtiyaç kredisinde %30 vergi eklenir!",
+                    "narration": f"Bu oranla 120 ay vadede aylık taksit {fmt_tr(m_pay)} lira oluyor. İhtiyaç kredisinde ise faizin üzerine yüzde 30 KKDF ve BSMV vergisi eklendiğini unutmayın.",
+                },
+                {
+                    "chapter": "Ödeme Planını FinValio'da Çıkar",
+                    "kicker": "ÜCRETSİZ KONUT KREDİSİ ARACI",
+                    "headline": "Tüm Bankaları Tek Ekranda Kıyasla",
+                    "stat_label": "Üyelik Yok • Anlık Plan",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Kendi kredi tutarını ve vadeni gir, ödeme planını 5 saniyede gör.",
+                    "accent": "emerald",
+                    "caption": "Güncel kredi oranları ve tam ödeme planı: finvalio.com/tr",
+                    "narration": "Kendi kredi tutarınla tüm bankaları ve aylık ödeme planını ücretsiz görmek için finvalio.com adresini hemen kullanabilirsin.",
+                },
+            ],
+        }
+
+    if day_idx == 5:
+        # Gross to Net Salary & 2026 Tax Brackets
+        return {
+            "title": "2026 Brüt-Net Maaş: Vergi Dilimi Maaşını Ne Kadar Kesiyor? #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/maas-hesaplama/",
+            "hashtags": "#Shorts #MaaşHesaplama #VergiDilimi #BrütNet #FinValio",
+            "scenes": [
+                {
+                    "chapter": "Vergi Dilimi Maaşını Nasıl Etkiler?",
+                    "kicker": "GÜNÜN ARACI: BRÜT-NET MAAŞ",
+                    "headline": "Aynı Brüt Maaşla Yıl Sonunda Neden Daha Az Alıyorsun?",
+                    "stat_label": "2026 Gelir Vergisi",
+                    "big_stat": "%15 → %40",
+                    "sub_stat": "Kümülatif vergi matrahı arttıkça net maaş ay ay değişir.",
+                    "accent": "amber",
+                    "caption": "Brütten nete 12 aylık kümülatif vergi dilimi tablosunu 5 saniyede çıkar!",
+                    "narration": "Aynı brüt maaşı almana rağmen yılın ikinci yarısında eline neden daha az para geçiyor? Çünkü kümülatif gelir vergisi matrahın üst dilime geçiyor.",
+                },
+                {
+                    "chapter": "SGK, Damga & Asgari Ücret İstisnası",
+                    "kicker": "12 AYLIK TAM MAAŞ TABLOSU",
+                    "headline": "Tüm Kesintileri Ay Ay Net Gör",
+                    "stat_label": "Ücretsiz 12 Ay Dökümü",
+                    "big_stat": "0₺ Ücret",
+                    "sub_stat": "SGK işçi payı, işsizlik, gelir vergisi ve istisna otomatik hesaplanır.",
+                    "accent": "emerald",
+                    "bullets": [
+                        "12 aylık net maaş & vergi dilimi geçiş ayı",
+                        "Asgari ücret gelir & damga vergisi istisnası",
+                        "İşveren toplam maliyeti tek tıkla görünür",
+                    ],
+                    "caption": "Hangi ay üst vergi dilimine gireceğini önceden gör: finvalio.com/tr",
+                    "narration": "FinValio Brüt-Net Maaş hesaplayıcısı; SGK, damga vergisi ve asgari ücret istisnasını düşerek 12 aylık tam maaş tablonu saniyeler içinde çıkarıyor.",
+                },
+                {
+                    "chapter": "Kendi Maaşını Hemen Hesapla",
+                    "kicker": "ÜYELİKSİZ & ANLIK",
+                    "headline": "Brüt veya Net Tutarını Gir, Anında Gör",
+                    "stat_label": "FinValio Maaş Aracı",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Hiçbir veri kaydetmeden tarayıcında anlık hesapla.",
+                    "accent": "sky",
+                    "caption": "12 aylık 2026 maaş tablon için: finvalio.com/tr",
+                    "narration": "Hangi ay ne kadar net maaş alacağını ücretsiz ve üyelik açmadan görmek için finvalio.com adresini ziyaret et.",
+                },
+            ],
+        }
+
+    if day_idx == 6:
+        # Severance & Notice Pay
+        sev_cap = float(tr.get("severanceCeilingTry", 73729.87))
+        return {
+            "title": f"Kıdem Tazminatı Tavanı ₺{fmt_tr(sev_cap)}! Hak Ettiğin Tutar Ne? #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kidem-ihbar-tazminati-hesaplama/",
+            "hashtags": "#Shorts #KıdemTazminatı #İhbarTazminatı #Kariyer #FinValio",
+            "scenes": [
+                {
+                    "chapter": "2026 Güncel Kıdem Tazminatı Tavanı",
+                    "kicker": "GÜNÜN ARACI: KIDEM & İHBAR",
+                    "headline": "İşten Ayrılırken Hak Ettiğin Tazminatı Eksik Alma!",
+                    "stat_label": "2026 2. Yarı Tavanı",
+                    "big_stat": f"₺{fmt_tr(sev_cap)}",
+                    "sub_stat": "Her tam çalışma yılı için giydirilmiş brüt maaş esas alınır.",
+                    "accent": "emerald",
+                    "caption": f"2026 kıdem tavanı ₺{fmt_tr(sev_cap)}! Yol, yemek ve primler de hesaba girer.",
+                    "narration": f"İş değişikliği veya emeklilik planlıyorsan tazminatını eksik hesaplama. 2026 ikinci yarı kıdem tazminatı tavanı {fmt_tr(sev_cap)} lira.",
+                },
+                {
+                    "chapter": "Giydirilmiş Brüt & İhbar Süreleri",
+                    "kicker": "YOL • YEMEK • PRİM DAHİL",
+                    "headline": "Sadece Çıplak Maaş Değil, Yan Haklar da Dahil!",
+                    "stat_label": "Damga Vergisi Kesintisi",
+                    "big_stat": "%0,759",
+                    "sub_stat": "Kıdem tazminatından gelir vergisi kesilmez, sadece binde 7,59 damga vergisi alınır.",
+                    "accent": "amber",
+                    "bullets": [
+                        "Düzenli yol, yemek ve ikramiye brüte eklenir",
+                        "İhbar süresi: 2 haftadan 8 haftaya kadar",
+                        "Net kıdem + ihbar toplamı anında hesaplanır",
+                    ],
+                    "caption": "Yol, yemek ve ikramiye dahil net kıdem & ihbar hesabını hemen yap!",
+                    "narration": "Hesaplamada sadece çıplak maaş değil; düzenli yemek, yol ve ikramiyeler de giydirilmiş brüte eklenir ve kıdemden gelir vergisi kesilmez.",
+                },
+                {
+                    "chapter": "Tazminatını 5 Saniyede Hesapla",
+                    "kicker": "ÜCRETSİZ TAZMİNAT ARACI",
+                    "headline": "Giriş-Çıkış Tarihini Gir, Net Tutarını Gör",
+                    "stat_label": "FinValio Kıdem Aracı",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Kıdem ve ihbar tazminatını güncel 2026 tavanıyla ücretsiz hesapla.",
+                    "accent": "sky",
+                    "caption": "Kendi kıdem ve ihbar tazminatını hesapla: finvalio.com/tr",
+                    "narration": "Giriş ve çıkış tarihini girerek net kıdem ve ihbar tazminatını 5 saniyede görmek için finvalio.com'u kullanabilirsin.",
+                },
+            ],
+        }
+
+    if day_idx == 7:
+        # Personal Loan + 30% Tax Trap
+        p0 = pers[0] if pers else {"bank": "Fenerpara", "monthlyRatePct": 2.49}
+        eff = p0["monthlyRatePct"] * 1.30
+        return {
+            "title": f"İhtiyaç Kredisinde %30 Gizli Vergi! Gerçek Faiz %{fmt_tr(eff, 2)} #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/ihtiyac-kredisi-hesaplama/",
+            "hashtags": "#Shorts #İhtiyaçKredisi #KKDF #BSMV #FinValio",
+            "scenes": [
+                {
+                    "chapter": "İhtiyaç Kredisinde %30 Vergi Farkı",
+                    "kicker": "GÜNÜN ARACI: İHTİYAÇ KREDİSİ",
+                    "headline": "Bankanın Yazdığı Faiz Gerçek Maliyetin Değil!",
+                    "stat_label": "KKDF + BSMV Vergisi",
+                    "big_stat": "+%30",
+                    "sub_stat": "İhtiyaç kredisinde faizin üzerine %15 KKDF + %15 BSMV eklenir.",
+                    "accent": "amber",
+                    "caption": f"%{fmt_tr(p0['monthlyRatePct'], 2)} görünen ihtiyaç kredisi %30 vergiyle %{fmt_tr(eff, 2)} maliyetli olur!",
+                    "narration": f"İhtiyaç kredisi çekerken bankanın reklamındaki faiz oranına aldanma. Faizin üzerine yüzde 15 KKDF ve yüzde 15 BSMV olmak üzere toplam yüzde 30 vergi eklenir.",
+                },
+                {
+                    "chapter": "Efektif Aylık Maliyet Örneği",
+                    "kicker": f"EN UYGUN: {p0['bank'].upper()}",
+                    "headline": "Gerçek Aylık Maliyet Ne Kadar Oluyor?",
+                    "stat_label": "Efektif Aylık Oran",
+                    "big_stat": f"%{fmt_tr(eff, 2)}",
+                    "sub_stat": f"Nominal %{fmt_tr(p0['monthlyRatePct'], 2)} → Vergiler dahil aylık %{fmt_tr(eff, 2)}.",
+                    "accent": "emerald",
+                    "bullets": [
+                        f"En düşük nominal oran: {p0['bank']} %{fmt_tr(p0['monthlyRatePct'], 2)}",
+                        f"KKDF + BSMV sonrası gerçek oran: %{fmt_tr(eff, 2)}",
+                        "12, 24 ve 36 ay toplam geri ödeme tablosu",
+                    ],
+                    "caption": "Kredi çekmeden önce vergiler dahil gerçek toplam geri ödemeyi gör!",
+                    "narration": f"Örneğin {p0['bank']} yüzde {fmt_tr(p0['monthlyRatePct'], 2)} oranı vergilerle birlikte aylık yüzde {fmt_tr(eff, 2)} efektif maliyete ulaşır.",
+                },
+                {
+                    "chapter": "Gerçek Kredi Maliyetini Hesapla",
+                    "kicker": "ÜCRETSİZ KREDİ KARŞILAŞTIRMA",
+                    "headline": "Banka Banka Gerçek Taksitini Gör",
+                    "stat_label": "FinValio Kredi Aracı",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "KKDF ve BSMV dahil tam ödeme planını 5 saniyede çıkar.",
+                    "accent": "sky",
+                    "caption": "Vergiler dahil gerçek ihtiyaç kredisi hesabı: finvalio.com/tr",
+                    "narration": "Kredi çekmeden önce tüm bankaların vergi dahil gerçek taksit ve toplam geri ödemesini finvalio.com'da ücretsiz karşılaştırabilirsin.",
+                },
+            ],
+        }
+
+    if day_idx == 8:
+        # Early Loan Payoff
+        return {
+            "title": "Krediyi Erken Kapatırsan Ne Kadar Faiz İndirimi Alırsın? #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kredi-erken-kapama-hesaplama/",
+            "hashtags": "#Shorts #ErkenKapama #KrediTasarrufu #Finans #FinValio",
+            "scenes": [
+                {
+                    "chapter": "Erken Ödeme Faiz Tasarrufu",
+                    "kicker": "GÜNÜN ARACI: KREDİ ERKEN KAPAMA",
+                    "headline": "Krediyi Erken Kapatmak mı Mevduata Yatırmak mı?",
+                    "stat_label": "Faiz İndirimi Hakkı",
+                    "big_stat": "%100 Yasal",
+                    "sub_stat": "Kalan anapara üzerinden işlememiş tüm faizler silinir.",
+                    "accent": "emerald",
+                    "caption": "Kredini erken kapattığında ne kadar faiz tasarrufu edeceğini hemen hesapla!",
+                    "narration": "Elinde toplu para varsa mevcut kredini erken kapatmak mı yoksa mevduatta değerlendirmek mi daha kârlı? Erken kapamada kalan vadedeki işlememiş tüm faizler silinir.",
+                },
+                {
+                    "chapter": "Erken Kapama Cezası & Kıyaslama",
+                    "kicker": "KONUT %1-%2 • İHTİYAÇ %0",
+                    "headline": "Ceza Tutarı ve Net Kazancını Önceden Gör",
+                    "stat_label": "İhtiyaç Kredisi Cezası",
+                    "big_stat": "%0",
+                    "sub_stat": "İhtiyaç kredisinde erken kapama cezası yoktur; konutta en fazla %1–%2 alınır.",
+                    "accent": "amber",
+                    "bullets": [
+                        "İhtiyaç kredisinde erken kapama cezası %0",
+                        "Konut kredisinde 36 ay altı %1, üstü %2",
+                        "Kısmi ara ödeme ile vade kısaltma simülasyonu",
+                    ],
+                    "caption": "İhtiyaç kredisinde ceza %0! Kısmi ödeme ve erken kapama farkını gör.",
+                    "narration": "İhtiyaç kredisinde erken kapama cezası sıfırdır. Konut kredisinde ise kalan vadeye göre en fazla yüzde 1 veya 2 ceza alınır, buna rağmen büyük faiz tasarrufu sağlanabilir.",
+                },
+                {
+                    "chapter": "Net Tasarrufunu Şimdi Hesapla",
+                    "kicker": "ÜCRETSİZ ERKEN KAPAMA ARACI",
+                    "headline": "Kalan Taksitini Gir, Net Kârını Gör",
+                    "stat_label": "FinValio Erken Kapama",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Kredi erken kapama ve kısmi ödeme tasarrufunu anında hesapla.",
+                    "accent": "sky",
+                    "caption": "Kredi erken kapama tasarrufunu hemen gör: finvalio.com/tr",
+                    "narration": "Kalan anapara ve taksit bilgini girerek kredini erken kapatmanın sana net kaç lira kazandıracağını finvalio.com'da hemen görebilirsin.",
+                },
+            ],
+        }
+
+    if day_idx == 9:
+        # Title Deed Fee (Tapu Harci)
+        return {
+            "title": "Ev Alırken Tapu Harcı & Döner Sermaye Ne Kadar Tutuyor? #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/tapu-harci-hesaplama/",
+            "hashtags": "#Shorts #TapuHarcı #EvAlmak #Emlak #FinValio",
+            "scenes": [
+                {
+                    "chapter": "Tapu Harcı Oranı %4!",
+                    "kicker": "GÜNÜN ARACI: TAPU HARCI",
+                    "headline": "Ev Alırken Sadece Evin Fiyatını Hesaplama!",
+                    "stat_label": "Toplam Tapu Harcı",
+                    "big_stat": "%4",
+                    "sub_stat": "Yasal olarak %2 alıcı, %2 satıcı tarafından ödenir.",
+                    "accent": "sky",
+                    "caption": "5.000.000 TL'lik evde toplam tapu harcı 200.000 TL! Alıcı-satıcı payını gör.",
+                    "narration": "Ev veya arsa alırken bütçeni sadece satış fiyatına göre yapma. Tapuda satış bedelinin toplam yüzde 4'ü kadar tapu harcı ödenir.",
+                },
+                {
+                    "chapter": "5 Milyon TL Evde Gerçek Masraf",
+                    "kicker": "ALICI %2 + SATICI %2 + DÖNER SERMAYE",
+                    "headline": "Tapuda Cebinden Çıkacak Toplam Tutar",
+                    "stat_label": "5.000.000 TL Satış",
+                    "big_stat": "₺200.000",
+                    "sub_stat": "Alıcı payı 100.000 TL + Satıcı payı 100.000 TL + döner sermaye bedeli.",
+                    "accent": "amber",
+                    "bullets": [
+                        "Alıcı tapu harcı (%2): ₺100.000",
+                        "Satıcı tapu harcı (%2): ₺100.000",
+                        "Emlak komisyonu (%2 + KDV) ayrıca eklenir",
+                    ],
+                    "caption": "Tapu harcı, döner sermaye ve emlak komisyonunu tek ekranda hesapla!",
+                    "narration": "5 milyon liralık bir konutta alıcı ve satıcı yüz biner lira harç öder. Buna döner sermaye ve emlakçı komisyonu eklendiğinde ciddi bir ek bütçe gerekir.",
+                },
+                {
+                    "chapter": "Kendi Ev Alım Maliyetini Hesapla",
+                    "kicker": "ÜCRETSİZ TAPU HARCI ARACI",
+                    "headline": "Satış Bedelini Gir, Tüm Masrafları Gör",
+                    "stat_label": "FinValio Tapu Aracı",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Tapu harcı, döner sermaye ve komisyon toplamını saniyede çıkar.",
+                    "accent": "emerald",
+                    "caption": "Tapu masraflarını önceden hesapla: finvalio.com/tr",
+                    "narration": "Tapu günü sürpriz yaşamamak için satış bedelini girip tüm tapu ve alım masraflarını finvalio.com'da ücretsiz hesaplayabilirsin.",
+                },
+            ],
+        }
+
+    if day_idx == 10:
+        # FIRE Financial Independence
+        return {
+            "title": "Erken Emeklilik (FIRE): Kaç Yılda Finansal Özgür Olursun? #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/fire-finansal-ozgurluk-hesaplama/",
+            "hashtags": "#Shorts #FIRE #FinansalÖzgürlük #Yatırım #FinValio",
+            "scenes": [
+                {
+                    "chapter": "Finansal Özgürlükte %4 Kuralı",
+                    "kicker": "GÜNÜN ARACI: FIRE HESAPLAYICI",
+                    "headline": "Çalışmak Zorunda Kalmamak İçin Kaç TL Lazım?",
+                    "stat_label": "FIRE Hedef Formülü",
+                    "big_stat": "25x Yıllık",
+                    "sub_stat": "Yıllık giderinin 25 katı yatırım portföyü = %4 kuralıyla özgürlük!",
+                    "accent": "emerald",
+                    "caption": "Yıllık harcamanın 25 katına ulaştığında finansal özgürlük kapısı açılır!",
+                    "narration": "Çalışmak zorunda kalmadan yaşamak için ne kadar birikim gerekir? Finansal özgürlük yani FIRE formülünde temel hedef, yıllık harcamanın 25 katı büyüklüğünde bir portföydür.",
+                },
+                {
+                    "chapter": "Tasarruf Oranı Yılları Nasıl Kısaltır?",
+                    "kicker": "AYLIK BİRİKİM & REEL GETİRİ",
+                    "headline": "Tasarruf Oranını Artırmak Emekliliği Öne Çeker",
+                    "stat_label": "Reel Bileşik Büyüme",
+                    "big_stat": "10–15 Yıl",
+                    "sub_stat": "Gelirinin %40–%50'sini düzenli yatıranlar çok daha erken hedefe ulaşır.",
+                    "accent": "amber",
+                    "bullets": [
+                        "Enflasyondan arındırılmış reel getiri hesabı",
+                        "Aylık yatırım ve hedef yıl projeksiyonu",
+                        "Yıl yıl pasif gelir ve portföy büyüme grafiği",
+                    ],
+                    "caption": "Aylık birikiminle hangi yıl finansal özgür olacağını grafikle gör!",
+                    "narration": "Gelirinden ayırdığın düzenli birikim ve enflasyon üstü reel getiriyle tam olarak kaç yıl sonra finansal özgürlüğe ulaşacağını yıl yıl görebilirsin.",
+                },
+                {
+                    "chapter": "Kendi FIRE Planını Oluştur",
+                    "kicker": "ÜCRETSİZ FIRE SİMÜLATÖRÜ",
+                    "headline": "Özgürlük Tarihini 10 Saniyede Hesapla",
+                    "stat_label": "FinValio FIRE Aracı",
+                    "big_stat": "finvalio.com",
+                    "sub_stat": "Mevcut birikimini ve aylık yatırımını gir, özgürlük yılını gör.",
+                    "accent": "sky",
+                    "caption": "Kendi finansal özgürlük tarihini hesapla: finvalio.com/tr",
+                    "narration": "Kendi aylık harcamanı ve birikimini girip finansal özgürlük tarihini ücretsiz hesaplamak için finvalio.com adresini ziyaret et.",
+                },
+            ],
+        }
+
+    # day_idx == 11: Compound Interest & Inflation Purchasing Power
     return {
-        "title": f"2 Milyon TL Konut Kredisi Aylık Taksiti Ne? (%{fmt_tr(h0['monthlyRatePct'], 2)}) #Shorts",
-        "link": "https://finvalio.com/tr/banka-faiz-oranlari/",
-        "hashtags": "#Shorts #KonutKredisi #KrediFaizi #Emlak #FinValio",
+        "title": "Aylık 5.000 TL Bileşik Getiriyle 10 Yılda Ne Kadar Olur? #Shorts",
+        "link": "https://finvalio.com/tr/hesaplayicilar/bilesik-getiri-hesaplama/",
+        "hashtags": "#Shorts #BileşikGetiri #Yatırım #Birikim #FinValio",
         "scenes": [
             {
-                "chapter": "En Uygun Konut Kredisi Oranı",
-                "kicker": "GÜNCEL KONUT & İHTİYAÇ KREDİLERİ",
-                "headline": "2 Milyon TL Konut Kredisinde Aylık Taksit Ne Kadar?",
-                "stat_label": f"En Uygun: {h0['bank']}",
-                "big_stat": f"%{fmt_tr(h0['monthlyRatePct'], 2)}",
-                "sub_stat": "120 ay vadede KKDF ve BSMV konut kredisinde %0 uygulanır.",
-                "accent": "sky",
-                "caption": f"En uygun konut kredisi {h0['bank']} %{fmt_tr(h0['monthlyRatePct'], 2)}! İşte 120 ay taksiti.",
-                "narration": f"2 milyon lira konut kredisi çekersen aylık taksitin ne kadar olur? Güncel banka oranlarına göre en uygun oran {h0['bank']} tarafında aylık yüzde {fmt_tr(h0['monthlyRatePct'], 2)}.",
+                "chapter": "Bileşik Getirinin Kartopu Etkisi",
+                "kicker": "GÜNÜN ARACI: BİLEŞİK GETİRİ",
+                "headline": "Küçük Düzenli Yatırımlar Nasıl Büyük Servete Dönüşür?",
+                "stat_label": "Kartopu Etkisi",
+                "big_stat": "Getirinin Getirisi",
+                "sub_stat": "Kazanılan her getiri yeniden yatırıma dönünce büyüme katlanır.",
+                "accent": "emerald",
+                "caption": "Bileşik getiride en büyük farkı başlangıç parası değil, geçen zaman yaratır!",
+                "narration": "Küçük ama düzenli yatırımlar zamanla nasıl devasa bir birikime dönüşür? Sırrı, kazandığın getirinin de getiri ürettiği bileşik getiri yani kartopu etkisidir.",
             },
             {
-                "chapter": "120 Ay Taksit & Vergi Farkı",
-                "kicker": "KONUT vs İHTİYAÇ KREDİSİ",
-                "headline": "Aylık Taksit ve %30 Vergi Farkı!",
-                "stat_label": "2.000.000 TL • 120 Ay",
-                "big_stat": f"₺{fmt_tr(m_pay)}",
-                "sub_stat": f"İhtiyaç kredisinde en uygun oran {p0['bank']} %{fmt_tr(p0['monthlyRatePct'], 2)} (+%30 KKDF/BSMV).",
+                "chapter": "Enflasyon vs Reel Büyüme",
+                "kicker": "NOMİNAL & REEL GETİRİ TABLOSU",
+                "headline": "Paranın Gerçek Alım Gücünü Koru",
+                "stat_label": "5 • 10 • 20 Yıl",
+                "big_stat": "Reel Kazanç",
+                "sub_stat": "Sadece nominal rakama değil, enflasyon sonrası gerçek alım gücüne bak.",
                 "accent": "amber",
                 "bullets": [
-                    f"Konut ({h0['bank']}): %{fmt_tr(h0['monthlyRatePct'], 2)} → ₺{fmt_tr(m_pay)}/ay",
-                    f"İhtiyaç ({p0['bank']}): %{fmt_tr(p0['monthlyRatePct'], 2)} (+%30 vergi)",
-                    "Konutta KKDF ve BSMV kesintisi %0!",
+                    "Başlangıç tutarı + aylık düzenli ekleme",
+                    "Yıllık getiri ve enflasyon sonrası reel değer",
+                    "Yıl yıl anapara vs bileşik kâr kırılımı",
                 ],
-                "caption": f"2 milyon TL 120 ay taksit: ₺{fmt_tr(m_pay)}/ay. İhtiyaç kredisinde %30 vergi eklenir!",
-                "narration": f"Bu oranla 120 ay vadede aylık taksit {fmt_tr(m_pay)} lira oluyor. İhtiyaç kredisinde ise faizin üzerine yüzde 30 KKDF ve BSMV vergisi eklendiğini unutmayın.",
+                "caption": "Aylık birikiminin 5, 10 ve 20 yıl sonraki gerçek değerini hemen gör!",
+                "narration": "FinValio Bileşik Getiri hesaplayıcısı ile hem nominal toplamını hem de enflasyondan arındırılmış gerçek alım gücünü yıl yıl görebilirsin.",
             },
             {
-                "chapter": "Ödeme Planını FinValio'da Çıkar",
-                "kicker": "ÜCRETSİZ KREDİ HESAPLAYICI",
-                "headline": "20 Banka Kredisini Tek Ekranda Kıyasla",
-                "stat_label": "Erken Ödeme Tasarrufu",
+                "chapter": "Yatırım Planını Şimdi Simüle Et",
+                "kicker": "ÜCRETSİZ BİLEŞİK GETİRİ ARACI",
+                "headline": "Kendi Birikim Hedefini Hemen Test Et",
+                "stat_label": "FinValio Yatırım Aracı",
                 "big_stat": "finvalio.com",
-                "sub_stat": "Kendi kredi tutarını ve vadenizi girip anında ödeme planı çıkarın.",
-                "accent": "emerald",
-                "caption": "20 bankanın güncel kredi oranları ve ödeme planı: finvalio.com/tr",
-                "narration": "Kendi kredi tutarınızla tüm bankaları ve erken ödeme tasarrufunu görmek için finvalio.com adresini ücretsiz kullanabilirsiniz.",
+                "sub_stat": "15 ücretsiz finans hesaplayıcısıyla paranı bilinçli yönet.",
+                "accent": "sky",
+                "caption": "Bileşik getiri ve alım gücü simülasyonu: finvalio.com/tr",
+                "narration": "Kendi aylık birikim tutarınla 5, 10 veya 20 yıl sonraki hedefini görmek için finvalio.com adresini ücretsiz kullanabilirsin.",
             },
         ],
     }
@@ -506,6 +847,62 @@ def update_yt_rss(date_str: str, mp4_name: str, mp4_bytes: int, title: str, desc
         f.unlink(missing_ok=True)
 
 
+def update_ig_reels_rss(date_str: str, mp4_name: str, mp4_bytes: int, title: str, desc: str, link: str):
+    """Also publish the daily voiced 9:16 tool-spotlight video into rss-ig-weekly.xml for Instagram Reels."""
+    ig_state_file = MEDIA_DIR / "ig-reels-voiced-state.json"
+    state = []
+    if ig_state_file.exists():
+        try:
+            state = json.loads(ig_state_file.read_text(encoding="utf-8"))
+        except Exception:
+            state = []
+    guid = f"finvalio-ig-reel-voiced-{date_str}"
+    ig_desc = (
+        f"🎙️ {title.replace(' #Shorts', '')}\n\n"
+        f"{desc.replace('#Shorts', '#Reels #FinValio')}\n\n"
+        f"🌐 Ücretsiz 15 finans hesaplayıcısı profil biyografimizde! 👆\n"
+        f"Kaydetmeyi ve arkadaşlarına göndermeyi unutma 💾"
+    )
+    item = {
+        "guid": guid,
+        "title": title.replace(" #Shorts", ""),
+        "link": link,
+        "description": ig_desc,
+        "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
+        "videoBytes": mp4_bytes,
+        "pubDate": datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT"),
+    }
+    state = [item] + [x for x in state if x.get("guid") != guid]
+    state = state[:10]
+    ig_state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    items_xml = "\n".join(
+        f"""    <item>
+      <title>{xml_esc(x['title'])}</title>
+      <link>{xml_esc(x['link'])}</link>
+      <guid isPermaLink="false">{xml_esc(x['guid'])}</guid>
+      <pubDate>{xml_esc(x['pubDate'])}</pubDate>
+      <description>{xml_esc(x['description'])}</description>
+      <enclosure url="{xml_esc(x['videoUrl'])}" length="{x['videoBytes']}" type="video/mp4" />
+      <media:content url="{xml_esc(x['videoUrl'])}" medium="video" type="video/mp4" />
+    </item>"""
+        for x in state
+    )
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>FinValio Günlük Sesli Reels Akışı</title>
+    <link>https://finvalio.com/tr/</link>
+    <description>FinValio günlük sesli 9:16 finans aracı tanıtım Reels videoları</description>
+    <language>tr</language>
+    <lastBuildDate>{item['pubDate']}</lastBuildDate>
+{items_xml}
+  </channel>
+</rss>
+"""
+    (MEDIA_DIR / "rss-ig-weekly.xml").write_text(xml, encoding="utf-8")
+
+
 async def main():
     ist_dt = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
     date_str = ist_dt.strftime("%Y-%m-%d")
@@ -552,7 +949,7 @@ async def main():
         raw_mp4 = tmp / "raw.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(clist), "-c", "copy", str(raw_mp4)], check=True)
 
-        # Mix subtle royalty-free ambient track if available on Oracle VM
+        # Mix creative studio royalty-free music bed if available on Oracle VM
         bg_tracks = sorted(AUDIO_DIR.glob("*.m4a"))
         if bg_tracks:
             bg = bg_tracks[ist_dt.timetuple().tm_yday % len(bg_tracks)]
@@ -562,7 +959,7 @@ async def main():
                 "-i", str(raw_mp4), "-stream_loop", "-1", "-i", str(bg),
                 "-t", f"{elapsed:.3f}",
                 "-filter_complex",
-                f"[1:a]volume=0.08,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_st:.2f}:d=1.1[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                f"[1:a]volume=0.14,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_st:.2f}:d=1.1[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
                 "-map", "0:v", "-map", "[aout]",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
                 "-movflags", "+faststart", str(final_mp4),
@@ -578,7 +975,9 @@ async def main():
     )
     if "--preview" not in os.sys.argv:
         update_yt_rss(date_str, mp4_name, final_mp4.stat().st_size, spec["title"], desc, spec["link"])
-    print(json.dumps({"ok": True, "file": str(final_mp4), "durationSec": round(elapsed, 2), "sizeBytes": final_mp4.stat().st_size, "title": spec["title"]}, ensure_ascii=False))
+        if "--also-ig-reels" in os.sys.argv:
+            update_ig_reels_rss(date_str, mp4_name, final_mp4.stat().st_size, spec["title"], desc, spec["link"])
+    print(json.dumps({"ok": True, "file": str(final_mp4), "durationSec": round(elapsed, 2), "sizeBytes": final_mp4.stat().st_size, "title": spec["title"], "igReels": "--also-ig-reels" in os.sys.argv and "--preview" not in os.sys.argv}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
