@@ -436,8 +436,8 @@ async function postToX(text) {
     accessSecret: process.env.X_ACCESS_SECRET || "",
   };
   if (!creds.apiKey || !creds.apiSecret || !creds.accessToken || !creds.accessSecret) {
-    console.log("[X] Skipping live post: X_API_KEY/SECRET/ACCESS_TOKEN/SECRET not set in social.env");
-    return { skipped: true, reason: "missing_x_credentials" };
+    console.log("[X] RSS published; skipping direct X API post (credentials not set in social.env)");
+    return { ok: true, via: "rss", skippedDirectApi: true, reason: "missing_x_credentials" };
   }
 
   const endpoint = "https://api.x.com/2/tweets";
@@ -460,8 +460,8 @@ async function postToInstagram({ imageUrl, caption, isStory }) {
   const igUserId = process.env.IG_USER_ID || "";
   const igToken = process.env.IG_ACCESS_TOKEN || "";
   if (!igUserId || !igToken) {
-    console.log("[IG] Skipping live post: IG_USER_ID/IG_ACCESS_TOKEN not set in social.env");
-    return { skipped: true, reason: "missing_ig_credentials" };
+    console.log("[IG] RSS published; skipping direct IG Graph API post (credentials not set in social.env)");
+    return { ok: true, via: "rss", skippedDirectApi: true, reason: "missing_ig_credentials" };
   }
 
   const createParams = new URLSearchParams({

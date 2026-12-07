@@ -1,0 +1,72 @@
+{
+  "slug": "tcmb-aralik-2026-faiz-karari-shorts",
+  "mode": "shorts",
+  "voice": "tr-TR-EmelNeural",
+  "voiceRate": "+10%",
+  "badge": "SON DAKİKA  •  TCMB PPK ARALIK 2026",
+  "subtitle": "Resmî Merkez Bankası Kararı & Finans Hesabı",
+  "dateLabel": "10 ARALIK 2026",
+  "accent": "crimson",
+  "thumbAccent": "crimson",
+  "thumbBadge": "TCMB FAİZ KARARI",
+  "thumbText": "Mevduat & Kredi Şimdi Ne Olacak?",
+  "thumbStat": "%??,??",
+  "thumbStatLabel": "POLİTİKA FAİZİ",
+  "ytTitle": "TCMB Aralık Faiz Kararı Açıklandı! 500 Bin TL Mevduat ve Kredi Hesabı #Shorts",
+  "scenes": [
+    {
+      "chapter": "TCMB Aralık Faiz Kararı Açıklandı",
+      "kicker": "TCMB RESMÎ PPK KARARI • 14:00 TRT",
+      "headline": "Merkez Bankası Aralık Faizini Açıkladı!",
+      "stat_label": "YENİ POLİTİKA FAİZİ",
+      "big_stat": "%??,??",
+      "sub_stat": "Önceki oran ile karşılaştırma ve 3 kritik etkisi burada.",
+      "accent": "crimson",
+      "caption": "TCMB Aralık 2026 politika faizini %??,?? olarak açıkladı. Mevduat ve krediniz nasıl etkileniyor?",
+      "narration": "Merkez Bankası Aralık ayı faiz kararını az önce açıkladı. Politika faizi yüzde ??,?? olarak belirlendi. Peki bu karar 500 bin liralık mevduatınızı ve kredi taksitlerinizi nasıl değiştiriyor?"
+    },
+    {
+      "chapter": "500.000 TL Mevduat Net Getirisi",
+      "kicker": "STOPAJ (%17,5) SONRASI NET HESAP",
+      "headline": "500.000 TL 32 Günde Ne Kadar Getiriyor?",
+      "stat_label": "EN YÜKSEK 32 GÜN NET",
+      "big_stat": "₺16.274",
+      "sub_stat": "%45 brüt mevduatta %17,5 stopaj sonrası 32 günlük net kazanç.",
+      "accent": "emerald",
+      "bullets": [
+        "100.000 TL (32 gün net): ₺3.255",
+        "250.000 TL (32 gün net): ₺8.137",
+        "500.000 TL (32 gün net): ₺16.274"
+      ],
+      "caption": "Mevduat stopajı (%17,5) 31 Aralık 2026'ya kadar geçerli — 500.000 TL'de 32 gün net ₺16.274.",
+      "narration": "Bankaların güncel mevduat oranları ve yüzde 17,5 stopajla 500 bin liranın 32 günlük net getirisi 16 bin 274 liraya kadar çıkıyor. Faiz kararı sonrası bankaların yeni oranları finvalio.com'da anlık güncelleniyor."
+    },
+    {
+      "chapter": "Konut ve İhtiyaç Kredisi Etkisi",
+      "kicker": "GÜNCEL BANKA KREDİ ORANLARI",
+      "headline": "Kredi Faizlerinde Son Durum Ne?",
+      "stat_label": "EN DÜŞÜK KONUT / İHTİYAÇ",
+      "big_stat": "%2,89",
+      "sub_stat": "Konut kredisinde %0, ihtiyaç kredisinde %30 KKDF+BSMV vergisi var.",
+      "accent": "amber",
+      "bullets": [
+        "Konut kredisi (en düşük): %2,89",
+        "İhtiyaç kredisi (en düşük): %2,49",
+        "100.000 TL ihtiyaçta %30 vergi farkı"
+      ],
+      "caption": "Konut kredisinde en düşük %2,89, ihtiyaçta %2,49 — 15+ bankanın tam tablosu finvalio.com'da.",
+      "narration": "Konut kredisinde en düşük aylık oran yüzde 2,89, ihtiyaç kredisinde ise yüzde 2,49 seviyesinde. İhtiyaç kredisinde yüzde 30 KKDF ve BSMV vergi farkını mutlaka hesaba katın."
+    },
+    {
+      "chapter": "Kendi Hesabını 5 Saniyede Yap",
+      "kicker": "ÜCRETSİZ & ÜYELİKSİZ HESAPLAYICI",
+      "headline": "Kendi Mevduat ve Kredini Hemen Hesapla",
+      "stat_label": "CANLI BANKA TABLOSU",
+      "big_stat": "finvalio.com",
+      "sub_stat": "15+ bankanın güncel faiz oranları, stopaj ve taksit tablosu ücretsiz.",
+      "accent": "crimson",
+      "caption": "Yatırım tavsiyesi değildir, tamamen resmî matematik. Güncel oranlar: finvalio.com/tr",
+      "narration": "Yatırım tavsiyesi değildir, tamamen resmî matematik. Kendi mevduat getirinizi ve kredi taksitinizi ücretsiz hesaplamak için finvalio.com'a bakabilirsiniz."
+    }
+  ]
+}

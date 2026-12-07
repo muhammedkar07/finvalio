@@ -38,9 +38,12 @@ export default function RootIndexPage() {
         dangerouslySetInnerHTML={{
           __html: `
             try {
-              var lang = (navigator.language || '').toLowerCase();
-              var target = lang.startsWith('tr') ? '${trHref}' : '${enHref}';
-              window.location.replace(target);
+              var ua = (navigator.userAgent || '');
+              if (!/bot|crawl|spider|mediapartners|adsbot|lighthouse|slurp/i.test(ua)) {
+                var lang = (navigator.language || '').toLowerCase();
+                var target = lang.startsWith('tr') ? '${trHref}' : '${enHref}';
+                window.location.replace(target);
+              }
             } catch (e) {}
           `,
         }}

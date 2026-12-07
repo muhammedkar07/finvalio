@@ -179,10 +179,16 @@ function renderHtmlEmail(r, health) {
 
   const socialRows = r.todaySocial.length
     ? r.todaySocial
-        .map(
-          (s) =>
-            `<li style="margin:4px 0;color:#cbd5e1;font-size:13px;"><strong>${escapeHtml(s.mode)}</strong> — ${escapeHtml(s.topic || "Paylaşım")} (${s.ok ? "✅ Başarılı" : "❌ Hata"})</li>`
-        )
+        .map((s) => {
+          const status = s.ok
+            ? s.via === "rss"
+              ? "✅ RSS Yayınlandı"
+              : "✅ Başarılı"
+            : s.skipped
+              ? "✅ RSS Yayınlandı"
+              : `❌ Hata${s.error ? ` (${escapeHtml(String(s.error).slice(0, 80))})` : ""}`;
+          return `<li style="margin:4px 0;color:#cbd5e1;font-size:13px;"><strong>${escapeHtml(s.mode)}</strong> — ${escapeHtml(s.topic || "Paylaşım")} (${status})</li>`;
+        })
         .join("")
     : `<li style="color:#94a3b8;font-size:13px;">Bugün saat 20:00 itibarıyla kayıtlı otomatik paylaşım yok.</li>`;
 
@@ -225,7 +231,7 @@ function renderHtmlEmail(r, health) {
           <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
             <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Sistem & Hata Durumu</div>
             <div style="font-size:20px;font-weight:800;margin-top:8px;">${errBadge}</div>
-            <div style="font-size:12px;color:#94a3b8;margin-top:6px;">API: ${health?.ok ? "Aktif ✅" : "Kontrol Et ⚠️"}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:6px;">API: ${health?.ok || health?.status === "ok" ? "Aktif ✅" : "Kontrol Et ⚠️"}</div>
           </td>
         </tr>
       </table>

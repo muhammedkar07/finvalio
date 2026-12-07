@@ -391,7 +391,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         m_pay = amt * (rm * ((1 + rm) ** 120)) / (((1 + rm) ** 120) - 1)
         return {
             "title": f"2 Milyon TL Konut Kredisi Aylık Taksiti Ne? (%{fmt_tr(h0['monthlyRatePct'], 2)}) #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/konut-kredisi-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kredi-ve-konut-kredisi-hesaplama/",
             "hashtags": "#Shorts #KonutKredisi #KrediFaizi #Emlak #FinValio",
             "scenes": [
                 {
@@ -439,7 +439,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         # Gross to Net Salary & 2026 Tax Brackets
         return {
             "title": "2026 Brüt-Net Maaş: Vergi Dilimi Maaşını Ne Kadar Kesiyor? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/maas-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/brutten-nete-maas-hesaplama/",
             "hashtags": "#Shorts #MaaşHesaplama #VergiDilimi #BrütNet #FinValio",
             "scenes": [
                 {
@@ -488,7 +488,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         sev_cap = float(tr.get("severanceCeilingTry", 73729.87))
         return {
             "title": f"Kıdem Tazminatı Tavanı ₺{fmt_tr(sev_cap)}! Hak Ettiğin Tutar Ne? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/kidem-ihbar-tazminati-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama/",
             "hashtags": "#Shorts #KıdemTazminatı #İhbarTazminatı #Kariyer #FinValio",
             "scenes": [
                 {
@@ -538,7 +538,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         eff = p0["monthlyRatePct"] * 1.30
         return {
             "title": f"İhtiyaç Kredisinde %30 Gizli Vergi! Gerçek Faiz %{fmt_tr(eff, 2)} #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/ihtiyac-kredisi-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kredi-ve-konut-kredisi-hesaplama/",
             "hashtags": "#Shorts #İhtiyaçKredisi #KKDF #BSMV #FinValio",
             "scenes": [
                 {
@@ -586,7 +586,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         # Early Loan Payoff
         return {
             "title": "Krediyi Erken Kapatırsan Ne Kadar Faiz İndirimi Alırsın? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/kredi-erken-kapama-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/kredi-karti-ve-borc-kapatma-hesaplama/",
             "hashtags": "#Shorts #ErkenKapama #KrediTasarrufu #Finans #FinValio",
             "scenes": [
                 {
@@ -634,7 +634,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         # Title Deed Fee (Tapu Harci)
         return {
             "title": "Ev Alırken Tapu Harcı & Döner Sermaye Ne Kadar Tutuyor? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/tapu-harci-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/tapu-harci-ve-mtv-hesaplama/",
             "hashtags": "#Shorts #TapuHarcı #EvAlmak #Emlak #FinValio",
             "scenes": [
                 {
@@ -682,7 +682,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         # FIRE Financial Independence
         return {
             "title": "Erken Emeklilik (FIRE): Kaç Yılda Finansal Özgür Olursun? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/fire-finansal-ozgurluk-hesaplama/",
+            "link": "https://finvalio.com/tr/hesaplayicilar/emeklilik-ve-finansal-ozgurluk-fire-hesaplama/",
             "hashtags": "#Shorts #FIRE #FinansalÖzgürlük #Yatırım #FinValio",
             "scenes": [
                 {
@@ -729,7 +729,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
     # day_idx == 11: Compound Interest & Inflation Purchasing Power
     return {
         "title": "Aylık 5.000 TL Bileşik Getiriyle 10 Yılda Ne Kadar Olur? #Shorts",
-        "link": "https://finvalio.com/tr/hesaplayicilar/bilesik-getiri-hesaplama/",
+        "link": "https://finvalio.com/tr/hesaplayicilar/bilesik-getiri-ve-yatirim-hesaplama/",
         "hashtags": "#Shorts #BileşikGetiri #Yatırım #Birikim #FinValio",
         "scenes": [
             {
