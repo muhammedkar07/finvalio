@@ -12,12 +12,14 @@ Runs Mon-Fri at 12:00 TRT (09:00 UTC) via Linux crontab.
 import asyncio
 import datetime
 import json
+import math
 import os
+import re
 import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import edge_tts
 
 API_BASE = os.environ.get("FINVALIO_LOCAL_API", "http://127.0.0.1:4000")
@@ -27,8 +29,8 @@ ICON_PATH = Path(os.environ.get("FINVALIO_ICON_PATH", "/opt/finvalio-api/icon.pn
 CAL_PATH = Path(os.environ.get("FINVALIO_CALENDAR_PATH", "/opt/finvalio-api/data/economic-calendar.json"))
 PUBLIC_MEDIA_BASE = os.environ.get("PUBLIC_MEDIA_BASE", "https://api.finvalio.com/social")
 STATE_FILE = MEDIA_DIR / "yt-shorts-feed-state.json"
-VOICE = "en-AU-WilliamMultilingualNeural"
-VOICE_RATE = "+4%"
+VOICE = "tr-TR-EmelNeural"
+VOICE_RATE = "+10%"
 
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -44,9 +46,11 @@ FONT_REG = [
 ]
 TR_MONTHS = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"]
 ACCENTS = {
-    "amber": ((245, 158, 11), (253, 224, 71), (82, 48, 8)),
-    "emerald": ((16, 185, 129), (110, 231, 183), (6, 78, 59)),
-    "sky": ((56, 189, 248), (186, 230, 253), (12, 74, 110)),
+    "crimson": ((220, 38, 38), (254, 240, 138), (127, 29, 29), (185, 28, 28)),
+    "red": ((239, 68, 68), (254, 240, 138), (127, 29, 29), (185, 28, 28)),
+    "amber": ((245, 158, 11), (253, 224, 71), (82, 48, 8), (180, 83, 9)),
+    "emerald": ((16, 185, 129), (110, 231, 183), (6, 78, 59), (5, 150, 105)),
+    "sky": ((56, 189, 248), (186, 230, 253), (12, 74, 110), (2, 132, 199)),
 }
 
 
@@ -87,89 +91,192 @@ def wrap_text(draw, text: str, font, max_w: int) -> list[str]:
     return lines
 
 
+def draw_shadow_text(draw, pos, text, font, fill=(255, 255, 255), offset=(0, 4)):
+    x, y = pos
+    draw.text((x + offset[0], y + offset[1]), text, font=font, fill=(0, 0, 0))
+    draw.text((x, y), text, font=font, fill=fill)
+
+
+def draw_glow_card(img: Image.Image, box, accent, radius=30, fill=(14, 18, 32, 240), border_width=4, glow_strength=105):
+    x0, y0, x1, y1 = box
+    W, H = img.size
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    od.rounded_rectangle([(x0 - 6, y0 - 6), (x1 + 6, y1 + 6)], radius=radius + 6, fill=(*accent, glow_strength))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=20))
+    cd = ImageDraw.Draw(ov)
+    cd.rounded_rectangle([(x0, y0), (x1, y1)], radius=radius, fill=fill, outline=(*accent, 255), width=border_width)
+    cd.rounded_rectangle([(x0 + 28, y0 + 2), (x1 - 28, y0 + 8)], radius=3, fill=(*accent, 220))
+    img.paste(ov, (0, 0), ov)
+
+
+def draw_highlighted_line(draw, x, y, line, font, highlight_rgb, base_rgb=(255, 255, 255)):
+    words = line.split(" ")
+    cx = x
+    sp = draw.textlength(" ", font=font)
+    for i, w in enumerate(words):
+        clean = w.strip(".,!?:;()—-")
+        is_hi = bool(re.search(r"%\d|\d+%|₺\d|\d{1,3}\.\d{3}|^TL$|^202[67]$", clean))
+        col = highlight_rgb if is_hi else base_rgb
+        draw.text((cx, y + 2), w, font=font, fill=(0, 0, 0))
+        draw.text((cx, y), w, font=font, fill=col)
+        cx += draw.textlength(w, font=font) + (sp if i < len(words) - 1 else 0)
+
+
+def draw_trend_arrow(draw, cx, cy, size, color):
+    pts = [
+        (cx, cy - size),
+        (cx + size, cy + int(size * 0.4)),
+        (cx + int(size * 0.42), cy + int(size * 0.4)),
+        (cx + int(size * 0.42), cy + size),
+        (cx - int(size * 0.42), cy + size),
+        (cx - int(size * 0.42), cy + int(size * 0.4)),
+        (cx - size, cy + int(size * 0.4)),
+    ]
+    draw.polygon(pts, fill=color)
+
+
 def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path):
     W, H = 1080, 1920
-    accent, accent_light, pill_fill = ACCENTS.get(scene.get("accent", "emerald"), ACCENTS["emerald"])
-    img = Image.new("RGB", (W, H), (3, 9, 20))
+    # Hook slide (idx 0) always uses high-CTR crimson theme for scroll-stop in Shorts feed & cover frame
+    accent_key = "crimson" if idx == 0 else scene.get("accent", "emerald")
+    accent, accent_light, pill_fill, glow_rgb = ACCENTS.get(accent_key, ACCENTS["crimson"])
+    is_red = accent[0] >= 200 and accent[1] <= 90
+
+    base_top = (14, 7, 14) if is_red else (5, 13, 26)
+    base_mid = (28, 10, 20) if is_red else (11, 26, 52)
+    base_bot = (8, 8, 16) if is_red else (4, 11, 22)
+
+    img = Image.new("RGBA", (W, H), (*base_top, 255))
     draw = ImageDraw.Draw(img)
     for y in range(H):
         ratio = y / (H - 1)
-        r = int(3 + 8 * (1 - abs(ratio - 0.28)))
-        g = int(10 + 22 * (1 - abs(ratio - 0.25)))
-        b = int(22 + 36 * (1 - abs(ratio - 0.30)))
-        draw.line([(0, y), (W, y)], fill=(r, g, b))
-    for x in range(0, W, 64):
-        draw.line([(x, 0), (x, H)], fill=(12, 34, 54), width=1)
-    for y in range(0, H, 64):
-        draw.line([(0, y), (W, y)], fill=(12, 34, 54), width=1)
+        if ratio < 0.45:
+            t = ratio / 0.45
+            r = int(base_top[0] + (base_mid[0] - base_top[0]) * t)
+            g = int(base_top[1] + (base_mid[1] - base_top[1]) * t)
+            b = int(base_top[2] + (base_mid[2] - base_top[2]) * t)
+        else:
+            t = (ratio - 0.45) / 0.55
+            r = int(base_mid[0] + (base_bot[0] - base_mid[0]) * t)
+            g = int(base_mid[1] + (base_bot[1] - base_mid[1]) * t)
+            b = int(base_mid[2] + (base_bot[2] - base_mid[2]) * t)
+        draw.line([(0, y), (W, y)], fill=(r, g, b, 255))
+
+    # Radial glow behind hero card
+    glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow_layer)
+    gx, gy, rad = W // 2, int(H * 0.38), 520
+    gd.ellipse([(gx - rad, gy - rad), (gx + rad, gy + rad)], fill=(*glow_rgb, 95 if is_red else 75))
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=110))
+    img = Image.alpha_composite(img, glow_layer)
+
+    # Subtle grid + financial candlestick silhouette
+    tex = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tex)
+    gcol = (255, 180, 180, 14) if is_red else (148, 197, 255, 14)
+    for x in range(0, W, 72):
+        td.line([(x, 0), (x, H)], fill=gcol, width=1)
+    for y in range(0, H, 72):
+        td.line([(0, y), (W, y)], fill=gcol, width=1)
+    pts = []
+    for i in range(12):
+        bx = int(W * (0.05 + 0.90 * (i / 11)))
+        by = int(H * (0.84 - (math.sin(i * 0.85) * 0.045 + (i / 11) * 0.22)))
+        pts.append((bx, by))
+        bh = int(H * (0.03 + 0.018 * ((i * 3) % 4)))
+        td.rectangle([(bx - 10, by - bh // 2), (bx + 10, by + bh // 2)], fill=(*accent, 22))
+        td.line([(bx, by - bh), (bx, by + bh)], fill=(*accent, 28), width=2)
+    td.line(pts, fill=(*accent, 44), width=4)
+    img = Image.alpha_composite(img, tex).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # Top broadcast stripe
     draw.rectangle([(0, 0), (W, 12)], fill=accent)
 
+    # Progress bar
     bar_w = int((W - 128) * ((idx + 1) / max(1, total)))
-    draw.rounded_rectangle([(64, 48), (W - 64, 60)], radius=6, fill=(20, 46, 76))
-    draw.rounded_rectangle([(64, 48), (64 + bar_w, 60)], radius=6, fill=accent)
+    draw.rounded_rectangle([(64, 48), (W - 64, 62)], radius=7, fill=(24, 34, 54))
+    draw.rounded_rectangle([(64, 48), (64 + bar_w, 62)], radius=7, fill=accent)
 
+    # Brand header
     if ICON_PATH.exists():
         ic = Image.open(ICON_PATH).convert("RGBA").resize((76, 76), Image.LANCZOS)
         m = Image.new("L", (76, 76), 0)
         ImageDraw.Draw(m).rounded_rectangle([(0, 0), (76, 76)], radius=18, fill=255)
-        img.paste(ic, (64, 118), m)
-    draw.text((160, 118), "FinValio", font=load_font(44, True), fill=(255, 255, 255))
-    draw.text((162, 168), "Dijital Finans & Hesaplama", font=load_font(22, False), fill=(148, 163, 184))
+        img.paste(ic, (64, 114), m)
+    draw_shadow_text(draw, (158, 114), "FinValio", font=load_font(44, True), fill=(255, 255, 255), offset=(0, 3))
+    draw.text((160, 166), "Resmî Veri & Finans Hesaplama", font=load_font(22, False), fill=(186, 198, 216))
 
     f_d = load_font(22, True)
     dw = draw.textlength(date_label, font=f_d)
-    draw.rounded_rectangle([(W - 64 - dw - 40, 130), (W - 64, 180)], radius=24, fill=(15, 38, 66), outline=accent, width=2)
-    draw.text((W - 64 - dw - 20, 142), date_label, font=f_d, fill=accent_light)
+    draw.rounded_rectangle([(W - 64 - dw - 40, 126), (W - 64, 178)], radius=24, fill=(18, 26, 44), outline=accent, width=2)
+    draw.text((W - 64 - dw - 20, 139), date_label, font=f_d, fill=(248, 250, 252))
 
-    kicker = scene["kicker"]
-    f_p = load_font(22, True)
+    # Solid broadcast kicker pill with white live dot
+    kicker = scene["kicker"].upper()
+    f_p = load_font(23, True)
     pw = draw.textlength(kicker, font=f_p)
-    draw.rounded_rectangle([(64, 248), (min(W - 64, 64 + pw + 44), 302)], radius=26, fill=pill_fill, outline=accent, width=2)
-    draw.text((86, 262), kicker, font=f_p, fill=accent_light)
+    draw.rounded_rectangle([(64, 246), (min(W - 64, int(64 + pw + 74)), 306)], radius=30, fill=accent)
+    draw.ellipse([(88, 268), (104, 284)], fill=(255, 255, 255))
+    draw.text((118, 262), kicker, font=f_p, fill=(255, 255, 255))
 
-    f_h = load_font(54, True)
-    yc = 340
-    for ln in wrap_text(draw, scene["headline"], f_h, W - 128)[:3]:
-        draw.text((64, yc), ln, font=f_h, fill=(255, 255, 255))
-        yc += 68
+    # Bold headline with shadow + final line highlight on hook
+    f_h = load_font(56, True)
+    yc = 342
+    h_lines = wrap_text(draw, scene["headline"], f_h, W - 128)[:3]
+    for li, ln in enumerate(h_lines):
+        fc_h = accent_light if (idx == 0 and li == len(h_lines) - 1 and len(h_lines) >= 2) else (255, 255, 255)
+        draw_shadow_text(draw, (64, yc), ln, font=f_h, fill=fc_h, offset=(0, 5))
+        yc += 72
 
+    # Glowing Hero Stat Card
     y_card = max(yc + 28, 535)
-    card_h = 300
-    draw.rounded_rectangle([(64, y_card), (W - 64, y_card + card_h)], radius=30, fill=(10, 28, 52), outline=accent, width=3)
-    draw.text((100, y_card + 32), scene["stat_label"].upper(), font=load_font(23, True), fill=accent_light)
+    card_h = 316
+    draw_glow_card(img, (64, y_card, W - 64, y_card + card_h), accent=accent, radius=32, fill=(14, 18, 32, 242), border_width=4, glow_strength=110)
+    draw = ImageDraw.Draw(img)
+    draw.text((100, y_card + 34), scene["stat_label"].upper(), font=load_font(25, True), fill=accent_light)
     bs = scene["big_stat"]
-    draw.text((100, y_card + 82), bs, font=load_font(104 if len(bs) <= 8 else 78, True), fill=(255, 255, 255))
-    sy = y_card + 218
-    for sl in wrap_text(draw, scene["sub_stat"], load_font(25, False), W - 200)[:2]:
-        draw.text((100, sy), sl, font=load_font(25, False), fill=(203, 213, 225))
-        sy += 34
-    yc = y_card + card_h + 34
+    bs_sz = 112 if len(bs) <= 7 else 82
+    f_bs = load_font(bs_sz, True)
+    while draw.textlength(bs, font=f_bs) > (W - 310) and bs_sz > 48:
+        bs_sz -= 4
+        f_bs = load_font(bs_sz, True)
+    draw_shadow_text(draw, (98, y_card + 82), bs, font=f_bs, fill=(255, 255, 255), offset=(0, 6))
+    draw_trend_arrow(draw, W - 146, y_card + 148, 34, accent)
+    sy = y_card + 226
+    for sl in wrap_text(draw, scene["sub_stat"], load_font(26, True), W - 200)[:2]:
+        draw.text((100, sy), sl, font=load_font(26, True), fill=(226, 232, 240))
+        sy += 36
+    yc = y_card + card_h + 32
 
+    # Individual dark-glass bullet rows with bright vertical accent bar
     bullets = scene.get("bullets") or []
     if bullets:
-        bh = 52 + len(bullets) * 82
-        draw.rounded_rectangle([(64, yc), (W - 64, yc + bh)], radius=26, fill=(10, 28, 52), outline=(36, 72, 110), width=2)
-        by = yc + 30
-        fb = load_font(29, True)
+        fb = load_font(30, True)
         for b in bullets[:3]:
-            draw.ellipse([(96, by + 11), (112, by + 27)], fill=accent)
-            draw.text((132, by), b, font=fb, fill=(241, 245, 249))
-            by += 80
+            row_h = 78
+            draw.rounded_rectangle([(64, yc), (W - 64, yc + row_h)], radius=20, fill=(15, 23, 42), outline=(52, 68, 96), width=2)
+            draw.rounded_rectangle([(64, yc + 12), (76, yc + row_h - 12)], radius=6, fill=accent)
+            draw_highlighted_line(draw, 98, yc + 20, b, fb, accent_light, (248, 250, 252))
+            yc += row_h + 16
 
+    # Synced Caption Box with auto-highlighted figures
     cap = scene["caption"]
-    fc = load_font(32, True)
+    fc = load_font(34, True)
     clines = wrap_text(draw, cap, fc, W - 180)[:4]
-    cy0 = 1365
-    ch = 44 + len(clines) * 44
-    draw.rounded_rectangle([(64, cy0), (W - 64, cy0 + ch)], radius=24, fill=(7, 20, 38), outline=(51, 90, 128), width=2)
-    cy = cy0 + 22
+    cy0 = 1355
+    ch = 50 + len(clines) * 46
+    draw_glow_card(img, (64, cy0, W - 64, cy0 + ch), accent=accent, radius=24, fill=(8, 12, 24, 242), border_width=3, glow_strength=65)
+    draw = ImageDraw.Draw(img)
+    cy = cy0 + 25
     for cl in clines:
-        draw.text(((W - draw.textlength(cl, font=fc)) / 2, cy), cl, font=fc, fill=(255, 255, 255))
-        cy += 44
+        draw_highlighted_line(draw, (W - draw.textlength(cl, font=fc)) / 2, cy, cl, fc, accent_light, (255, 255, 255))
+        cy += 46
 
     foot = "finvalio.com/tr  •  Ücretsiz Hesaplayıcılar  •  YTD"
-    ff = load_font(22, True)
-    draw.text(((W - draw.textlength(foot, font=ff)) / 2, 1650), foot, font=ff, fill=accent_light)
+    ff = load_font(23, True)
+    draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, 1650), foot, font=ff, fill=accent_light, offset=(0, 2))
     img.save(out_png, "PNG")
 
 
@@ -932,11 +1039,18 @@ async def main():
             chapters.append(f"{m:02d}:{s:02d} {sc['chapter']}")
             elapsed += dur
             fx = "highpass=f=75,equalizer=f=160:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.5:g=-1.5,acompressor=threshold=-18dB:ratio=2.8:attack=15:release=140,loudnorm=I=-14:TP=-1.5:LRA=8"
+            frames_cnt = max(24, int(round(dur * 24)))
+            z_expr = "min(zoom+0.00055,1.06)" if idx % 2 == 0 else "if(eq(on,1),1.06,max(1.0,zoom-0.00055))"
+            vf_motion = (
+                f"scale=1080:1920,zoompan=z='{z_expr}':"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s=1080x1920:fps=24,"
+                f"format=yuv420p,fade=t=in:st=0:d=0.14"
+            )
             subprocess.run([
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-loop", "1", "-i", str(png), "-i", str(mp3),
                 "-t", f"{dur:.3f}",
-                "-vf", "scale=1080:1920,format=yuv420p,fade=t=in:st=0:d=0.18",
+                "-vf", vf_motion,
                 "-af", fx,
                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22", "-r", "24",
                 "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
