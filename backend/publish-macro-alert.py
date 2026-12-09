@@ -445,8 +445,9 @@ async def main():
     )
 
     if not preview:
-        # Update YouTube Shorts RSS
-        yt_state = json.loads(YT_STATE_FILE.read_text(encoding="utf-8")) if YT_STATE_FILE.exists() else {"items": []}
+        # Update YouTube Shorts RSS (yt-shorts-feed-state.json is a JSON list)
+        yt_raw = json.loads(YT_STATE_FILE.read_text(encoding="utf-8")) if YT_STATE_FILE.exists() else []
+        yt_items = yt_raw if isinstance(yt_raw, list) else yt_raw.get("items", [])
         yt_item = {
             "guid": f"finvalio-yt-{slug}",
             "title": spec["ytTitle"],
@@ -456,9 +457,9 @@ async def main():
             "videoBytes": mp4_bytes,
             "pubDate": now_rfc,
         }
-        yt_state["items"] = upsert(yt_state.get("items", []), yt_item, 10)
-        YT_STATE_FILE.write_text(json.dumps(yt_state, ensure_ascii=False, indent=2), encoding="utf-8")
-        write_rss_xml("rss-yt-shorts.xml", "FinValio Günlük YouTube Shorts Akışı", "FinValio 9:16 Türkçe finans YouTube Shorts videoları", "https://finvalio.com/tr/", yt_state["items"])
+        yt_items = upsert(yt_items, yt_item, 10)
+        YT_STATE_FILE.write_text(json.dumps(yt_items, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_rss_xml("rss-yt-shorts.xml", "FinValio Günlük YouTube Shorts Akışı", "FinValio 9:16 Türkçe finans YouTube Shorts videoları", "https://finvalio.com/tr/", yt_items)
 
         # Update X, IG Story, IG Reels RSS
         fstate = json.loads(FEEDS_STATE_FILE.read_text(encoding="utf-8")) if FEEDS_STATE_FILE.exists() else {"x": [], "igStory": [], "igWeekly": []}
