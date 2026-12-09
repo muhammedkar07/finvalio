@@ -592,7 +592,7 @@ const server = http.createServer(async (req, res) => {
       "/social/promo-x-16x9.mp4": { file: "promo-x-16x9.mp4", mime: "video/mp4" },
     };
     let match = allowed[pathname];
-    if (!match && /^\/social\/(story|story-close|reel|x-daily|x-close|weekly|yt-shorts)-\d{4}-\d{2}-\d{2}\.(png|mp4)$/.test(pathname)) {
+    if (!match && /^\/social\/((?:story|story-close|reel|x-daily|x-close|weekly|yt-shorts)-\d{4}-\d{2}-\d{2}|macro-[a-z0-9-]+)\.(png|mp4)$/.test(pathname)) {
       const ext = pathname.endsWith(".mp4") ? "video/mp4" : "image/png";
       match = { file: path.basename(pathname), mime: ext };
     }

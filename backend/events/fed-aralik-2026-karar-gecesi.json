@@ -1,0 +1,62 @@
+{
+  "slug": "fed-aralik-2026-karar-gecesi",
+  "topic": "Fed FOMC Aralık 2026 Faiz Kararı (22:00 TRT)",
+  "dateLabel": "9 ARALIK 2026",
+  "accent": "crimson",
+  "link": "https://finvalio.com/tr/banka-faiz-oranlari/",
+  "ytTitle": "BU AKŞAM 22:00'DE FED KARARI! Altın, Dolar ve Borsa İçin Kritik Gece #Shorts",
+  "xTitle": "Fed FOMC Aralık 2026 Faiz Kararı & Kevin Warsh Basın Toplantısı (22:00 TRT)",
+  "xBadge": "KRİTİK GECE • FED 22:00",
+  "xHeadline": "Fed Faiz Kararı Bu Akşam 22:00'de!",
+  "xSubline": "Piyasa beklentisi: +25 baz puan (%4,00–%4,25) • 22:30 Kevin Warsh",
+  "xStat": "22:00",
+  "xStatLabel": "FED KARARI TRT",
+  "xTweet": "🚨 BU AKŞAM 22:00'DE FED KARARI!\n• 22:00 TRT: FOMC Faiz Kararı & Dot Plot\n• 22:30 TRT: Fed Başkanı Kevin Warsh basın toplantısı\n• Piyasa beklentisi: +25 bp artış (%4,00–%4,25)\n• Yarın 14:00: TCMB | 16:30: ABD CPI\n\n📊 Canlı faiz & hesaplayıcılar: https://finvalio.com/tr/banka-faiz-oranlari/\nYTD #Fed #Altın #Dolar #BIST100",
+  "igCaption": "🚨 BU AKŞAM 22:00 TRT'DE FED FAİZ KARARI AÇIKLANIYOR!\n\n📌 Kritik Takvim:\n• 22:00 TRT: Fed FOMC Faiz Kararı & Ekonomik Projeksiyonlar (Dot Plot)\n• 22:30 TRT: Fed Başkanı Kevin Warsh basın toplantısı\n• Piyasa beklentisi: +25 baz puan artış (%4,00–%4,25 bandı)\n• Yarın 14:00: TCMB PPK Faiz Kararı | 16:30: ABD Kasım Enflasyonu (CPI)\n\n📊 Kendi mevduat, kredi ve kur hesabını ücretsiz yap: finvalio.com/tr (profil linkinde)\n\nBilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD).\n#Fed #FaizKararı #Altın #Dolar #Borsa #Ekonomi #FinValio",
+  "hashtags": "#Shorts #Fed #FaizKararı #Altın #Dolar #FinValio",
+  "scenes": [
+    {
+      "chapter": "Bu Akşam 22:00'de Fed Kararı",
+      "kicker": "KRİTİK GECE • ABD MERKEZ BANKASI",
+      "headline": "Fed Faiz Kararı Bu Akşam 22:00'de Açıklanıyor!",
+      "stat_label": "FED KARARI & DOT PLOT",
+      "big_stat": "22:00",
+      "sub_stat": "22:30'da Fed Başkanı Kevin Warsh'ın kritik açıklamaları başlıyor.",
+      "accent": "crimson",
+      "caption": "Bu akşam 22:00'de Fed faiz kararı, 22:30'da Kevin Warsh açıklamaları var!",
+      "narration": "Küresel piyasaların beklediği gece geldi. Bu akşam Türkiye saatiyle 22:00'de Fed faiz kararını ve Dot Plot projeksiyonlarını açıklıyor. 22:30'da ise Başkan Kevin Warsh kameraların karşısına geçecek."
+    },
+    {
+      "chapter": "Piyasa Beklentisi ve 3 Kritik Etki",
+      "kicker": "PİYASA FİYATLAMASI • ARALIK 2026",
+      "headline": "Piyasa +25 Baz Puan Artış Fiyatlıyor!",
+      "stat_label": "BEKLENEN FAİZ BANDI",
+      "big_stat": "%4,00–4,25",
+      "sub_stat": "Yapışkan enflasyon nedeniyle sıkılaşma beklentisi öne çıktı.",
+      "accent": "amber",
+      "bullets": [
+        "Beklenti: +25 bp artış (%4,00–%4,25)",
+        "Ons Altın ve Dolar endeksi anlık oynak",
+        "2027 faiz patikası (Dot Plot) belirleyici"
+      ],
+      "caption": "Piyasalar +25 baz puan artış (%4,00–%4,25) bekliyor. 2027 Dot Plot yönü belirleyecek.",
+      "narration": "Ekonomistler ve piyasalar yapışkan enflasyon nedeniyle 25 baz puanlık artışla yüzde 4 ile 4,25 bandını fiyatlıyor. Asıl hareketi ise 2027 faiz projeksiyonları yani Dot Plot belirleyecek."
+    },
+    {
+      "chapter": "Yarın 14:00 TCMB & 16:30 ABD CPI",
+      "kicker": "24 SAATTE 3 DEV KARAR",
+      "headline": "Yarın da 14:00'te TCMB, 16:30'da ABD Enflasyonu Var!",
+      "stat_label": "CANLI ORAN & HESAPLAYICI",
+      "big_stat": "finvalio.com",
+      "sub_stat": "Karar açıklanır açıklanmaz net özet ve canlı banka oranları burada.",
+      "accent": "emerald",
+      "bullets": [
+        "Bu akşam 22:00: Fed Kararı & 22:30 Warsh",
+        "Yarın 14:00: TCMB PPK Faiz Kararı",
+        "Yarın 16:30: ABD Kasım Enflasyonu (CPI)"
+      ],
+      "caption": "24 saatte 3 dev karar: Fed, TCMB ve ABD CPI! Anlık özet için takipte kalın: finvalio.com",
+      "narration": "Sadece bu akşam değil; yarın saat 14:00'te Merkez Bankamızın faiz kararı, 16:30'da ise ABD enflasyon verisi geliyor. Karar açıklanır açıklanmaz net hesap için takipte kalın."
+    }
+  ]
+}
