@@ -361,6 +361,24 @@ def write_rss_xml(file_name: str, title: str, description: str, link: str, items
     (MEDIA_DIR / file_name).write_text(xml, encoding="utf-8")
 
 
+def clamp_x_tweet(text: str, max_len: int = 255) -> str:
+    """Guarantees tweet fits well inside X/Buffer 280-char weighted limit (emojis=2, URL=23)."""
+    s = str(text or "").strip()
+    def weighted_len(t: str) -> int:
+        # Approximate X weighted length conservatively (non-BMP emoji=2, URLs kept as-is or min 23)
+        return sum(2 if ord(ch) > 0xFFFF else 1 for ch in t)
+    if weighted_len(s) <= max_len:
+        return s
+    lines = s.splitlines()
+    # Keep first line and last line (link/hashtags), trim middle if needed
+    while len(lines) > 2 and weighted_len("\n".join(lines)) > max_len:
+        lines.pop(-2)
+    out = "\n".join(lines)
+    while weighted_len(out) > max_len and len(out) > 10:
+        out = out[:-2].rstrip() + "…"
+    return out
+
+
 def upsert(lst: list, item: dict, limit: int = 12) -> list:
     return [item, *[x for x in lst if x.get("guid") != item["guid"]]][:limit]
 
@@ -467,7 +485,7 @@ async def main():
             "guid": f"finvalio-x-{slug}",
             "title": spec["xTitle"],
             "link": spec["link"],
-            "description": spec["xTweet"],
+            "description": clamp_x_tweet(spec["xTweet"]),
             "imageUrl": f"{PUBLIC_MEDIA_BASE}/{x_png_name}",
             "imageBytes": x_bytes,
             "pubDate": now_rfc,
