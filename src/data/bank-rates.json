@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "autoUpdatedAt": "2026-12-09T05:00:02.894581+00:00",
   "source": "Hesapkurdu / Banka Resmi Ekranları (Otomatik 08:00 TRT)",
   "disclaimerTr": "Gösterge niteliğinde bilgilendirme oranlarıdır. Kesin faiz/kâr payı oranları müşteri profili, tutar, vade ve Findeks kredi notuna göre ilgili bankanın resmi ekranında belirlenir.",
@@ -388,45 +388,45 @@
         "id": "sofi",
         "bank": "SoFi",
         "product": "High-Yield Savings (Direct Deposit)",
-        "apyPct": 4.2,
+        "apyPct": 3.3,
         "color": "#0284C7",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.sofi.com/banking/"
       },
       {
         "id": "marcus",
         "bank": "Marcus by Goldman Sachs",
         "product": "Online Savings",
-        "apyPct": 4,
+        "apyPct": 3.5,
         "color": "#1E3A8A",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.marcus.com/us/en/savings/high-yield-savings"
       },
       {
         "id": "ally",
         "bank": "Ally Bank",
         "product": "Savings Account",
-        "apyPct": 3.9,
+        "apyPct": 3.2,
         "color": "#7C3AED",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.ally.com/bank/online-savings-account/"
       },
       {
         "id": "capitalone",
         "bank": "Capital One",
         "product": "360 Performance Savings",
-        "apyPct": 3.9,
+        "apyPct": 3.2,
         "color": "#DC2626",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.capitalone.com/bank/savings-accounts/online-performance-savings-account/"
       },
       {
         "id": "amex",
         "bank": "American Express",
         "product": "High Yield Savings",
-        "apyPct": 3.85,
+        "apyPct": 3.2,
         "color": "#0369A1",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.americanexpress.com/en-us/banking/online-savings/high-yield-savings/"
       }
     ],
@@ -435,27 +435,27 @@
         "id": "us-30yr",
         "bank": "US National Avg (Freddie Mac)",
         "product": "30-Year Fixed Mortgage",
-        "aprPct": 6.25,
+        "aprPct": 7.21,
         "color": "#059669",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.freddiemac.com/pmms"
       },
       {
         "id": "us-15yr",
         "bank": "US National Avg (Freddie Mac)",
         "product": "15-Year Fixed Mortgage",
-        "aprPct": 5.55,
+        "aprPct": 6.5,
         "color": "#0284C7",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.freddiemac.com/pmms"
       },
       {
         "id": "us-fha",
         "bank": "FHA Benchmark (HUD)",
         "product": "30-Year FHA Fixed",
-        "aprPct": 5.95,
+        "aprPct": 6.95,
         "color": "#4F46E5",
-        "checkedAt": "2026-12-09",
+        "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.hud.gov"
       }
     ]
