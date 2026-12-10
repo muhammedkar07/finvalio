@@ -525,7 +525,8 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (req.method === "GET" && (pathname === "/" || pathname === "/health")) {
+  const isRead = req.method === "GET" || req.method === "HEAD";
+  if (isRead && (pathname === "/" || pathname === "/health")) {
     return sendJson(res, 200, {
       service: "FinValio Mobile & Live Rates API",
       status: "ok",
@@ -540,7 +541,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  if (req.method === "GET" && pathname === "/v1/rates") {
+  if (isRead && pathname === "/v1/rates") {
     return sendJson(
       res,
       200,
@@ -553,7 +554,7 @@ const server = http.createServer(async (req, res) => {
     );
   }
 
-  if (req.method === "GET" && pathname === "/v1/bank-rates") {
+  if (isRead && pathname === "/v1/bank-rates") {
     maybeReloadBankRatesFromDisk();
     return sendJson(
       res,

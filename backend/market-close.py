@@ -112,7 +112,6 @@ GLOBAL_CORROBORATION_FEEDS = [
     {"name": "ECB", "short": "ECB", "url": "https://www.ecb.europa.eu/rss/press.html"},
     {"name": "FED", "short": "Fed", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml"},
     {"name": "FED", "short": "Fed", "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
-    {"name": "BLS", "short": "BLS", "url": "https://www.bls.gov/feed/bls_latest.rss"},
 ]
 
 NEGATIVE_TERMS = [
