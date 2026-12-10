@@ -435,7 +435,7 @@
         "id": "us-30yr",
         "bank": "US National Avg (Freddie Mac)",
         "product": "30-Year Fixed Mortgage",
-        "aprPct": 7.21,
+        "aprPct": 7.23,
         "color": "#059669",
         "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.freddiemac.com/pmms"
@@ -444,7 +444,7 @@
         "id": "us-15yr",
         "bank": "US National Avg (Freddie Mac)",
         "product": "15-Year Fixed Mortgage",
-        "aprPct": 6.5,
+        "aprPct": 6.51,
         "color": "#0284C7",
         "checkedAt": "2026-12-10",
         "sourceUrl": "https://www.freddiemac.com/pmms"
