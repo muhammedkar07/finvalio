@@ -249,9 +249,23 @@ def render_vertical_card(scene: dict, date_label: str, idx: int, total: int, out
         draw_highlighted_line(draw, (W - draw.textlength(cl, font=fc)) / 2, cy, cl, fc, accent_light, (255, 255, 255))
         cy += 46
 
-    foot = "finvalio.com/tr  •  Canlı Makro & Hesaplayıcılar  •  YTD"
-    ff = load_font(23, True)
-    draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, 1650), foot, font=ff, fill=accent_light, offset=(0, 2))
+    if idx == total - 1:
+        cta_txt = "▶  ABONE OL & TAKİP ET  •  @finvalio"
+        f_cta = load_font(28, True)
+        ctw = draw.textlength(cta_txt, font=f_cta)
+        bx0 = int((W - ctw) / 2 - 44)
+        bx1 = int((W + ctw) / 2 + 44)
+        by0 = min(1585, cy0 + ch + 24)
+        by1 = by0 + 66
+        draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=33, fill=(220, 38, 38), outline=(254, 240, 138), width=3)
+        draw_shadow_text(draw, ((W - ctw) / 2, by0 + 16), cta_txt, font=f_cta, fill=(255, 255, 255), offset=(0, 2))
+        foot = "finvalio.com/tr  •  Bildirimleri Aç  •  YTD"
+        ff = load_font(22, True)
+        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, by1 + 18), foot, font=ff, fill=accent_light, offset=(0, 2))
+    else:
+        foot = "@finvalio  •  Abone Ol & Takip Et  •  finvalio.com/tr"
+        ff = load_font(23, True)
+        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, 1650), foot, font=ff, fill=accent_light, offset=(0, 2))
     img.save(out_png, "PNG")
 
 
@@ -412,7 +426,10 @@ async def main():
             mp3 = tmp / f"s{idx}.mp3"
             seg = tmp / f"s{idx}.mp4"
             render_vertical_card(sc, spec["dateLabel"], idx, len(scenes), png)
-            await synth_tts(sc["narration"], mp3)
+            narration = sc["narration"].strip()
+            if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
+                narration = f"{narration} Son dakika faiz ve ekonomi verilerini anında yakalamak için abone olup takip etmeyi unutmayın."
+            await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)
             chapters.append(f"{m:02d}:{s:02d} {sc['chapter']}")
@@ -457,6 +474,7 @@ async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     desc = (
         f"{spec['ytTitle']}\n\n"
+        f"🔔 Son dakika faiz, enflasyon ve piyasa verileri için abone olun ve bildirimleri açın!\n"
         f"📊 Ücretsiz hesaplayıcılar: {spec['link']}\n\n"
         f"⏱️ Bölümler:\n" + "\n".join(chapters) + "\n\n"
         f"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD).\n{spec['hashtags']}"
