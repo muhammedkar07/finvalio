@@ -169,7 +169,22 @@ def draw_bg(W: int, H: int, accent, glow_rgb, glow_center=(0.5, 0.38)) -> Image.
     return img
 
 
-def render_vertical_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path):
+def pick_comment_question(topic: str) -> str:
+    t = (topic or "").lower()
+    if "tcmb" in t:
+        return "TCMB'nin bir sonraki hamlesi indirim mi, sabit mi olur? Yorumlara yaz"
+    if "fed" in t or "fomc" in t:
+        return "Fed kararından sonra altın ve dolar nasıl tepki verir? Yorumlara yaz"
+    if "cpi" in t or "ppi" in t or "enflasyon" in t or "tüfe" in t:
+        return "Bu enflasyon verisi sonrası piyasalar ne yöne gider? Yorumlara yaz"
+    if "mortgage" in t or "konut" in t:
+        return "Sence konut ve mortgage faizleri 2027'de düşer mi? Yorumlara yaz"
+    if "asgari" in t or "maaş" in t:
+        return "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz"
+    return "Sen bu veri hakkında ne düşünüyorsun? Yorumlara yaz"
+
+
+def render_vertical_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path, comment_question: str = ""):
     W, H = 1080, 1920
     accent_key = scene.get("accent", "crimson" if idx == 0 else "emerald")
     accent, accent_light, pill_fill, glow_rgb = ACCENTS.get(accent_key, ACCENTS["crimson"])
@@ -239,8 +254,8 @@ def render_vertical_card(scene: dict, date_label: str, idx: int, total: int, out
 
     cap = scene["caption"]
     fc = load_font(34, True)
-    clines = wrap_text(draw, cap, fc, W - 180)[:4]
-    cy0 = 1355
+    clines = wrap_text(draw, cap, fc, W - 180)[:3 if idx == total - 1 else 4]
+    cy0 = 1300 if idx == total - 1 else 1355
     ch = 50 + len(clines) * 46
     draw_glow_card(img, (64, cy0, W - 64, cy0 + ch), accent=accent, radius=24, fill=(8, 12, 24, 242), border_width=3, glow_strength=65)
     draw = ImageDraw.Draw(img)
@@ -250,18 +265,27 @@ def render_vertical_card(scene: dict, date_label: str, idx: int, total: int, out
         cy += 46
 
     if idx == total - 1:
+        q_txt = (comment_question or "Sen bu veri hakkında ne düşünüyorsun? Yorumlara yaz").strip()
+        f_q = load_font(25, True)
+        while draw.textlength(q_txt, font=f_q) > (W - 190) and f_q.size > 19:
+            f_q = load_font(f_q.size - 1, True)
+        qy0 = min(1506, cy0 + ch + 18)
+        qy1 = qy0 + 58
+        draw.rounded_rectangle([(64, qy0), (W - 64, qy1)], radius=24, fill=(18, 26, 44), outline=(253, 224, 71), width=2)
+        draw_shadow_text(draw, ((W - draw.textlength(q_txt, font=f_q)) / 2, qy0 + 14), q_txt, font=f_q, fill=(254, 240, 138), offset=(0, 2))
+
         cta_txt = "▶  ABONE OL & TAKİP ET  •  @finvalio"
         f_cta = load_font(28, True)
         ctw = draw.textlength(cta_txt, font=f_cta)
         bx0 = int((W - ctw) / 2 - 44)
         bx1 = int((W + ctw) / 2 + 44)
-        by0 = min(1585, cy0 + ch + 24)
-        by1 = by0 + 66
-        draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=33, fill=(220, 38, 38), outline=(254, 240, 138), width=3)
-        draw_shadow_text(draw, ((W - ctw) / 2, by0 + 16), cta_txt, font=f_cta, fill=(255, 255, 255), offset=(0, 2))
+        by0 = qy1 + 16
+        by1 = by0 + 64
+        draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=32, fill=(220, 38, 38), outline=(254, 240, 138), width=3)
+        draw_shadow_text(draw, ((W - ctw) / 2, by0 + 15), cta_txt, font=f_cta, fill=(255, 255, 255), offset=(0, 2))
         foot = "finvalio.com/tr  •  Bildirimleri Aç  •  YTD"
         ff = load_font(22, True)
-        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, by1 + 18), foot, font=ff, fill=accent_light, offset=(0, 2))
+        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, by1 + 16), foot, font=ff, fill=accent_light, offset=(0, 2))
     else:
         foot = "@finvalio  •  Abone Ol & Takip Et  •  finvalio.com/tr"
         ff = load_font(23, True)
@@ -418,6 +442,7 @@ async def main():
     scenes = spec["scenes"]
     chapters = []
     elapsed = 0.0
+    comment_q = spec.get("commentQuestion") or pick_comment_question(spec.get("topic") or spec.get("ytTitle", ""))
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         segs = []
@@ -425,10 +450,10 @@ async def main():
             png = tmp / f"s{idx}.png"
             mp3 = tmp / f"s{idx}.mp3"
             seg = tmp / f"s{idx}.mp4"
-            render_vertical_card(sc, spec["dateLabel"], idx, len(scenes), png)
+            render_vertical_card(sc, spec["dateLabel"], idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} Son dakika faiz ve ekonomi verilerini anında yakalamak için abone olup takip etmeyi unutmayın."
+                narration = f"{narration} {comment_q}. Son dakika verilerini anında yakalamak için abone olup takip etmeyi unutmayın."
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)
@@ -474,6 +499,7 @@ async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     desc = (
         f"{spec['ytTitle']}\n\n"
+        f"💬 {comment_q} 👇\n"
         f"🔔 Son dakika faiz, enflasyon ve piyasa verileri için abone olun ve bildirimleri açın!\n"
         f"📊 Ücretsiz hesaplayıcılar: {spec['link']}\n\n"
         f"⏱️ Bölümler:\n" + "\n".join(chapters) + "\n\n"
@@ -508,11 +534,14 @@ async def main():
             "imageBytes": x_bytes,
             "pubDate": now_rfc,
         })
+        ig_caption_full = spec["igCaption"]
+        if "yorum" not in ig_caption_full.lower():
+            ig_caption_full = f"{ig_caption_full}\n\n💬 {comment_q} 👇"
         fstate["igStory"] = upsert(fstate.get("igStory", []), {
             "guid": f"finvalio-ig-story-{slug}",
             "title": spec["xTitle"],
             "link": spec["link"],
-            "description": spec["igCaption"],
+            "description": ig_caption_full,
             "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
             "videoBytes": mp4_bytes,
             "pubDate": now_rfc,
@@ -521,7 +550,7 @@ async def main():
             "guid": f"finvalio-ig-reel-{slug}",
             "title": spec["ytTitle"].replace(" #Shorts", ""),
             "link": spec["link"],
-            "description": spec["igCaption"],
+            "description": ig_caption_full,
             "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
             "videoBytes": mp4_bytes,
             "pubDate": now_rfc,

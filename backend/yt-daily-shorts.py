@@ -136,7 +136,24 @@ def draw_trend_arrow(draw, cx, cy, size, color):
     draw.polygon(pts, fill=color)
 
 
-def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path):
+def pick_comment_question(title: str) -> str:
+    t = (title or "").lower()
+    if any(k in t for k in ("asgari", "maaş", "vergi", "bordro")):
+        return "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz"
+    if any(k in t for k in ("kira", "enflasyon", "tüfe", "cpi")):
+        return "Bu yıl kira ve market zammın seni nasıl etkiledi? Yorumlara yaz"
+    if any(k in t for k in ("mevduat", "stopaj", "faiz")):
+        return "Sence mevduat faizleri 2027'de düşer mi? Yorumlara yaz"
+    if any(k in t for k in ("konut", "mortgage", "ev")):
+        return "Sence konut kredisi faizleri ne zaman düşer? Yorumlara yaz"
+    if any(k in t for k in ("kredi", "erken", "taksit")):
+        return "Kredi çekerken en çok hangi bankayı tercih ediyorsun? Yorumlara yaz"
+    if any(k in t for k in ("kıdem", "tazminat")):
+        return "Kıdem tazminatı tavanı sence yeterli mi? Yorumlara yaz"
+    return "2027'de en çok hangi yatırım aracı kazandırır? Yorumlara yaz"
+
+
+def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path, comment_question: str = ""):
     W, H = 1080, 1920
     # Hook slide (idx 0) always uses high-CTR crimson theme for scroll-stop in Shorts feed & cover frame
     accent_key = "crimson" if idx == 0 else scene.get("accent", "emerald")
@@ -264,8 +281,8 @@ def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Pat
     # Synced Caption Box with auto-highlighted figures
     cap = scene["caption"]
     fc = load_font(34, True)
-    clines = wrap_text(draw, cap, fc, W - 180)[:4]
-    cy0 = 1355
+    clines = wrap_text(draw, cap, fc, W - 180)[:3 if idx == total - 1 else 4]
+    cy0 = 1300 if idx == total - 1 else 1355
     ch = 50 + len(clines) * 46
     draw_glow_card(img, (64, cy0, W - 64, cy0 + ch), accent=accent, radius=24, fill=(8, 12, 24, 242), border_width=3, glow_strength=65)
     draw = ImageDraw.Draw(img)
@@ -275,18 +292,27 @@ def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Pat
         cy += 46
 
     if idx == total - 1:
+        q_txt = (comment_question or "Sen bu konuda ne düşünüyorsun? Yorumlara yaz").strip()
+        f_q = load_font(25, True)
+        while draw.textlength(q_txt, font=f_q) > (W - 190) and f_q.size > 19:
+            f_q = load_font(f_q.size - 1, True)
+        qy0 = min(1506, cy0 + ch + 18)
+        qy1 = qy0 + 58
+        draw.rounded_rectangle([(64, qy0), (W - 64, qy1)], radius=24, fill=(18, 26, 44), outline=(253, 224, 71), width=2)
+        draw_shadow_text(draw, ((W - draw.textlength(q_txt, font=f_q)) / 2, qy0 + 14), q_txt, font=f_q, fill=(254, 240, 138), offset=(0, 2))
+
         cta_txt = "▶  ABONE OL & TAKİP ET  •  @finvalio"
         f_cta = load_font(28, True)
         ctw = draw.textlength(cta_txt, font=f_cta)
         bx0 = int((W - ctw) / 2 - 44)
         bx1 = int((W + ctw) / 2 + 44)
-        by0 = min(1585, cy0 + ch + 24)
-        by1 = by0 + 66
-        draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=33, fill=(220, 38, 38), outline=(254, 240, 138), width=3)
-        draw_shadow_text(draw, ((W - ctw) / 2, by0 + 16), cta_txt, font=f_cta, fill=(255, 255, 255), offset=(0, 2))
+        by0 = qy1 + 16
+        by1 = by0 + 64
+        draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=32, fill=(220, 38, 38), outline=(254, 240, 138), width=3)
+        draw_shadow_text(draw, ((W - ctw) / 2, by0 + 15), cta_txt, font=f_cta, fill=(255, 255, 255), offset=(0, 2))
         foot = "finvalio.com/tr  •  Bildirimleri Aç  •  YTD"
         ff = load_font(22, True)
-        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, by1 + 18), foot, font=ff, fill=accent_light, offset=(0, 2))
+        draw_shadow_text(draw, ((W - draw.textlength(foot, font=ff)) / 2, by1 + 16), foot, font=ff, fill=accent_light, offset=(0, 2))
     else:
         foot = "@finvalio  •  Abone Ol & Takip Et  •  finvalio.com/tr"
         ff = load_font(23, True)
@@ -1039,6 +1065,7 @@ async def main():
     chapters = []
     elapsed = 0.0
 
+    comment_q = spec.get("commentQuestion") or pick_comment_question(spec["title"])
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         segs = []
@@ -1046,10 +1073,10 @@ async def main():
             png = tmp / f"s{idx}.png"
             mp3 = tmp / f"s{idx}.mp3"
             seg = tmp / f"s{idx}.mp4"
-            render_card(sc, date_label, idx, len(scenes), png)
+            render_card(sc, date_label, idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} Güncel faiz ve ekonomi verilerini kaçırmamak için abone olup takip etmeyi unutmayın."
+                narration = f"{narration} {comment_q}. Güncel verileri kaçırmamak için abone olup takip etmeyi unutmayın."
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)
@@ -1100,6 +1127,7 @@ async def main():
 
     desc = (
         f"{spec['title']}\n\n"
+        f"💬 {comment_q} 👇\n"
         f"🔔 Son dakika faiz, enflasyon ve maaş verileri için abone olun ve bildirimleri açın!\n"
         f"📊 Ücretsiz hesaplayıcı: {spec['link']}\n\n"
         f"⏱️ Bölümler:\n" + "\n".join(chapters) + "\n\n"
