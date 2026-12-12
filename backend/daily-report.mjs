@@ -73,9 +73,12 @@ function escapeHtml(s) {
     .replace(/>/g, "&gt;");
 }
 
-function buildReportData() {
+function buildReportData(isMorning = false) {
   const today = getIstanbulDateStr(0);
   const yesterday = getIstanbulDateStr(-1);
+  const dayBefore = getIstanbulDateStr(-2);
+  const targetDay = isMorning ? yesterday : today;
+  const compareDay = isMorning ? dayBefore : yesterday;
 
   const telemetry = readJsonSafe(path.join(DATA_DIR, "telemetry.json"), {});
   const errors = readJsonSafe(path.join(DATA_DIR, "errors.json"), []);
@@ -93,27 +96,29 @@ function buildReportData() {
     byLocale: {},
   };
 
-  const tDay = telemetry.byDayDetail?.[today] || {
+  const tDay = telemetry.byDayDetail?.[targetDay] || {
     ...emptyDay,
-    total: telemetry.byDay?.[today] || 0,
+    total: telemetry.byDay?.[targetDay] || 0,
   };
-  const yDay = telemetry.byDayDetail?.[yesterday] || {
+  const yDay = telemetry.byDayDetail?.[compareDay] || {
     ...emptyDay,
-    total: telemetry.byDay?.[yesterday] || 0,
+    total: telemetry.byDay?.[compareDay] || 0,
   };
 
-  // Errors seen today (Istanbul date)
+  // Errors seen on targetDay (Istanbul date)
   const todayErrors = (Array.isArray(errors) ? errors : []).filter((e) => {
     if (!e?.lastSeen) return false;
     const istDay = new Date(new Date(e.lastSeen).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
-    return istDay === today;
+    return istDay === targetDay;
   });
 
-  // Social posts published today (excluding preview runs)
+  // Social posts published on targetDay (or last 24h in morning mode)
+  const cutoffMs = Date.now() - 24 * 3600 * 1000;
   const todaySocial = (Array.isArray(publishLog) ? publishLog : []).filter((p) => {
     if (!p?.ts || String(p.mode || "").includes("preview")) return false;
+    if (isMorning) return new Date(p.ts).getTime() >= cutoffMs;
     const istDay = new Date(new Date(p.ts).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
-    return istDay === today;
+    return istDay === targetDay;
   });
 
   const topCalcs = Object.entries(tDay.byCalc || {})
@@ -142,8 +147,11 @@ function buildReportData() {
   ];
 
   return {
+    isMorning,
     today,
     todayLabel: formatTrDate(today),
+    targetDay,
+    targetLabel: formatTrDate(targetDay),
     yesterday,
     tDay,
     yDay,
@@ -158,7 +166,48 @@ function buildReportData() {
   };
 }
 
-function renderHtmlEmail(r, health) {
+async function fetchYoutubeStats() {
+  const out = { videos: [], totalRecentViews: 0, totalRecentLikes: 0 };
+  try {
+    const xml = await fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UCY0u6xATa2ClxBfEHXxyu7g", {
+      signal: AbortSignal.timeout(8000),
+    }).then((r) => r.text());
+    const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 5);
+    for (const m of entries) {
+      const b = m[1];
+      const title = (b.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "").replace(/&amp;/g, "&").replace(/&apos;/g, "'").replace(/&quot;/g, '"');
+      const vid = b.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1] || "";
+      const views = Number(b.match(/<media:statistics[^>]*views="(\d+)"/)?.[1] || 0);
+      const likes = Number(b.match(/<media:starRating[^>]*count="(\d+)"/)?.[1] || 0);
+      out.videos.push({ vid, title, views, likes });
+      out.totalRecentViews += views;
+      out.totalRecentLikes += likes;
+    }
+  } catch {}
+  return out;
+}
+
+async function checkLiveSite() {
+  const t0 = Date.now();
+  try {
+    const r = await fetch("https://finvalio.com/tr/", { method: "HEAD", signal: AbortSignal.timeout(8000) });
+    return { ok: r.ok, status: r.status, ms: Date.now() - t0 };
+  } catch {
+    return { ok: false, status: 0, ms: Date.now() - t0 };
+  }
+}
+
+function renderHtmlEmail(r, health, yt = { videos: [], totalRecentViews: 0, totalRecentLikes: 0 }, site = { ok: true, status: 200, ms: 0 }) {
+  const periodLabel = r.isMorning ? "Dün (Tam Gün)" : "Bugün";
+  const headerSubtitle = r.isMorning ? `${escapeHtml(r.todayLabel)} — 08:00 TRT Sabah Özeti` : `${escapeHtml(r.todayLabel)} — 20:00 TRT`;
+  const ytRows = yt.videos.length
+    ? yt.videos
+        .map(
+          (v) =>
+            `<tr><td style="padding:7px 10px;border-bottom:1px solid #1e3a5f;color:#e2e8f0;font-size:12px;"><a href="https://www.youtube.com/shorts/${escapeHtml(v.vid)}" style="color:#e2e8f0;text-decoration:none;">${escapeHtml(v.title.slice(0, 62))}</a></td><td style="padding:7px 10px;border-bottom:1px solid #1e3a5f;color:#fbbf24;font-weight:700;text-align:right;font-size:12px;white-space:nowrap;">${v.views.toLocaleString("tr-TR")} 👁 · ${v.likes} 👍</td></tr>`
+        )
+        .join("")
+    : `<tr><td colspan="2" style="padding:10px;color:#94a3b8;font-size:12px;">YouTube RSS verisi alınamadı.</td></tr>`;
   const calcRows = r.topCalcs.length
     ? r.topCalcs
         .map(
@@ -203,21 +252,21 @@ function renderHtmlEmail(r, health) {
 <body style="margin:0;padding:20px;background:#050f1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f1f5f9;">
   <div style="max-width:620px;margin:0 auto;background:#0b1f3a;border:1px solid #1e3a5f;border-radius:16px;overflow:hidden;">
     <div style="background:linear-gradient(135deg,#064e3b,#0b1f3a);padding:24px 28px;border-bottom:2px solid #10b981;">
-      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#6ee7b7;text-transform:uppercase;">FİNVALİO • GÜNLÜK ÖZET RAPORU</div>
-      <div style="font-size:24px;font-weight:800;color:#ffffff;margin-top:6px;">${escapeHtml(r.todayLabel)} — 20:00 TRT</div>
-      <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">finvalio.com · Android App · Sosyal Medya Otomasyonu</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#6ee7b7;text-transform:uppercase;">FİNVALİO • ${r.isMorning ? "SABAH GENEL DURUM RAPORU" : "GÜNLÜK ÖZET RAPORU"}</div>
+      <div style="font-size:24px;font-weight:800;color:#ffffff;margin-top:6px;">${headerSubtitle}</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">finvalio.com (${site.ok ? `HTTP ${site.status} · ${site.ms}ms ✅` : "Erişim Uyarısı ⚠️"}) · YouTube · Sosyal Medya</div>
     </div>
 
     <div style="padding:24px 28px;">
       <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:10px 10px;margin:-10px;">
         <tr>
           <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
-            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Web Ziyareti (Bugün)</div>
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Web Ziyareti (${periodLabel})</div>
             <div style="font-size:30px;font-weight:800;color:#34d399;margin-top:4px;">${r.tDay.webViews}</div>
             <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${escapeHtml(fmtDelta(r.tDay.webViews, r.yDay.webViews))}</div>
           </td>
           <td width="50%" style="background:#0f2942;border:1px solid #1e4d6b;border-radius:12px;padding:16px;">
-            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Araç Kullanımı (Bugün)</div>
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Araç Kullanımı (${periodLabel})</div>
             <div style="font-size:30px;font-weight:800;color:#38bdf8;margin-top:4px;">${r.tDay.calcUses}</div>
             <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${escapeHtml(fmtDelta(r.tDay.calcUses, r.yDay.calcUses))}</div>
           </td>
@@ -244,7 +293,12 @@ function renderHtmlEmail(r, health) {
       <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">🌐 Trafik Kaynakları (Bugün)</h3>
       <div>${sourceBadges}</div>
 
-      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">📣 Bugünkü Sosyal Medya Paylaşımları</h3>
+      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">▶️ YouTube (@finvalio) — Son 5 Video (${yt.totalRecentViews.toLocaleString("tr-TR")} İzlenme)</h3>
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:#09192f;border:1px solid #1e3a5f;border-radius:10px;border-collapse:collapse;">
+        ${ytRows}
+      </table>
+
+      <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">📣 ${r.isMorning ? "Son 24 Saat Sosyal Medya Paylaşımları" : "Bugünkü Sosyal Medya Paylaşımları"}</h3>
       <ul style="margin:0;padding-left:18px;">${socialRows}</ul>
 
       <h3 style="margin:22px 0 8px;font-size:15px;color:#ffffff;">💬 Günün Hazır Akıllı Yorumları (X &amp; Instagram — 30 sn Büyüme)</h3>
@@ -330,21 +384,25 @@ function sendSmtpEmail({ host, port, user, pass, to, subject, html }) {
 
 async function main() {
   const isSend = process.argv.includes("--send");
+  const isMorning = process.argv.includes("--morning");
   let health = null;
   try {
     health = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(4000) }).then((r) => r.json());
   } catch {}
+  const [yt, site] = await Promise.all([fetchYoutubeStats(), checkLiveSite()]);
 
-  const report = buildReportData();
-  const html = renderHtmlEmail(report, health);
-  const subject = `📊 FinValio Günlük Rapor (${report.todayLabel}): ${report.tDay.webViews} Ziyaret · ${report.tDay.calcUses} Araç`;
+  const report = buildReportData(isMorning);
+  const html = renderHtmlEmail(report, health, yt, site);
+  const subject = isMorning
+    ? `☀️ FinValio Sabah Özeti (${report.todayLabel}): Web ${report.tDay.webViews} Ziyaret · YT ${yt.totalRecentViews.toLocaleString("tr-TR")} İzlenme`
+    : `📊 FinValio Günlük Rapor (${report.todayLabel}): ${report.tDay.webViews} Ziyaret · ${report.tDay.calcUses} Araç`;
 
   fs.mkdirSync(SOCIAL_DIR, { recursive: true });
-  fs.writeFileSync(path.join(SOCIAL_DIR, "last-daily-report.html"), html, "utf8");
+  fs.writeFileSync(path.join(SOCIAL_DIR, isMorning ? "last-morning-report.html" : "last-daily-report.html"), html, "utf8");
 
   if (!isSend) {
     console.log("PREVIEW OK:", subject);
-    console.log(JSON.stringify({ today: report.today, webViews: report.tDay.webViews, calcUses: report.tDay.calcUses, mobileOpens: report.tDay.mobileOpens, errors: report.todayErrors.length, socialToday: report.todaySocial.length }, null, 2));
+    console.log(JSON.stringify({ mode: isMorning ? "morning" : "evening", targetDay: report.targetDay, webViews: report.tDay.webViews, calcUses: report.tDay.calcUses, ytRecentViews: yt.totalRecentViews, siteOk: site.ok, errors: report.todayErrors.length, socialCount: report.todaySocial.length }, null, 2));
     return;
   }
 
