@@ -138,15 +138,17 @@ def draw_trend_arrow(draw, cx, cy, size, color):
 
 def pick_comment_question(title: str) -> str:
     t = (title or "").lower()
+    if any(k in t for k in ("fire", "emeklilik", "özgürlük", "bileşik", "bes")):
+        return "2027'de en çok hangi yatırım aracı kazandırır? Yorumlara yaz"
     if any(k in t for k in ("asgari", "maaş", "vergi", "bordro")):
         return "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz"
     if any(k in t for k in ("kira", "enflasyon", "tüfe", "cpi")):
         return "Bu yıl kira ve market zammın seni nasıl etkiledi? Yorumlara yaz"
     if any(k in t for k in ("mevduat", "stopaj", "faiz")):
         return "Sence mevduat faizleri 2027'de düşer mi? Yorumlara yaz"
-    if any(k in t for k in ("konut", "mortgage", "ev")):
+    if any(k in t for k in ("konut", "mortgage", "tapu")):
         return "Sence konut kredisi faizleri ne zaman düşer? Yorumlara yaz"
-    if any(k in t for k in ("kredi", "erken", "taksit")):
+    if any(k in t for k in ("kredi", "erken kapama", "taksit")):
         return "Kredi çekerken en çok hangi bankayı tercih ediyorsun? Yorumlara yaz"
     if any(k in t for k in ("kıdem", "tazminat")):
         return "Kıdem tazminatı tavanı sence yeterli mi? Yorumlara yaz"
