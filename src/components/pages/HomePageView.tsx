@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, FileSpreadsheet, Lock, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileSpreadsheet, Lock, Smartphone, Sparkles } from "lucide-react";
+import { SITE_CONFIG } from "@/config/site";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { HomeToolsGrid } from "@/components/home/HomeToolsGrid";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
@@ -87,6 +88,15 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 <BookOpen className="h-4 w-4" />
                 {t.hero.ctaSecondary}
               </Link>
+              <a
+                href={SITE_CONFIG.apps.amazonAppstore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-sm font-semibold text-amber-200 transition hover:border-amber-400/80 hover:bg-amber-500/25"
+              >
+                <Smartphone className="h-4 w-4" />
+                {isTr ? "Amazon Appstore (Android)" : "Get on Amazon Appstore"}
+              </a>
             </div>
 
             {/* Popular shortcuts (desktop/tablet; mobile already shows all 15 cards immediately below) */}

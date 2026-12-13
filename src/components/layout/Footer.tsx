@@ -70,6 +70,34 @@ export function Footer({ locale }: { locale: Locale }) {
                 </a>
               </div>
             </div>
+            <div className="pt-2">
+              <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                {locale === "tr" ? "Android Uygulaması" : "Android App"}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <a
+                  href={SITE_CONFIG.apps.amazonAppstore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="FinValio on Amazon Appstore"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/80 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-slate-900 transition hover:border-amber-500 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:border-amber-500"
+                >
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+                    <path d="M17.523 15.341a.75.75 0 0 1-.066 1.058C15.563 18.08 13.347 19 10.95 19c-3.09 0-5.88-1.41-7.823-3.656a.75.75 0 1 1 1.136-.982C5.93 16.29 8.33 17.5 10.95 17.5c2.05 0 3.95-.78 5.515-2.172a.75.75 0 0 1 1.058.013ZM19.5 14.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0v-1.36l-.618.436a.75.75 0 0 1-.864-1.226l1.8-1.27a.75.75 0 0 1 .432-.33ZM12 3a6 6 0 0 1 6 6v3.25a.75.75 0 0 1-1.5 0V9a4.5 4.5 0 1 0-9 0v3.25a.75.75 0 0 1-1.5 0V9a6 6 0 0 1 6-6Z" />
+                  </svg>
+                  <span>Amazon Appstore</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.apps.directApk}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="FinValio Direct Android APK"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
+                >
+                  <span>{locale === "tr" ? "APK İndir" : "Direct APK"}</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <div>
