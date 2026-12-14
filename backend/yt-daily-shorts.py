@@ -828,96 +828,108 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         }
 
     if day_idx == 10:
-        # FIRE Financial Independence
+        # 2027 Minimum Wage Scenarios (high-CTR Turkish pocket-money topic)
+        cur_net = float(tr.get("minWage2026Net", 28075.5))
+        s20 = round(cur_net * 1.20)
+        s25 = round(cur_net * 1.25)
+        s30 = round(cur_net * 1.30)
         return {
-            "title": "Erken Emeklilik (FIRE): Kaç Yılda Finansal Özgür Olursun? #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/emeklilik-ve-finansal-ozgurluk-fire-hesaplama/",
-            "hashtags": "#Shorts #FIRE #FinansalÖzgürlük #Yatırım #FinValio",
+            "title": f"2027 Asgari Ücret Ne Kadar Olur? %20–%30 Zam Hesabı! #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/",
+            "hashtags": "#Shorts #AsgariÜcret #2027AsgariÜcret #MaaşZammı #FinValio",
+            "commentQuestion": "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz",
             "scenes": [
                 {
-                    "chapter": "Finansal Özgürlükte %4 Kuralı",
-                    "kicker": "GÜNÜN ARACI: FIRE HESAPLAYICI",
-                    "headline": "Çalışmak Zorunda Kalmamak İçin Kaç TL Lazım?",
-                    "stat_label": "FIRE Hedef Formülü",
-                    "big_stat": "25x Yıllık",
-                    "sub_stat": "Yıllık giderinin 25 katı yatırım portföyü = %4 kuralıyla özgürlük!",
-                    "accent": "emerald",
-                    "caption": "Yıllık harcamanın 25 katına ulaştığında finansal özgürlük kapısı açılır!",
-                    "narration": "Çalışmak zorunda kalmadan yaşamak için ne kadar birikim gerekir? Finansal özgürlük yani FIRE formülünde temel hedef, yıllık harcamanın 25 katı büyüklüğünde bir portföydür.",
+                    "chapter": "2027 Asgari Ücret Zam Senaryoları",
+                    "kicker": "2027 ASGARİ ÜCRET HESAPLAMA",
+                    "headline": "2027 Asgari Ücret Net Kaç TL Olacak?",
+                    "stat_label": "Mevcut 2026 Net Asgari Ücret",
+                    "big_stat": f"₺{fmt_tr(cur_net)}",
+                    "sub_stat": "Komisyon masada — %20, %25 ve %30 zamda net maaş ne olur?",
+                    "accent": "crimson",
+                    "caption": f"Mevcut net {fmt_tr(cur_net)} TL! Peki %20, %25 veya %30 zam gelirse kaç TL olur?",
+                    "narration": f"2027 asgari ücret ne kadar olacak? Mevcut {fmt_tr(cur_net)} lira net maaşa yüzde 20, 25 ve 30 zam senaryolarına bakalım.",
                 },
                 {
-                    "chapter": "Tasarruf Oranı Yılları Nasıl Kısaltır?",
-                    "kicker": "AYLIK BİRİKİM & REEL GETİRİ",
-                    "headline": "Tasarruf Oranını Artırmak Emekliliği Öne Çeker",
-                    "stat_label": "Reel Bileşik Büyüme",
-                    "big_stat": "10–15 Yıl",
-                    "sub_stat": "Gelirinin %40–%50'sini düzenli yatıranlar çok daha erken hedefe ulaşır.",
+                    "chapter": "%20, %25 ve %30 Zam Tablosu",
+                    "kicker": "NET MAAŞ SENARYOLARI",
+                    "headline": "Zam Oranına Göre 2027 Net Asgari Ücret",
+                    "stat_label": "%25 Zam Senaryosu",
+                    "big_stat": f"₺{fmt_tr(s25)}",
+                    "sub_stat": "İşveren maliyeti ve vergi istisnası da bu oranla artıyor.",
                     "accent": "amber",
                     "bullets": [
-                        "Enflasyondan arındırılmış reel getiri hesabı",
-                        "Aylık yatırım ve hedef yıl projeksiyonu",
-                        "Yıl yıl pasif gelir ve portföy büyüme grafiği",
+                        f"%20 zam gelirse net: ₺{fmt_tr(s20)}",
+                        f"%25 zam gelirse net: ₺{fmt_tr(s25)}",
+                        f"%30 zam gelirse net: ₺{fmt_tr(s30)}",
                     ],
-                    "caption": "Aylık birikiminle hangi yıl finansal özgür olacağını grafikle gör!",
-                    "narration": "Gelirinden ayırdığın düzenli birikim ve enflasyon üstü reel getiriyle tam olarak kaç yıl sonra finansal özgürlüğe ulaşacağını yıl yıl görebilirsin.",
+                    "caption": f"%20'de {fmt_tr(s20)} TL, %25'te {fmt_tr(s25)} TL, %30'da {fmt_tr(s30)} TL!",
+                    "narration": f"Yüzde 20 zamda {fmt_tr(s20)} lira, yüzde 25'te {fmt_tr(s25)} lira, yüzde 30 zamda ise {fmt_tr(s30)} lira net oluyor.",
                 },
                 {
-                    "chapter": "Kendi FIRE Planını Oluştur",
-                    "kicker": "ÜCRETSİZ FIRE SİMÜLATÖRÜ",
-                    "headline": "Özgürlük Tarihini 10 Saniyede Hesapla",
-                    "stat_label": "FinValio FIRE Aracı",
+                    "chapter": "Kendi Zam Senaryonu Hesapla",
+                    "kicker": "2027 ZAM HESAPLAYICI",
+                    "headline": "Kendi Oranınla Net Maaşı Hemen Gör",
+                    "stat_label": "Canlı 2027 Zam Aracı",
                     "big_stat": "finvalio.com",
-                    "sub_stat": "Mevcut birikimini ve aylık yatırımını gir, özgürlük yılını gör.",
-                    "accent": "sky",
-                    "caption": "Kendi finansal özgürlük tarihini hesapla: finvalio.com/tr",
-                    "narration": "Kendi aylık harcamanı ve birikimini girip finansal özgürlük tarihini ücretsiz hesaplamak için finvalio.com adresini ziyaret et.",
+                    "sub_stat": "Resmî karar açıklandığı an canlı güncellenir.",
+                    "accent": "emerald",
+                    "caption": "Kendi zam oranını test et: finvalio.com/tr",
+                    "narration": "Kendi tahminini finvalio.com'dan ücretsiz hesaplayabilirsin.",
                 },
             ],
         }
 
-    # day_idx == 11: Compound Interest & Inflation Purchasing Power
+    # day_idx == 11: 1.000.000 TL Monthly Net Deposit Income (proven high-CTR topic)
+    d0 = deps[0] if len(deps) > 0 else {"bank": "Ziraat Dinamik", "ratePct": 45.0}
+    d1 = deps[1] if len(deps) > 1 else {"bank": "Hadi Bank", "ratePct": 44.0}
+    d2 = deps[2] if len(deps) > 2 else {"bank": "Anadolubank", "ratePct": 43.0}
+    m0 = round(1000000 * (d0["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100))
+    m1 = round(1000000 * (d1["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100))
+    m2 = round(1000000 * (d2["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100))
     return {
-        "title": "Aylık 5.000 TL Bileşik Getiriyle 10 Yılda Ne Kadar Olur? #Shorts",
-        "link": "https://finvalio.com/tr/hesaplayicilar/bilesik-getiri-ve-yatirim-hesaplama/",
-        "hashtags": "#Shorts #BileşikGetiri #Yatırım #Birikim #FinValio",
+        "title": f"1 Milyon TL Mevduat 32 Günde Net Kaç TL Getirir? (%{fmt_tr(d0['ratePct'], 1)}) #Shorts",
+        "link": "https://finvalio.com/tr/banka-faiz-oranlari/",
+        "hashtags": "#Shorts #MevduatFaizi #1MilyonTL #BankaFaizleri #FinValio",
+        "commentQuestion": "1 milyon TL olsa mevduata mı, altına mı yatırırsın? Yorumlara yaz",
         "scenes": [
             {
-                "chapter": "Bileşik Getirinin Kartopu Etkisi",
-                "kicker": "GÜNÜN ARACI: BİLEŞİK GETİRİ",
-                "headline": "Küçük Düzenli Yatırımlar Nasıl Büyük Servete Dönüşür?",
-                "stat_label": "Kartopu Etkisi",
-                "big_stat": "Getirinin Getirisi",
-                "sub_stat": "Kazanılan her getiri yeniden yatırıma dönünce büyüme katlanır.",
-                "accent": "emerald",
-                "caption": "Bileşik getiride en büyük farkı başlangıç parası değil, geçen zaman yaratır!",
-                "narration": "Küçük ama düzenli yatırımlar zamanla nasıl devasa bir birikime dönüşür? Sırrı, kazandığın getirinin de getiri ürettiği bileşik getiri yani kartopu etkisidir.",
+                "chapter": "1 Milyon TL 32 Günlük Net Getiri",
+                "kicker": "CANLI BANKA MEVDUAT YARIŞI",
+                "headline": "1 Milyon TL 32 Günde Stopaj Sonrası Ne Getirir?",
+                "stat_label": f"En Yüksek: {d0['bank']}",
+                "big_stat": f"₺{fmt_tr(m0)}",
+                "sub_stat": f"%{fmt_tr(d0['ratePct'], 2)} brüt faiz • %{fmt_tr(stopaj, 1)} stopaj düşülmüş net kazanç!",
+                "accent": "crimson",
+                "caption": f"1.000.000 TL bugün en yüksek bankada 32 günde net {fmt_tr(m0)} TL getiriyor!",
+                "narration": f"1 milyon liranın 32 günlük net mevduat getirisi ne kadar? Bugün en yüksek oran olan yüzde {fmt_tr(d0['ratePct'], 1)} ile stopaj sonrası net {fmt_tr(m0)} lira.",
             },
             {
-                "chapter": "Enflasyon vs Reel Büyüme",
-                "kicker": "NOMİNAL & REEL GETİRİ TABLOSU",
-                "headline": "Paranın Gerçek Alım Gücünü Koru",
-                "stat_label": "5 • 10 • 20 Yıl",
-                "big_stat": "Reel Kazanç",
-                "sub_stat": "Sadece nominal rakama değil, enflasyon sonrası gerçek alım gücüne bak.",
+                "chapter": "İlk 3 Banka Karşılaştırması",
+                "kicker": "15+ BANKA CANLI KIYAS",
+                "headline": "En Çok Kazandıran İlk 3 Banka",
+                "stat_label": "Stopaj Sonrası Net",
+                "big_stat": f"%{fmt_tr(d0['ratePct'], 1)}",
+                "sub_stat": "Bankalar arası fark 1 milyon TL'de binlerce lirayı buluyor.",
                 "accent": "amber",
                 "bullets": [
-                    "Başlangıç tutarı + aylık düzenli ekleme",
-                    "Yıllık getiri ve enflasyon sonrası reel değer",
-                    "Yıl yıl anapara vs bileşik kâr kırılımı",
+                    f"1. {d0['bank']} (%{fmt_tr(d0['ratePct'], 2)}): ₺{fmt_tr(m0)} net",
+                    f"2. {d1['bank']} (%{fmt_tr(d1['ratePct'], 2)}): ₺{fmt_tr(m1)} net",
+                    f"3. {d2['bank']} (%{fmt_tr(d2['ratePct'], 2)}): ₺{fmt_tr(m2)} net",
                 ],
-                "caption": "Aylık birikiminin 5, 10 ve 20 yıl sonraki gerçek değerini hemen gör!",
-                "narration": "FinValio Bileşik Getiri hesaplayıcısı ile hem nominal toplamını hem de enflasyondan arındırılmış gerçek alım gücünü yıl yıl görebilirsin.",
+                "caption": f"Lider {d0['bank']}: {fmt_tr(m0)} TL, {d1['bank']}: {fmt_tr(m1)} TL, {d2['bank']}: {fmt_tr(m2)} TL!",
+                "narration": f"İlk sırada {d0['bank']} {fmt_tr(m0)} lira, ikinci {d1['bank']} {fmt_tr(m1)} lira, üçüncü {d2['bank']} ise {fmt_tr(m2)} lira net ödüyor.",
             },
             {
-                "chapter": "Yatırım Planını Şimdi Simüle Et",
-                "kicker": "ÜCRETSİZ BİLEŞİK GETİRİ ARACI",
-                "headline": "Kendi Birikim Hedefini Hemen Test Et",
-                "stat_label": "FinValio Yatırım Aracı",
+                "chapter": "Kendi Tutarını Canlı Hesapla",
+                "kicker": "HER SABAH 08:00 GÜNCEL",
+                "headline": "Tüm Bankaları Tek Ekranda Karşılaştır",
+                "stat_label": "Canlı Mevduat Tablosu",
                 "big_stat": "finvalio.com",
-                "sub_stat": "15 ücretsiz finans hesaplayıcısıyla paranı bilinçli yönet.",
-                "accent": "sky",
-                "caption": "Bileşik getiri ve alım gücü simülasyonu: finvalio.com/tr",
-                "narration": "Kendi aylık birikim tutarınla 5, 10 veya 20 yıl sonraki hedefini görmek için finvalio.com adresini ücretsiz kullanabilirsin.",
+                "sub_stat": "Kendi tutarını gir, stopaj sonrası net getirini anında gör.",
+                "accent": "emerald",
+                "caption": "15+ bankanın canlı mevduat tablosu: finvalio.com/tr",
+                "narration": "Kendi tutarınla canlı karşılaştırma için finvalio.com'a bak.",
             },
         ],
     }
@@ -1078,7 +1090,7 @@ async def main():
             render_card(sc, date_label, idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} {comment_q}. Güncel verileri kaçırmamak için abone olup takip etmeyi unutmayın."
+                narration = f"{narration} Sen ne diyorsun, yoruma yaz — devamı için abone ol!"
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)

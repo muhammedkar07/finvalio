@@ -453,7 +453,7 @@ async def main():
             render_vertical_card(sc, spec["dateLabel"], idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} {comment_q}. Son dakika verilerini anında yakalamak için abone olup takip etmeyi unutmayın."
+                narration = f"{narration} Sen ne diyorsun, yoruma yaz — son dakika için abone ol!"
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)
