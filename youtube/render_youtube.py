@@ -769,17 +769,8 @@ async def build_video(spec_path: Path):
                     check=True,
                 )
             else:
-                # Render crisp graphic card with alternating dynamic Ken Burns zoom-in / zoom-out + broadcast mastering
-                frames_cnt = max(30, int(round(dur * 30)))
-                if idx % 2 == 0:
-                    z_expr = "min(zoom+0.00055,1.07)"
-                else:
-                    z_expr = "if(eq(on,1),1.065,max(1.0,zoom-0.0005))"
-                vf_motion = (
-                    f"scale={W}:{H},zoompan=z='{z_expr}':"
-                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s={W}x{H}:fps=30,"
-                    f"format=yuv420p,fade=t=in:st=0:d=0.14"
-                )
+                # Render crisp, rock-solid static graphic card (no zoompan jitter) + broadcast mastering
+                vf_motion = f"scale={W}:{H},format=yuv420p,fade=t=in:st=0:d=0.14"
                 subprocess.run(
                     [
                         "ffmpeg", "-y", "-loglevel", "error",

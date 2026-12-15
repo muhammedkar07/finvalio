@@ -1097,13 +1097,7 @@ async def main():
             chapters.append(f"{m:02d}:{s:02d} {sc['chapter']}")
             elapsed += dur
             fx = "highpass=f=75,equalizer=f=160:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.5:g=-1.5,acompressor=threshold=-18dB:ratio=2.8:attack=15:release=140,loudnorm=I=-14:TP=-1.5:LRA=8"
-            frames_cnt = max(24, int(round(dur * 24)))
-            z_expr = "min(zoom+0.00055,1.06)" if idx % 2 == 0 else "if(eq(on,1),1.06,max(1.0,zoom-0.00055))"
-            vf_motion = (
-                f"scale=1080:1920,zoompan=z='{z_expr}':"
-                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames_cnt}:s=1080x1920:fps=24,"
-                f"format=yuv420p,fade=t=in:st=0:d=0.14"
-            )
+            vf_motion = "scale=1080:1920,format=yuv420p,fade=t=in:st=0:d=0.14"
             subprocess.run([
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-loop", "1", "-i", str(png), "-i", str(mp3),
