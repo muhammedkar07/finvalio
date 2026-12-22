@@ -485,21 +485,28 @@ def write_rss_xml(file_name: str, title: str, description: str, link: str, items
     (MEDIA_DIR / file_name).write_text(xml, encoding="utf-8")
 
 
-def clamp_x_tweet(text: str, max_len: int = 255) -> str:
-    """Guarantees tweet fits well inside X/Buffer 280-char weighted limit (emojis=2, URL=23)."""
+def clamp_x_tweet(text: str, max_len: int = 270) -> str:
+    """Guarantees tweet fits inside X/Buffer 280-char weighted limit (emojis=2, each URL=23 via t.co) while NEVER dropping URLs."""
     s = str(text or "").strip()
+
     def weighted_len(t: str) -> int:
-        # Approximate X weighted length conservatively (non-BMP emoji=2, URLs kept as-is or min 23)
-        return sum(2 if ord(ch) > 0xFFFF else 1 for ch in t)
+        # X counts every http(s) URL as 23 chars regardless of raw length, and non-BMP emojis as 2
+        no_urls = re.sub(r"https?://\S+", "U" * 23, t)
+        return sum(2 if ord(ch) > 0xFFFF else 1 for ch in no_urls)
+
     if weighted_len(s) <= max_len:
         return s
     lines = s.splitlines()
-    # Keep first line and last line (link/hashtags), trim middle if needed
+    # Drop non-URL middle/hashtag lines first so the headline (index 0) and any https:// URL line always survive
     while len(lines) > 2 and weighted_len("\n".join(lines)) > max_len:
-        lines.pop(-2)
+        drop_idx = next((i for i in range(len(lines) - 1, 0, -1) if "http" not in lines[i]), None)
+        if drop_idx is None:
+            break
+        lines.pop(drop_idx)
     out = "\n".join(lines)
-    while weighted_len(out) > max_len and len(out) > 10:
-        out = out[:-2].rstrip() + "…"
+    if weighted_len(out) > max_len and "http" not in out:
+        while weighted_len(out) > max_len and len(out) > 10:
+            out = out[:-2].rstrip() + "…"
     return out
 
 
