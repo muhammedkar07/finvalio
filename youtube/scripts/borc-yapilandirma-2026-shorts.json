@@ -1,7 +1,10 @@
 {
   "slug": "borc-yapilandirma-2026-48-ay-72-ay-shorts",
   "mode": "shorts",
-  "voice": "tr-TR-EmelNeural",
+  "ttsProvider": "gemini",
+  "ttsModel": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "voiceStyle": "[warm, energetic, natural conversational tone]",
   "voiceRate": "+10%",
   "badge": "SON DAKİKA  •  DEV BORÇ YAPILANDIRMA",
   "subtitle": "BDDK 48 Ay Kredi Kartı & GİB %18 Vergi Taksidi",

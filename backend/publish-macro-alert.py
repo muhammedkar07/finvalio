@@ -11,6 +11,7 @@ Usage:
   python3 /opt/finvalio-api/publish-macro-alert.py /path/to/event.json
 """
 import asyncio
+import base64
 import datetime
 import json
 import math
@@ -19,6 +20,9 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 from email.utils import format_datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -34,6 +38,14 @@ LOG_FILE = MEDIA_DIR / "publish-log.json"
 
 VOICE = "tr-TR-EmelNeural"
 VOICE_RATE = "+10%"
+GEMINI_TTS_VOICE = os.environ.get("GEMINI_TTS_VOICE", "Charon")
+GEMINI_TTS_STYLE = os.environ.get("GEMINI_TTS_STYLE", "[warm, energetic, natural conversational tone]")
+GEMINI_TTS_MODELS = [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+]
 
 FONT_BOLD = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -347,7 +359,81 @@ def render_x_card(spec: dict, out_png: Path):
     img.save(out_png, "PNG")
 
 
+def _load_gemini_key() -> str | None:
+    key = os.environ.get("GEMINI_API_KEY")
+    if key:
+        return key.strip()
+    for p in (Path("/opt/finvalio-api/gemini.env"), Path("/opt/finvalio-api/social.env"), Path("D:/youtube/.env")):
+        try:
+            if p.exists():
+                for ln in p.read_text(encoding="utf-8").splitlines():
+                    s = ln.strip()
+                    if s.startswith("GEMINI_API_KEY="):
+                        v = s.split("=", 1)[1].strip().strip('"').strip("'")
+                        if v:
+                            return v
+        except Exception:
+            pass
+    return None
+
+
+def _encode_gemini_mp3(raw_audio: bytes, mime_type: str, out_mp3: Path) -> bool:
+    mime = (mime_type or "").lower()
+    is_pcm = ("l16" in mime or "pcm" in mime) and "wav" not in mime
+    suffix = ".pcm" if is_pcm else (".wav" if "wav" in mime else ".bin")
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as fh:
+        fh.write(raw_audio)
+        tmp_path = Path(fh.name)
+    try:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        if is_pcm:
+            rate_m = re.search(r"rate=(\d+)", mime)
+            ch_m = re.search(r"channels=(\d+)", mime)
+            cmd += ["-f", "s16le", "-ar", rate_m.group(1) if rate_m else "24000", "-ac", ch_m.group(1) if ch_m else "1"]
+        cmd += ["-i", str(tmp_path), "-af", "highpass=f=65,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)]
+        subprocess.run(cmd, check=True)
+        return out_mp3.exists() and out_mp3.stat().st_size > 1000
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _synth_gemini_once(text: str, out_mp3: Path, voice_name: str = GEMINI_TTS_VOICE) -> bool:
+    api_key = _load_gemini_key()
+    if not api_key:
+        return False
+    prompt = f"{GEMINI_TTS_STYLE} {text.strip()}" if GEMINI_TTS_STYLE else text.strip()
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+        },
+    }).encode("utf-8")
+    for m in GEMINI_TTS_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+                ap = next((p.get("inlineData") for p in parts if p.get("inlineData")), None)
+                if ap and ap.get("data") and _encode_gemini_mp3(base64.b64decode(ap["data"]), ap.get("mimeType", "audio/wav"), out_mp3):
+                    return True
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt >= 1:
+                    break
+                if e.code not in (429, 500, 503):
+                    break
+                time.sleep(3 * (attempt + 1))
+            except Exception:
+                time.sleep(3 * (attempt + 1))
+    return False
+
+
 async def synth_tts(text: str, out_mp3: Path):
+    if await asyncio.to_thread(_synth_gemini_once, text, out_mp3, GEMINI_TTS_VOICE):
+        return
     for attempt in range(4):
         try:
             await edge_tts.Communicate(text=text, voice=VOICE, rate=VOICE_RATE).save(str(out_mp3))

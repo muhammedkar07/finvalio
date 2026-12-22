@@ -10,6 +10,7 @@ Usage:
   python youtube/render_youtube.py youtube/scripts/kasim-2026-enflasyon-shorts.json
 """
 import asyncio
+import base64
 import json
 import math
 import os
@@ -18,6 +19,9 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 import wave
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -591,7 +595,148 @@ def render_thumbnail(meta: dict, out_png: Path):
     img.save(out_png, "PNG")
 
 
-async def synth_tts(text: str, voice: str, rate: str, out_mp3: Path):
+GEMINI_TTS_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_TTS_MODELS = [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+]
+
+
+def _load_gemini_api_key() -> str | None:
+    key = os.getenv("GEMINI_API_KEY")
+    if key:
+        return key.strip()
+    for candidate in (ROOT / ".env", Path("D:/youtube/.env")):
+        try:
+            if candidate.exists():
+                for line in candidate.read_text(encoding="utf-8").splitlines():
+                    s = line.strip()
+                    if s.startswith("GEMINI_API_KEY="):
+                        val = s.split("=", 1)[1].strip().strip('"').strip("'")
+                        if val:
+                            return val
+        except Exception:
+            pass
+    return None
+
+
+def _encode_gemini_audio_to_mp3(raw_audio: bytes, mime_type: str, out_mp3: Path) -> bool:
+    mime = (mime_type or "").lower()
+    is_pcm = ("l16" in mime or "pcm" in mime) and "wav" not in mime
+    suffix = ".pcm" if is_pcm else (".wav" if "wav" in mime else ".bin")
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as fh:
+        fh.write(raw_audio)
+        tmp_path = Path(fh.name)
+    try:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        if is_pcm:
+            rate_m = re.search(r"rate=(\d+)", mime)
+            ch_m = re.search(r"channels=(\d+)", mime)
+            sample_rate = rate_m.group(1) if rate_m else "24000"
+            channels = ch_m.group(1) if ch_m else "1"
+            cmd += ["-f", "s16le", "-ar", sample_rate, "-ac", channels]
+        cmd += [
+            "-i", str(tmp_path),
+            "-af", "highpass=f=65,loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-ar", "44100",
+            "-ac", "2",
+            "-c:a", "libmp3lame",
+            "-b:a", "192k",
+            str(out_mp3),
+        ]
+        subprocess.run(cmd, check=True)
+        return out_mp3.exists() and out_mp3.stat().st_size > 1000
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _synth_gemini_tts(text: str, voice_name: str, style: str, out_mp3: Path, model: str | None = None) -> str:
+    api_key = _load_gemini_api_key()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY not found in env, .env, or D:/youtube/.env")
+    primary = model or os.getenv("GEMINI_TTS_MODEL") or GEMINI_TTS_MODELS[0]
+    models = [primary] + [m for m in GEMINI_TTS_MODELS if m != primary]
+    clean_style = (style or "").strip()
+    if clean_style and not (clean_style.startswith("[") and clean_style.endswith("]")):
+        clean_style = f"[{clean_style}]"
+    prompt = f"{clean_style} {text.strip()}" if clean_style else text.strip()
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice_name},
+                }
+            },
+        },
+    }).encode("utf-8")
+
+    last_err = None
+    for m in models:
+        url = f"{GEMINI_TTS_URL.format(model=m)}?key={api_key}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                candidates = data.get("candidates") or []
+                parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
+                audio_part = next((p.get("inlineData") for p in parts if p.get("inlineData")), None)
+                if audio_part and audio_part.get("data"):
+                    raw = base64.b64decode(audio_part["data"])
+                    mime = audio_part.get("mimeType", "audio/wav")
+                    if _encode_gemini_audio_to_mp3(raw, mime, out_mp3):
+                        return m
+                last_err = RuntimeError(f"Gemini TTS empty audio ({m})")
+                time.sleep(2)
+            except urllib.error.HTTPError as e:
+                body_txt = ""
+                try:
+                    body_txt = e.read().decode("utf-8", errors="ignore")[:250]
+                except Exception:
+                    pass
+                last_err = RuntimeError(f"Gemini TTS HTTP {e.code} ({m}): {body_txt}")
+                if e.code == 429:
+                    if "quota" in body_txt.lower() and attempt >= 1:
+                        break
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                if e.code in (500, 503):
+                    time.sleep(4 * (attempt + 1))
+                    continue
+                break
+            except Exception as e:
+                last_err = e
+                time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"Gemini TTS failed ({voice_name}): {last_err}")
+
+
+async def synth_tts(
+    text: str,
+    voice: str,
+    rate: str,
+    out_mp3: Path,
+    provider: str | None = None,
+    style: str = "[warm, energetic, natural conversational tone]",
+    tts_model: str | None = None,
+):
+    use_gemini = (provider or "").strip().lower() == "gemini" or not re.match(r"^[a-z]{2}-[A-Z]{2}-", voice or "")
+    if use_gemini:
+        try:
+            await asyncio.to_thread(_synth_gemini_tts, text, voice or "Charon", style, out_mp3, tts_model)
+            return
+        except Exception as e:
+            print(f"[render_youtube] Gemini TTS fallback to edge-tts ({e})", file=sys.stderr)
+            voice = "tr-TR-EmelNeural"
+
     last_err = None
     for attempt in range(4):
         try:
@@ -692,7 +837,10 @@ def synth_ambient_bed(wav_path: Path, duration_sec: float = 12.0, sr: int = 4410
 async def build_video(spec_path: Path):
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     mode = spec.get("mode", "shorts")
-    voice = spec.get("voice", "en-AU-WilliamMultilingualNeural")
+    voice = spec.get("voice", "Charon")
+    tts_provider = spec.get("ttsProvider")
+    voice_style = spec.get("voiceStyle", "[warm, energetic, natural conversational tone]")
+    tts_model = spec.get("ttsModel")
     rate = spec.get("voiceRate", "+2%")
     slug = spec.get("slug", spec_path.stem)
     out_dir = ROOT / "youtube" / "output"
@@ -729,7 +877,15 @@ async def build_video(spec_path: Path):
             else:
                 render_long_scene(sc, spec, idx, total, png)
 
-            await synth_tts(sc["narration"], voice=voice, rate=rate, out_mp3=mp3)
+            await synth_tts(
+                sc["narration"],
+                voice=voice,
+                rate=rate,
+                out_mp3=mp3,
+                provider=tts_provider,
+                style=voice_style,
+                tts_model=tts_model,
+            )
             dur = get_audio_duration(mp3) + 0.35
 
             start_ts = elapsed
