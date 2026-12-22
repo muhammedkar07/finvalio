@@ -5,7 +5,6 @@ import { CalcActionBar, NumberField, StatCard } from "@/components/calculators/C
 import rates from "@/data/rates.json";
 import {
   calculateTrMemur2027,
-  calculateTrMinWage2027,
   calculateTrRetiree2027,
   calculateTrYdo2027,
   calculateUsCola2027,
@@ -25,7 +24,7 @@ const MEMUR_PRESETS = [
 
 export function Raises2027Calculator({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
-  const [tab, setTab] = useState<"memur" | "emekli" | "asgari" | "ydo" | "us-2027">(
+  const [tab, setTab] = useState<"memur" | "emekli" | "ydo" | "us-2027">(
     isTr ? "memur" : "us-2027"
   );
 
@@ -38,9 +37,6 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
   const [emekliNet, setEmekliNet] = useState<number>(22500);
   const [emekliCpi6m, setEmekliCpi6m] = useState<number>(rates.tr.jan2027SskBagkurProjectedTotalPct);
   const [emekliWelfare, setEmekliWelfare] = useState<number>(0);
-
-  // TR 2027 Asgari Ücret (22 Aralık 2026 Resmî ÇSGB Açıklaması: Net 36.521 TL / +%30,08)
-  const [asgariRaise, setAsgariRaise] = useState<number>(rates.tr.minWage2027RaisePct);
 
   // TR 2027 YDO (Resmi Gazete %27,83)
   const [ydoPct, setYdoPct] = useState<number>(rates.tr.ydo2027OfficialPct);
@@ -66,7 +62,6 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
     [emekliNet, emekliCpi6m, emekliWelfare]
   );
 
-  const asgariRes = useMemo(() => calculateTrMinWage2027(asgariRaise), [asgariRaise]);
   const ydoRes = useMemo(() => calculateTrYdo2027(ydoPct, mtv2026), [ydoPct, mtv2026]);
   const colaRes = useMemo(() => calculateUsCola2027(usBenefit), [usBenefit]);
 
@@ -103,7 +98,6 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
     setEmekliNet(22500);
     setEmekliCpi6m(rates.tr.jan2027SskBagkurProjectedTotalPct);
     setEmekliWelfare(0);
-    setAsgariRaise(rates.tr.minWage2027RaisePct);
     setYdoPct(rates.tr.ydo2027OfficialPct);
     setMtv2026(6200);
     setUsBenefit(2095);
@@ -114,7 +108,6 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
   const tabs = [
     { id: "memur" as const, label: isTr ? "Ocak 2027 Memur & Kıdem" : "TR 2027 Civil Servant" },
     { id: "emekli" as const, label: isTr ? "SSK & Bağ-Kur Emekli" : "TR 2027 Retiree" },
-    { id: "asgari" as const, label: isTr ? "2027 Asgari Ücret" : "TR 2027 Min Wage" },
     { id: "ydo" as const, label: isTr ? "%27,83 YDO (MTV/Pasaport/IMEI)" : "TR 27.83% Fees & MTV" },
     { id: "us-2027" as const, label: isTr ? "ABD 2027 IRS & %3,6 COLA" : "US 2027 IRS & 3.6% COLA" },
   ];
@@ -281,61 +274,6 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
               label={isTr ? "Aylık Net Artış" : "Monthly Increase"}
               value={`+${formatCurrency(emekliRes.monthlyIncrease, "TRY")}`}
               sublabel={`${isTr ? "Yıllık Fark" : "Annual Diff"}: +${formatCurrency(emekliRes.annualIncrease, "TRY", 0)}`}
-            />
-          </div>
-        </div>
-      ) : tab === "asgari" ? (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <NumberField
-              label={isTr ? "2027 Asgari Ücret Zam Senaryosu (%)" : "2027 Min Wage Increase (%)"}
-              value={asgariRaise}
-              onChange={setAsgariRaise}
-              min={10}
-              max={60}
-              step={1}
-              suffix="%"
-              slider
-            />
-            <div className="flex flex-wrap gap-1.5">
-              {[20, 25, 27.83, 30, 35].map((pct) => (
-                <button
-                  key={pct}
-                  type="button"
-                  onClick={() => setAsgariRaise(pct)}
-                  className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${
-                    asgariRaise === pct
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                      : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
-                  }`}
-                >
-                  %{pct}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-7">
-            <StatCard
-              highlight
-              label={isTr ? "2027 Tahmini Net Asgari Ücret" : "Projected 2027 Net Min Wage"}
-              value={formatCurrency(asgariRes.newNet, "TRY")}
-              sublabel={`+${formatCurrency(asgariRes.netIncrease, "TRY")} / ${isTr ? "ay artış" : "mo"}`}
-            />
-            <StatCard
-              label={isTr ? "2027 Tahmini Brüt Asgari Ücret" : "Projected 2027 Gross Min Wage"}
-              value={formatCurrency(asgariRes.newGross, "TRY")}
-              sublabel={`SGK+İşs.: ${formatCurrency(asgariRes.sgkEmployee + asgariRes.unemploymentEmployee, "TRY")}`}
-            />
-            <StatCard
-              label={isTr ? "İşverene Toplam Maliyet (Teşvikli)" : "Employer Cost (5pt Incentive)"}
-              value={formatCurrency(asgariRes.employerCostIncentive, "TRY")}
-              sublabel={`${isTr ? "Teşviksiz" : "Standard"}: ${formatCurrency(asgariRes.employerCostStandard, "TRY")}`}
-            />
-            <StatCard
-              label={isTr ? "Yeni 2027 BES %30 Devlet Katkısı Tavanı" : "New 2027 BES Annual Cap"}
-              value={formatCurrency(asgariRes.newBesAnnualMatchCap, "TRY", 0)}
-              sublabel={isTr ? "Yıllık maks. devlet katkısı" : "Max annual 30% state match"}
             />
           </div>
         </div>
