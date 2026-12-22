@@ -1,0 +1,72 @@
+{
+  "slug": "borc-yapilandirma-2026-48-ay-72-ay-shorts",
+  "mode": "shorts",
+  "voice": "tr-TR-EmelNeural",
+  "voiceRate": "+10%",
+  "badge": "SON DAKİKA  •  DEV BORÇ YAPILANDIRMA",
+  "subtitle": "BDDK 48 Ay Kredi Kartı & GİB %18 Vergi Taksidi",
+  "dateLabel": "22 ARALIK 2026",
+  "accent": "crimson",
+  "thumbAccent": "crimson",
+  "thumbBadge": "DEV YAPILANDIRMA",
+  "thumbText": "100 Bin TL Borç Ayda Kaç TL?",
+  "thumbStat": "₺4.579",
+  "thumbStatLabel": "48 AY AYLIK TAKSİT",
+  "ytTitle": "Dev Borç Yapılandırma Geldi! 100.000 TL Kredi Kartı 48 Ay & %18 Vergi Taksidi Hesabı #Shorts",
+  "scenes": [
+    {
+      "chapter": "Dev Borç Yapılandırma Başladı",
+      "kicker": "17 ARALIK BDDK & GİB RESMÎ GAZETE",
+      "headline": "Kredi Kartı ve Vergi Borcuna Dev Yapılandırma!",
+      "stat_label": "İKİ RESMÎ PAKET",
+      "big_stat": "48 & 72 AY",
+      "sub_stat": "Kredi kartında 48 ay (%2,94 tavan), vergide 72 aya kadar (%18 yıllık faiz).",
+      "accent": "crimson",
+      "caption": "Kredi kartına 48 ay (%2,94), vergi borcuna 72 ay (%18 yıllık tecil faizi) yapılandırma resmen başladı!",
+      "narration": "Türkiye'de milyonlarca borçluyu ilgilendiren iki dev yapılandırma paketi resmen devreye girdi. Bireysel kredi kartı ve gecikmiş ihtiyaç kredisine 48 ay, vergi borcuna ise 72 aya kadar taksit geldi."
+    },
+    {
+      "chapter": "100.000 TL Kredi Kartı 48 Ay Hesabı",
+      "kicker": "BDDK KARARI • SON BAŞVURU 17 MART 2027",
+      "headline": "100.000 TL Kart Borcu Ayda Kaç TL?",
+      "stat_label": "AYLIK EŞİT TAKSİT",
+      "big_stat": "₺4.579",
+      "sub_stat": "TCMB %2,94 faiz tavanı + %30 KKDF/BSMV dahil gerçek aylık taksit.",
+      "accent": "emerald",
+      "bullets": [
+        "Efektif aylık maliyet: %3,822 (KKDF+BSMV dahil)",
+        "48 ay toplam ödeme: ~₺219.774",
+        "%50 ödenince (24. ay) kart limiti açılıyor"
+      ],
+      "caption": "100.000 TL kredi kartı borcu 48 ayda aylık ₺4.579! %50'si ödenmeden kart limiti artmıyor.",
+      "narration": "Peki 100 bin lira kredi kartı borcunu 48 ay yapılandırırsan ne ödersin? Yüzde 2,94 faiz tavanı ve KKDF BSMV vergileriyle aylık taksit 4 bin 579 lira oluyor. Unutma, borcun yarısı ödenmeden kart limiti artmıyor ve son başvuru 17 Mart 2027."
+    },
+    {
+      "chapter": "GİB %18 Faizli Vergi & MTV Taksidi",
+      "kicker": "SERİ: B SIRA NO: 21 • SON BAŞVURU 5 ŞUBAT 2027",
+      "headline": "Vergi Borcunda Yıllık %18 Faiz Fırsatı!",
+      "stat_label": "500.000 TL • 48 AY",
+      "big_stat": "₺14.245/AY",
+      "sub_stat": "10 milyon TL'ye kadar teminat yok! %10 ödenince Borcu Yoktur yazısı açılıyor.",
+      "accent": "amber",
+      "bullets": [
+        "KDV: 36 ay • Diğer vergi/MTV/ceza: 48–72 ay",
+        "10 milyon TL'ye kadar teminat istenmiyor",
+        "Taksit ödendikçe araç muayenesi serbest"
+      ],
+      "caption": "Vergi, MTV ve trafik cezalarında yıllık %18 tecil faizi! Son başvuru: 5 Şubat 2027 (e-Devlet / GİB).",
+      "narration": "Vergi, MTV ve trafik cezalarında ise yıllık yüzde 18 tecil faiziyle 72 aya kadar taksit var. 500 bin liralık vergi borcu 48 ayda aylık ortalama 14 bin 245 lira oluyor, 10 milyon liraya kadar teminat bile istenmiyor. Son başvuru 5 Şubat 2027."
+    },
+    {
+      "chapter": "Kendi Borcunu 5 Saniyede Hesapla",
+      "kicker": "ÜCRETSİZ BORÇ YAPILANDIRMA ARACI",
+      "headline": "Kendi Borcunun Taksidini Hemen Gör!",
+      "stat_label": "HESAPLAYICI & TAM REHBER",
+      "big_stat": "finvalio.com",
+      "sub_stat": "Sabit yorumdaki ve biodaki linkten kendi taksidini ücretsiz hesapla.",
+      "accent": "crimson",
+      "caption": "Kendi kredi kartı veya vergi borcunu hesapla: finvalio.com/tr/hesaplayicilar/borc-yapilandirma-hesaplama",
+      "narration": "Kendi kredi kartı ya da vergi borcunun aylık taksidini ve limit açılış ayını 5 saniyede ücretsiz hesaplamak için biodaki veya sabit yorumdaki finvalio.com linkine tıklayabilirsin. Yatırım tavsiyesi değil, resmî matematiktir."
+    }
+  ]
+}

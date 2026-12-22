@@ -58,6 +58,7 @@ const MOBILE_LABELS: Record<string, { tr: string; en: string }> = {
   "raises-2027": { tr: "2027 Zam & YDO", en: "2027 Raises" },
   "title-deed-mtv": { tr: "Tapu & MTV", en: "Tapu & MTV" },
   "overtime-leave": { tr: "Mesai & İzin", en: "Overtime PTO" },
+  "debt-restructuring": { tr: "Borç Yapılandırma", en: "Debt Restructure" },
 };
 
 const MOBILE_ICON_TINT: Record<CalculatorCategory, string> = {

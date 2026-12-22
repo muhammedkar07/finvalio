@@ -27,6 +27,8 @@ import {
   calculateTrOvertime,
   calculateTrAnnualLeave,
   calculateUsOvertime,
+  calculateBddkRestructuring,
+  calculateGibTaxRestructuring,
 } from "../src/lib/calculators";
 import { US_STATES, calculateUsStatePaycheck, getUsStateBySlug } from "../src/lib/us-states";
 import rates from "../src/data/rates.json";
@@ -332,5 +334,36 @@ const usOt = calculateUsOvertime({
   effectiveTaxPct: 24,
 });
 approx(usOt.overtimePay15x, 456, 0.01, "US 1.5x OT");
+
+// 16. Dec 2026 Turkey Debt Restructuring (BDDK 48-mo @ 2.94% & GİB 18% Tecil)
+const bddk = calculateBddkRestructuring({
+  debtAmount: 100000,
+  termMonths: 48,
+  monthlyRatePct: 2.94,
+  includeKkdfBsmv: true,
+  currentRevolvingRatePct: 4.25,
+});
+approx(bddk.effectiveMonthlyRatePct, 3.822, 0.002, "BDDK Effective Rate");
+approx(bddk.monthlyInstallment, 4578.63, 1.0, "BDDK 100k 48m Installment");
+assert.equal(bddk.limitUnlockMonth, 24, "BDDK 50% Limit Unlock at Month 24");
+assert.ok(bddk.estimatedInterestSavingsVsRevolving > 60000, "BDDK Savings vs 4.25%");
+
+const gib = calculateGibTaxRestructuring({
+  debtAmount: 500000,
+  debtType: "vergi-48",
+  termMonths: 48,
+  annualTecilRatePct: 18,
+});
+approx(gib.totalTecilInterest, 183750, 1.0, "GİB 500k 48m 18% Tecil Interest");
+approx(gib.monthlyEqualInstallment, 14244.79, 0.5, "GİB 500k 48m Equal Installment");
+assert.equal(gib.requiredCollateral, 0, "GİB <=10M Collateral Free");
+
+const gibHigh = calculateGibTaxRestructuring({
+  debtAmount: 15000000,
+  debtType: "vergi-72",
+  termMonths: 72,
+  annualTecilRatePct: 18,
+});
+approx(gibHigh.requiredCollateral, 2500000, 1.0, "GİB 15M Collateral = 50% of 5M excess");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

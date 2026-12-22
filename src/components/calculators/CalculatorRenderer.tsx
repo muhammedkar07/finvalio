@@ -2,6 +2,7 @@
 
 import { CompoundCalculator } from "@/components/calculators/CompoundCalculator";
 import { DebtPayoffCalculator } from "@/components/calculators/DebtPayoffCalculator";
+import { DebtRestructuringCalculator } from "@/components/calculators/DebtRestructuringCalculator";
 import { DepositCalculator } from "@/components/calculators/DepositCalculator";
 import { EcommerceProfitCalculator } from "@/components/calculators/EcommerceProfitCalculator";
 import { FireCalculator } from "@/components/calculators/FireCalculator";
@@ -47,5 +48,7 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <TitleDeedMtvCalculator locale={locale} />;
     case "overtime-leave":
       return <OvertimeLeaveCalculator locale={locale} />;
+    case "debt-restructuring":
+      return <DebtRestructuringCalculator locale={locale} />;
   }
 }
