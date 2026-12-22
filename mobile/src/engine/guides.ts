@@ -1336,6 +1336,123 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "debt-restructuring-2026-2027",
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    relatedCalculatorId: "debt-restructuring",
+    en: {
+      slug: "turkey-2026-2027-debt-restructuring-guide",
+      title: "Turkey 2026–2027 Debt Restructuring Guide: BDDK 48-Month Credit Cards & GİB 18% Tax Deferral",
+      seoTitle: "Turkey Debt Restructuring Guide 2026-2027 (BDDK 48-Mo & GİB 18%) | FinValio",
+      seoDescription:
+        "Complete official guide to Turkey's December 2026 BDDK 48-month credit card/loan restructuring (2.94% cap, deadline Mar 17, 2027) and GİB 18% tax deferral up to 72 months.",
+      excerpt:
+        "Step-by-step breakdown of both official December 2026 Turkish restructuring packages: eligibility, interest caps, collateral exemptions, and application deadlines.",
+      readTimeMin: 6,
+      categoryLabel: "Credit & Tax Relief",
+      sections: [
+        {
+          heading: "1. BDDK 48-Month Credit Card, Personal Loan & KMH Restructuring (Dec 17, 2026)",
+          paragraphs: [
+            "On December 17, 2026, Turkey's Banking Regulation and Supervision Agency (BDDK) introduced a sweeping individual debt restructuring framework covering unpaid credit card balances, personal loans overdue by more than 30 days, and overdraft accounts (KMH).",
+            "Eligible borrowers can spread their balance over up to 48 monthly installments at a maximum nominal rate capped at TCMB's December 2026 reference rate of 2.94% per month (3.822% effective after 15% KKDF and 15% BSMV).",
+          ],
+          bullets: [
+            "Application Deadline: March 17, 2027 (within 3 months of the Dec 17, 2026 decision) via your bank's branch, mobile app, or call center.",
+            "50% Limit Freeze Rule: Credit card limits cannot be increased until at least 50% of the restructured debt has been repaid.",
+            "Not Automatic: Cardholders and borrowers must actively submit a restructuring request to their bank.",
+          ],
+        },
+        {
+          heading: "2. GİB 18% Annual Interest Tax Deferral up to 72 Months (Official Gazette Dec 3, 2026)",
+          paragraphs: [
+            "Published in the Official Gazette (No. 33449) under Tahsilat Genel Tebliği (Seri: B, Sıra No: 21), the Ministry of Treasury and Finance reduced deferral interest (tecil faizi) to 18% per year for eligible tax and public debts due on or before November 30, 2026.",
+            "Unlike a tax amnesty, past late charges remain included in the principal base, but the reduced 18% simple deferral interest and long maturities sharply cut monthly cash-flow pressure.",
+          ],
+          bullets: [
+            "Installment Limits: Up to 36 months for VAT (KDV); 48 months (liquidity ≥ 0.50), 60 months (0.30–0.50), or 72 months (≤ 0.30 hardship / municipalities) for other taxes.",
+            "10 Million TRY Collateral Exemption: Debts up to 10,000,000 TRY require zero collateral; above 10M TRY, only 50% of the excess requires collateral.",
+            "Deadline & Channels: Apply by February 5, 2027 via Dijital Vergi Dairesi (dijital.gib.gov.tr), e-Devlet, or your local tax office. First installment is due February 2027.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Are ÖTV and BSMV included in GİB's 18% tax restructuring?",
+          answer:
+            "No. ÖTV, BSMV, and 2026 provisional income/corporate taxes are excluded from Seri: B Sıra No: 21.",
+        },
+        {
+          question: "How much is the monthly payment on 100,000 TRY credit card debt over 48 months?",
+          answer:
+            "At the 2.94% TCMB cap plus 30% KKDF/BSMV tax (3.822% effective monthly rate), 100,000 TRY over 48 months equals roughly 4,579 TRY per month.",
+        },
+      ],
+    },
+    tr: {
+      slug: "2026-2027-borc-yapilandirma-rehberi",
+      title: "2026–2027 Dev Borç Yapılandırma Rehberi: BDDK 48 Ay Kredi Kartı & GİB %18 Vergi Taksitlendirme",
+      seoTitle: "2026-2027 Borç Yapılandırma Rehberi: 48 Ay Kredi Kartı & 72 Ay Vergi | FinValio",
+      seoDescription:
+        "17 Aralık 2026 BDDK 48 ay kredi kartı/ihtiyaç kredisi yapılandırması (%2,94 faiz tavanı) ve 3 Aralık 2026 GİB %18 tecil faizli 72 ay vergi/SGK borcu başvuru rehberi.",
+      excerpt:
+        "Türkiye'de milyonlarca borçluyu ilgilendiren BDDK 48 ay kredi kartı/kredi yapılandırması ve GİB %18 faizli 72 ay vergi taksitlendirmesinin şartları, faiz oranları ve son başvuru tarihleri.",
+      readTimeMin: 6,
+      categoryLabel: "Borç & Yapılandırma",
+      sections: [
+        {
+          heading: "1. BDDK 48 Ay Kredi Kartı, İhtiyaç Kredisi ve KMH Yapılandırması (17 Aralık 2026)",
+          paragraphs: [
+            "Bankacılık Düzenleme ve Denetleme Kurumu'nun (BDDK) 17 Aralık 2026 tarihli kararıyla bireysel borçlular için kapsamlı bir yeniden taksitlendirme kapısı açıldı. Karar tarihinde dönem borcu kısmen veya tamamen ödenmemiş bireysel kredi kartları ile ödemesi 30 günden fazla gecikmiş ihtiyaç kredileri ve kredili mevduat hesapları (KMH) 48 aya kadar yapılandırılabiliyor.",
+            "TCMB tarafından belirlenen Aralık 2026 referans oranı doğrultusunda kredi kartı yapılandırmalarında uygulanabilecek azami akdi faiz tavanı aylık %2,94 olarak sabitlendi. Yasal %15 KKDF ve %15 BSMV vergileri eklendiğinde efektif aylık maliyet %3,822 oluyor; bu oran yüksek gecikme/akdi kart faizlerine kıyasla aylık taksitte ciddi nefes aldırıyor.",
+          ],
+          bullets: [
+            "Son Başvuru Tarihi: 17 Mart 2027 (karar tarihinden itibaren 3 ay içinde bankanın mobil uygulaması, şubesi veya çağrı merkezinden talep edilmeli).",
+            "Otomatik Yansımaz: Borçlunun bankasına bizzat yapılandırma talebi iletmesi zorunludur.",
+            "%50 Limit Kuralı: Yapılandırılan kredi kartı borcunun en az yarısı (%50'si) ödenene kadar kart limitinde artış yapılamaz.",
+          ],
+        },
+        {
+          heading: "2. GİB %18 Tecil Faizli 36–72 Ay Vergi ve Kamu Borcu Yapılandırması (Seri: B Sıra No: 21)",
+          paragraphs: [
+            "3 Aralık 2026 tarihli ve 33449 sayılı Resmî Gazete'de yayımlanan Tahsilat Genel Tebliği (Seri: B, Sıra No: 21) ile Hazine ve Maliye Bakanlığı vergi dairelerine olan borçlarda cari tecil faizini yıllık %18 seviyesine çekti. 30 Kasım 2026 ve öncesinde vadesi geldiği hâlde ödenmemiş gelir/kurumlar vergisi, KDV, MTV, trafik cezası, OGS/HGS ve KYK öğrenim kredisi borçları bu kapsamda taksitlendirilebiliyor.",
+            "Bu düzenleme bir vergi affı (anapara silinmesi) değildir; vadeden başvuru gününe kadar işleyen gecikme zammı ana borca eklenir ve toplam tutar yıllık %18 basit tecil faiziyle 36 ila 72 ay arasında taksitlendirilir.",
+          ],
+          bullets: [
+            "Taksit Süreleri: KDV borçlarında en fazla 36 taksit; diğer vergi borçlarında likidite oranına göre 48 ay (≥0,50), 60 ay (0,30–0,50) veya 72 ay (≤0,30 çok zor durum ve belediyeler).",
+            "10 Milyon TL Teminat Muafiyeti: 10.000.000 TL'ye kadar olan borçlarda teminat aranmaz; aşan kısmın yalnızca %50'si oranında teminat istenir.",
+            "Kapsam Dışı Borçlar: ÖTV, BSMV ve 2026 yılı geçici vergileri bu tebliğ dışındadır.",
+            "Son Başvuru & İlk Taksit: En geç 5 Şubat 2027'ye kadar Dijital Vergi Dairesi (dijital.gib.gov.tr), e-Devlet veya vergi dairesinden başvuru yapılmalı; ilk taksit Şubat 2027'de başlar.",
+          ],
+        },
+        {
+          heading: "3. Borcu Yoktur Belgesi, Araç Muayenesi ve SGK Prim Borçları",
+          paragraphs: [
+            "GİB düzenlemesine paralel olarak SGK prim borçları için de tecil ve taksitlendirme süreçleri yürütülüyor. Yapılandırılan vergi borçlarının en az %10'u ödendiğinde ihale ve resmi işlemler için 'Borcu Yoktur' yazısı alınabiliyor. MTV ve trafik cezası borçlarını taksitlendiren araç sahipleri ise taksitlerini aksatmadıkları sürece araçlarının fenni muayenesini sorunsuz yaptırabiliyor.",
+            "Kendi borç tutarınıza göre aylık taksit, toplam faiz/vergi yükü, %50 limit açılış ayı ve 10 milyon TL teminat durumunu hemen görmek için aşağıdaki ücretsiz FinValio Borç Yapılandırma Hesaplayıcısı'nı kullanabilirsiniz.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "100.000 TL kredi kartı borcu 48 ay yapılandırılırsa ayda kaç TL ödenir?",
+          answer:
+            "TCMB %2,94 azami faiz tavanı ve %30 KKDF+BSMV vergisiyle (efektif aylık %3,822) 100.000 TL borcun 48 ay eşit taksiti yaklaşık 4.579 TL, toplam geri ödemesi ise ~219.774 TL olur. 24. taksit sonunda %50 eşiği geçilerek limit artışı yasağı kalkar.",
+        },
+        {
+          question: "500.000 TL vergi borcu %18 tecil faiziyle 48 ayda ayda ne kadar olur?",
+          answer:
+            "6183 sayılı Kanun basit tecil faizi hesabıyla 500.000 TL borç için 48 ayda toplam 183.750 TL tecil faizi oluşur; ortalama aylık eşit taksit yaklaşık 14.245 TL olur ve 10 milyon TL sınırının altında olduğu için teminat gerekmez.",
+        },
+        {
+          question: "Daha önce yapılandırma yapanlar %18 faizli yeni GİB düzenlemesine geçebilir mi?",
+          answer:
+            "Evet. Önceki tecil düzenlemeleri devam eden veya başvurusu değerlendirme aşamasında olan mükellefler de şartları taşımaları hâlinde 5 Şubat 2027'ye kadar başvurarak %18 faizli yeni düzenlemeden yararlanabilir.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

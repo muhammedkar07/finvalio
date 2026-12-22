@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03",
+  "lastUpdated": "2026-12-09",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -32,6 +32,7 @@
     "tax2026": {
       "standardDeduction": { "single": 16100, "married": 32200, "hoh": 24150 },
       "socialSecurityWageBase": 184500,
+      "k401EmployeeLimit": 24500,
       "brackets": {
         "single": [
           { "limit": 12400, "rate": 0.1 },
@@ -65,6 +66,7 @@
     "tax2027": {
       "standardDeduction": { "single": 16600, "married": 33200, "hoh": 24925 },
       "socialSecurityWageBase": 192300,
+      "k401EmployeeLimit": 25500,
       "brackets": {
         "single": [
           { "limit": 12800, "rate": 0.1 },
@@ -105,11 +107,25 @@
       "fieldsToUpdate": ["tr.jan2027Memur4MonthInflationDiffPct", "tr.jan2027Memur4MonthConfirmedTotalPct"]
     },
     {
+      "id": "us-fomc-dec-2026",
+      "date": "2026-12-09",
+      "country": "US",
+      "title": "Federal Reserve FOMC Interest Rate Decision (Dec 2026 • 4.00%–4.25%)",
+      "fieldsToUpdate": ["bank-rates.json:us.fedBenchmarkRange", "bank-rates.json:us.hysa", "bank-rates.json:us.mortgages"]
+    },
+    {
       "id": "tr-tcmb-ppk-dec-2026",
       "date": "2026-12-10",
       "country": "TR",
       "title": "TCMB PPK Faiz Kararı (Aralık 2026 • 14:00 TRT)",
       "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "us-bls-cpi-nov-2026",
+      "date": "2026-12-10",
+      "country": "US",
+      "title": "US BLS November 2026 CPI (08:30 ET / 16:30 TRT) & Freddie Mac PMMS (12:00 ET / 20:00 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages", "bank-rates.json:us.hysa"]
     },
     {
       "id": "tr-min-wage-2027",
@@ -126,11 +142,25 @@
       "fieldsToUpdate": ["tr.jan2027MemurProjectedTotalPct", "tr.jan2027SskBagkurProjectedTotalPct", "tr.severanceCap2026H2", "tr.legalRentIncreaseCapPct"]
     },
     {
+      "id": "us-bls-cpi-dec-2026",
+      "date": "2027-01-13",
+      "country": "US",
+      "title": "US BLS December 2026 CPI Release (08:30 ET / 16:30 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
+    },
+    {
       "id": "tr-tcmb-ppk-jan-2027",
       "date": "2027-01-21",
       "country": "TR",
       "title": "TCMB PPK Faiz Kararı (Ocak 2027 • 14:00 TRT)",
       "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "us-fomc-jan-2027",
+      "date": "2027-01-27",
+      "country": "US",
+      "title": "Federal Reserve FOMC Interest Rate Decision (Jan 2027 • 14:00 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.fedBenchmarkRange", "bank-rates.json:us.hysa", "bank-rates.json:us.mortgages"]
     },
     {
       "id": "tr-tuik-jan-2027",
@@ -140,11 +170,32 @@
       "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
     },
     {
+      "id": "us-bls-cpi-jan-2027",
+      "date": "2027-02-11",
+      "country": "US",
+      "title": "US BLS January 2027 CPI Release (08:30 ET / 16:30 TRT)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
+    },
+    {
       "id": "tr-tuik-feb-2027",
       "date": "2027-03-03",
       "country": "TR",
       "title": "TÜİK Şubat 2027 Enflasyon Verisi (10:00 TRT)",
       "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "us-bls-cpi-feb-2027",
+      "date": "2027-03-10",
+      "country": "US",
+      "title": "US BLS February 2027 CPI Release (08:30 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
+    },
+    {
+      "id": "us-fomc-mar-2027",
+      "date": "2027-03-17",
+      "country": "US",
+      "title": "Federal Reserve FOMC Interest Rate Decision (Mar 2027 • 14:00 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.fedBenchmarkRange", "bank-rates.json:us.hysa", "bank-rates.json:us.mortgages"]
     },
     {
       "id": "tr-tcmb-ppk-mar-2027",
@@ -161,11 +212,25 @@
       "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
     },
     {
+      "id": "us-bls-cpi-mar-2027",
+      "date": "2027-04-13",
+      "country": "US",
+      "title": "US BLS March 2027 CPI Release (08:30 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
+    },
+    {
       "id": "tr-tcmb-ppk-apr-2027",
       "date": "2027-04-22",
       "country": "TR",
       "title": "TCMB PPK Faiz Kararı (Nisan 2027 • 14:00 TRT)",
       "fieldsToUpdate": ["bank-rates.json:tr.tcmbPolicyRatePct", "bank-rates.json:tr.nextPpkDate"]
+    },
+    {
+      "id": "us-fomc-apr-2027",
+      "date": "2027-04-28",
+      "country": "US",
+      "title": "Federal Reserve FOMC Interest Rate Decision (Apr 2027 • 14:00 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.fedBenchmarkRange", "bank-rates.json:us.hysa", "bank-rates.json:us.mortgages"]
     },
     {
       "id": "tr-tuik-apr-2027",
@@ -175,11 +240,32 @@
       "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
     },
     {
+      "id": "us-bls-cpi-apr-2027",
+      "date": "2027-05-12",
+      "country": "US",
+      "title": "US BLS April 2027 CPI Release (08:30 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
+    },
+    {
       "id": "tr-tuik-may-2027",
       "date": "2027-06-03",
       "country": "TR",
       "title": "TÜİK Mayıs 2027 Enflasyon Verisi (10:00 TRT)",
       "fieldsToUpdate": ["tr.legalRentIncreaseCapPct", "tr.legalRentIncreaseMonth"]
+    },
+    {
+      "id": "us-fomc-jun-2027",
+      "date": "2027-06-09",
+      "country": "US",
+      "title": "Federal Reserve FOMC Interest Rate Decision (Jun 2027 • 14:00 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.fedBenchmarkRange", "bank-rates.json:us.hysa", "bank-rates.json:us.mortgages"]
+    },
+    {
+      "id": "us-bls-cpi-may-2027",
+      "date": "2027-06-10",
+      "country": "US",
+      "title": "US BLS May 2027 CPI Release (08:30 ET)",
+      "fieldsToUpdate": ["bank-rates.json:us.mortgages"]
     },
     {
       "id": "tr-tcmb-ppk-jun-2027",

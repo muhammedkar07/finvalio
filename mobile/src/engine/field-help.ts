@@ -16,6 +16,36 @@ export interface HelpRule {
 
 const HELP_RULES: HelpRule[] = [
   {
+    id: "bddk-restructuring-rate",
+    match: /yapılandırma faiz|restructuring rate/,
+    tr: "BDDK 17 Aralık 2026 kararı kapsamında kredi kartı ve ihtiyaç kredisi yapılandırmasında uygulanan aylık nominal faiz oranıdır (TCMB Aralık 2026 azami tavanı %2,94).",
+    en: "Monthly nominal interest rate applied to BDDK Dec 2026 credit card and personal loan restructuring (capped at TCMB's 2.94% reference rate).",
+  },
+  {
+    id: "card-revolving-rate",
+    match: /akdi\/gecikme faizi|revolving rate/,
+    tr: "Yapılandırma yapmadığınızda kredi kartı veya KMH borcuna işleyen mevcut aylık akdi/gecikme faizi; yapılandırma tasarrufunu karşılaştırmak için kullanılır.",
+    en: "Standard monthly credit card revolving or overdue interest rate used as a baseline to measure restructuring interest savings.",
+  },
+  {
+    id: "gib-tax-debt",
+    match: /vergi \/ sgk borcu|tax \/ sgk debt/,
+    tr: "30 Kasım 2026 ve öncesi vadesi geçmiş, gecikme zammı dahil toplam vergi, MTV, trafik cezası veya SGK borç tutarınız.",
+    en: "Total eligible tax, MTV, traffic fine, or SGK public debt balance (including accrued late charges) due on or before Nov 30, 2026.",
+  },
+  {
+    id: "gib-installments",
+    match: /taksit sayısı|installments \(max/,
+    tr: "GİB Seri: B Sıra No: 21 kapsamında seçtiğiniz borç türüne göre ödeyeceğiniz toplam aylık taksit sayısı (KDV: en fazla 36 ay; diğer vergiler: 48–72 ay).",
+    en: "Total monthly installments under GIB Series B No. 21 (up to 36 months for VAT/KDV; 48–72 months for other eligible public debts).",
+  },
+  {
+    id: "gib-tecil-rate",
+    match: /tecil faizi|deferral interest/,
+    tr: "6183 sayılı Kanun kapsamında taksitlendirilen kamu borçlarına uygulanan yıllık basit tecil faizidir (3 Aralık 2026 Resmî Gazete ile %18 olarak sabitlenmiştir).",
+    en: "Annual simple deferral interest rate applied to restructured public debts under Law 6183 (reduced to 18%/year by the Dec 3, 2026 Official Gazette).",
+  },
+  {
     id: "swr",
     match: /swr|güvenli çekim|safe withdrawal/,
     tr: "Emeklilikte birikiminizi tüketmeden her yıl portföyden çekebileceğiniz oran. Dünyaca bilinen %4 kuralına göre yıllık giderinizin 25 katı birikim yeterlidir.",

@@ -11,6 +11,10 @@ export const SITE_CONFIG = {
     youtube: "https://www.youtube.com/@finvalio",
     youtubeChannelId: "UCY0u6xATa2ClxBfEHXxyu7g",
   },
+  apps: {
+    amazonAppstore: "https://www.amazon.com/dp/B0HLX379HN",
+    directApk: "https://github.com/muhammedkar07/finvalio/releases/latest",
+  },
   foundedYear: 2026,
   dataYear: 2026,
   adsense: {
