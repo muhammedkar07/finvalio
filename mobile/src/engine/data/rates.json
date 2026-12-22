@@ -1,9 +1,14 @@
 {
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-22",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
     "minWage2026Net": 28075.5,
+    "minWage2027Net": 36521,
+    "minWage2027GrossEstimated": 42965.88,
+    "minWage2027RaisePct": 30.08,
+    "minWage2027EmployerSupport": 2270,
+    "minWage2027Status": "official_csgb_announced",
     "severanceCap2026H1": 64948.77,
     "severanceCap2026H2": 73729.87,
     "ydo2027OfficialPct": 27.83,

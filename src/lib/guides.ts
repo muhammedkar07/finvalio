@@ -1398,7 +1398,7 @@ export const GUIDES: GuideDefinition[] = [
         "17 Aralık 2026 BDDK 48 ay kredi kartı/ihtiyaç kredisi yapılandırması (%2,94 faiz tavanı) ve 3 Aralık 2026 GİB %18 tecil faizli 72 ay vergi/SGK borcu başvuru rehberi.",
       excerpt:
         "Türkiye'de milyonlarca borçluyu ilgilendiren BDDK 48 ay kredi kartı/kredi yapılandırması ve GİB %18 faizli 72 ay vergi taksitlendirmesinin şartları, faiz oranları ve son başvuru tarihleri.",
-      readTimeMin: 6,
+      readTimeMin: 4,
       categoryLabel: "Borç & Yapılandırma",
       sections: [
         {
@@ -1430,7 +1430,7 @@ export const GUIDES: GuideDefinition[] = [
           heading: "3. Borcu Yoktur Belgesi, Araç Muayenesi ve SGK Prim Borçları",
           paragraphs: [
             "GİB düzenlemesine paralel olarak SGK prim borçları için de tecil ve taksitlendirme süreçleri yürütülüyor. Yapılandırılan vergi borçlarının en az %10'u ödendiğinde ihale ve resmi işlemler için 'Borcu Yoktur' yazısı alınabiliyor. MTV ve trafik cezası borçlarını taksitlendiren araç sahipleri ise taksitlerini aksatmadıkları sürece araçlarının fenni muayenesini sorunsuz yaptırabiliyor.",
-            "Kendi borç tutarınıza göre aylık taksit, toplam faiz/vergi yükü, %50 limit açılış ayı ve 10 milyon TL teminat durumunu hemen görmek için aşağıdaki ücretsiz FinValio Borç Yapılandırma Hesaplayıcısı'nı kullanabilirsiniz.",
+            "Kendi borç tutarınıza göre aylık taksit, toplam faiz/vergi yükü, %50 limit açılış ayı ve 10 milyon TL teminat durumunu hemen görmek için yukarıdaki ücretsiz FinValio Borç Yapılandırma Hesaplayıcısı'nı kullanabilirsiniz.",
           ],
         },
       ],
@@ -1449,6 +1449,101 @@ export const GUIDES: GuideDefinition[] = [
           question: "Daha önce yapılandırma yapanlar %18 faizli yeni GİB düzenlemesine geçebilir mi?",
           answer:
             "Evet. Önceki tecil düzenlemeleri devam eden veya başvurusu değerlendirme aşamasında olan mükellefler de şartları taşımaları hâlinde 5 Şubat 2027'ye kadar başvurarak %18 faizli yeni düzenlemeden yararlanabilir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "asgari-ucret-2027-rehberi",
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    relatedCalculatorId: "raises-2027",
+    en: {
+      slug: "turkey-2027-minimum-wage-36521-try-guide",
+      title: "Turkey 2027 Minimum Wage Announced: 36,521 TRY Net (+30.08%), Employer Cost & BES Cap",
+      seoTitle: "Turkey 2027 Minimum Wage: 36,521 TRY Net (+30.08%) | FinValio",
+      seoDescription:
+        "Official Dec 22, 2026 announcement: Turkey's 2027 net minimum wage rises 30.08% to 36,521 TRY/month with 2,270 TRY employer support. Full gross, SGK, and BES cap impact.",
+      excerpt:
+        "Complete breakdown of Turkey's official 2027 minimum wage (36,521 TRY net), employer support (2,270 TRY), estimated gross salary, and ripple effects on BES and SGK caps.",
+      readTimeMin: 4,
+      categoryLabel: "2027 Official Rates",
+      sections: [
+        {
+          heading: "Official 2027 Minimum Wage Figures (Effective Jan 1, 2027)",
+          paragraphs: [
+            "Following the third meeting of the Minimum Wage Determination Commission on December 22, 2026, Labor and Social Security Minister Vedat Işıkhan officially announced Turkey's 2027 net minimum wage at 36,521 TRY per month — a 30.08% increase (+8,445.50 TRY) over 2026's 28,075.50 TRY net wage.",
+            "Monthly employer minimum-wage support was simultaneously raised to 2,270 TRY per eligible employee. Because statutory minimum wage remains exempt from income and stamp taxes, employees keep 85% of gross after 14% SGK and 1% unemployment deductions (~42,966 TRY implied monthly gross).",
+          ],
+          bullets: [
+            "2027 Net Minimum Wage: 36,521 TRY/month (up from 28,075.50 TRY in 2026).",
+            "Annual Increase: +30.08% (+8,445.50 TRY/month net).",
+            "2027 Employer Support: 2,270 TRY/month per eligible worker.",
+            "2027 BES 30% State Match Cap: ~154,677 TRY/year (30% of 12× gross minimum wage).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "When does Turkey's 36,521 TRY net minimum wage take effect?",
+          answer:
+            "It takes effect on January 1, 2027, applying to January 2027 payrolls paid in early February 2027.",
+        },
+      ],
+    },
+    tr: {
+      slug: "2027-asgari-ucret-36521-tl-brut-isveren-maliyeti",
+      title: "2027 Asgari Ücret Açıklandı: Net 36.521 TL (+%30,08), Brüt, İşveren Maliyeti ve BES Tavanı",
+      seoTitle: "2027 Asgari Ücret 36.521 TL Oldu! Brüt, İşveren Maliyeti & BES | FinValio",
+      seoDescription:
+        "22 Aralık 2026 resmî açıklaması: 2027 net asgari ücret %30,08 artışla 36.521 TL, işveren desteği 2.270 TL oldu. Brüt hesap, SGK prim tavanı ve 2027 BES %30 devlet katkısı tavanı.",
+      excerpt:
+        "1 Ocak 2027'den itibaren geçerli 36.521 TL net asgari ücretin brüt karşılığı, 2.270 TL işveren desteği, SGK tavanı ve BES devlet katkısı üst limitine etkisi.",
+      readTimeMin: 4,
+      categoryLabel: "2027 Resmî Zamlar",
+      sections: [
+        {
+          heading: "1. 2027 Resmî Asgari Ücret Rakamları (22 Aralık 2026 ÇSGB)",
+          paragraphs: [
+            "Asgari Ücret Tespit Komisyonu'nun 22 Aralık 2026 tarihli üçüncü toplantısının ardından Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, 1 Ocak 2027 tarihinden itibaren geçerli olacak yeni asgari ücreti net 36.521 TL olarak açıkladı.",
+            "2026 yılında 28.075,50 TL olarak uygulanan net asgari ücrette toplam 8.445,50 TL (+%30,08) artış gerçekleşti. İşverenlere verilen aylık asgari ücret desteği ise 2027 yılı için 2.270 TL'ye yükseltildi.",
+          ],
+          bullets: [
+            "2027 Net Asgari Ücret: 36.521 TL (2026'ya göre +8.445,50 TL / +%30,08 artış).",
+            "Hesaplanan Brüt Karşılık (%14 SGK + %1 İşsizlik, vergi istisnası dahil): ~42.966 TL (nihai kuruşlu brüt tablosu Resmî Gazete ile kesinleşir).",
+            "2027 Aylık Asgari Ücret İşveren Desteği: 2.270 TL.",
+            "Yürürlük Tarihi: 1 Ocak 2027.",
+          ],
+        },
+        {
+          heading: "2. 36.521 TL Asgari Ücretle Değişen 4 Kritik Finans Kalemi",
+          paragraphs: [
+            "Asgari ücret yalnızca asgari ücretlileri değil; Türkiye'deki tüm maaşlı çalışanların bordrosundaki vergi istisnasını, BES devlet katkısı tavanını, SGK prime esas kazanç üst sınırını ve işsizlik maaşı alt/üst limitlerini doğrudan yukarı taşır.",
+            "Kendi maaşınızı, işveren maliyetinizi ve 2027 zam senaryolarınızı yukarıdaki ücretsiz FinValio 2027 Zam & Asgari Ücret Hesaplayıcısı üzerinden anında görebilirsiniz.",
+          ],
+          bullets: [
+            "Tüm Çalışanlara Vergi İstisnası: 1 Ocak 2027 itibarıyla tüm ücretlilerin bordrosundan yeni asgari ücrete tekabül eden gelir ve damga vergisi otomatik düşülür.",
+            "2027 BES %30 Devlet Katkısı Tavanı: Yıllık brüt asgari ücretin %30'u kadar (~154.677 TL) devlet katkısı hakkı doğar.",
+            "SGK Prime Esas Kazanç Tavanı (7,5 Kat): ~322.244 TL seviyesine yükselir.",
+            "İşsizlik Maaşı & GSS Primi: Brüt asgari ücrete endeksli tüm sosyal güvenlik kalemleri 1 Ocak 2027 itibarıyla güncellenir.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2027 net asgari ücret ne kadar oldu ve ne zaman geçerli?",
+          answer:
+            "22 Aralık 2026 resmî açıklamasına göre 2027 net asgari ücret %30,08 artışla 36.521 TL oldu ve 1 Ocak 2027 itibarıyla yürürlüğe girecek.",
+        },
+        {
+          question: "2027 yılında asgari ücret işveren desteği kaç TL?",
+          answer:
+            "2027 yılı için işverenlere sağlanan aylık asgari ücret desteği 2.270 TL olarak açıklandı.",
+        },
+        {
+          question: "Yeni asgari ücret yüksek maaş alanların bordrosunu etkiler mi?",
+          answer:
+            "Evet. Türkiye'de tüm çalışanların maaşından asgari ücrete karşılık gelen gelir vergisi ve damga vergisi istisna olarak düşüldüğü için, 2027 asgari ücret artışı tüm ücretlilerin net maaşına vergi avantajı olarak yansır.",
         },
       ],
     },

@@ -123,7 +123,7 @@ export function calculateBddkRestructuring(
     }
     cumulativePaid += payment;
     const cumulativePaidPct = totalPayment > 0 ? (cumulativePaid / totalPayment) * 100 : 100;
-    if (!foundUnlock && cumulativePaidPct >= 50) {
+    if (!foundUnlock && cumulativePaidPct >= 49.995) {
       limitUnlockMonth = m;
       foundUnlock = true;
     }

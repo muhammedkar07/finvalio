@@ -1520,9 +1520,9 @@ export const CALCULATORS: CalculatorDefinition[] = [
       workedExampleTitle: "Example: 100,000 TRY Credit Card Debt Restructured Over 48 Months at 2.94% (+KKDF/BSMV)",
       workedExampleSteps: [
         "Effective monthly rate with 15% KKDF + 15% BSMV: 2.94% × 1.30 = 3.822%.",
-        "48-month equal monthly installment: ~4,578.63 TRY/month (total repayment: ~219,774 TRY).",
-        "50% limit-unlock threshold (~109,887 TRY cumulative paid) is reached at Month 24.",
-        "Compared to a 4.25% revolving/overdue rate (~5,863 TRY/month), restructuring lowers monthly burden by ~1,284 TRY/month and saves over 61,600 TRY in total interest and tax.",
+        "48-month equal monthly installment: ~4,578.55 TRY/month (total repayment: ~219,770 TRY).",
+        "50% limit-unlock threshold (~109,885 TRY cumulative paid) is reached at Month 24.",
+        "Compared to a 4.25% revolving/overdue rate (~5,977 TRY/month), restructuring lowers monthly burden by ~1,399 TRY/month and saves over 67,100 TRY in total interest and tax.",
       ],
       workedExampleSummary:
         "For tax debts of 500,000 TRY over 48 months at GİB's 18% simple deferral rate, total interest is 183,750 TRY (~14,245 TRY/month average) with zero collateral required.",
@@ -1567,9 +1567,9 @@ export const CALCULATORS: CalculatorDefinition[] = [
       workedExampleTitle: "Örnek: 100.000 TL Kredi Kartı Borcu (48 Ay, %2,94 Faiz + %30 KKDF/BSMV)",
       workedExampleSteps: [
         "KKDF (%15) + BSMV (%15) dahil efektif aylık faiz oranı: %2,94 × 1,30 = %3,822.",
-        "48 ay vadede aylık eşit taksit: ~4.578,63 TL (Toplam geri ödeme: ~219.774 TL).",
-        "Toplam borcun %50'sinin ödendiği ve kart limit artış yasağının kalktığı ay: 24. taksit sonu (~109.887 TL).",
-        "Aylık %4,25 akdi/gecikme faiziyle karşılaştırıldığında aylık taksitte ~1.284 TL rahatlama ve toplamda 61.600 TL'nin üzerinde faiz/vergi tasarrufu oluşur.",
+        "48 ay vadede aylık eşit taksit: ~4.578,55 TL (Toplam geri ödeme: ~219.770 TL).",
+        "Toplam borcun %50'sinin ödendiği ve kart limit artış yasağının kalktığı ay: 24. taksit sonu (~109.885 TL).",
+        "Aylık %4,25 akdi/gecikme faiziyle karşılaştırıldığında aylık taksitte ~1.399 TL rahatlama ve toplamda 67.141 TL faiz/vergi tasarrufu oluşur.",
       ],
       workedExampleSummary:
         "500.000 TL vergi borcunun GİB %18 tecil faiziyle 48 ay taksitlendirilmesinde toplam tecil faizi 183.750 TL, ortalama aylık taksit ~14.245 TL olur ve 10 milyon TL altında olduğu için teminat istenmez.",

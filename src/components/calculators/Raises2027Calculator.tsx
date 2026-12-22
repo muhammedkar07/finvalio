@@ -39,8 +39,8 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
   const [emekliCpi6m, setEmekliCpi6m] = useState<number>(rates.tr.jan2027SskBagkurProjectedTotalPct);
   const [emekliWelfare, setEmekliWelfare] = useState<number>(0);
 
-  // TR 2027 Asgari Ücret
-  const [asgariRaise, setAsgariRaise] = useState<number>(25);
+  // TR 2027 Asgari Ücret (22 Aralık 2026 Resmî ÇSGB Açıklaması: Net 36.521 TL / +%30,08)
+  const [asgariRaise, setAsgariRaise] = useState<number>(rates.tr.minWage2027RaisePct);
 
   // TR 2027 YDO (Resmi Gazete %27,83)
   const [ydoPct, setYdoPct] = useState<number>(rates.tr.ydo2027OfficialPct);
@@ -103,7 +103,7 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
     setEmekliNet(22500);
     setEmekliCpi6m(rates.tr.jan2027SskBagkurProjectedTotalPct);
     setEmekliWelfare(0);
-    setAsgariRaise(25);
+    setAsgariRaise(rates.tr.minWage2027RaisePct);
     setYdoPct(rates.tr.ydo2027OfficialPct);
     setMtv2026(6200);
     setUsBenefit(2095);
@@ -145,10 +145,10 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
       <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
         {isTr ? (
           <span>
-            <strong>Güncel Resmi Veri ({rates.lastUpdated}):</strong> 2027 Yeniden Değerleme Oranı Resmî Gazete{" "}
+            <strong>Güncel Resmi Veri ({rates.lastUpdated}):</strong> 2027 Net Asgari Ücret{" "}
+            <strong>36.521 TL (+%30,08)</strong> • 2027 YDO{" "}
             <strong>%{rates.tr.ydo2027OfficialPct}</strong> • 5 Aylık Kesinleşen Memur Zammı{" "}
-            <strong>%{rates.tr.jan2027Memur4MonthConfirmedTotalPct}</strong> (%5 Toplu Sözleşme + %{rates.tr.jan2027Memur4MonthInflationDiffPct.toFixed(2).replace(".", ",")} Fark) • 2026 Mevcut Net Asgari Ücret{" "}
-            <strong>28.075,50 TL</strong>.
+            <strong>%{rates.tr.jan2027Memur4MonthConfirmedTotalPct}</strong> (%5 Toplu Sözleşme + %{rates.tr.jan2027Memur4MonthInflationDiffPct.toFixed(2).replace(".", ",")} Fark).
           </span>
         ) : (
           <span>

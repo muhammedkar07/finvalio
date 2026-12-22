@@ -76,11 +76,23 @@ export function CalculatorShell({
             {locale === "tr" ? `Son Güncelleme: ${rates.lastUpdated}` : `Last Updated: ${rates.lastUpdated}`}
           </span>
           <span>
-            {locale === "tr" ? "Kaynaklar: " : "Sources: "}
-            <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a>,{" "}
-            <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a>,{" "}
-            <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a>,{" "}
-            <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a>
+            {locale === "tr" ? (
+              <>
+                Kaynaklar:{" "}
+                <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a>,{" "}
+                <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a>,{" "}
+                <a href="https://www.tcmb.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TCMB</a>,{" "}
+                <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">Resmî Gazete</a>
+              </>
+            ) : (
+              <>
+                Sources:{" "}
+                <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a>,{" "}
+                <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a>,{" "}
+                <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a>,{" "}
+                <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a>
+              </>
+            )}
           </span>
         </div>
       </header>

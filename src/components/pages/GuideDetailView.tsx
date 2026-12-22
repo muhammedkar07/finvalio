@@ -161,12 +161,23 @@ export function GuideDetailView({
 
         {/* Official Sources Footer */}
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-          {isTr ? "Resmî Referanslar: " : "Official References: "}
-          <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a> •{" "}
-          <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a> •{" "}
-          <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">Resmî Gazete</a> •{" "}
-          <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a> •{" "}
-          <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a>
+          {isTr ? (
+            <>
+              Resmî Referanslar:{" "}
+              <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a> •{" "}
+              <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a> •{" "}
+              <a href="https://www.tcmb.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TCMB</a> •{" "}
+              <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">Resmî Gazete</a>
+            </>
+          ) : (
+            <>
+              Official References:{" "}
+              <a href="https://www.irs.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">IRS</a> •{" "}
+              <a href="https://www.ssa.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">SSA</a> •{" "}
+              <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">GİB</a> •{" "}
+              <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-600">TÜİK</a>
+            </>
+          )}
         </div>
 
         <AdSlot placement="bottom" locale={locale} />
