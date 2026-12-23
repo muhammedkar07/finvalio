@@ -510,6 +510,13 @@ def clamp_x_tweet(text: str, max_len: int = 270) -> str:
     return out
 
 
+def _with_utm(url: str, source: str, medium: str, campaign: str) -> str:
+    if not url or "utm_source=" in url:
+        return url
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source={source}&utm_medium={medium}&utm_campaign={campaign}"
+
+
 def upsert(lst: list, item: dict, limit: int = 12) -> list:
     return [item, *[x for x in lst if x.get("guid") != item["guid"]]][:limit]
 
@@ -588,11 +595,16 @@ async def main():
     x_bytes = final_x_png.stat().st_size
     now_rfc = format_datetime(datetime.datetime.now(datetime.timezone.utc))
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    yt_link = _with_utm(spec["link"], "youtube", "shorts", slug)
+    x_link = _with_utm(spec["link"], "x", "post", slug)
+    ig_story_link = _with_utm(spec["link"], "instagram", "story", slug)
+    ig_reel_link = _with_utm(spec["link"], "instagram", "reels", slug)
+
     desc = (
         f"{spec['ytTitle']}\n\n"
         f"💬 {comment_q} 👇\n"
         f"🔔 Son dakika faiz, enflasyon ve piyasa verileri için abone olun ve bildirimleri açın!\n"
-        f"📊 Ücretsiz hesaplayıcılar: {spec['link']}\n\n"
+        f"📊 Ücretsiz hesaplayıcılar: {yt_link}\n\n"
         f"⏱️ Bölümler:\n" + "\n".join(chapters) + "\n\n"
         f"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD).\n{spec['hashtags']}"
     )
@@ -604,7 +616,7 @@ async def main():
         yt_item = {
             "guid": f"finvalio-yt-{slug}",
             "title": spec["ytTitle"],
-            "link": spec["link"],
+            "link": yt_link,
             "description": desc,
             "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
             "videoBytes": mp4_bytes,
@@ -616,11 +628,12 @@ async def main():
 
         # Update X, IG Story, IG Reels RSS
         fstate = json.loads(FEEDS_STATE_FILE.read_text(encoding="utf-8")) if FEEDS_STATE_FILE.exists() else {"x": [], "igStory": [], "igWeekly": []}
+        x_tweet_utm = spec["xTweet"].replace(spec["link"], x_link) if spec["link"] in spec["xTweet"] else spec["xTweet"]
         fstate["x"] = upsert(fstate.get("x", []), {
             "guid": f"finvalio-x-{slug}",
             "title": spec["xTitle"],
-            "link": spec["link"],
-            "description": clamp_x_tweet(spec["xTweet"]),
+            "link": x_link,
+            "description": clamp_x_tweet(x_tweet_utm),
             "imageUrl": f"{PUBLIC_MEDIA_BASE}/{x_png_name}",
             "imageBytes": x_bytes,
             "pubDate": now_rfc,
@@ -631,8 +644,8 @@ async def main():
         fstate["igStory"] = upsert(fstate.get("igStory", []), {
             "guid": f"finvalio-ig-story-{slug}",
             "title": spec["xTitle"],
-            "link": spec["link"],
-            "description": ig_caption_full,
+            "link": ig_story_link,
+            "description": ig_caption_full.replace(spec["link"], ig_story_link),
             "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
             "videoBytes": mp4_bytes,
             "pubDate": now_rfc,
@@ -640,8 +653,8 @@ async def main():
         fstate["igWeekly"] = upsert(fstate.get("igWeekly", []), {
             "guid": f"finvalio-ig-reel-{slug}",
             "title": spec["ytTitle"].replace(" #Shorts", ""),
-            "link": spec["link"],
-            "description": ig_caption_full,
+            "link": ig_reel_link,
+            "description": ig_caption_full.replace(spec["link"], ig_reel_link),
             "videoUrl": f"{PUBLIC_MEDIA_BASE}/{mp4_name}",
             "videoBytes": mp4_bytes,
             "pubDate": now_rfc,
