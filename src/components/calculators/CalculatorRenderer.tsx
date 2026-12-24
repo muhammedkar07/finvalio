@@ -15,6 +15,7 @@ import { RetirementMatchCalculator } from "@/components/calculators/RetirementMa
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
 import { SeveranceCalculator } from "@/components/calculators/SeveranceCalculator";
 import { TitleDeedMtvCalculator } from "@/components/calculators/TitleDeedMtvCalculator";
+import { UnemploymentSgkCalculator } from "@/components/calculators/UnemploymentSgkCalculator";
 import type { CalculatorId } from "@/lib/calculators/registry";
 import type { Locale } from "@/lib/i18n";
 
@@ -50,5 +51,7 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <OvertimeLeaveCalculator locale={locale} />;
     case "debt-restructuring":
       return <DebtRestructuringCalculator locale={locale} />;
+    case "unemployment-sgk":
+      return <UnemploymentSgkCalculator locale={locale} />;
   }
 }

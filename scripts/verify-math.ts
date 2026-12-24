@@ -29,6 +29,9 @@ import {
   calculateUsOvertime,
   calculateBddkRestructuring,
   calculateGibTaxRestructuring,
+  calculateTrUnemployment,
+  calculateTrSgkBorrowingAndGss,
+  calculateUsUnemployment,
 } from "../src/lib/calculators";
 import { US_STATES, calculateUsStatePaycheck, getUsStateBySlug } from "../src/lib/us-states";
 import rates from "../src/data/rates.json";
@@ -365,5 +368,59 @@ const gibHigh = calculateGibTaxRestructuring({
   annualTecilRatePct: 18,
 });
 approx(gibHigh.requiredCollateral, 2500000, 1.0, "GİB 15M Collateral = 50% of 5M excess");
+
+// 17. Dec 23-24, 2026 Official 2027 SGK, İŞKUR Unemployment, Service Borrowing & GSS + US UI
+const unempMin27 = calculateTrUnemployment({
+  year: 2027,
+  avgMonthlyGross4m: 42966,
+  last3YearsPremiumDays: 1080,
+});
+approx(unempMin27.minMonthlyNetFloor, 17055.96, 0.05, "2027 TR Min Unemployment Net");
+approx(unempMin27.maxMonthlyNetCap, 34111.91, 0.05, "2027 TR Max Unemployment Net");
+approx(unempMin27.monthlyNet, 17055.96, 0.05, "2027 Min Wage Earner Unemployment Net");
+assert.equal(unempMin27.durationMonths, 10, "1080 days = 10 months payout");
+
+const unempHigh27 = calculateTrUnemployment({
+  year: 2027,
+  avgMonthlyGross4m: 120000,
+  last3YearsPremiumDays: 600,
+});
+assert.equal(unempHigh27.isCapApplied, true, "120k gross hits 2027 80% cap");
+approx(unempHigh27.monthlyNet, 34111.91, 0.05, "2027 TR Unemployment Cap");
+assert.equal(unempHigh27.durationMonths, 6, "600 days = 6 months payout");
+
+const borrowMat27 = calculateTrSgkBorrowingAndGss({
+  year: 2027,
+  borrowingType: "maternity",
+  borrowingDays: 720,
+  baseMultiplier: 1,
+  householdPerCapitaIncome: 16000,
+  gssMonths: 12,
+});
+approx(borrowMat27.dailyCost, 458.3, 0.05, "2027 Maternity Daily Min");
+approx(borrowMat27.gssMonthlyPremium, 2577.96, 0.05, "2027 GSS Monthly Premium");
+approx(borrowMat27.gssFreeThreshold, 14322, 0.5, "2027 GSS Free Threshold");
+assert.equal(borrowMat27.isFreeGssEligible, false, "16,000 TRY > 14,322 TRY threshold");
+assert.ok(borrowMat27.costDiff2027Vs2026 > 75000, "720d maternity borrowing jumps >75k in 2027");
+
+const borrowMil27 = calculateTrSgkBorrowingAndGss({
+  year: 2027,
+  borrowingType: "military",
+  borrowingDays: 360,
+  baseMultiplier: 1,
+  householdPerCapitaIncome: 12000,
+});
+approx(borrowMil27.dailyCost, 644.49, 0.05, "2027 Military Daily Min");
+assert.equal(borrowMil27.isFreeGssEligible, true, "12,000 TRY <= 14,322 TRY free GSS");
+
+const usUi = calculateUsUnemployment({
+  quarterlyHighGross: 22000,
+  replacementRatePct: 50,
+  stateWeeklyMax: 591,
+  durationWeeks: 26,
+  federalTaxWithholdingPct: 10,
+});
+assert.equal(usUi.isCapped, true, "TX $591 cap reached");
+approx(usUi.weeklyNetBenefit, 531.9, 0.05, "US UI Net After 10% W-4V");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

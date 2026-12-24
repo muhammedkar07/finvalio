@@ -57,6 +57,25 @@ export const TR_2026_CONSTANTS = {
   defaultSeveranceCap: 73729.87,
 } as const;
 
+export const TR_2027_SGK_CONSTANTS = {
+  year: 2027,
+  minWageGross: 42966, // 23 Aralık 2026 ÇSGB Resmî Brüt Asgari Ücret
+  minWageNet: 36521.1, // 23 Aralık 2026 ÇSGB Resmî Net Asgari Ücret
+  dailyMinWageGross: 1432.2, // 42.966 / 30
+  sgkUpperCapMonthly: 42966 * 7.5, // 322.245 TL
+  employerSupportMonthly: 2270, // 2027 Aylık Asgari Ücret İşveren Desteği
+  manufacturing5PtIncentiveCost: 51022.13, // 24 Aralık 2026 RG Karar 12145 ile 31.12.2027'ye uzatılan 5 puan indirimli imalat maliyeti
+  otherSector2PtCost: 52311.11, // Diğer sektörler 2 puan indirimli işveren maliyeti
+  noIncentiveCost: 53170.43, // Teşviksiz işveren maliyeti
+  stampTaxRate: 0.00759,
+  unemploymentFloorRatio: 0.4, // En düşük işsizlik maaşı: brüt asgari ücretin %40'ı
+  unemploymentCapRatio: 0.8, // En yüksek işsizlik maaşı: brüt asgari ücretin %80'i
+  gssRate: 0.06, // GSS primi: brüt asgari ücretin %6'sı (2.577,96 TL)
+  gssIncomeTestDivisor: 3, // Ücretsiz GSS hane içi kişi başı gelir sınırı: brüt asgari ücret / 3 (14.322 TL)
+  maternityBorrowingRate: 0.32, // Doğum borçlanması en düşük %32 (458,30 TL/gün)
+  militaryBorrowingRate: 0.45, // Askerlik & yurt dışı borçlanması en düşük %45 (644,49 TL/gün)
+} as const;
+
 export const US_2026_CONSTANTS = {
   year: 2026,
   standardDeduction: {

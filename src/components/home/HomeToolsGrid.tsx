@@ -59,6 +59,7 @@ const MOBILE_LABELS: Record<string, { tr: string; en: string }> = {
   "title-deed-mtv": { tr: "Tapu & MTV", en: "Tapu & MTV" },
   "overtime-leave": { tr: "Mesai & İzin", en: "Overtime PTO" },
   "debt-restructuring": { tr: "Borç Yapılandırma", en: "Debt Restructure" },
+  "unemployment-sgk": { tr: "İşsizlik & SGK", en: "UI & SGK 2027" },
 };
 
 const MOBILE_ICON_TINT: Record<CalculatorCategory, string> = {

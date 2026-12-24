@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:12,180
+Kredi kartına 48 ay (%2,94), vergi borcuna 72 ay (%18 yıllık tecil faizi) yapılandırma resmen başladı!
+
+2
+00:00:12,280 --> 00:00:31,180
+100.000 TL kredi kartı borcu 48 ayda aylık ₺4.579! %50'si ödenmeden kart limiti artmıyor.
+
+3
+00:00:31,280 --> 00:00:48,981
+Vergi, MTV ve trafik cezalarında yıllık %18 tecil faizi! Son başvuru: 5 Şubat 2027 (e-Devlet / GİB).
+
+4
+00:00:49,081 --> 00:01:01,751
+Kendi kredi kartı veya vergi borcunu hesapla: finvalio.com/tr/hesaplayicilar/borc-yapilandirma-hesaplama

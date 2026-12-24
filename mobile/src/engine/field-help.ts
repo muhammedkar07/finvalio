@@ -16,6 +16,72 @@ export interface HelpRule {
 
 const HELP_RULES: HelpRule[] = [
   {
+    id: "tr-unemployment-avg-gross",
+    match: /son 4 ay ortalama brüt|4-mo avg gross/,
+    tr: "İŞKUR işsizlik maaşı, işten ayrılmadan önceki son 4 ayda SGK'ya bildirilen ortalama brüt prime esas kazancınızın %40'ı üzerinden hesaplanır.",
+    en: "Turkey's ISKUR unemployment benefit equals 40% of your last 4-month average gross insured salary, subject to statutory minimum-wage caps.",
+  },
+  {
+    id: "tr-unemployment-premium-days",
+    match: /son 3 yıldaki prim|last 3-yr premium/,
+    tr: "Son 3 yılda ödenmiş işsizlik sigortası prim gün sayısı: 600 gün = 6 ay, 900 gün = 8 ay, 1080+ gün = 10 ay ödeme süresi verir.",
+    en: "Unemployment insurance days paid over the past 3 years: 600 days = 6 months, 900 days = 8 months, and 1,080+ days = 10 months of payout.",
+  },
+  {
+    id: "tr-borrowing-days",
+    match: /borçlanılacak gün|service borrowing days/,
+    tr: "Emeklilik prim gününe eklemek istediğiniz toplam gün sayısıdır (doğumda çocuk başı 720 güne kadar, askerlikte fiili süre kadar).",
+    en: "Total past service days to purchase toward retirement eligibility (up to 720 days per child for maternity, or actual military service length).",
+  },
+  {
+    id: "tr-borrowing-multiplier",
+    match: /günlük kazanç katsayısı|sgk base multiplier/,
+    tr: "Borçlanma tutarını asgari ücret tabanının kaç katı üzerinden ödeyeceğinizi belirler (1× en düşük taban; 7,5× SGK tavanı).",
+    en: "Multiplier applied to the statutory daily gross minimum wage base (1x = minimum cost; up to 7.5x = SGK ceiling).",
+  },
+  {
+    id: "tr-gss-household-income",
+    match: /hane kişi başı aylık|household per-capita/,
+    tr: "Aynı hanede yaşayan tüm bireylerin toplam net gelirinin kişi sayısına bölümüdür; 2027'de 14.322 TL veya altındaysa GSS ücretsizdir.",
+    en: "Total monthly household net income divided by household members; if 14,322 TRY or less in 2027, GSS health coverage is free.",
+  },
+  {
+    id: "tr-gss-months",
+    match: /ödenecek gss ay|gss coverage months/,
+    tr: "Çalışmadığınız ve bakmakla yükümlü olunmadığınız dönemde ödeyeceğiniz toplam GSS prim ayı sayısıdır (2027 aylık prim: 2.577,96 TL).",
+    en: "Number of uncovered months for which you pay the monthly GSS health premium (2,577.96 TRY/month in 2027).",
+  },
+  {
+    id: "us-ui-high-quarter",
+    match: /en yüksek çeyrek|high-quarter gross/,
+    tr: "ABD temel döneminde en yüksek kazanç elde ettiğiniz 3 aylık (çeyrek) brüt maaş toplamıdır; haftalık ödenek hesabında 13 haftaya bölünür.",
+    en: "Gross wages earned during your highest-paid 3-month quarter in the base period, divided by 13 to estimate your average weekly wage.",
+  },
+  {
+    id: "us-ui-replacement",
+    match: /eyalet ödeme oranı|state replacement rate/,
+    tr: "ABD eyalet işsizlik kurumunun ortalama haftalık brüt ücretinizin yüzde kaçını ödediğidir (eyalete göre genellikle %45–%55).",
+    en: "Percentage of your average weekly wage replaced by your state's unemployment formula (commonly 45%–55% before the state weekly cap).",
+  },
+  {
+    id: "us-ui-weekly-max",
+    match: /eyalet haftalık tavan|state weekly max/,
+    tr: "ABD'de yaşadığınız eyaletin haftalık olarak ödediği azami işsizlik ödeneği üst sınırıdır (ör. CA $450, TX $591, WA $823).",
+    en: "Maximum weekly unemployment check permitted by your state law (e.g., $450 in California, $591 in Texas, $823 in Washington).",
+  },
+  {
+    id: "us-ui-duration-weeks",
+    match: /ödeme süresi \(hafta\)|benefit duration \(weeks\)/,
+    tr: "Eyaletin normal şartlarda işsizlik maaşı ödediği azami hafta sayısıdır (ABD genelinde standart olarak 26 hafta).",
+    en: "Maximum number of weeks your state pays regular unemployment benefits (typically 26 weeks in most US states).",
+  },
+  {
+    id: "us-ui-w4v-withholding",
+    match: /federal stopaj kesintisi|federal tax withholding/,
+    tr: "ABD'de işsizlik ödeneği federal gelir vergisine tabidir; IRS Form W-4V ile isteğe bağlı %10 stopaj kesintisi seçebilirsiniz.",
+    en: "US unemployment benefits are federally taxable income; you can elect voluntary 10% federal withholding using IRS Form W-4V.",
+  },
+  {
     id: "bddk-restructuring-rate",
     match: /yapılandırma faiz|restructuring rate/,
     tr: "BDDK 17 Aralık 2026 kararı kapsamında kredi kartı ve ihtiyaç kredisi yapılandırmasında uygulanan aylık nominal faiz oranıdır (TCMB Aralık 2026 azami tavanı %2,94).",

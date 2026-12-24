@@ -15,7 +15,8 @@ export type CalculatorId =
   | "raises-2027"
   | "title-deed-mtv"
   | "overtime-leave"
-  | "debt-restructuring";
+  | "debt-restructuring"
+  | "unemployment-sgk";
 
 export type CalculatorCategory = "income" | "credit" | "investing" | "housing" | "business";
 
@@ -1593,6 +1594,112 @@ export const CALCULATORS: CalculatorDefinition[] = [
           question: "Vergi borcumu yapılandırırsam araç muayenesi yaptırabilir miyim?",
           answer:
             "Evet. MTV ve trafik cezası borçları Seri: B Sıra No: 21 kapsamında taksitlendirildiğinde, taksitler aksatılmadığı sürece araç fenni muayenesi yaptırılabilir (satış için borcun tamamının kapanması gerekir).",
+        },
+      ],
+    },
+  },
+  {
+    id: "unemployment-sgk",
+    category: "income",
+    icon: "shield-check",
+    rpmTier: "very-high",
+    relatedIds: ["salary", "severance", "raises-2027"],
+    en: {
+      slug: "unemployment-benefit-and-social-security-calculator",
+      name: "2027 Unemployment Benefit, SGK Borrowing & GSS Calculator",
+      shortName: "Unemployment & SGK",
+      seoTitle: "2027 Unemployment Pay & SGK Borrowing Calculator (TR & US) | FinValio",
+      seoDescription:
+        "Calculate 2027 Turkey İŞKUR unemployment pay (17,056–34,112 TRY), maternity/military borrowing (458.30 / 644.49 TRY/day), GSS premium (2,577.96 TRY), and US State UI.",
+      tagline: "2027 İŞKUR unemployment pay, SGK birth/military borrowing, GSS premium & US State UI.",
+      badge: "2027 Official SGK",
+      intro:
+        "Calculate all official 2027 social security parameters finalized after Turkey's 42,966 TRY gross (36,521.10 TRY net) minimum wage announcement: İŞKUR unemployment benefit floor and cap, maternity (32%) and military/abroad (45%) service borrowing vs 2026 rates, GSS health insurance threshold, plus a US State Unemployment Insurance (UI) estimator.",
+      formulaTitle: "İŞKUR Unemployment, SGK Service Borrowing & US UI Formulas",
+      formulaExpression:
+        "İŞKUR Net = Clamp(40% Avg Gross, 40%–80% Min Wage) × 0.99241  |  SGK Daily = (Min Wage ÷ 30) × Multiplier × (32% or 45%)",
+      methodologyPoints: [
+        "Turkey 2027 İŞKUR Unemployment Benefit: Pays 40% of your last 4-month average gross wage, floored at 40% (17,055.96 TRY net) and capped at 80% (34,111.91 TRY net) of the 42,966 TRY gross minimum wage after 0.759% stamp tax.",
+        "Duration depends on insured days in the last 3 years: 600 days = 6 months (180 days), 900 days = 8 months (240 days), 1,080+ days = 10 months (300 days).",
+        "2027 SGK Service Borrowing: Maternity borrowing (32%) starts at 458.30 TRY/day; military & abroad borrowing (45%) starts at 644.49 TRY/day. Applying before Dec 31, 2026 saves 30.08%.",
+        "2027 GSS Health Premium: 6% of gross minimum wage (2,577.96 TRY/month), waived when household per-capita income is at or below 14,322 TRY/month. Manufacturing 5-point SGK employer discount extended to Dec 31, 2027.",
+      ],
+      workedExampleTitle: "Example: 60,000 TRY Average Gross Wage, 1,080+ Premium Days (2027)",
+      workedExampleSteps: [
+        "40% of 60,000 TRY = 24,000 TRY gross monthly benefit (above the 17,186.40 TRY floor and below the 34,372.80 TRY cap).",
+        "Deduct 0.759% stamp tax (182.16 TRY) → 23,817.84 TRY monthly net İŞKUR payout.",
+        "With 1,080+ days in the last 3 years, payout runs for 10 months (300 days) = 238,178.40 TRY total net.",
+        "Filing 720-day maternity borrowing in 2027 costs 329,978.88 TRY (458.30 TRY/day) vs 253,670.40 TRY in 2026.",
+      ],
+      workedExampleSummary:
+        "Switching from 2026 to 2027 raises monthly İŞKUR caps to 34,112 TRY/month while raising SGK borrowing and GSS premiums by 30.08% starting January 1, 2027.",
+      faqs: [
+        {
+          question: "What are Turkey's 2027 minimum and maximum İŞKUR unemployment payouts?",
+          answer:
+            "Based on the 42,966 TRY gross minimum wage effective Jan 1, 2027, net monthly unemployment pay ranges from 17,055.96 TRY (floor) to 34,111.91 TRY (cap) after 0.759% stamp tax.",
+        },
+        {
+          question: "How much does 2027 GSS health insurance cost?",
+          answer:
+            "For 2027, Turkey's monthly GSS premium is 6% of gross minimum wage = 2,577.96 TRY/month. Households with per-capita income at or below 14,322 TRY/month qualify for free GSS.",
+        },
+        {
+          question: "How does US Unemployment Insurance (UI) calculate weekly checks?",
+          answer:
+            "Most US states replace roughly 50% of your average weekly wage from your highest-earning base-period quarter, subject to a state-specific weekly cap (such as $450 in CA or $591 in TX). UI benefits are federally taxable; you can voluntarily withhold 10% via IRS Form W-4V.",
+        },
+      ],
+    },
+    tr: {
+      slug: "issizlik-maasi-ve-sgk-borclanma-hesaplama",
+      name: "2027 İşsizlik Maaşı, Doğum/Askerlik Borçlanma & GSS Hesaplama",
+      shortName: "İşsizlik & Borçlanma",
+      seoTitle: "2027 İşsizlik Maaşı, Doğum/Askerlik Borçlanması & GSS Hesaplama | FinValio",
+      seoDescription:
+        "2027 brüt 42.966 TL asgari ücrete göre İŞKUR işsizlik maaşı (17.056–34.112 TL), doğum borçlanması (458,30 TL/gün), askerlik borçlanması (644,49 TL/gün) ve 2.577,96 TL GSS primi hesaplama.",
+      tagline: "2027 İŞKUR işsizlik maaşı, doğum/askerlik borçlanması ve GSS primi hesaplama.",
+      badge: "2027 Resmî SGK",
+      intro:
+        "23–24 Aralık 2026 ÇSGB ve Resmî Gazete kararlarıyla kesinleşen 42.966 TL brüt (36.521,10 TL net) asgari ücrete göre 2027 yılı tüm İŞKUR ve SGK kalemlerini tek ekranda hesaplayın: İşsizlik maaşı alt/üst sınırları, doğum (%32) ve askerlik/yurt dışı (%45) borçlanma maliyetleri, 2026'ya göre zam farkı ve 2.577,96 TL GSS primi gelir testi kontrolü.",
+      formulaTitle: "4447 Sayılı Kanun İşsizlik Maaşı ve 5510 SGK Borçlanma Formülleri",
+      formulaExpression:
+        "İşsizlik Maaşı = Ort. Brüt × %40 (Taban %40 – Tavan %80 Asgari Ücret) × (1 − %0,759)  |  Borçlanma = (Brüt ÷ 30) × Katsayı × (%32 veya %45)",
+      methodologyPoints: [
+        "2027 İŞKUR İşsizlik Maaşı: Son 4 aylık prime esas brüt ortalamanın %40'ı olarak hesaplanır; 42.966 TL brüt asgari ücretin %80'ini aşamaz ve sadece binde 7,59 damga vergisi kesilir. 2027 net aralığı 17.055,96 TL – 34.111,91 TL'dir.",
+        "Ödeme Süresi: Son 3 yılda 600–899 gün primi olanlar 6 ay (180 gün), 900–1079 gün olanlar 8 ay (240 gün), 1080+ gün olanlar 10 ay (300 gün) işsizlik maaşı alır.",
+        "2027 Doğum & Askerlik Borçlanması: Günlük en düşük brüt kazanç 1.432,20 TL'dir. Doğum borçlanması (%32) günlük 458,30 TL, askerlik ve yurt dışı borçlanması (%45) günlük 644,49 TL'dir.",
+        "2027 GSS Primi ve İmalat Desteği: Aylık GSS primi brüt asgari ücretin %6'sı olarak 2.577,96 TL'dir (kişi başı gelir ≤ 14.322 TL ise ücretsiz). 24 Aralık 2026 Resmî Gazete 12145 sayılı kararla imalatta 5 puanlık SGK primi indirimi 31.12.2027'ye uzatılmıştır.",
+      ],
+      workedExampleTitle: "Örnek Hesaplama: Son 4 Ay Ort. 60.000 TL Brüt Maaş & 1.080 Gün Prim (2027)",
+      workedExampleSteps: [
+        "Brüt işsizlik maaşı (%40): 60.000 × 0,40 = 24.000,00 TL (2027 tabanı 17.186 TL'nin üstünde, tavanı 34.372 TL'nin altında).",
+        "Damga vergisi (%0,759): 182,16 TL düşülür → Aylık net İŞKUR maaşı = 23.817,84 TL.",
+        "1.080+ prim günüyle 10 ay (300 gün) boyunca toplam net ödeme: 238.178,40 TL.",
+        "Doğum borçlanmasında 1 çocuk (720 gün) 2027'de 329.978,88 TL tutarken 31 Aralık 2026 öncesi başvuruda 253.670,40 TL'de kalır (+76.308 TL fark).",
+      ],
+      workedExampleSummary:
+        "2027'de işsizlik maaşı tavanı 34.112 TL'ye yükselirken, doğum/askerlik borçlanması ve GSS primi de 1 Ocak 2027 itibarıyla %30,08 artmaktadır.",
+      faqs: [
+        {
+          question: "2027 yılı en düşük ve en yüksek işsizlik maaşı ne kadar oldu?",
+          answer:
+            "23 Aralık 2026 ÇSGB tablosundaki 42.966 TL brüt asgari ücrete göre 2027'de en düşük net işsizlik maaşı 17.055,96 TL, en yüksek net işsizlik maaşı ise 34.111,91 TL oldu.",
+        },
+        {
+          question: "Doğum ve askerlik borçlanmasını 2026 bitmeden yapmak neden önemli?",
+          answer:
+            "SGK hizmet borçlanması tutarları başvuru tarihindeki brüt asgari ücrete göre belirlenir. 31 Aralık 2026 dahil başvuru yapanlar 33.030 TL tabanından öderken, 1 Ocak 2027 sonrası %30,08 artışla 42.966 TL tabanından ödeme yapılır.",
+        },
+        {
+          question: "2027 GSS primi kaç TL ve kimler ücretsiz yararlanır?",
+          answer:
+            "2027 yılı aylık Genel Sağlık Sigortası (GSS) primi brüt asgari ücretin %6'sı olan 2.577,96 TL'dir. Gelir testinde hane içi kişi başı geliri asgari ücretin 3'te 1'i olan 14.322 TL'nin altında çıkanlar GSS primini devlet desteğiyle ücretsiz alır.",
+        },
+        {
+          question: "İstifa eden işçi işsizlik maaşı alabilir mi?",
+          answer:
+            "Kendi isteğiyle (haklı neden olmaksızın) istifa eden çalışanlar işsizlik maaşı alamaz. İşveren tarafından haklı neden dışında işten çıkarılma, sağlık/ahlak gibi haklı fesih veya belirli süreli sözleşme bitimi şarttır; ayrıca işten ayrılış tarihinden itibaren 30 gün içinde İŞKUR'a başvurulmalıdır.",
         },
       ],
     },
