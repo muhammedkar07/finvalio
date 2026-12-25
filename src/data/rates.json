@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -9,7 +9,11 @@
     "minWage2027GrossEstimated": 42966,
     "minWage2027RaisePct": 30.08,
     "minWage2027EmployerSupport": 2270,
-    "minWage2027Status": "official_csgb_announced",
+    "minWage2027Status": "official_resmi_gazete_33471",
+    "consumerArbitrationLimit2027": 237000,
+    "usedCarRuleMonths": 4,
+    "usedCarRuleKmRemoved": true,
+    "usedCarPriceCapUntil": "2027-07-01",
     "sgkUpperCap2027Monthly": 322245,
     "unemployment2027MinNet": 17055.96,
     "unemployment2027MaxNet": 34111.91,

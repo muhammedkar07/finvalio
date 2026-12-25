@@ -1649,6 +1649,92 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "resmi-gazete-25-aralik-2026-2027-sinirlari",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    relatedCalculatorId: "raises-2027",
+    en: {
+      slug: "turkey-2027-official-gazette-33471-consumer-limit-auto-rule",
+      title: "Dec 25, 2026 Official Gazette: 237,000 TRY Consumer Limit, 2027 Min Wage & 4-Month Auto Rule",
+      seoTitle: "Turkey 2027 Consumer Limit (237,000 TRY) & Gazette 33471 | FinValio",
+      seoDescription:
+        "Dec 25, 2026 Official Gazette No. 33471: Turkey's 2027 minimum wage (36,521.10 TRY net) is finalized, Consumer Arbitration limit rises to 237,000 TRY, and used-car rule drops to 4 months.",
+      excerpt:
+        "Summary of Turkey's December 25, 2026 Official Gazette (No. 33471) economic decisions plus TCMB's latest 143.26B USD reserve and 34.65T TRY deposit data.",
+      readTimeMin: 4,
+      categoryLabel: "2027 Official Rates",
+      sections: [
+        {
+          heading: "Key Economic Decisions in the Dec 25, 2026 Official Gazette (No. 33471)",
+          paragraphs: [
+            "Turkey's Official Gazette No. 33471 published on December 25, 2026 formally enacted the 2027 minimum wage decision alongside two major consumer and automotive market rules effective for 2027.",
+          ],
+          bullets: [
+            "2027 Minimum Wage Enacted: 42,966.00 TRY monthly gross (1,432.20 TRY daily gross), 36,521.10 TRY net, and 2,270 TRY monthly employer support (effective Jan 1, 2027).",
+            "2027 Consumer Arbitration Limit (237,000 TRY): Indexed to the 27.83% statutory revaluation rate (YDO), disputes under 237,000 TRY (bank fees, e-commerce, defective goods) go directly to Consumer Arbitration Committees starting Jan 1, 2027.",
+            "Used-Car Trade Rule Relaxed: Holding period cut from 6 months to 4 months and the 6,000 km minimum mileage rule removed; list-price cap extended through July 1, 2027.",
+            "TCMB Weekly Banking & Reserves (Dec 24 release): Total reserves stood at $143.26B (gross FX $57.08B, gold $86.18B, net reserves $34.33B); total banking deposits reached 34.65 trillion TRY.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is the 2027 Consumer Arbitration Committee monetary limit in Turkey?",
+          answer:
+            "Per the Ministry of Trade communiqué in Official Gazette No. 33471 (Dec 25, 2026), disputes below 237,000 TRY can be filed directly with provincial or district Consumer Arbitration Committees starting January 1, 2027.",
+        },
+        {
+          question: "How did the 6-month / 6,000 km used-car rule change on Dec 25, 2026?",
+          answer:
+            "The minimum holding period for dealers was reduced from 6 months to 4 months and the 6,000 km threshold was completely repealed, while the restriction on advertising above manufacturer list price was extended to July 1, 2027.",
+        },
+      ],
+    },
+    tr: {
+      slug: "25-aralik-2026-resmi-gazete-237000-tl-tuketici-siniri-ve-4-ay-kurali",
+      title: "25 Aralık 2026 Resmî Gazete: 237.000 TL Tüketici Sınırı, 2027 Asgari Ücret & 2. El Araçta 4 Ay Kuralı",
+      seoTitle: "25 Aralık 2026 Resmî Gazete: 237.000 TL Sınır & 4 Ay Araç Kuralı | FinValio",
+      seoDescription:
+        "25 Aralık 2026 Resmî Gazete (33471): 2027 Tüketici Hakem Heyeti sınırı %27,83 YDO ile 237.000 TL oldu, asgari ücret (36.521,10 TL net) kesinleşti, 2. el araçta 6 bin km şartı kalktı.",
+      excerpt:
+        "25 Aralık 2026 tarihli 33471 sayılı Resmî Gazete'de kesinleşen 2027 Tüketici Hakem Heyeti parasal sınırı, asgari ücret kararı, ikinci el araç kuralı ve TCMB'nin son rezerv verileri.",
+      readTimeMin: 4,
+      categoryLabel: "2027 Resmî Zamlar",
+      sections: [
+        {
+          heading: "1. 25 Aralık 2026 Resmî Gazete (33471 Sayılı) Kritik Ekonomi Kararları",
+          paragraphs: [
+            "25 Aralık 2026 tarihli 33471 sayılı Resmî Gazete'de 1 Ocak 2027 itibarıyla yürürlüğe girecek üç önemli ekonomik düzenleme yayımlanarak kesinleşti: 2027 asgari ücret kararı, %27,83 Yeniden Değerleme Oranı (YDO) ile güncellenen 2027 Tüketici Hakem Heyeti parasal sınırı ve ikinci el araç ticaretindeki 6 ay / 6 bin kilometre yönetmeliği değişikliği.",
+          ],
+          bullets: [
+            "2027 Tüketici Hakem Heyeti Sınırı 237.000 TL Oldu: 1 Ocak 2027'den itibaren değeri 237.000 TL'nin altındaki kredi kartı aidatı, banka masrafı, e-ticaret ve ayıplı mal uyuşmazlıklarında mahkemeye gitmeden ücretsiz Tüketici Hakem Heyeti'ne başvurulabilecek (237.000 TL üzeri için arabuluculuk şart).",
+            "2027 Asgari Ücret Resmî Gazete'de Kesinleşti: Günlük brüt 1.432,20 TL, aylık brüt 42.966,00 TL, net 36.521,10 TL ve aylık işveren desteği 2.270 TL resmen yayımlandı.",
+            "2. El Araçta 6 Ay / 6 Bin Km Kalktı: İlk tescilden itibaren satış kısıtlaması 6 aydan 4 aya indirildi, 6 bin kilometre şartı tamamen kaldırıldı; liste fiyatı üstü ilan kısıtlaması ise 1 Temmuz 2027'ye uzatıldı.",
+          ],
+        },
+        {
+          heading: "2. TCMB Rezervleri (143,26 Milyar $) ve Bankacılık Mevduat Verisi",
+          paragraphs: [
+            "TCMB'nin 24 Aralık 2026'da yayımladığı haftalık Para ve Banka İstatistikleri'ne göre 18 Aralık haftasında toplam rezervler 1 milyar 41 milyon dolarlık değişimle 143 milyar 260 milyon dolar oldu (brüt döviz 57 milyar 78 milyon $, altın 86 milyar 182 milyon $, net uluslararası rezervler 34,33 milyar $).",
+            "Bankacılık sektöründeki toplam mevduat 196,6 milyar TL artışla 34 trilyon 650,9 milyar TL'ye yükselirken, parite etkisinden arındırılmış yurt içi yerleşik döviz mevduatı haftalık 1 milyar 675 milyon dolar arttı.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2027 Tüketici Hakem Heyeti başvuru sınırı kaç TL oldu?",
+          answer:
+            "25 Aralık 2026 tarihli 33471 sayılı Resmî Gazete tebliğine göre %27,83 yeniden değerleme oranı uygulanarak 1 Ocak 2027'den itibaren geçerli parasal sınır 237.000 TL oldu.",
+        },
+        {
+          question: "İkinci el araçta 6 ay 6 bin km kuralı ne oldu?",
+          answer:
+            "Ticaret Bakanlığı'nın 25 Aralık 2026 Resmî Gazete yönetmelik değişikliğiyle 6 ay bekleme süresi 4 aya indirildi ve 6 bin kilometre şartı tamamen kaldırıldı. Liste fiyatı üzeri ilan kısıtlaması ise 1 Temmuz 2027'ye uzatıldı.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

@@ -74,6 +74,8 @@ export const TR_2027_SGK_CONSTANTS = {
   gssIncomeTestDivisor: 3, // Ücretsiz GSS hane içi kişi başı gelir sınırı: brüt asgari ücret / 3 (14.322 TL)
   maternityBorrowingRate: 0.32, // Doğum borçlanması en düşük %32 (458,30 TL/gün)
   militaryBorrowingRate: 0.45, // Askerlik & yurt dışı borçlanması en düşük %45 (644,49 TL/gün)
+  consumerArbitrationLimit: 237000, // 25 Aralık 2026 RG 33471: 2027 Tüketici Hakem Heyeti parasal sınırı
+  usedCarHoldingMonths: 4, // 25 Aralık 2026 RG 33471: 6 aydan 4 aya indirildi, 6 bin km şartı kaldırıldı
 } as const;
 
 export const US_2026_CONSTANTS = {

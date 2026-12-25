@@ -347,6 +347,28 @@ export function Raises2027Calculator({ locale }: { locale: Locale }) {
               </table>
             </div>
           </div>
+
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+            {isTr ? (
+              <p>
+                <strong>25 Aralık 2026 Resmî Gazete (33471) Ek Güncellemeleri:</strong> 2027
+                Tüketici Hakem Heyeti başvuru sınırı %27,83 YDO ile{" "}
+                <strong>237.000 TL</strong>&apos;ye yükseltildi; 2027 asgari ücreti (
+                <strong>42.966 TL brüt / 36.521,10 TL net</strong>) Resmî Gazete&apos;de yayımlanarak
+                kesinleşti; ikinci el araçta bekleme süresi <strong>6 aydan 4 aya</strong> indirildi
+                ve <strong>6 bin km şartı kaldırıldı</strong>.
+              </p>
+            ) : (
+              <p>
+                <strong>Dec 25, 2026 Official Gazette (No. 33471) Updates:</strong> Turkey&apos;s
+                2027 Consumer Arbitration Committee threshold rose under the 27.83% revaluation rate to{" "}
+                <strong>237,000 TRY</strong>, the 2027 minimum wage (
+                <strong>42,966 TRY gross / 36,521.10 TRY net</strong>) was formally gazetted, and
+                the used-car holding rule dropped from <strong>6 months to 4 months</strong> (6,000 km
+                rule removed).
+              </p>
+            )}
+          </div>
         </div>
       ) : (
         /* US 2027 Official IRS & 3.6% SSA COLA */

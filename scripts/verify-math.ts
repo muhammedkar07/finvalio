@@ -423,4 +423,10 @@ const usUi = calculateUsUnemployment({
 assert.equal(usUi.isCapped, true, "TX $591 cap reached");
 approx(usUi.weeklyNetBenefit, 531.9, 0.05, "US UI Net After 10% W-4V");
 
+// 18. Dec 25, 2026 Official Gazette No. 33471 Constants
+assert.equal(rates.tr.minWage2027Gross, 42966, "RG 33471 Official 2027 Gross Min Wage");
+assert.equal(rates.tr.minWage2027Net, 36521.1, "RG 33471 Official 2027 Net Min Wage");
+assert.equal(rates.tr.consumerArbitrationLimit2027, 237000, "RG 33471 2027 Consumer Limit");
+assert.equal(rates.tr.usedCarRuleMonths, 4, "RG 33471 Used Car 4-Month Rule");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");
