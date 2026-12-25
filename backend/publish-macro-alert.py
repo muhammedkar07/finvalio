@@ -664,9 +664,25 @@ async def main():
         write_rss_xml("rss-ig-story.xml", "FinValio Günlük Instagram Hikâye Akışı", "FinValio 9:16 finans hikâye akışı", "https://finvalio.com/tr/", fstate["igStory"])
         write_rss_xml("rss-ig-weekly.xml", "FinValio Günlük Sesli Reels Akışı", "FinValio 9:16 finans Reels akışı", "https://finvalio.com/tr/", fstate["igWeekly"])
 
+        # Direct YouTube Data API v3 upload (zero Zapier dependency when finvalio_yt_token.json is configured)
+        yt_video_id = None
+        try:
+            import yt_upload as _yt_upload
+            yt_video_id = _yt_upload.upload_short_direct(
+                video_path=final_mp4,
+                title=spec["ytTitle"],
+                description=desc,
+                guid=f"finvalio-yt-{slug}",
+                hashtags=spec.get("hashtags", ""),
+                link=yt_link,
+                comment_question=comment_q,
+            )
+        except Exception as _yt_err:
+            print(f"[publish-macro-alert] direct YouTube upload warning: {_yt_err}", file=sys.stderr)
+
         # Append to publish-log.json
         logs = json.loads(LOG_FILE.read_text(encoding="utf-8")) if LOG_FILE.exists() else []
-        logs.insert(0, {"ts": now_iso, "mode": "macro-alert", "ok": True, "via": "rss", "topic": spec["topic"], "channels": ["x", "ig-story", "ig-reels", "youtube-shorts"]})
+        logs.insert(0, {"ts": now_iso, "mode": "macro-alert", "ok": True, "via": "direct+rss" if yt_video_id else "rss", "youtubeVideoId": yt_video_id, "topic": spec["topic"], "channels": ["x", "ig-story", "ig-reels", "youtube-shorts"]})
         LOG_FILE.write_text(json.dumps(logs[:60], ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(json.dumps({

@@ -839,54 +839,50 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         }
 
     if day_idx == 10:
-        # 2027 Minimum Wage Scenarios (high-CTR Turkish pocket-money topic)
-        cur_net = float(tr.get("minWage2026Net", 28075.5))
-        s20 = round(cur_net * 1.20)
-        s25 = round(cur_net * 1.25)
-        s30 = round(cur_net * 1.30)
+        # 2026-2027 Official Debt Restructuring (BDDK 48-mo @ 2.94% & GİB 18% / 72-mo)
         return {
-            "title": f"2027 Asgari Ücret Ne Kadar Olur? %20–%30 Zam Hesabı! #Shorts",
-            "link": "https://finvalio.com/tr/hesaplayicilar/2027-memur-emekli-asgari-ucret-zam-hesaplama/",
-            "hashtags": "#Shorts #AsgariÜcret #2027AsgariÜcret #MaaşZammı #FinValio",
-            "commentQuestion": "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz",
+            "title": "100.000 TL Kart Borcu 48 Ay Ayda Kaç TL? (BDDK & Vergi) #Shorts",
+            "link": "https://finvalio.com/tr/hesaplayicilar/borc-yapilandirma-hesaplama/",
+            "hashtags": "#Shorts #BorçYapılandırma #KrediKartı #BDDK #FinValio",
+            "commentQuestion": "Sen kart yapılandırmasına mı vergiye mi başvuracaksın? Yorumlara yaz",
             "scenes": [
                 {
-                    "chapter": "2027 Asgari Ücret Zam Senaryoları",
-                    "kicker": "2027 ASGARİ ÜCRET HESAPLAMA",
-                    "headline": "2027 Asgari Ücret Net Kaç TL Olacak?",
-                    "stat_label": "Mevcut 2026 Net Asgari Ücret",
-                    "big_stat": f"₺{fmt_tr(cur_net)}",
-                    "sub_stat": "Komisyon masada — %20, %25 ve %30 zamda net maaş ne olur?",
+                    "chapter": "BDDK 48 Ay & GİB 72 Ay Yapılandırma",
+                    "kicker": "RESMÎ ARALIK 2026 YAPILANDIRMA",
+                    "headline": "100.000 TL Kart Borcu 48 Ayda Kaç TL?",
+                    "stat_label": "AYLIK EŞİT TAKSİT (KKDF+BSMV DAHİL)",
+                    "big_stat": "₺4.579",
+                    "sub_stat": "TCMB %2,94 faiz tavanı • Son başvuru 17 Mart 2027 (bankadan talep şart).",
                     "accent": "crimson",
-                    "caption": f"Mevcut net {fmt_tr(cur_net)} TL! Peki %20, %25 veya %30 zam gelirse kaç TL olur?",
-                    "narration": f"2027 asgari ücret ne kadar olacak? Mevcut {fmt_tr(cur_net)} lira net maaşa yüzde 20, 25 ve 30 zam senaryolarına bakalım.",
+                    "caption": "100.000 TL kredi kartı borcu 48 ay yapılandırmada aylık ₺4.579! %50 ödenmeden limit artmıyor.",
+                    "narration": "100 bin lira kredi kartı borcunu 48 ay yapılandırırsan ayda kaç lira ödersin? Yüzde 2,94 faiz tavanı ve vergilerle aylık taksit 4 bin 579 lira oluyor.",
                 },
                 {
-                    "chapter": "%20, %25 ve %30 Zam Tablosu",
-                    "kicker": "NET MAAŞ SENARYOLARI",
-                    "headline": "Zam Oranına Göre 2027 Net Asgari Ücret",
-                    "stat_label": "%25 Zam Senaryosu",
-                    "big_stat": f"₺{fmt_tr(s25)}",
-                    "sub_stat": "İşveren maliyeti ve vergi istisnası da bu oranla artıyor.",
+                    "chapter": "GİB %18 Faizli Vergi & MTV Taksidi",
+                    "kicker": "SERİ: B SIRA NO: 21 • SON 5 ŞUBAT 2027",
+                    "headline": "Vergi Borcunda Yıllık %18 Tecil Faizi",
+                    "stat_label": "500.000 TL • 48 AY",
+                    "big_stat": "₺14.245/AY",
+                    "sub_stat": "KDV'de 36 ay, diğer vergilerde 72 aya kadar taksit; 10 milyon TL altı teminatsız!",
                     "accent": "amber",
                     "bullets": [
-                        f"%20 zam gelirse net: ₺{fmt_tr(s20)}",
-                        f"%25 zam gelirse net: ₺{fmt_tr(s25)}",
-                        f"%30 zam gelirse net: ₺{fmt_tr(s30)}",
+                        "BDDK Kart/Kredi: 48 ay • Son başvuru 17 Mart 2027",
+                        "GİB Vergi/MTV: %18 yıllık faiz • Son 5 Şubat 2027",
+                        "10 milyon TL'ye kadar teminat aranmıyor",
                     ],
-                    "caption": f"%20'de {fmt_tr(s20)} TL, %25'te {fmt_tr(s25)} TL, %30'da {fmt_tr(s30)} TL!",
-                    "narration": f"Yüzde 20 zamda {fmt_tr(s20)} lira, yüzde 25'te {fmt_tr(s25)} lira, yüzde 30 zamda ise {fmt_tr(s30)} lira net oluyor.",
+                    "caption": "Vergi ve MTV borçlarında %18 yıllık tecil faiziyle 72 aya kadar taksit, 10M TL altı teminatsız!",
+                    "narration": "Vergi ve MTV borçlarında ise yıllık yüzde 18 faizle 72 aya kadar taksit var. 500 bin lira borç 48 ayda aylık 14 bin 245 lira, 10 milyon liraya kadar teminat yok.",
                 },
                 {
-                    "chapter": "Kendi Zam Senaryonu Hesapla",
-                    "kicker": "2027 ZAM HESAPLAYICI",
-                    "headline": "Kendi Oranınla Net Maaşı Hemen Gör",
-                    "stat_label": "Canlı 2027 Zam Aracı",
+                    "chapter": "Kendi Borcunu 5 Saniyede Hesapla",
+                    "kicker": "BORÇ YAPILANDIRMA ARACI",
+                    "headline": "Kendi Taksidini Ücretsiz Hesapla",
+                    "stat_label": "BDDK & GİB Tek Ekranda",
                     "big_stat": "finvalio.com",
-                    "sub_stat": "Resmî karar açıklandığı an canlı güncellenir.",
+                    "sub_stat": "Taksit tablosu ve %50 kart limit açılış ayını hemen gör.",
                     "accent": "emerald",
-                    "caption": "Kendi zam oranını test et: finvalio.com/tr",
-                    "narration": "Kendi tahminini finvalio.com'dan ücretsiz hesaplayabilirsin.",
+                    "caption": "Kendi borcunu hesapla: finvalio.com/tr/hesaplayicilar/borc-yapilandirma-hesaplama",
+                    "narration": "Kendi kredi kartı veya vergi borcunun taksidini finvalio.com'dan ücretsiz hesaplayabilirsin.",
                 },
             ],
         }
@@ -1226,11 +1222,25 @@ async def main():
         f"⏱️ Bölümler:\n" + "\n".join(chapters) + "\n\n"
         f"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD).\n{spec['hashtags']}"
     )
+    yt_video_id = None
     if "--preview" not in os.sys.argv:
         update_yt_rss(date_str, mp4_name, final_mp4.stat().st_size, spec["title"], desc, spec["link"])
         if "--also-ig-reels" in os.sys.argv:
             update_ig_reels_rss(date_str, mp4_name, final_mp4.stat().st_size, spec["title"], desc, spec["link"])
-    print(json.dumps({"ok": True, "file": str(final_mp4), "durationSec": round(elapsed, 2), "sizeBytes": final_mp4.stat().st_size, "title": spec["title"], "igReels": "--also-ig-reels" in os.sys.argv and "--preview" not in os.sys.argv}, ensure_ascii=False))
+        try:
+            import yt_upload as _yt_upload
+            yt_video_id = _yt_upload.upload_short_direct(
+                video_path=final_mp4,
+                title=spec["title"],
+                description=desc,
+                guid=f"finvalio-yt-shorts-{date_str}",
+                hashtags=spec.get("hashtags", ""),
+                link=spec["link"],
+                comment_question=comment_q,
+            )
+        except Exception as _yt_err:
+            print(f"[yt-daily-shorts] direct YouTube upload warning: {_yt_err}", file=os.sys.stderr)
+    print(json.dumps({"ok": True, "file": str(final_mp4), "durationSec": round(elapsed, 2), "sizeBytes": final_mp4.stat().st_size, "title": spec["title"], "youtubeVideoId": yt_video_id, "igReels": "--also-ig-reels" in os.sys.argv and "--preview" not in os.sys.argv}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
