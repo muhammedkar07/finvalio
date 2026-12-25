@@ -6,7 +6,7 @@ import { HomeToolsGrid } from "@/components/home/HomeToolsGrid";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl } from "@/lib/guides";
 import { STATIC_ROUTES, UI_TEXT, formatNumber, type Locale } from "@/lib/i18n";
-import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/jsonld";
+import { buildWebSiteJsonLd } from "@/lib/jsonld";
 import {
   TR_DEPOSIT_AMOUNTS,
   TR_SALARY_AMOUNTS,
@@ -29,10 +29,6 @@ export function HomePageView({ locale }: { locale: Locale }) {
 
   return (
     <div className="overflow-x-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd()) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildWebSiteJsonLd(locale)) }}
@@ -69,7 +65,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
               </span>
               <span className="inline-flex items-center gap-1">
                 <FileSpreadsheet className="h-3 w-3" />
-                {isTr ? "15 Ücretsiz Araç" : "15 Free Tools"}
+                {isTr ? `${CALCULATORS.length} Ücretsiz Araç` : `${CALCULATORS.length} Free Tools`}
               </span>
             </div>
 

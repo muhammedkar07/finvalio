@@ -37,7 +37,13 @@ export function CookieConsent({ locale }: { locale: Locale }) {
       }
     }, 900);
 
-    return () => window.clearTimeout(timer);
+    const onOpenSettings = () => setVisible(true);
+    window.addEventListener("finvalio:open-cookie-settings", onOpenSettings);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("finvalio:open-cookie-settings", onOpenSettings);
+    };
   }, []);
 
   const choose = (choice: "all" | "essential") => {
@@ -47,13 +53,16 @@ export function CookieConsent({ locale }: { locale: Locale }) {
       // Ignore
     }
     const state = choice === "all" ? "granted" : "denied";
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("consent", "update", {
-        ad_storage: state,
-        ad_user_data: state,
-        ad_personalization: state,
-        analytics_storage: state,
-      });
+    if (typeof window !== "undefined") {
+      if (typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+          analytics_storage: state,
+        });
+      }
+      window.dispatchEvent(new CustomEvent("finvalio:consent-updated", { detail: choice }));
     }
     setVisible(false);
   };

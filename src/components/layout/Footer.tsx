@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { SITE_CONFIG } from "@/config/site";
 import { CALCULATORS, getCalculatorUrl } from "@/lib/calculators/registry";
 import { GUIDES, getGuideUrl } from "@/lib/guides";
@@ -191,6 +192,8 @@ export function Footer({ locale }: { locale: Locale }) {
             {t.footer.rights}
           </p>
           <div className="flex items-center gap-4">
+            <CookieSettingsButton locale={locale} />
+            <span>•</span>
             <Link href="/en" className="hover:text-emerald-600">
               English
             </Link>

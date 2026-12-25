@@ -44,6 +44,11 @@ export function TelemetryTracker({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    try {
+      if (localStorage.getItem("finvalio_consent") === "essential") return;
+    } catch {
+      // Ignore storage access errors
+    }
     const host = window.location.hostname;
     if (host === "localhost" || host === "127.0.0.1") return;
     if (!pathname || lastSentRef.current === pathname) return;

@@ -20,6 +20,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const DEVICES_FILE = path.join(DATA_DIR, "devices.json");
 const RATES_CACHE_FILE = path.join(DATA_DIR, "rates-cache.json");
 const BANK_RATES_CACHE_FILE = path.join(DATA_DIR, "bank-rates-cache.json");
+const FX_CACHE_FILE = path.join(DATA_DIR, "fx-cache.json");
 const TELEMETRY_FILE = path.join(DATA_DIR, "telemetry.json");
 const ERRORS_FILE = path.join(DATA_DIR, "errors.json");
 
@@ -99,20 +100,28 @@ let state = {
   announcements: {
     tr: [
       {
-        id: "ydo-2027",
-        badge: "RESMÎ GAZETE",
-        title: "2027 Yeniden Değerleme Oranı %27,83 Kesinleşti",
-        body: "2027 MTV, Pasaport (17.142 TL), Ehliyet ve IMEI (69.358 TL) yeni tutarlarını anında hesaplayın.",
+        id: "asgari-ucret-2027",
+        badge: "RESMÎ • 2027",
+        title: "2027 Net Asgari Ücret 36.521 TL (+%30,08) Oldu",
+        body: "1 Ocak 2027 itibarıyla net 36.521 TL, işveren desteği 2.270 TL. 2027 zam, kıdem ve %27,83 YDO hesabını görün.",
         targetCalc: "raises-2027",
-        updatedAt: "2026-11-29",
+        updatedAt: "2026-12-22",
       },
       {
-        id: "memur-ocak-2027",
-        badge: "OCAK 2027",
-        title: "5 Aylık Kesinleşen Memur Zammı %7,45 Oldu",
-        body: "Kasım TÜİK verisi (%9,49 5 aylık TÜFE) sonrası memur, emekli ve asgari ücret zam senaryolarını test edin.",
+        id: "borc-yapilandirma-2026",
+        badge: "BDDK & GİB",
+        title: "48 Ay Kredi Kartı (%2,94) & 72 Ay Vergi (%18) Yapılandırması",
+        body: "BDDK 48 ay kart/kredi ve GİB Seri: B Sıra No: 21 %18 tecil faizli taksit planınızı anında hesaplayın.",
+        targetCalc: "debt-restructuring",
+        updatedAt: "2026-12-22",
+      },
+      {
+        id: "ydo-2027",
+        badge: "RESMÎ GAZETE",
+        title: "2027 YDO %27,83 & 5 Aylık Kesinleşen Memur Zammı %7,45",
+        body: "2027 MTV, Pasaport (17.142 TL), IMEI (69.358 TL) ve 4 Ocak'ta kesinleşecek memur/emekli zamlarını hesaplayın.",
         targetCalc: "raises-2027",
-        updatedAt: "2026-12-03",
+        updatedAt: "2026-12-25",
       },
     ],
     en: [
@@ -122,15 +131,15 @@ let state = {
         title: "US 2027 IRS Tax Brackets & +3.6% SSA COLA Live",
         body: "Compare your 2026 vs. 2027 take-home pay ($16,600 Single std. deduction) and all 50 US states.",
         targetCalc: "raises-2027",
-        updatedAt: "2026-11-29",
+        updatedAt: "2026-12-22",
       },
       {
-        id: "us-50-states",
+        id: "tr-2027-debt-minwage",
         badge: "NEW",
-        title: "All 50 US States Paycheck Tax Engine Updated",
-        body: "Compare zero-tax states (TX, FL, WA, NV) against California, New York & Illinois instantly.",
-        targetCalc: "salary",
-        updatedAt: "2026-11-29",
+        title: "Turkey 2027 Min Wage (36,521 TRY) & Debt Restructuring Tool",
+        body: "Simulate BDDK 48-month credit card/loan restructuring (2.94% cap) and GİB 18% tax deferral up to 72 months.",
+        targetCalc: "debt-restructuring",
+        updatedAt: "2026-12-22",
       },
     ],
   },
@@ -166,6 +175,12 @@ try {
     if (cached?.bankRates) {
       state.bankRates = cached.bankRates;
       state.bankRatesSyncedAt = cached.bankRatesSyncedAt || null;
+    }
+  }
+  if (fs.existsSync(FX_CACHE_FILE)) {
+    const cached = JSON.parse(fs.readFileSync(FX_CACHE_FILE, "utf8"));
+    if (cached?.usdTry && cached?.eurTry) {
+      state.fx = cached;
     }
   }
   if (fs.existsSync(TELEMETRY_FILE)) {
@@ -389,6 +404,9 @@ async function syncLiveFx() {
         source: "TCMB (Resmî Kur)",
         updatedAt: new Date().toISOString(),
       };
+      try {
+        atomicWriteJson(FX_CACHE_FILE, state.fx);
+      } catch {}
       console.log(`[fx] TCMB synced: USD=${usdTry} EUR=${eurTry} GBP=${gbpTry}`);
       return;
     }
@@ -414,10 +432,19 @@ async function syncLiveFx() {
         source: "ExchangeRate-API",
         updatedAt: new Date().toISOString(),
       };
+      try {
+        atomicWriteJson(FX_CACHE_FILE, state.fx);
+      } catch {}
       console.log(`[fx] Fallback synced: USD=${state.fx.usdTry} EUR=${state.fx.eurTry}`);
+      return;
     }
   } catch (err) {
     console.warn(`[fx] Fallback FX fetch failed: ${err.message}`);
+  }
+
+  // If FX is still empty on cold boot, retry quickly instead of waiting 15 minutes
+  if (!state.fx.usdTry) {
+    setTimeout(syncLiveFx, 15 * 1000);
   }
 }
 
@@ -462,10 +489,16 @@ function readJsonBody(req, maxBytes = 32768) {
 
 function isAuthorized(req) {
   if (!ADMIN_TOKEN) return false;
-  const auth = req.headers.authorization || "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (token.length !== ADMIN_TOKEN.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(token), Buffer.from(ADMIN_TOKEN));
+  try {
+    const auth = req.headers.authorization || "";
+    const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+    const tokenBuf = Buffer.from(token, "utf8");
+    const adminBuf = Buffer.from(ADMIN_TOKEN, "utf8");
+    if (tokenBuf.length !== adminBuf.length) return false;
+    return crypto.timingSafeEqual(tokenBuf, adminBuf);
+  } catch {
+    return false;
+  }
 }
 
 async function sendExpoPush({ title, body, locale, data }) {
@@ -505,6 +538,7 @@ async function sendExpoPush({ title, body, locale, data }) {
 }
 
 const server = http.createServer(async (req, res) => {
+  try {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
   const clientIp = getClientIp(req);
@@ -737,6 +771,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   return sendJson(res, 404, { error: "Not Found" });
+  } catch (err) {
+    console.error("[http] Unhandled error:", err);
+    if (!res.headersSent) {
+      return sendJson(res, 500, { error: "Internal Server Error" });
+    }
+  }
 });
 
 // Initial sync + periodic background refresh

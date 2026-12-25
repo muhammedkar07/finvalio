@@ -72,12 +72,23 @@ export function AdSenseScript() {
       {clarityId ? (
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
-            (function(c,l,a,r,i,t,y){
-              try { if (localStorage.getItem('finvalio_consent') === 'essential') return; } catch(e) {}
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "${clarityId}");
+            (function(){
+              function loadClarity(){
+                if (window.__finvalioClarityLoaded) return;
+                window.__finvalioClarityLoaded = true;
+                (function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                })(window, document, "clarity", "script", "${clarityId}");
+              }
+              try {
+                if (localStorage.getItem('finvalio_consent') === 'all') loadClarity();
+              } catch(e) {}
+              window.addEventListener('finvalio:consent-updated', function(ev){
+                if (ev && ev.detail === 'all') loadClarity();
+              });
+            })();
           `}
         </Script>
       ) : null}
