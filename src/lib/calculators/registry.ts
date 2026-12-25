@@ -1242,15 +1242,15 @@ export const CALCULATORS: CalculatorDefinition[] = [
     },
     tr: {
       slug: "2027-memur-emekli-asgari-ucret-zam-hesaplama",
-      name: "Ocak 2027 Memur, Emekli, Asgari Ücret Zammı & %27,83 YDO (MTV/Pasaport/IMEI)",
+      name: "Ocak 2027 Memur, Emekli Zammı, Kıdem Tavanı & %27,83 YDO (MTV/Pasaport/IMEI)",
       shortName: "2027 Zam & %27,83 Harçlar",
-      seoTitle: "Ocak 2027 Zam, Asgari Ücret & %27,83 YDO | FinValio",
+      seoTitle: "Ocak 2027 Memur, Emekli Zammı & %27,83 YDO | FinValio",
       seoDescription:
-        "Ocak 2027 memur (%5 + enflasyon farkı), SSK/Bağ-Kur emekli zammı, 2027 asgari ücret senaryoları, 2027 kıdem tavanı ve Resmî Gazete %27,83 MTV, pasaport, ehliyet, IMEI harç hesaplama.",
-      tagline: "2027 Resmî Gazete %27,83 YDO harçları, 5 aylık kesinleşen %7,45 memur zammı, emekli ve asgari ücret.",
+        "Ocak 2027 memur (%5 + enflasyon farkı), SSK/Bağ-Kur emekli zammı, 2027 kıdem tazminatı tavanı ve Resmî Gazete %27,83 MTV, pasaport, ehliyet, IMEI harç hesaplama.",
+      tagline: "2027 Resmî Gazete %27,83 YDO harçları, 5 aylık kesinleşen %7,45 memur zammı, SSK/Bağ-Kur emekli ve kıdem tavanı.",
       badge: "YENİ • Ocak 2027 Özel",
       intro:
-        "Yılbaşı yaklaşırken milyonların merak ettiği tüm 2027 rakamları tek ekranda! Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı (IMEI, Pasaport, Ehliyet, MTV), 5 aylık verisi kesinleşen Ocak 2027 memur/emekli maaş zamları, yeni kıdem tazminatı tavanı ve 2027 asgari ücret senaryolarını anında hesaplayın.",
+        "2027 yılına girerken kesinleşen ve 4 Ocak 2027'de netleşecek tüm resmi zam rakamları tek ekranda! Resmî Gazete'de kesinleşen %27,83 Yeniden Değerleme Oranı (IMEI, Pasaport, Ehliyet, MTV), 5 aylık verisi kesinleşen Ocak 2027 memur/emekli maaş zamları ve yeni kıdem tazminatı tavanını anında hesaplayın. (Not: 2027 net asgari ücreti 22 Aralık 2026'da resmen 36.521 TL olarak açıklanmıştır.)",
       formulaTitle: "Ocak 2027 Memur, Emekli Zammı ve %27,83 Yeniden Değerleme Formülleri",
       formulaExpression:
         "Memur Zammı = [(1 + Enflasyon Farkı) × 1,05 − 1]   |   SSK/Bağ-Kur = 6 Aylık TÜFE   |   2027 Harç = 2026 Harç × 1,2783",
@@ -1258,16 +1258,16 @@ export const CALCULATORS: CalculatorDefinition[] = [
         "Resmî Gazete 2027 Yeniden Değerleme Oranı %27,83 olarak kesinleşti: IMEI kayıt harcı ~69.358 TL, 10 yıllık pasaport ~17.142 TL, B sınıfı ehliyet ~8.634 TL, yurt dışı çıkış harcı ~1.598 TL.",
         "Memur ve memur emeklileri 2027 ilk 6 ayı için %5 toplu sözleşme zammı + 6 aylık enflasyon farkı alır; Temmuz–Kasım 5 aylık verilere göre %2,33 fark ile şimdiden %7,45 artış kesinleşti.",
         "Kıdem tazminatı tavanı doğrudan memur maaş katsayısına bağlıdır; 2026 2. yarı tavanı (73.729,87 TL) Ocak 2027 memur zam oranı kadar otomatik yükselecektir.",
-        "2027 asgari ücret artış senaryolarında (mevcut 28.075,50 TL net / 33.030 TL brüt) işveren maliyeti ve 2027 BES %30 devlet katkısı yeni yıllık üst limiti otomatik hesaplanır.",
+        "2027 yılı net asgari ücreti 22 Aralık 2026 ÇSGB açıklamasıyla %30,08 artışla 36.521 TL (aylık 2.270 TL işveren desteği) olarak kesinleşmiş olup detaylı rehberi FinValio Rehberler bölümünde yer almaktadır.",
       ],
-      workedExampleTitle: "Örnek: %25 Asgari Ücret Senaryosu & %13,5 6 Aylık Enflasyonda Ocak 2027 Memur Zammı",
+      workedExampleTitle: "Örnek: %13,5 6 Aylık Enflasyonda Ocak 2027 Memur, Emekli Zammı ve Kıdem Tavanı",
       workedExampleSteps: [
-        "2026 net 28.075,50 TL asgari ücrete %25 zam senaryosunda 2027 brüt 41.287,50 TL, net asgari ücret ise 35.094,38 TL olur; yıllık BES %30 devlet katkısı tavanı 148.635 TL'ye çıkar.",
-        "6 aylık enflasyon %13,5 gerçekleşirse SSK ve Bağ-Kur emeklileri doğrudan %13,5 zam alır (22.500 TL → 25.537,50 TL).",
-        "Aynı %13,5 enflasyon senaryosunda memur enflasyon farkı %6,07 + %5 toplu sözleşme = %11,38 toplam zam oluşur; 2027 kıdem tazminatı tavanı ~82.119 TL seviyesine yükselir.",
+        "6 aylık TÜFE %13,5 gerçekleşirse SSK ve Bağ-Kur emeklileri doğrudan %13,5 zam alır (22.500 TL → 25.537,50 TL).",
+        "Aynı %13,5 enflasyon senaryosunda memur enflasyon farkı %6,07 + %5 toplu sözleşme = %11,38 toplam zam oluşur (64.500 TL → 71.838,83 TL).",
+        "2026 2. yarıda 73.729,87 TL olan kıdem tazminatı tavanı %11,38 artışla 2027 ilk yarısında ~82.119 TL seviyesine yükselir.",
       ],
       workedExampleSummary:
-        "TÜİK Kasım (3 Aralık 2026: 5 aylık %9,49 TÜFE) açıklandı; Aralık verisi (4 Ocak 2027) ve Asgari Ücret Komisyonu kararları açıklandığı anda FinValio oran motoru güncellenir.",
+        "TÜİK Kasım verisi (3 Aralık 2026: 5 aylık %9,49 TÜFE) işlendi; 4 Ocak 2027'de açıklanacak Aralık enflasyonuyla kesin Ocak 2027 memur/emekli zamları ve 2027 kıdem tavanı FinValio motoruna anında yansıtılır.",
       faqs: [
         {
           question: "2027 Yeniden Değerleme Oranı yüzde kaç olarak kesinleşti?",
@@ -1282,12 +1282,12 @@ export const CALCULATORS: CalculatorDefinition[] = [
         {
           question: "Ocak 2027 memur ve emekli maaş zammı ne zaman kesinleşecek?",
           answer:
-            "3 Aralık 2026'da 5 aylık (Kasım), Ocak 2027'nin ilk iş günlerinde ise 6 aylık (Aralık) TÜİK enflasyon verisinin açıklanmasıyla kesin memur, emekli zam oranları ve 2027 kıdem tazminatı tavanı netleşecektir.",
+            "3 Aralık 2026'da 5 aylık (Kasım) verisi kesinleşti; 4 Ocak 2027'de açıklanacak Aralık 2026 TÜİK enflasyon verisiyle kesin memur/emekli zam oranları ve 2027 1. yarı kıdem tazminatı tavanı netleşecektir.",
         },
         {
-          question: "2027 asgari ücreti ne zaman açıklanır?",
+          question: "2027 net asgari ücreti ne kadar oldu?",
           answer:
-            "Asgari Ücret Tespit Komisyonu Aralık ayı boyunca toplanır ve 1 Ocak 2027'den itibaren geçerli olacak yeni asgari ücreti en geç 31 Aralık 2026 tarihine kadar duyurur.",
+            "22 Aralık 2026 resmî ÇSGB açıklamasına göre 1 Ocak 2027'den itibaren geçerli net asgari ücret %30,08 artışla 36.521 TL, aylık işveren desteği ise 2.270 TL olarak kesinleşmiştir.",
         },
       ],
     },
