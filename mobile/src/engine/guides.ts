@@ -1735,6 +1735,94 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "bddk-11628-kredi-karti-limiti-2026-2027",
+    publishedAt: "2026-12-26",
+    updatedAt: "2026-12-26",
+    relatedCalculatorId: "debt-restructuring",
+    en: {
+      slug: "turkey-bddk-11628-credit-card-limit-400k-rule",
+      title: "BDDK Decision No. 11628: Unused Credit Card Limit Cuts Repealed & 400,000 TRY Transition Rule",
+      seoTitle: "BDDK 11628 Credit Card Limits: 400K TRY & July 2027 Rule | FinValio",
+      seoDescription:
+        "Official BDDK Decision No. 11628: Turkey repeals mandatory cuts on unused credit card limits, sets a July 1, 2027 income-verification deadline, and keeps existing rules up to 400,000 TRY per bank.",
+      excerpt:
+        "How BDDK Decision No. 11628 protects unused credit card limits ahead of April 2027 Basel III rules and defines the 400,000 TRY per-bank limit transition through July 1, 2027.",
+      readTimeMin: 4,
+      categoryLabel: "Banking & Credit",
+      sections: [
+        {
+          heading: "What BDDK Decision No. 11628 Changes for Cardholders",
+          paragraphs: [
+            "Turkey's Banking Regulation and Supervision Agency (BDDK) published Board Decision No. 11628 (dated Dec 24, 2026; officially announced Dec 25–26, 2026), revising the January 29, 2026 credit card limit framework (Decision No. 11367).",
+            "Citing international Basel III capital adequacy rules taking effect on April 1, 2027—which apply a 10% credit conversion factor to unused retail credit card limits—BDDK repealed the requirement to cut existing unused card limits.",
+          ],
+          bullets: [
+            "Unused Limit Cuts Repealed: Existing unused credit card limits will no longer face forced automatic reductions.",
+            "July 1, 2027 Income Verification Deadline: Banks have until July 1, 2027 to establish verified income data-sharing infrastructure.",
+            "400,000 TRY Per-Bank Transition Limit: Until July 1, 2027, customer-initiated new card and limit-increase requests up to 400,000 TRY per bank continue under existing practices.",
+            "48-Month Restructuring Note: Under BDDK's Dec 17, 2026 restructuring package (2.94% monthly cap), restructured cards still cannot receive limit increases until 50% of the restructured debt is paid.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Will my unused credit card limit be reduced automatically?",
+          answer:
+            "No. Under BDDK Decision No. 11628, the provisions of Decision No. 11367 requiring reductions of unused credit card limits were repealed ahead of April 1, 2027 Basel III implementation.",
+        },
+        {
+          question: "Does the 400,000 TRY threshold apply across all banks combined?",
+          answer:
+            "No. BDDK clarified that the 400,000 TRY transition rule through July 1, 2027 applies on a per-bank basis for customer-requested allocations and limit increases, subject to each bank's underwriting.",
+        },
+      ],
+    },
+    tr: {
+      slug: "bddk-11628-kredi-karti-limiti-400-bin-tl-ve-kullanilmayan-limit-karari",
+      title: "BDDK 11628 Sayılı Kredi Kartı Limiti Kararı: Kullanılmayan Limit Düşüşü Kalktı, 400 Bin TL & 1 Temmuz 2027 Kuralı",
+      seoTitle: "BDDK Kredi Kartı Limiti Kararı (11628): 400.000 TL & Limit Düşüşü İptali | FinValio",
+      seoDescription:
+        "BDDK 11628 sayılı resmî karar: Kullanılmayan kredi kartı limitlerinin azaltılması kararı kaldırıldı, gelir teyidi için 1 Temmuz 2027'ye kadar banka bazında 400.000 TL sınırı belirlendi.",
+      excerpt:
+        "BDDK'nın 11628 sayılı kurul kararıyla kredi kartlarında kullanılmayan limitlerin düşürülmesinin iptali, banka bazında 400.000 TL geçiş kuralı ve 48 ay yapılandırmada %50 limit kuralı farkı.",
+      readTimeMin: 4,
+      categoryLabel: "Kredi & Bankacılık",
+      sections: [
+        {
+          heading: "1. BDDK 11628 Sayılı Kararda Kesinleşen 3 Kritik Madde",
+          paragraphs: [
+            "Bankacılık Düzenleme ve Denetleme Kurumu (BDDK), 29 Ocak 2026 tarihli 11367 sayılı karar kapsamında getirilen kredi kartı limit kısıtlamalarını güncelleyen 11628 sayılı Kurul Kararını (24 Aralık 2026 tarihli, 25–26 Aralık'ta resmen duyurulan) yayımladı.",
+            "1 Nisan 2027'de yürürlüğe girecek Basel III standartları çerçevesinde bireysel kredi kartlarının kullanılmayan limit kısımlarına %10 kredi dönüşüm oranı uygulanacağı dikkate alınarak, mevcut kartların kullanılmayan limitlerinin düşürülmesi hükmü yürürlükten kaldırıldı.",
+          ],
+          bullets: [
+            "Kullanılmayan Limitler Düşürülmeyecek: Mevcut kredi kartlarındaki kullanılmayan yüksek limitlerin otomatik azaltılması zorunluluğu tamamen kaldırıldı.",
+            "Gelir Teyidi İçin 1 Temmuz 2027 Süresi: Bankaların müşterilerin gelirlerini doğrulanabilir verilerle teyit edeceği teknik altyapıyı kurması için 1 Temmuz 2027'ye kadar süre tanındı.",
+            "Banka Bazında 400.000 TL Geçiş Sınırı: 1 Temmuz 2027'ye kadar olan geçiş sürecinde, ilgili banka bazında 400.000 TL'ye kadar olan müşteri talepli yeni kart tahsisi ve limit artışı başvurularında mevcut uygulamalar sürecek (tüm bankalar toplamı değil, banka bazındadır).",
+          ],
+        },
+        {
+          heading: "2. 48 Ay Borç Yapılandırmada %50 Limit Kuralı Devam Ediyor mu?",
+          paragraphs: [
+            "Evet. 11628 sayılı karar normal kart limitlerini rahatlatsa da, 17 Aralık 2026 BDDK borç yapılandırma kararı kapsamında borcunu %2,94 azami faizle 48 aya kadar yapılandıran kartlarda, yapılandırılan borcun en az %50'si ödenene kadar limit artışı yapılamaması kuralı geçerliliğini koruyor.",
+            "Kendi yapılandırma taksidinizi ve limitinizin kaçıncı ayda açılacağını yukarıdaki ücretsiz FinValio Borç Yapılandırma Hesaplayıcısı ile anında görebilirsiniz.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Kullanılmayan kredi kartı limitim otomatik olarak düşürülecek mi?",
+          answer:
+            "Hayır. BDDK'nın 11628 sayılı kararıyla, daha önce 11367 sayılı kararda yer alan mevcut kredi kartlarının kullanılmayan limitlerinin azaltılmasına ilişkin hükümler yürürlükten kaldırıldı.",
+        },
+        {
+          question: "400.000 TL sınırı tüm kartların toplamı mı, yoksa banka başına mı?",
+          answer:
+            "BDDK duyurusuna göre 1 Temmuz 2027'ye kadar geçerli 400.000 TL geçiş sınırı tüm bankalardaki toplamı değil, ilgili banka bazındaki bireysel limiti ifade etmektedir ve müşterinin kendi limit/kart taleplerinde banka değerlendirmesine tabidir.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

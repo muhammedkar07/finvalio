@@ -391,6 +391,41 @@ export function DebtRestructuringCalculator({ locale }: { locale: Locale }) {
                   : "★ Marks the month when cumulative payments reach 50% of the restructured total, unlocking credit card limit increases under BDDK rules."}
               </p>
             </div>
+
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+              {isTr ? (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <strong>BDDK 11628 Sayılı Yeni Kart Limiti Kararı:</strong> Kullanılmayan kredi
+                    kartı limitlerinin düşürülmesi zorunluluğu kaldırıldı. Gelir teyidi altyapısı için
+                    bankalara <strong>1 Temmuz 2027</strong>&apos;ye kadar süre verilirken, bu tarihe
+                    kadar banka bazında <strong>400.000 TL</strong>&apos;ye kadar taleplerde mevcut
+                    uygulama sürecek.
+                  </span>
+                  <Link
+                    href="/tr/rehberler/bddk-11628-kredi-karti-limiti-400-bin-tl-ve-kullanilmayan-limit-karari"
+                    className="font-bold underline decoration-emerald-600/60 underline-offset-2"
+                  >
+                    Karar Detayı →
+                  </Link>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <strong>BDDK Decision No. 11628 (Credit Card Limits):</strong> Mandatory cuts on
+                    unused credit card limits have been repealed ahead of Basel III (Apr 1, 2027).
+                    Banks have until <strong>July 1, 2027</strong> to build income verification, with
+                    existing rules applying up to <strong>400,000 TRY</strong> per bank.
+                  </span>
+                  <Link
+                    href="/en/guides/turkey-bddk-11628-credit-card-limit-400k-rule"
+                    className="font-bold underline decoration-emerald-600/60 underline-offset-2"
+                  >
+                    Decision Details →
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       ) : (

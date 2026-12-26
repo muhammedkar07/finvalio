@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -14,6 +14,10 @@
     "usedCarRuleMonths": 4,
     "usedCarRuleKmRemoved": true,
     "usedCarPriceCapUntil": "2027-07-01",
+    "bddkCardLimitException2027": 400000,
+    "bddkCardIncomeVerifyDeadline": "2027-07-01",
+    "bddkUnusedLimitCutRepealed": true,
+    "basel3EffectiveDate": "2027-04-01",
     "sgkUpperCap2027Monthly": 322245,
     "unemployment2027MinNet": 17055.96,
     "unemployment2027MaxNet": 34111.91,

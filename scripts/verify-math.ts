@@ -429,4 +429,8 @@ assert.equal(rates.tr.minWage2027Net, 36521.1, "RG 33471 Official 2027 Net Min W
 assert.equal(rates.tr.consumerArbitrationLimit2027, 237000, "RG 33471 2027 Consumer Limit");
 assert.equal(rates.tr.usedCarRuleMonths, 4, "RG 33471 Used Car 4-Month Rule");
 
+// 19. Dec 25-26, 2026 BDDK Decision No. 11628 Credit Card Limit Rules
+assert.equal(rates.tr.bddkCardLimitException2027, 400000, "BDDK 11628 400k TRY Per-Bank Transition Limit");
+assert.equal(rates.tr.bddkUnusedLimitCutRepealed, true, "BDDK 11628 Unused Limit Cut Repealed");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

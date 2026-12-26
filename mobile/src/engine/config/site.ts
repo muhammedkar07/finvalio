@@ -76,6 +76,9 @@ export const TR_2027_SGK_CONSTANTS = {
   militaryBorrowingRate: 0.45, // Askerlik & yurt dışı borçlanması en düşük %45 (644,49 TL/gün)
   consumerArbitrationLimit: 237000, // 25 Aralık 2026 RG 33471: 2027 Tüketici Hakem Heyeti parasal sınırı
   usedCarHoldingMonths: 4, // 25 Aralık 2026 RG 33471: 6 aydan 4 aya indirildi, 6 bin km şartı kaldırıldı
+  bddkCardLimitTransitionCap: 400000, // BDDK Karar 11628: 1 Temmuz 2027'ye kadar banka bazında 400.000 TL geçiş sınırı
+  bddkCardIncomeVerifyDeadline: "2027-07-01",
+  bddkUnusedLimitCutRepealed: true, // Kullanılmayan kart limitlerinin düşürülmesi kararı kaldırıldı (Basel III 1 Nisan 2027)
 } as const;
 
 export const US_2026_CONSTANTS = {
