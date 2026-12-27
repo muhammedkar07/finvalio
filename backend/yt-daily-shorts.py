@@ -147,23 +147,37 @@ def draw_trend_arrow(draw, cx, cy, size, color):
     draw.polygon(pts, fill=color)
 
 
+def next_milestone_cta(ist_dt: datetime.datetime | None = None) -> str:
+    now = ist_dt or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3))
+    d = now.strftime("%Y-%m-%d")
+    if d <= "2027-01-04":
+        return "4 Ocak'ta kesin memur ve emekli zammını ilk duyanlardan olmak için şimdi abone ol!"
+    if d <= "2027-01-21":
+        return "21 Ocak TCMB faiz kararını ilk duyanlardan olmak için şimdi abone ol!"
+    if d <= "2027-02-03":
+        return "3 Şubat yeni kira artış tavanını kaçırmamak için şimdi abone ol!"
+    return "Yeni resmî zam ve faiz kararlarını kaçırmamak için şimdi abone ol!"
+
+
 def pick_comment_question(title: str) -> str:
     t = (title or "").lower()
     if any(k in t for k in ("fire", "emeklilik", "özgürlük", "bileşik", "bes")):
-        return "2027'de en çok hangi yatırım aracı kazandırır? Yorumlara yaz"
+        return "2027'de paranı BES'e mi, altına mı, mevduata mı koyarsın? Yorumda yaz"
     if any(k in t for k in ("asgari", "maaş", "vergi", "bordro")):
-        return "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz"
+        return "36.521 TL asgari ücret sence yeterli mi? Yorumda yaz"
     if any(k in t for k in ("kira", "enflasyon", "tüfe", "cpi")):
-        return "Bu yıl kira ve market zammın seni nasıl etkiledi? Yorumlara yaz"
+        return "Ev sahibi misin kiracı mı? Yeni kira zammı sence adil mi? Yorumda yaz"
     if any(k in t for k in ("mevduat", "stopaj", "faiz")):
-        return "Sence mevduat faizleri 2027'de düşer mi? Yorumlara yaz"
+        return "1 milyon TL'n olsa %45 mevduat mı, altın mı seçersin? Yorumda yaz"
     if any(k in t for k in ("konut", "mortgage", "tapu")):
-        return "Sence konut kredisi faizleri ne zaman düşer? Yorumlara yaz"
+        return "Şu an krediyle ev almak mantıklı mı, kirada kalmak mı? Yorumda yaz"
+    if any(k in t for k in ("yapılandırma", "kart", "borç")):
+        return "Kredi kartı yapılandırması fırsat mı, tuzak mı? Yorumda yaz"
     if any(k in t for k in ("kredi", "erken kapama", "taksit")):
-        return "Kredi çekerken en çok hangi bankayı tercih ediyorsun? Yorumlara yaz"
+        return "Bu faizlerle kredi çekilir mi, beklenir mi? Yorumda yaz"
     if any(k in t for k in ("kıdem", "tazminat")):
-        return "Kıdem tazminatı tavanı sence yeterli mi? Yorumlara yaz"
-    return "2027'de en çok hangi yatırım aracı kazandırır? Yorumlara yaz"
+        return "Kıdem tazminatı tavanı sence kaldırılmalı mı? Yorumda yaz"
+    return "2027'de en çok hangi yatırım kazandırır: Mevduat mı, Altın mı? Yorumda yaz"
 
 
 def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Path, comment_question: str = ""):
@@ -344,7 +358,7 @@ def build_daily_spec(rates: dict, bank: dict, ist_dt: datetime.datetime) -> dict
         day_idx = 1
 
     if day_idx == 0 and len(deps) >= 3:
-        p = [500000, 1000000, 250000][ist_dt.isocalendar().week % 3]
+        p = [500000, 250000, 750000][ist_dt.isocalendar().week % 3]
         net1 = p * (deps[0]["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100)
         net2 = p * (deps[1]["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100)
         net3 = p * (deps[2]["ratePct"] / 100) * (32 / 365) * (1 - stopaj / 100)
@@ -1171,7 +1185,7 @@ async def main():
             render_card(sc, date_label, idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} Sen ne diyorsun, yoruma yaz — devamı için abone ol!"
+                narration = f"{narration} {comment_q} — {next_milestone_cta(ist_dt)}"
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)

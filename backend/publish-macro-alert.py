@@ -553,7 +553,15 @@ async def main():
             render_vertical_card(sc, spec["dateLabel"], idx, len(scenes), png, comment_question=comment_q)
             narration = sc["narration"].strip()
             if idx == len(scenes) - 1 and not re.search(r"abone|takip", narration, re.I):
-                narration = f"{narration} Sen ne diyorsun, yoruma yaz — son dakika için abone ol!"
+                now_ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+                d_str = now_ist.strftime("%Y-%m-%d")
+                if d_str <= "2027-01-04":
+                    sub_cta = "4 Ocak kesin memur ve emekli zammını ilk duyanlardan olmak için şimdi abone ol!"
+                elif d_str <= "2027-01-21":
+                    sub_cta = "21 Ocak TCMB faiz kararını ilk duyanlardan olmak için şimdi abone ol!"
+                else:
+                    sub_cta = "Yeni resmî zam ve faiz kararlarını kaçırmamak için şimdi abone ol!"
+                narration = f"{narration} {comment_q} — {sub_cta}"
             await synth_tts(narration, mp3)
             dur = audio_dur(mp3) + 0.35
             m, s = int(elapsed // 60), int(elapsed % 60)
