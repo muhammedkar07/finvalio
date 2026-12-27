@@ -1,0 +1,58 @@
+{
+  "slug": "1-ocak-2027-5-dev-rakam-teaser-shorts",
+  "mode": "shorts",
+  "ttsProvider": "gemini",
+  "ttsModel": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "voiceStyle": "[warm, energetic, natural conversational tone]",
+  "badge": "1 OCAK 2027  •  5 RESMÎ KARAR",
+  "subtitle": "Tam 6 Dakikalık Rehber Kanalda Yayında",
+  "dateLabel": "27 ARALIK 2026",
+  "accent": "crimson",
+  "thumbAccent": "crimson",
+  "thumbBadge": "1 OCAK 2027",
+  "thumbText": "5 Şey Değişiyor!",
+  "thumbStat": "₺36.521",
+  "thumbStatLabel": "YENİ RAKAMLAR",
+  "ytTitle": "1 Ocak 2027'de Cebinde Değişecek 5 Şey! #Shorts",
+  "scenes": [
+    {
+      "chapter": "1 Ocak 2027'de Cebinde Değişecek 5 Şey",
+      "kicker": "4 GÜN KALDI  •  RESMÎ 2027 KARARLARI",
+      "headline": "1 Ocak'ta Cebinde 5 Dev Rakam Değişiyor!",
+      "stat_label": "2027 NET ASGARİ ÜCRET",
+      "big_stat": "₺36.521",
+      "sub_stat": "+%30,08 zam • BES %30 tavanı ~₺154.677 • SGK tavanı ~₺322.244 oldu.",
+      "accent": "crimson",
+      "caption": "1 Ocak 2027'ye 4 gün kala maaş, kart borcu, vergi ve harçlarda 5 dev rakam değişiyor!",
+      "narration": "1 Ocak 2027'ye sadece 4 gün kaldı ve cebinde tam 5 dev rakam değişiyor! Net asgari ücret 36 bin 521 lira oldu, BES devlet katkısı tavanı 154 bin lirayı aştı."
+    },
+    {
+      "chapter": "Kart Borcu, Vergi, Harçlar & 4 Ocak Zammı",
+      "kicker": "BDDK • GİB • %27,83 YDO • 4 OCAK",
+      "headline": "Borç, Harç ve Memur Zammında Son Tablo",
+      "stat_label": "100K TL KART • 48 AY",
+      "big_stat": "₺4.579/AY",
+      "sub_stat": "Vergide %18 faizle 72 ay • IMEI ~₺69.358 • Pasaport ~₺17.142 • 4 Ocak zammı!",
+      "accent": "amber",
+      "bullets": [
+        "Kredi kartı 48 ay (%2,94): 100K TL → ₺4.579/ay",
+        "Vergi/MTV 72 ay (%18 faiz) • 10M TL teminatsız",
+        "IMEI ~₺69.358 • 10 Yıl Pasaport ~₺17.142"
+      ],
+      "caption": "48 ay kart yapılandırma, %18 vergi taksidi, %27,83 harçlar ve 4 Ocak memur/emekli zammı!",
+      "narration": "100 bin lira kredi kartı borcunu 48 ay yapılandırırsan aylık 4 bin 579 lira, vergi borcunda ise yıllık yüzde 18 faizle 72 ay taksit var. IMEI 69 bin 358 liraya, 10 yıllık pasaport 17 bin 142 liraya çıkıyor."
+    },
+    {
+      "chapter": "Tam 6 Dakikalık Hesap Videosu Yayında",
+      "kicker": "DETAYLI REHBER & ÜCRETSİZ ARAÇLAR",
+      "headline": "Tüm Hesaplar 6 Dakikalık Videoda!",
+      "stat_label": "TAM VİDEO & HESAPLAYICI",
+      "big_stat": "KANALDA",
+      "sub_stat": "Açıklama ve sabit yorumdan tam videoyu izle, finvalio.com'da kendi hesabını yap!",
+      "accent": "emerald",
+      "caption": "6 dakikalık tam hesap videosu kanalda yayında — link sabit yorumda ve açıklamada!",
+      "narration": "Beş kararın tamamını gerçek TL örnekleriyle anlattığımız 6 dakikalık uzun videomuz kanalda yayında! Hemen aşağıdaki sabit yorumdaki linkten tam videoyu izleyip kendi hesabını finvalio.com'da ücretsiz yapabilirsin."
+    }
+  ]
+}
