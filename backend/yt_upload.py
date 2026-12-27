@@ -117,6 +117,8 @@ def upload_short_direct(
     link: str = "",
     comment_question: str = "",
     privacy: str = "public",
+    thumbnail_path: Path | str | None = None,
+    custom_comment: str | None = None,
 ) -> str | None:
     """Uploads a Short directly to @finvalio via YouTube Data API v3. Returns video_id or None if skipped/unconfigured."""
     vpath = Path(video_path)
@@ -190,15 +192,32 @@ def upload_short_direct(
     if guid:
         _save_uploaded_guid(guid, video_id, title)
 
+    # Best-effort custom 1280x720 thumbnail upload
+    if thumbnail_path:
+        tpath = Path(thumbnail_path)
+        if tpath.exists():
+            try:
+                mime = "image/png" if tpath.suffix.lower() == ".png" else "image/jpeg"
+                youtube.thumbnails().set(
+                    videoId=video_id,
+                    media_body=MediaFileUpload(str(tpath), mimetype=mime),
+                ).execute()
+                print(f"[yt_upload] Custom thumbnail set OK ({tpath.name})", flush=True)
+            except Exception as te:
+                print(f"[yt_upload] warn: thumbnail upload skipped ({te})", file=sys.stderr)
+
     # Best-effort first owner comment with clickable link & engagement question
-    if link or comment_question:
+    if custom_comment or link or comment_question:
         try:
-            lines = []
-            if link:
-                lines.append(f"🧮 Kendi hesabını ücretsiz yap: {link}")
-            if comment_question:
-                lines.append(f"💬 {comment_question} 👇")
-            comment_text = "\n\n".join(lines)
+            if custom_comment:
+                comment_text = custom_comment.strip()
+            else:
+                lines = []
+                if link:
+                    lines.append(f"🧮 Kendi hesabını ücretsiz yap: {link}")
+                if comment_question:
+                    lines.append(f"💬 {comment_question} 👇")
+                comment_text = "\n\n".join(lines)
             youtube.commentThreads().insert(
                 part="snippet",
                 body={
@@ -260,6 +279,9 @@ def main():
     ap.add_argument("--link", type=str, default="")
     ap.add_argument("--question", type=str, default="")
     ap.add_argument("--privacy", type=str, default="public")
+    ap.add_argument("--thumb", type=str, default="")
+    ap.add_argument("--desc-file", type=str, default="")
+    ap.add_argument("--comment-file", type=str, default="")
     args = ap.parse_args()
 
     if args.auth:
@@ -267,17 +289,21 @@ def main():
         return
 
     if args.upload:
+        desc_text = Path(args.desc_file).read_text(encoding="utf-8") if args.desc_file else args.desc
+        comment_text = Path(args.comment_file).read_text(encoding="utf-8") if args.comment_file else None
         vid = upload_short_direct(
             video_path=args.upload,
             title=args.title,
-            description=args.desc,
+            description=desc_text,
             guid=args.guid,
             hashtags=args.hashtags,
             link=args.link,
             comment_question=args.question,
             privacy=args.privacy,
+            thumbnail_path=args.thumb or None,
+            custom_comment=comment_text,
         )
-        print(json.dumps({"ok": bool(vid), "videoId": vid, "url": f"https://youtube.com/shorts/{vid}" if vid else None}, ensure_ascii=False))
+        print(json.dumps({"ok": bool(vid), "videoId": vid, "url": f"https://www.youtube.com/watch?v={vid}" if vid else None}, ensure_ascii=False))
         return
 
     ap.print_help()

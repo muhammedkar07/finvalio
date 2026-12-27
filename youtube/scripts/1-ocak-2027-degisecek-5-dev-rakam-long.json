@@ -1,0 +1,156 @@
+{
+  "slug": "1-ocak-2027-degisecek-5-dev-rakam-long",
+  "mode": "long",
+  "ttsProvider": "gemini",
+  "ttsModel": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "voiceStyle": "[warm, energetic, natural conversational tone]",
+  "ytTitle": "1 Ocak 2027'de Cebinizde Değişecek 5 Dev Rakam (Tam Hesap)",
+  "badge": "2027 RESMÎ REHBER  •  TAM HESAPLAMA",
+  "subtitle": "FinValio 2027 Resmî Veri & Hesaplama Rehberi",
+  "dateLabel": "27 ARALIK 2026",
+  "accent": "crimson",
+  "thumbAccent": "crimson",
+  "thumbBadge": "1 OCAK 2027",
+  "thumbText": "Yeni Kurallar!",
+  "thumbStat": "₺36.521",
+  "thumbStatLabel": "5 RESMÎ KARAR",
+  "scenes": [
+    {
+      "chapter": "1 Ocak 2027'de Cebinizde Değişecek 5 Dev Rakam",
+      "kicker": "2027 RESMÎ VERİLERLE TAM REHBER",
+      "headline": "1 Ocak 2027'de Cebinizde Ne Değişiyor?",
+      "stat_label": "5 KESİN RESMÎ KARAR",
+      "big_stat": "2027",
+      "sub_stat": "Asgari ücret 36.521 TL • 48/72 ay yapılandırma • %27,83 YDO • 237 bin TL sınır • 4 Ocak zammı.",
+      "accent": "crimson",
+      "bullets": [
+        "2027 Net Asgari Ücret: ₺36.521 (+%30,08)",
+        "BDDK 48 Ay Kart (%2,94) & GİB 72 Ay Vergi (%18)",
+        "%27,83 YDO (IMEI, Pasaport, MTV) & 237.000 TL Sınır",
+        "4 Ocak 2027 Kesin Memur, Emekli & Kıdem Tavanı"
+      ],
+      "caption": "1 Ocak 2027'ye günler kala maaş, borç, vergi ve harçlarda değişen 5 dev rakamı tek tek hesaplıyoruz.",
+      "narration": "1 Ocak 2027 sabahı uyandığınızda maaşınızdan kredi kartı borcunuza, pasaport harcınızdan emekli zammınıza kadar tam 5 kritik rakam değişmiş olacak. Aralık ayında peş peşe açıklanan bu resmî kararları kulis bilgisi olmadan, doğrudan kuruşu kuruşuna gerçek TL örnekleriyle hesaplayacağız. Üstelik her bölümde kendi rakamınızı 5 saniyede ücretsiz hesaplayabileceğiniz FinValio araçlarının linkini aşağıya bıraktım. Hemen ilk ve en büyük kararla başlayalım."
+    },
+    {
+      "chapter": "2027 Asgari Ücret: Net 36.521 TL (+%30,08)",
+      "kicker": "1. KARAR  •  22 ARALIK 2026 ÇSGB RESMÎ",
+      "headline": "2027 Net Asgari Ücret 36.521 TL Oldu",
+      "stat_label": "2027 NET ASGARİ ÜCRET",
+      "big_stat": "₺36.521",
+      "sub_stat": "2026'daki 28.075,50 TL'den +%30,08 artışla aylık +8.445,50 TL net zam.",
+      "accent": "emerald",
+      "bullets": [
+        "Hesaplanan Brüt Karşılık (%14 SGK + %1 İşsizlik): ~₺42.966",
+        "2027 Aylık İşveren Asgari Ücret Desteği: ₺2.270",
+        "Tüm Maaşlı Çalışanların Vergi İstisnası da Yükseliyor",
+        "Yürürlük Tarihi: 1 Ocak 2027 (İlk zamlı maaş Şubat başı)"
+      ],
+      "caption": "2027 Net Asgari Ücret ₺36.521 (+%30,08) • Brüt ~₺42.966 • Aylık İşveren Desteği ₺2.270.",
+      "narration": "Birinci büyük karar 2027 asgari ücreti. 22 Aralık'ta yapılan resmî açıklamayla net asgari ücret yüzde 30,08 artışla 36 bin 521 lira oldu. Yani 2026'daki 28 bin 75 liraya göre ayda tam 8 bin 445 lira artış var. Vergi istisnası devam ettiği için bu net ücretin brüt karşılığı yaklaşık 42 bin 966 lira seviyesine denk geliyor. İşverenlere verilen aylık asgari ücret desteği de 2 bin 270 liraya çıkarıldı. Burada çoğu kişinin gözden kaçırdığı çok önemli bir detay var: Türkiye'de yüksek maaş alan çalışanların bordrosundan da asgari ücret kadar gelir ve damga vergisi istisna olarak düşülüyor. Yani asgari ücret arttığında yalnızca asgari ücretlilerin değil, tüm maaşlı çalışanların vergi yükü bir miktar hafifliyor."
+    },
+    {
+      "chapter": "Asgari Ücretle Değişen 3 Kalem: BES, SGK & İşsizlik",
+      "kicker": "ZİNCİRLEME ETKİ  •  2027 TAVANLARI",
+      "headline": "BES %30 Tavanı, SGK ve İşsizlik Maaşı Ne Oldu?",
+      "stat_label": "2027 BES %30 DEVLET KATKISI",
+      "big_stat": "₺154.677",
+      "sub_stat": "Yıllık brüt asgari ücretin %30'u kadar devlet katkısı hakkı doğuyor.",
+      "accent": "amber",
+      "bullets": [
+        "2027 BES %30 Devlet Katkısı Üst Limiti: ~₺154.677 / yıl",
+        "2027 SGK Prime Esas Kazanç Tavanı (7,5 Kat): ~₺322.244 / ay",
+        "İşsizlik Maaşı Alt ve Üst Limitleri %30,08 Yukarı Taşındı",
+        "GSS Primi, Doğum ve Askerlik Borçlanması 1 Ocak'ta Artıyor"
+      ],
+      "caption": "2027 BES %30 devlet katkısı tavanı ~₺154.677'ye, SGK kazanç tavanı ~₺322.244'e yükseldi.",
+      "narration": "Asgari ücret artışı zincirleme olarak üç büyük finans kalemini daha değiştiriyor. Birincisi Bireysel Emeklilik Sistemi, yani BES. 2027 yılında devletin vereceği yüzde 30 devlet katkısının yıllık üst limiti yaklaşık 154 bin 677 liraya yükseliyor. İkincisi SGK prime esas kazanç tavanı, brüt asgari ücretin 7 buçuk katı olarak yaklaşık 322 bin 244 liraya çıkıyor. Üçüncüsü ise işsizlik maaşı, genel sağlık sigortası primi ve doğum ya da askerlik borçlanması tutarları. Borçlanma yapmayı planlayanlar için 31 Aralık son gün; 1 Ocak'tan itibaren tüm borçlanma günlük tutarları yeni brüt üzerinden zamlı hesaplanacak. Kendi işsizlik maaşınızı ve SGK borçlanma tutarınızı açıklamadaki FinValio aracından saniyeler içinde görebilirsiniz."
+    },
+    {
+      "chapter": "BDDK 48 Ay Kredi Kartı Yapılandırma & 400K Limit",
+      "kicker": "2. KARAR  •  BDDK 17 & 26 ARALIK KARARLARI",
+      "headline": "100.000 TL Kart Borcu 48 Ayda Kaç TL?",
+      "stat_label": "AYLIK EŞİT TAKSİT (KKDF+BSMV DAHİL)",
+      "big_stat": "₺4.579",
+      "sub_stat": "TCMB %2,94 faiz tavanı • Efektif aylık %3,822 • Son başvuru 17 Mart 2027.",
+      "accent": "crimson",
+      "bullets": [
+        "100.000 TL (48 ay): Aylık ₺4.579 • Toplam ₺219.770",
+        "%4,25 akdi/gecikme faizine göre ₺67.141 tasarruf",
+        "%50 Kuralı: 24. taksit bitmeden kredi kartı limiti artmaz",
+        "BDDK 11628 Kararı: 400 Bin TL altı kartlarda limit düşüşü iptal!"
+      ],
+      "caption": "100.000 TL kart borcu 48 ayda aylık ₺4.579! Son başvuru 17 Mart 2027 (bankadan talep şart).",
+      "narration": "İkinci büyük başlık milyonlarca kredi kartı kullanıcısını ilgilendiriyor. BDDK'nın 17 Aralık kararıyla dönem borcu ödenmemiş bireysel kredi kartları ve 30 günden fazla gecikmiş ihtiyaç kredileri 48 aya kadar yapılandırılabiliyor. TCMB'nin Aralık referans faiz tavanı aylık yüzde 2,94. Yasal yüzde 15 KKDF ve yüzde 15 BSMV vergilerini de eklediğimizde gerçek efektif aylık maliyet yüzde 3,822 oluyor. Somut örnek yapalım: 100 bin lira kredi kartı borcunu 48 ay yapılandırdığınızda aylık eşit taksit 4 bin 579 lira, toplam geri ödeme ise 219 bin 770 lira oluyor. Mevcut yüzde 4,25'lik akdi kart faiziyle kıyasladığınızda toplamda 67 bin liranın üzerinde faiz ve vergi tasarrufu sağlıyorsunuz. İki kritik kuralı unutmayın: Yapılandırma otomatik değil, 17 Mart 2027'ye kadar bankanıza başvurmanız şart ve borcun yarısı ödenmeden kart limitiniz artmıyor. Ayrıca 26 Aralık'taki BDDK 11628 kararıyla 400 bin lira sınırındaki otomatik limit düşüşü de iptal edildi."
+    },
+    {
+      "chapter": "GİB %18 Faizli 72 Ay Vergi & MTV Yapılandırması",
+      "kicker": "3. KARAR  •  RESMÎ GAZETE SERİ: B SIRA NO: 21",
+      "headline": "Vergi ve MTV Borcuna Yıllık %18 Tecil Faizi",
+      "stat_label": "500.000 TL BORÇ • 48 AY",
+      "big_stat": "₺14.245/AY",
+      "sub_stat": "10 milyon TL'ye kadar teminat yok! Son başvuru: 5 Şubat 2027 (e-Devlet / GİB).",
+      "accent": "sky",
+      "bullets": [
+        "KDV Borçları: Maks. 36 ay • Diğer Vergi/MTV/Ceza: 48–72 ay",
+        "Yıllık %18 Basit Tecil Faizi (30 Kasım 2026 öncesi borçlar)",
+        "10 Milyon TL'ye Kadar Teminat İstenmiyor (Üstü %50 teminat)",
+        "%10 Ödenince 'Borcu Yoktur' Yazısı & Araç Muayenesi Serbest"
+      ],
+      "caption": "GİB Seri: B Sıra No: 21: Yıllık %18 faiz, 36–72 ay taksit, 10M TL altı teminatsız! Son gün: 5 Şubat 2027.",
+      "narration": "Üçüncü dev karar vergi, MTV, trafik cezası ve KYK borcu olanlar için. 3 Aralık Resmî Gazete'de yayımlanan Seri B Sıra No 21 tebliğiyle tecil faizi yıllık yüzde 18'e indirildi. 30 Kasım 2026 ve öncesi vadesi geçmiş KDV borçları 36 ay, diğer vergi ve kamu borçları ise likidite durumuna göre 48, 60 veya 72 aya kadar taksitlendirilebiliyor. 500 bin liralık bir vergi borcunu 48 ay taksitlendirdiğinizde ortalama aylık taksit 14 bin 245 lira oluyor ve 10 milyon liraya kadar hiçbir teminat istenmiyor. Borcun yüzde 10'unu ödediğinizde ihaleler için borcu yoktur yazısı alabiliyor, MTV taksitlerini düzenli ödediğiniz sürece araç muayenenizi de yaptırabiliyorsunuz. Son başvuru tarihi 5 Şubat 2027. Hem BDDK 48 ay hem GİB 72 ay hesabını FinValio'nun yeni Borç Yapılandırma aracında tek ekranda yapabilirsiniz."
+    },
+    {
+      "chapter": "%27,83 YDO Harçları & 25 Aralık Resmî Gazete",
+      "kicker": "4. KARAR  •  2027 HARÇLAR & TÜKETİCİ SINIRI",
+      "headline": "IMEI, Pasaport, MTV ve 237.000 TL Yeni Sınır",
+      "stat_label": "2027 RESMÎ YDO ORANI",
+      "big_stat": "%27,83",
+      "sub_stat": "31 Aralık gecesi 2027 yeni harç tarifeleri otomatik devreye giriyor.",
+      "accent": "amber",
+      "bullets": [
+        "IMEI Kayıt Harcı: ₺54.258 → ~₺69.358",
+        "10 Yıllık Pasaport Harcı: ₺13.410 → ~₺17.142",
+        "B Sınıfı Ehliyet: ~₺8.634 • Yurt Dışı Çıkış: ~₺1.598",
+        "25 Aralık Resmî Gazete: 237.000 TL Tüketici Hakem Heyeti Sınırı"
+      ],
+      "caption": "2027 %27,83 YDO ile IMEI ~₺69.358, 10 yıl pasaport ~₺17.142 • Yeni tüketici hakem sınırı ₺237.000.",
+      "narration": "Dördüncü başlık 1 Ocak sabahı doğrudan zamlanacak harçlar ve 25 Aralık Resmî Gazete kararları. 2027 Yeniden Değerleme Oranı yüzde 27,83 olarak kesinleşti. Cumhurbaşkanı tarafından farklı bir indirim kararı açıklanmazsa, IMEI kayıt ücreti 54 bin 258 liradan yaklaşık 69 bin 358 liraya, 10 yıllık pasaport harcı ise 17 bin 142 liraya yükseliyor. B sınıfı ehliyet harcı yaklaşık 8 bin 634 lira olacak. Yani pasaport veya IMEI işlemi olanlar 31 Aralık'tan önce ödeme yaparak ciddi farktan kurtulabilir. Ayrıca 25 Aralık Resmî Gazete'de Tüketici Hakem Heyeti başvuru üst sınırı 2027 için 237 bin liraya çıkarıldı ve ikinci el araçlarda 6 ay 6 bin kilometre düzenlemesiyle ilgili yeni kurallar ilan edildi."
+    },
+    {
+      "chapter": "4 Ocak 2027 Memur, Emekli Zammı & Kıdem Tavanı",
+      "kicker": "5. KARAR  •  4 OCAK 2027 TÜİK BEKLENTİSİ",
+      "headline": "Memur, Emekli ve 2027 Kıdem Tavanı Ne Olacak?",
+      "stat_label": "5 AYLIK KESİNLEŞEN MEMUR",
+      "big_stat": "%7,45",
+      "sub_stat": "SSK/Bağ-Kur 5 aylık %9,49 kesinleşti • Kesin 6 aylık oran 4 Ocak 2027 saat 10:00'da!",
+      "accent": "emerald",
+      "bullets": [
+        "Temmuz–Kasım 5 Aylık TÜFE: %9,49 (SSK/Bağ-Kur şimdiden cepte)",
+        "Memur 5 Aylık Kesinleşen: %5 Toplu Sözleşme + %2,33 Fark = %7,45",
+        "%13,5 6 Aylık Enflasyonda Memur Zammı: %11,38",
+        "2027 1. Yarı Kıdem Tazminatı Tavanı: ₺73.730 → ~₺82.119+"
+      ],
+      "caption": "4 Ocak 2027 saat 10:00'da Aralık TÜFE ile kesin memur/emekli zammı ve yeni kıdem tavanı netleşiyor!",
+      "narration": "Beşinci ve son büyük dönemeç 4 Ocak 2027 Pazartesi saat 10'da geliyor. TÜİK Aralık enflasyonunu açıkladığında memur ve emeklilerin kesin Ocak zammı netleşecek. Kasım sonu itibarıyla 5 aylık enflasyon yüzde 9,49 oldu; yani SSK ve Bağ-Kur emeklileri yüzde 9,49 zammı, memurlar ise yüzde 7,45 zammı şimdiden garantiledi. Eğer 6 aylık enflasyon yüzde 13,5 civarında tamamlanırsa, SSK ve Bağ-Kur emeklileri yüzde 13,5, memurlar ise enflasyon farkıyla birlikte yaklaşık yüzde 11,38 zam alacak. Bu artış kıdem tazminatı tavanını da doğrudan 73 bin 729 liradan yaklaşık 82 bin lira bandına taşıyacak. 4 Ocak sabahı veriler açıklandığı saniye FinValio'da tüm hesaplayıcılar anlık güncellenecek."
+    },
+    {
+      "chapter": "Kendi 2027 Hesabını 5 Saniyede Ücretsiz Yap",
+      "kicker": "FİNVALİO.COM/TR  •  16 ÜCRETSİZ ARAÇ",
+      "headline": "Tüm 2027 Araçları Tek Ekranda Ücretsiz!",
+      "stat_label": "ÜYELİKSİZ & ANLIK HESAP",
+      "big_stat": "finvalio.com",
+      "sub_stat": "Açıklama ve sabit yorumdaki linklerden kendi maaş, borç, kıdem ve MTV hesabını yap.",
+      "accent": "crimson",
+      "bullets": [
+        "Borç Yapılandırma Hesaplayıcı (BDDK 48 Ay & GİB %18)",
+        "2027 Memur, Emekli Zammı, Kıdem Tavanı & %27,83 YDO",
+        "2027 İşsizlik Maaşı, GSS & Doğum/Askerlik Borçlanması",
+        "Canlı 15+ Banka Mevduat & Kredi Karşılaştırma Tablosu"
+      ],
+      "caption": "Ücretsiz 2027 hesaplayıcıları: finvalio.com/tr • Yatırım tavsiyesi değildir, tamamen resmî matematiktir.",
+      "narration": "Özetle 1 Ocak 2027 maaştan borca, vergiden harca kadar bütçenizi yeniden planlamanız gereken bir yılbaşı olacak. Kendi kredi kartı veya vergi yapılandırma taksidinizi, 2027 maaşınızı, kıdem tazminatınızı ya da banka mevduat getirinizi hiçbir üyelik açmadan hesaplamak için hemen aşağıdaki sabit yorumdaki ve açıklamadaki finvalio.com linklerine tıklayabilirsiniz. Sence 1 Ocak'ta cebini en çok hangi değişiklik etkileyecek? Yorumlarda buluşalım, 4 Ocak kesin zam yayını için abone olup bildirimleri açmayı unutma!"
+    }
+  ]
+}
