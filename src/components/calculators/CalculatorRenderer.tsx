@@ -1,5 +1,6 @@
 "use client";
 
+import { CardMinimumInterestCalculator } from "@/components/calculators/CardMinimumInterestCalculator";
 import { CompoundCalculator } from "@/components/calculators/CompoundCalculator";
 import { DebtPayoffCalculator } from "@/components/calculators/DebtPayoffCalculator";
 import { DebtRestructuringCalculator } from "@/components/calculators/DebtRestructuringCalculator";
@@ -11,11 +12,13 @@ import { LoanCalculator } from "@/components/calculators/LoanCalculator";
 import { OvertimeLeaveCalculator } from "@/components/calculators/OvertimeLeaveCalculator";
 import { Raises2027Calculator } from "@/components/calculators/Raises2027Calculator";
 import { RentBuyCalculator } from "@/components/calculators/RentBuyCalculator";
+import { RetirementAgeCalculator } from "@/components/calculators/RetirementAgeCalculator";
 import { RetirementMatchCalculator } from "@/components/calculators/RetirementMatchCalculator";
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
 import { SeveranceCalculator } from "@/components/calculators/SeveranceCalculator";
 import { TitleDeedMtvCalculator } from "@/components/calculators/TitleDeedMtvCalculator";
 import { UnemploymentSgkCalculator } from "@/components/calculators/UnemploymentSgkCalculator";
+import { VehicleTaxCalculator } from "@/components/calculators/VehicleTaxCalculator";
 import type { CalculatorId } from "@/lib/calculators/registry";
 import type { Locale } from "@/lib/i18n";
 
@@ -53,5 +56,11 @@ export function CalculatorRenderer({ id, locale }: { id: CalculatorId; locale: L
       return <DebtRestructuringCalculator locale={locale} />;
     case "unemployment-sgk":
       return <UnemploymentSgkCalculator locale={locale} />;
+    case "vehicle-tax":
+      return <VehicleTaxCalculator locale={locale} />;
+    case "card-minimum-interest":
+      return <CardMinimumInterestCalculator locale={locale} />;
+    case "retirement-age":
+      return <RetirementAgeCalculator locale={locale} />;
   }
 }

@@ -60,6 +60,9 @@ const MOBILE_LABELS: Record<string, { tr: string; en: string }> = {
   "overtime-leave": { tr: "Mesai & İzin", en: "Overtime PTO" },
   "debt-restructuring": { tr: "Borç Yapılandırma", en: "Debt Restructure" },
   "unemployment-sgk": { tr: "İşsizlik & SGK", en: "UI & SGK 2027" },
+  "vehicle-tax": { tr: "Araç ÖTV & KDV", en: "Vehicle OTV" },
+  "card-minimum-interest": { tr: "Kart Asgari Faiz", en: "Card Interest" },
+  "retirement-age": { tr: "Emeklilik & EYT", en: "Retirement EYT" },
 };
 
 const MOBILE_ICON_TINT: Record<CalculatorCategory, string> = {

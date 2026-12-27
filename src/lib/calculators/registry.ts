@@ -16,7 +16,10 @@ export type CalculatorId =
   | "title-deed-mtv"
   | "overtime-leave"
   | "debt-restructuring"
-  | "unemployment-sgk";
+  | "unemployment-sgk"
+  | "vehicle-tax"
+  | "card-minimum-interest"
+  | "retirement-age";
 
 export type CalculatorCategory = "income" | "credit" | "investing" | "housing" | "business";
 
@@ -853,7 +856,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       shortName: "Enflasyon, KDV & Freelance",
       seoTitle: "Enflasyon, KDV Tevkifat & Freelance Calc | FinValio",
       seoDescription:
-        "Paranın enflasyon karşısındaki reel alım gücü kaybını, %1-%10-%20 KDV dahil/hariç ve tevkifatlı faturayı, ayrıca hedef net gelire göre freelance saatlik ücreti hesaplayın.",
+        "Enflasyon karşısında alım gücü kaybını, %1-%10-%20 KDV dahil/hariç ve tevkifatlı faturayı ve hedef net gelire göre freelance saatlik ücreti hesaplayın.",
       tagline: "Enflasyon alım gücü grafiği, KDV & Tevkifat fatura hesabı ve freelance fiyatlandırma aracı.",
       badge: "3'ü 1 Arada İş Paketi",
       intro:
@@ -1102,7 +1105,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       shortName: "401(k) & BES Match",
       seoTitle: "401(k) Match & BES 30% Calculator 2026 | FinValio",
       seoDescription:
-        "Project your 401(k) retirement balance with free employer matching, or simulate Turkey's 2026 BES 30% state contribution (118,908 TL annual cap) and vesting tiers.",
+        "Project your 401(k) balance with free employer matching, or simulate Turkey's 2027 BES 30% state match (154,677 TRY annual cap) and vesting tiers.",
       tagline: "Maximize free employer 401(k) match ($) or Turkey's 2026 BES 30% state match (₺).",
       badge: "Free Match Optimizer",
       intro:
@@ -1502,7 +1505,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "debt-restructuring-calculator",
       name: "2026–2027 Debt Restructuring Calculator (BDDK 48-Mo & GİB 18%)",
       shortName: "Debt Restructuring",
-      seoTitle: "Turkey Debt Restructuring Calculator 2026-2027 (48-Mo & 18%) | FinValio",
+      seoTitle: "Turkey Debt Restructuring Calculator (48-Mo) | FinValio",
       seoDescription:
         "Calculate monthly installments for Turkey's Dec 2026 BDDK 48-month credit card/loan restructuring (2.94% cap) and GİB 18% tax deferral (up to 72 months).",
       tagline: "BDDK 48-month credit card/loan restructuring (2.94% cap) & GİB 18% tax deferral up to 72 months.",
@@ -1549,7 +1552,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "borc-yapilandirma-hesaplama",
       name: "2026–2027 Borç Yapılandırma Hesaplama (BDDK 48 Ay & GİB %18)",
       shortName: "Borç Yapılandırma",
-      seoTitle: "Borç Yapılandırma Hesaplama 2026-2027: 48 Ay Kredi Kartı & 72 Ay Vergi | FinValio",
+      seoTitle: "Borç Yapılandırma Hesaplama: 48 Ay Kart & Vergi | FinValio",
       seoDescription:
         "17 Aralık 2026 BDDK 48 ay kredi kartı/ihtiyaç kredisi yapılandırma (%2,94 tavan + KKDF/BSMV) ve GİB %18 tecil faizli 36-72 ay vergi borcu taksit hesaplama.",
       tagline: "BDDK 48 ay kredi kartı/kredi (%2,94 tavan) ve GİB %18 faizli 72 ay vergi taksitlendirme hesabı.",
@@ -1608,9 +1611,9 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "unemployment-benefit-and-social-security-calculator",
       name: "2027 Unemployment Benefit, SGK Borrowing & GSS Calculator",
       shortName: "Unemployment & SGK",
-      seoTitle: "2027 Unemployment Pay & SGK Borrowing Calculator (TR & US) | FinValio",
+      seoTitle: "2027 Unemployment & SGK Borrowing Calculator | FinValio",
       seoDescription:
-        "Calculate 2027 Turkey İŞKUR unemployment pay (17,056–34,112 TRY), maternity/military borrowing (458.30 / 644.49 TRY/day), GSS premium (2,577.96 TRY), and US State UI.",
+        "Calculate 2027 Turkey İŞKUR unemployment pay (17,056–34,112 TRY), maternity/military borrowing (458.30 / 644.49 TRY/day), GSS (2,578 TRY), and US UI.",
       tagline: "2027 İŞKUR unemployment pay, SGK birth/military borrowing, GSS premium & US State UI.",
       badge: "2027 Official SGK",
       intro:
@@ -1655,9 +1658,9 @@ export const CALCULATORS: CalculatorDefinition[] = [
       slug: "issizlik-maasi-ve-sgk-borclanma-hesaplama",
       name: "2027 İşsizlik Maaşı, Doğum/Askerlik Borçlanma & GSS Hesaplama",
       shortName: "İşsizlik & Borçlanma",
-      seoTitle: "2027 İşsizlik Maaşı, Doğum/Askerlik Borçlanması & GSS Hesaplama | FinValio",
+      seoTitle: "2027 İşsizlik Maaşı, Borçlanma & GSS Hesaplama | FinValio",
       seoDescription:
-        "2027 brüt 42.966 TL asgari ücrete göre İŞKUR işsizlik maaşı (17.056–34.112 TL), doğum borçlanması (458,30 TL/gün), askerlik borçlanması (644,49 TL/gün) ve 2.577,96 TL GSS primi hesaplama.",
+        "2027 brüt 42.966 TL asgari ücrete göre İŞKUR işsizlik maaşı (17.056–34.112 TL), doğum/askerlik borçlanması (458,30 / 644,49 TL/gün) ve 2.578 TL GSS hesaplama.",
       tagline: "2027 İŞKUR işsizlik maaşı, doğum/askerlik borçlanması ve GSS primi hesaplama.",
       badge: "2027 Resmî SGK",
       intro:
@@ -1700,6 +1703,261 @@ export const CALCULATORS: CalculatorDefinition[] = [
           question: "İstifa eden işçi işsizlik maaşı alabilir mi?",
           answer:
             "Kendi isteğiyle (haklı neden olmaksızın) istifa eden çalışanlar işsizlik maaşı alamaz. İşveren tarafından haklı neden dışında işten çıkarılma, sağlık/ahlak gibi haklı fesih veya belirli süreli sözleşme bitimi şarttır; ayrıca işten ayrılış tarihinden itibaren 30 gün içinde İŞKUR'a başvurulmalıdır.",
+        },
+      ],
+    },
+  },
+  {
+    id: "vehicle-tax",
+    category: "housing",
+    icon: "landmark",
+    rpmTier: "high",
+    relatedIds: ["title-deed-mtv", "loan", "raises-2027"],
+    en: {
+      slug: "turkey-vehicle-otv-vat-calculator",
+      name: "Turkey Vehicle OTV & VAT Calculator (2027)",
+      shortName: "Vehicle OTV & VAT",
+      seoTitle: "Turkey Vehicle OTV & VAT Calculator 2027 | FinValio",
+      seoDescription:
+        "Calculate Turkey car OTV (10% EV to 220% ICE) and 20% VAT tax-on-tax showroom price, or reverse-calculate the tax-free vehicle matrah.",
+      tagline: "EV (10%-40%) & ICE (80%-220%) OTV + 20% VAT showroom breakdown",
+      badge: "2027 Auto Tax",
+      intro:
+        "Compute the exact Turkish Special Consumption Tax (OTV) and 20% VAT on electric and internal combustion cars, or reverse-calculate the tax-free factory matrah from any showroom sticker price.",
+      formulaTitle: "Turkey Vehicle Tax-on-Tax Formula",
+      formulaExpression: "Showroom Price = Base Matrah × (1 + OTV%) × (1 + 20% VAT)",
+      methodologyPoints: [
+        "Electric vehicles (EV) qualify for 10% OTV when the base matrah and motor power stay within official thresholds, stepping up to 40%-60% above.",
+        "Standard 1600 cc or smaller combustion vehicles typically face 80% OTV plus 20% VAT on top of the OTV-inclusive subtotal (116% combined tax multiplier).",
+        "Reverse mode lets you enter any dealer sticker price to uncover the exact tax-free base value and tax-on-tax VAT component.",
+      ],
+      workedExampleTitle: "Worked Example: 1,250,000 TRY Base Matrah EV (10% OTV)",
+      workedExampleSteps: [
+        "OTV (10%): 1,250,000 × 0.10 = 125,000 TRY.",
+        "VAT (20% on 1,375,000 TRY): 275,000 TRY (includes 25,000 TRY VAT charged on OTV).",
+        "Showroom Price: 1,650,000 TRY (24.2% of the total price is taxes).",
+      ],
+      workedExampleSummary:
+        "An EV at the 10% OTV tier carries 400,000 TRY in total taxes on a 1.25M TRY base, versus 1,450,000 TRY in taxes for an 80% OTV combustion car.",
+      faqs: [
+        {
+          question: "Why is Turkish car VAT higher than 20% of the base price?",
+          answer:
+            "Because Turkey calculates 20% VAT on the sum of Base Matrah + OTV, meaning buyers also pay 20% VAT on the OTV itself.",
+        },
+        {
+          question: "What changed for used-car sales in Official Gazette 33471?",
+          answer:
+            "As of Dec 25, 2026 (Gazette 33471), the 6,000 km resale restriction was repealed and the holding period dropped from 6 months to 4 months.",
+        },
+      ],
+    },
+    tr: {
+      slug: "otv-ve-arac-vergi-hesaplama",
+      name: "Araç ÖTV, KDV & Vergisiz Matrah Hesaplama (2027)",
+      shortName: "Araç ÖTV & KDV",
+      seoTitle: "2027 Araç ÖTV ve KDV Hesaplama (Elektrikli) | FinValio",
+      seoDescription:
+        "Elektrikli (%10-%40) ve içten yanmalı (%80-%220) araçlarda ÖTV, %20 KDV ve vergisiz matrah hesaplama. Anahtar teslimden geri hesaplama dahil.",
+      tagline: "Elektrikli (%10-40) ve benzinli (%80-220) ÖTV + %20 KDV analizi",
+      badge: "2027 Araç Vergisi",
+      intro:
+        "Sıfır elektrikli ve içten yanmalı araçlarda vergisiz matrahtan anahtar teslim fiyata veya satış fiyatından vergisiz matraha anında ÖTV ve %20 KDV hesaplayın.",
+      formulaTitle: "Araç ÖTV + KDV (Verginin Vergisi) Formülü",
+      formulaExpression: "Anahtar Teslim = Vergisiz Matrah × (1 + ÖTV Oranı) × 1,20",
+      methodologyPoints: [
+        "Elektrikli araçlarda motor gücü ve matrah sınırına göre %10, %40, %50 veya %60 ÖTV uygulanır.",
+        "1600 cc altı içten yanmalı otomobillerin çoğunda %80 ÖTV + %20 KDV ile toplam vergi çarpanı %116'ya ulaşır.",
+        "Ters hesaplama modu ile bayideki anahtar teslim fiyattan aracın gerçek vergisiz matrahını ve ÖTV'nin KDV'sini görebilirsiniz.",
+      ],
+      workedExampleTitle: "Örnek Hesap: 1.250.000 TL Matrahlı Elektrikli Araç (%10 ÖTV)",
+      workedExampleSteps: [
+        "ÖTV (%10): 1.250.000 × 0,10 = 125.000 TL.",
+        "KDV (%20, 1.375.000 TL üzerinden): 275.000 TL (25.000 TL'si ÖTV'nin KDV'si).",
+        "Anahtar Teslim Fiyat: 1.650.000 TL (fiyatın %24,2'si vergi).",
+      ],
+      workedExampleSummary:
+        "Aynı 1.250.000 TL matrah %80 ÖTV diliminde olsaydı anahtar teslim fiyat 2.700.000 TL'ye çıkardı.",
+      faqs: [
+        {
+          question: "Araçta KDV neden ÖTV eklendikten sonra hesaplanır?",
+          answer:
+            "KDV Kanunu gereği ÖTV tutarı KDV matrahına dahil edilir; dolayısıyla %20 KDV hem araç matrahından hem de ÖTV tutarından alınır.",
+        },
+        {
+          question: "2. el araçta 6 ay 6 bin km kuralı 2027'de değişti mi?",
+          answer:
+            "Evet. 25 Aralık 2026 Resmî Gazete (33471) kararıyla 6 bin km şartı kaldırıldı ve bekleme süresi 6 aydan 4 aya indirildi.",
+        },
+      ],
+    },
+  },
+  {
+    id: "card-minimum-interest",
+    category: "credit",
+    icon: "credit-card",
+    rpmTier: "high",
+    relatedIds: ["debt-restructuring", "debt", "loan"],
+    en: {
+      slug: "credit-card-minimum-payment-interest-calculator",
+      name: "Credit Card Minimum Payment & Interest Calculator",
+      shortName: "Card Minimum & Interest",
+      seoTitle: "Credit Card Minimum Payment & Interest 2027 | FinValio",
+      seoDescription:
+        "Calculate Turkey credit card 20%/40% minimum payment, contractual & default interest, 15% KKDF + 15% BSMV taxes, and 3-month snowball cost.",
+      tagline: "20%/40% minimum payment, KKDF/BSMV tax burden & 3-month snowball",
+      badge: "2027 BDDK & CBRT",
+      intro:
+        "See how much paying only the minimum on your credit card statement truly costs once Turkey's 15% KKDF and 15% BSMV taxes are added to monthly contractual and default interest.",
+      formulaTitle: "Effective Monthly Card Interest Formula",
+      formulaExpression: "Total Cost = Remaining Balance × Monthly Rate × (1 + 15% KKDF + 15% BSMV)",
+      methodologyPoints: [
+        "Under BDDK rules, cards with a limit up to 50,000 TRY have a 20% minimum payment ratio; limits above 50,000 TRY require 40%.",
+        "Any unpaid portion below the minimum payment accrues the higher default rate instead of the contractual rate.",
+        "Adding 15% KKDF and 15% BSMV raises a 4.25% monthly contractual rate to an effective 5.525% monthly cost.",
+      ],
+      workedExampleTitle: "Worked Example: 60,000 TRY Statement (120,000 TRY Limit)",
+      workedExampleSteps: [
+        "Minimum payment (40%): 24,000 TRY. Remaining balance: 36,000 TRY.",
+        "Base monthly interest at 4.25%: 1,530 TRY.",
+        "15% KKDF (229.50 TRY) + 15% BSMV (229.50 TRY) → Total next-month cost: 1,989 TRY.",
+      ],
+      workedExampleSummary:
+        "Paying only the minimum on 60,000 TRY adds nearly 2,000 TRY in pure interest and tax in a single month.",
+      faqs: [
+        {
+          question: "What is the minimum payment ratio in Turkey in 2027?",
+          answer:
+            "Cards with limits up to 50,000 TRY require 20% minimum payment, while cards with limits over 50,000 TRY require 40%.",
+        },
+        {
+          question: "How much tax is added to Turkish credit card interest?",
+          answer:
+            "15% KKDF and 15% BSMV (30% combined) are charged on top of the base interest amount.",
+        },
+      ],
+    },
+    tr: {
+      slug: "kredi-karti-asgari-odeme-ve-faiz-hesaplama",
+      name: "Kredi Kartı Asgari Ödeme & Gecikme Faizi Hesaplama",
+      shortName: "Kart Asgari & Faiz",
+      seoTitle: "Kredi Kartı Asgari Ödeme & Faiz Hesaplama | FinValio",
+      seoDescription:
+        "2027 BDDK %20/%40 asgari ödeme tutarı, akdi ve gecikme faizi, %15 KKDF + %15 BSMV vergi yükü ve 3 aylık asgari ödeme faiz maliyetini hesaplayın.",
+      tagline: "%20/%40 asgari ödeme, KKDF/BSMV vergisi ve 3 aylık faiz tuzağı",
+      badge: "2027 BDDK & TCMB",
+      intro:
+        "Kredi kartı ekstrenizin yalnızca asgarisini ödediğinizde gelecek ay yansıyacak akdi faiz, gecikme faizi, %15 KKDF ve %15 BSMV toplam maliyetini saniyeler içinde hesaplayın.",
+      formulaTitle: "Efektif Kart Faizi & Vergi Formülü",
+      formulaExpression: "Aylık Maliyet = Kalan Borç × Aylık Faiz × (1 + %15 KKDF + %15 BSMV)",
+      methodologyPoints: [
+        "BDDK kuralına göre limiti 50.000 TL ve altı kartlarda asgari ödeme %20, 50.000 TL üstü kartlarda %40'tır.",
+        "Asgari tutarın altında kalan eksik ödeme kısmına akdi faiz yerine daha yüksek olan gecikme faizi işler.",
+        "Faiz tutarına ek %15 KKDF ve %15 BSMV eklendiği için %4,25 akdi faizin efektif aylık maliyeti %5,525 olur.",
+      ],
+      workedExampleTitle: "Örnek Hesap: 60.000 TL Ekstre (120.000 TL Kart Limiti)",
+      workedExampleSteps: [
+        "Asgari ödeme (%40): 24.000 TL ödenir, 36.000 TL gelecek aya devreder.",
+        "Aylık %4,25 akdi faiz: 1.530 TL.",
+        "%15 KKDF (229,50 TL) + %15 BSMV (229,50 TL) ile 1 aylık toplam faiz+vergi: 1.989 TL.",
+      ],
+      workedExampleSummary:
+        "60.000 TL ekstrenin sadece asgarisini ödemek tek ayda 1.989 TL ek maliyet yaratır.",
+      faqs: [
+        {
+          question: "Kredi kartı asgari ödeme oranı kaçtır?",
+          answer:
+            "BDDK düzenlemesine göre kart limiti 50.000 TL ve altındaysa %20, 50.000 TL üzerindeyse %40 asgari ödeme uygulanır.",
+        },
+        {
+          question: "Kredi kartı faizinden ne kadar vergi kesilir?",
+          answer:
+            "Hesaplanan faiz tutarının üzerine %15 KKDF ve %15 BSMV olmak üzere toplam %30 oranında yasal vergi eklenir.",
+        },
+      ],
+    },
+  },
+  {
+    id: "retirement-age",
+    category: "investing",
+    icon: "calendar-clock",
+    rpmTier: "high",
+    relatedIds: ["unemployment-sgk", "retirement-match", "severance"],
+    en: {
+      slug: "turkey-retirement-age-eyt-calculator",
+      name: "Turkey Retirement Age & EYT Days Calculator (2027)",
+      shortName: "Retirement Age & EYT",
+      seoTitle: "Turkey Retirement Age & EYT Calculator 2027 | FinValio",
+      seoDescription:
+        "Calculate your SGK 4A retirement age, EYT eligibility, remaining paid days, and 2027 military/maternity borrowing cost in seconds.",
+      tagline: "EYT (pre-1999), 1999-2008 & post-2008 SGK days + 2027 borrowing cost",
+      badge: "2027 SGK & EYT",
+      intro:
+        "Estimate your Turkish SGK retirement year, EYT age-waiver status, remaining premium days, and 2027 minimum borrowing cost for maternity or military service.",
+      formulaTitle: "SGK 4A Retirement & 2027 Borrowing Rules",
+      formulaExpression: "Wait Years = max(ceil(Missing Days ÷ Annual Days), Required Age − Current Age)",
+      methodologyPoints: [
+        "Pre-Sep 8, 1999 entries (EYT) have no minimum age requirement once statutory premium days are completed.",
+        "Sep 9, 1999 – Apr 30, 2008 entries require 7,000 paid days and age 58 (female) / 60 (male); post-May 2008 entries require 7,200 days.",
+        "2027 minimum daily borrowing costs are 458.30 TRY (maternity) and 644.49 TRY (military) based on the 42,966 TRY gross minimum wage.",
+      ],
+      workedExampleTitle: "Worked Example: Born 1988, Post-2008 Entry, 3,800 Paid Days",
+      workedExampleSteps: [
+        "Required paid days: 7,200 → Missing days: 3,400 (~9.5 years at 360 days/yr).",
+        "Current age (2027): 39; minimum age requirement for male: 60 (21 years remaining).",
+        "Estimated retirement year: 2048 at age 60.",
+      ],
+      workedExampleSummary:
+        "Both minimum age and required premium days must be satisfied for post-1999 SGK entries.",
+      faqs: [
+        {
+          question: "Who qualifies for EYT (no age requirement) in Turkey?",
+          answer:
+            "Workers whose first long-term SGK insurance entry occurred on or before September 8, 1999 qualify for EYT without an age barrier.",
+        },
+        {
+          question: "How much does buying missing SGK days cost in 2027?",
+          answer:
+            "In 2027, minimum daily maternity borrowing is 458.30 TRY/day and military borrowing is 644.49 TRY/day.",
+        },
+      ],
+    },
+    tr: {
+      slug: "emeklilik-yasi-ve-prim-gunu-hesaplama",
+      name: "Emeklilik Yaşı, EYT & Prim Günü Hesaplama (2027)",
+      shortName: "Emeklilik Yaşı & EYT",
+      seoTitle: "2027 Emeklilik Yaşı, EYT & Prim Günü Hesaplama | FinValio",
+      seoDescription:
+        "İlk SGK giriş tarihinize göre EYT durumu, emeklilik yaşı, eksik prim günü ve 2027 doğum/askerlik borçlanma maliyetini hesaplayın.",
+      tagline: "EYT (1999 öncesi), 7.000/7.200 prim günü ve 2027 borçlanma maliyeti",
+      badge: "2027 SGK & EYT",
+      intro:
+        "Doğum yılınız, cinsiyetiniz, ilk SGK giriş döneminiz ve mevcut prim gününüze göre tahmini emeklilik yılınızı, eksik prim gününüzü ve 2027 borçlanma tutarınızı hesaplayın.",
+      formulaTitle: "SGK 4A Emeklilik & 2027 Borçlanma Formülü",
+      formulaExpression: "Kalan Yıl = max(Eksik Gün ÷ Yıllık Prim Günü, Yaş Şartı − Mevcut Yaş)",
+      methodologyPoints: [
+        "08.09.1999 ve öncesi ilk sigorta girişi olanlar EYT kapsamında yaş şartına takılmadan prim gününü doldurunca emekli olur.",
+        "09.09.1999 – 30.04.2008 arası girişlerde 7.000 gün (kadın 58, erkek 60 yaş); 01.05.2008 sonrasında 7.200 gün şartı aranır.",
+        "2027 brüt 42.966 TL asgari ücrete göre en düşük günlük doğum borçlanması 458,30 TL, askerlik borçlanması 644,49 TL'dir.",
+      ],
+      workedExampleTitle: "Örnek Hesap: 1988 Doğumlu, 2008 Sonrası Giriş, 3.800 Prim Günü",
+      workedExampleSteps: [
+        "Gerekli prim günü: 7.200 gün → Eksik prim: 3.400 gün (yılda 360 günle ~9,5 yıl).",
+        "2027 itibarıyla yaş: 39; erkeklerde 60 yaş şartına kalan süre: 21 yıl.",
+        "Tahmini emeklilik yılı: 2048 (60 yaşında).",
+      ],
+      workedExampleSummary:
+        "1999 sonrası SGK girişlerinde hem prim gününün hem de yaş şartının birlikte tamamlanması gerekir.",
+      faqs: [
+        {
+          question: "EYT (yaş şartı olmadan emeklilik) kimleri kapsar?",
+          answer:
+            "İlk uzun vadeli SGK (4A/4B/4C) girişi 8 Eylül 1999 ve öncesinde olan sigortalılar yaş şartı aranmadan yalnızca prim günü ve sigortalılık süresini tamamlayarak emekli olabilir.",
+        },
+        {
+          question: "2027'de eksik prim için askerlik/doğum borçlanması ne kadar?",
+          answer:
+            "2027 yılında en düşük günlük doğum borçlanması 458,30 TL (720 gün = 329.978 TL), askerlik borçlanması ise 644,49 TL'dir.",
         },
       ],
     },

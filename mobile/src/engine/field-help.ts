@@ -16,6 +16,36 @@ export interface HelpRule {
 
 const HELP_RULES: HelpRule[] = [
   {
+    id: "vehicle-matrah-showroom",
+    match: /araç matrah|vergisiz araç|anahtar teslim|vehicle matrah|showroom sale/,
+    tr: "Aracın ÖTV ve KDV eklenmeden önceki vergisiz fabrika/ithalat matrahı veya bayideki anahtar teslim satış fiyatıdır.",
+    en: "Tax-free factory/import vehicle base matrah before OTV and VAT, or the final dealer showroom price.",
+  },
+  {
+    id: "vehicle-otv-rate",
+    match: /ötv oranı|vehicle otv/,
+    tr: "Aracın motor hacmi, yakıt tipi ve matrahına göre uygulanan Özel Tüketim Vergisi yüzdesidir (elektriklide %10-%60, içten yanmalıda %45-%220).",
+    en: "Special Consumption Tax (OTV) percentage based on vehicle engine size, fuel type, and base price tier.",
+  },
+  {
+    id: "card-statement-limit-paid",
+    match: /ekstre dönem|statement balance|kartı limiti|card limit|ödenecek tutar|amount paid this month/,
+    tr: "Kredi kartı dönem borcunuz, toplam kart limitiniz (50.000 TL altı %20, üstü %40 asgari) veya bu ay ödeyeceğiniz tutardır.",
+    en: "Your current credit card statement balance, total card limit (determines 20% vs 40% minimum), or payment amount this month.",
+  },
+  {
+    id: "card-contractual-default-rate",
+    match: /^aylık akdi faiz|^aylık gecikme faiz|monthly contractual rate|monthly default rate/,
+    tr: "TCMB tarafından belirlenen aylık kredi kartı akdi veya gecikme faiz oranıdır; üzerine ayrıca %15 KKDF ve %15 BSMV eklenir.",
+    en: "Monthly credit card contractual or default interest rate set by the central bank, before 15% KKDF and 15% BSMV taxes.",
+  },
+  {
+    id: "retirement-birth-paid-days",
+    match: /doğum yılı|birth year|sgk prim günü|paid sgk days|yıllık ortalama prim|expected annual paid days/,
+    tr: "SGK emeklilik yaşınızı ve kalan hizmet sürenizi hesaplamak için doğum yılınız, e-Devlet'teki mevcut prim gününüz ve yıllık çalışma gününüzdür.",
+    en: "Your birth year, total paid social security days so far, and expected working days per year (full-time is 360 days/yr).",
+  },
+  {
     id: "tr-unemployment-avg-gross",
     match: /son 4 ay ortalama brüt|4-mo avg gross/,
     tr: "İŞKUR işsizlik maaşı, işten ayrılmadan önceki son 4 ayda SGK'ya bildirilen ortalama brüt prime esas kazancınızın %40'ı üzerinden hesaplanır.",

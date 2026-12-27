@@ -1,4 +1,4 @@
-import { TR_2026_CONSTANTS } from "@/engine/config/site";
+import { TR_2026_CONSTANTS, TR_2027_SGK_CONSTANTS } from "@/engine/config/site";
 
 export interface BesInput {
   monthlyContribution: number;
@@ -6,6 +6,7 @@ export interface BesInput {
   annualFundReturnPct: number;
   years: number;
   reachesAge56: boolean;
+  year?: 2026 | 2027;
 }
 
 export interface RetirementMatchPoint {
@@ -33,8 +34,11 @@ export function calculateTrBes(input: BesInput): BesResult {
   const years = Math.max(1, Math.min(40, Math.round(input.years)));
   const rMonthly = Math.pow(1 + Math.max(0, input.annualFundReturnPct) / 100, 1 / 12) - 1;
 
-  // 2026 BES %30 state match cap = 30% of annual gross minimum wage (33,030 * 12 = 396,360 TL -> 118,908 TL/yr)
-  const annualStateMatchCap = TR_2026_CONSTANTS.minWageGross * 12 * 0.3;
+  // 2027 BES %30 state match cap = 30% of annual gross minimum wage (42,966 * 12 = 515,592 TL -> 154,677.60 TL/yr)
+  // 2026 reference cap: 33,030 * 12 * 0.30 = 118,908 TL/yr
+  const grossMinWage =
+    input.year === 2026 ? TR_2026_CONSTANTS.minWageGross : TR_2027_SGK_CONSTANTS.minWageGross;
+  const annualStateMatchCap = grossMinWage * 12 * 0.3;
   const monthlyStateMatchCap = annualStateMatchCap / 12;
   const monthlyStateMatch = Math.min(monthly * 0.3, monthlyStateMatchCap);
 

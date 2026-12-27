@@ -32,6 +32,9 @@ import {
   calculateTrUnemployment,
   calculateTrSgkBorrowingAndGss,
   calculateUsUnemployment,
+  calculateVehicleTax,
+  calculateCardMinimumInterest,
+  calculateRetirementAge,
 } from "../src/lib/calculators";
 import { US_STATES, calculateUsStatePaycheck, getUsStateBySlug } from "../src/lib/us-states";
 import rates from "../src/data/rates.json";
@@ -218,17 +221,27 @@ const ecom = calculateEcommerceProfit({
 });
 assert.ok(ecom.netProfit > 100 && ecom.breakevenRoas > 2, "Trendyol profit positive");
 
-// 13. 2026 TR BES 30% Cap (118,908 TL) & US 401(k)
-const bes = calculateTrBes({
-  monthlyContribution: 40000, // above 33,030 cap -> capped at 118,908 TL/yr
+// 13. 2027 & 2026 TR BES 30% Cap (154,677.60 TL / 118,908 TL) & US 401(k)
+const bes2027 = calculateTrBes({
+  monthlyContribution: 50000, // above 42,966 cap -> capped at 154,677.60 TL/yr
   initialBalance: 0,
   annualFundReturnPct: 30,
   years: 10,
   reachesAge56: true,
 });
-approx(bes.annualStateMatchCap, 118908, 1, "2026 BES State Match Cap");
-approx(bes.effectiveAnnualStateMatch, 118908, 1, "BES Cap Enforced");
-assert.equal(bes.vestingRatePct, 100);
+approx(bes2027.annualStateMatchCap, 154677.6, 1, "2027 BES State Match Cap");
+approx(bes2027.effectiveAnnualStateMatch, 154677.6, 1, "2027 BES Cap Enforced");
+assert.equal(bes2027.vestingRatePct, 100);
+
+const bes2026 = calculateTrBes({
+  monthlyContribution: 40000,
+  initialBalance: 0,
+  annualFundReturnPct: 30,
+  years: 10,
+  reachesAge56: true,
+  year: 2026,
+});
+approx(bes2026.annualStateMatchCap, 118908, 1, "2026 BES State Match Cap");
 
 const k401 = calculateUs401k({
   annualSalary: 95000,
@@ -432,5 +445,33 @@ assert.equal(rates.tr.usedCarRuleMonths, 4, "RG 33471 Used Car 4-Month Rule");
 // 19. Dec 25-26, 2026 BDDK Decision No. 11628 Credit Card Limit Rules
 assert.equal(rates.tr.bddkCardLimitException2027, 400000, "BDDK 11628 400k TRY Per-Bank Transition Limit");
 assert.equal(rates.tr.bddkUnusedLimitCutRepealed, true, "BDDK 11628 Unused Limit Cut Repealed");
+
+// 20. New 2027 Calculators: Vehicle OTV/VAT, Card Minimum & Interest, Retirement Age & EYT
+const evTax = calculateVehicleTax({ mode: "forward", amount: 1250000, fuelType: "ev" });
+assert.equal(evTax.otvRatePct, 10, "EV 1.25M matrah = 10% OTV");
+approx(evTax.showroomPrice, 1650000, 1, "EV 1.25M matrah -> 1.65M showroom");
+const evRev = calculateVehicleTax({ mode: "reverse", amount: 1650000, fuelType: "ev" });
+approx(evRev.baseMatrah, 1250000, 1, "EV reverse 1.65M -> 1.25M matrah");
+
+const cardMin = calculateCardMinimumInterest({
+  statementBalance: 60000,
+  cardLimit: 120000,
+  amountPaid: 24000,
+  contractualRatePct: 4.25,
+  defaultRatePct: 4.55,
+});
+assert.equal(cardMin.minPaymentRatioPct, 40, ">50k limit -> 40% minimum");
+approx(cardMin.minPaymentAmount, 24000, 0.1, "40% of 60k = 24k");
+approx(cardMin.totalInterestAndTax, 1989, 1, "36k * 4.25% * 1.30 = 1989 TRY");
+
+const retEyt = calculateRetirementAge({
+  birthYear: 1978,
+  gender: "male",
+  entryTier: "eyt_pre1999",
+  currentPaidDays: 6000,
+  currentYear: 2027,
+});
+assert.equal(retEyt.isEytEligible, true, "Pre-1999 entry is EYT");
+assert.equal(retEyt.estimatedRetirementYear, 2027, "EYT with 6000 days retires immediately");
 
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

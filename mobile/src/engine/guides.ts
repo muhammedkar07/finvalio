@@ -1344,9 +1344,9 @@ export const GUIDES: GuideDefinition[] = [
     en: {
       slug: "turkey-2026-2027-debt-restructuring-guide",
       title: "Turkey 2026–2027 Debt Restructuring Guide: BDDK 48-Month Credit Cards & GİB 18% Tax Deferral",
-      seoTitle: "Turkey Debt Restructuring Guide 2026-2027 (BDDK 48-Mo & GİB 18%) | FinValio",
+      seoTitle: "Turkey Debt Restructuring Guide (BDDK & GİB) | FinValio",
       seoDescription:
-        "Complete official guide to Turkey's December 2026 BDDK 48-month credit card/loan restructuring (2.94% cap, deadline Mar 17, 2027) and GİB 18% tax deferral up to 72 months.",
+        "Official guide to Turkey's BDDK 48-month credit card/loan restructuring (2.94% cap, deadline Mar 17, 2027) and GİB 18% tax deferral up to 72 months.",
       excerpt:
         "Step-by-step breakdown of both official December 2026 Turkish restructuring packages: eligibility, interest caps, collateral exemptions, and application deadlines.",
       readTimeMin: 6,
@@ -1393,9 +1393,9 @@ export const GUIDES: GuideDefinition[] = [
     tr: {
       slug: "2026-2027-borc-yapilandirma-rehberi",
       title: "2026–2027 Dev Borç Yapılandırma Rehberi: BDDK 48 Ay Kredi Kartı & GİB %18 Vergi Taksitlendirme",
-      seoTitle: "2026-2027 Borç Yapılandırma Rehberi: 48 Ay Kredi Kartı & 72 Ay Vergi | FinValio",
+      seoTitle: "Borç Yapılandırma Rehberi: 48 Ay Kart & Vergi | FinValio",
       seoDescription:
-        "17 Aralık 2026 BDDK 48 ay kredi kartı/ihtiyaç kredisi yapılandırması (%2,94 faiz tavanı) ve 3 Aralık 2026 GİB %18 tecil faizli 72 ay vergi/SGK borcu başvuru rehberi.",
+        "BDDK 48 ay kredi kartı/ihtiyaç kredisi yapılandırması (%2,94 faiz tavanı) ve GİB %18 tecil faizli 72 ay vergi/SGK borcu başvuru rehberi.",
       excerpt:
         "Türkiye'de milyonlarca borçluyu ilgilendiren BDDK 48 ay kredi kartı/kredi yapılandırması ve GİB %18 faizli 72 ay vergi taksitlendirmesinin şartları, faiz oranları ve son başvuru tarihleri.",
       readTimeMin: 4,
@@ -1463,7 +1463,7 @@ export const GUIDES: GuideDefinition[] = [
       title: "Turkey 2027 Minimum Wage Announced: 36,521 TRY Net (+30.08%), Employer Cost & BES Cap",
       seoTitle: "Turkey 2027 Minimum Wage: 36,521 TRY Net (+30.08%) | FinValio",
       seoDescription:
-        "Official Dec 22, 2026 announcement: Turkey's 2027 net minimum wage rises 30.08% to 36,521 TRY/month with 2,270 TRY employer support. Full gross, SGK, and BES cap impact.",
+        "Official 2027 update: Turkey's net minimum wage rises 30.08% to 36,521 TRY/month with 2,270 TRY employer support. Full gross, SGK, and BES cap impact.",
       excerpt:
         "Complete breakdown of Turkey's official 2027 minimum wage (36,521 TRY net), employer support (2,270 TRY), estimated gross salary, and ripple effects on BES and SGK caps.",
       readTimeMin: 4,
@@ -1494,9 +1494,9 @@ export const GUIDES: GuideDefinition[] = [
     tr: {
       slug: "2027-asgari-ucret-36521-tl-brut-isveren-maliyeti",
       title: "2027 Asgari Ücret Açıklandı: Net 36.521 TL (+%30,08), Brüt, İşveren Maliyeti ve BES Tavanı",
-      seoTitle: "2027 Asgari Ücret 36.521 TL Oldu! Brüt, İşveren Maliyeti & BES | FinValio",
+      seoTitle: "2027 Asgari Ücret 36.521 TL: Brüt & BES Tavanı | FinValio",
       seoDescription:
-        "22 Aralık 2026 resmî açıklaması: 2027 net asgari ücret %30,08 artışla 36.521 TL, işveren desteği 2.270 TL oldu. Brüt hesap, SGK prim tavanı ve 2027 BES %30 devlet katkısı tavanı.",
+        "2027 net asgari ücret %30,08 artışla 36.521 TL, işveren desteği 2.270 TL oldu. Brüt hesap, SGK prim tavanı ve 154.677 TL BES devlet katkısı tavanı.",
       excerpt:
         "1 Ocak 2027'den itibaren geçerli 36.521 TL net asgari ücretin brüt karşılığı, 2.270 TL işveren desteği, SGK tavanı ve BES devlet katkısı üst limitine etkisi.",
       readTimeMin: 4,
@@ -1556,9 +1556,9 @@ export const GUIDES: GuideDefinition[] = [
     en: {
       slug: "2027-turkey-sgk-unemployment-and-us-ui-guide",
       title: "2027 Turkey Unemployment Pay (17,056–34,112 TRY), Borrowing & GSS + US UI Guide",
-      seoTitle: "2027 Turkey Unemployment, SGK Borrowing & GSS Rates | FinValio",
+      seoTitle: "2027 Turkey Unemployment & SGK Borrowing Guide | FinValio",
       seoDescription:
-        "Dec 23–24, 2026 official update: Turkey's 42,966 TRY gross minimum wage sets 2027 İŞKUR unemployment at 17,056–34,112 TRY, GSS at 2,577.96 TRY, and extends the 5-pt manufacturing discount.",
+        "Official 2027 rates: 42,966 TRY gross minimum wage sets İŞKUR unemployment at 17,056–34,112 TRY, GSS at 2,578 TRY, and extends the 5-pt SGK discount.",
       excerpt:
         "Official 2027 SGK & İŞKUR numbers following Turkey's 42,966 TRY gross minimum wage and Dec 24 Official Gazette Decree No. 12145, plus US state unemployment rules.",
       readTimeMin: 5,
@@ -1600,9 +1600,9 @@ export const GUIDES: GuideDefinition[] = [
     tr: {
       slug: "2027-issizlik-maasi-gss-ve-borclanma-rehberi",
       title: "2027 İşsizlik Maaşı (17.056–34.112 TL), GSS Primi, Borçlanma ve 5 Puanlık İndirim Rehberi",
-      seoTitle: "2027 İşsizlik Maaşı, GSS & Doğum/Askerlik Borçlanması | FinValio",
+      seoTitle: "2027 İşsizlik Maaşı, GSS & Borçlanma Rehberi | FinValio",
       seoDescription:
-        "23–24 Aralık 2026 ÇSGB ve Resmî Gazete kararları: 42.966 TL brüt asgari ücrete göre 2027 işsizlik maaşı (17.056–34.112 TL), GSS (2.577,96 TL), borçlanma (458,30 / 644,49 TL) ve imalat 5 puan uzatımı.",
+        "42.966 TL brüt asgari ücrete göre 2027 işsizlik maaşı (17.056–34.112 TL), GSS (2.578 TL), borçlanma (458,30 / 644,49 TL) ve 5 puan imalat indirimi.",
       excerpt:
         "42.966 TL brüt (36.521,10 TL net) 2027 asgari ücreti ve 24 Aralık 2026 Resmî Gazete (12145 ve 12143 sayılı kararlar) sonrası değişen tüm SGK ve İŞKUR tutarları.",
       readTimeMin: 5,
@@ -1657,9 +1657,9 @@ export const GUIDES: GuideDefinition[] = [
     en: {
       slug: "turkey-2027-official-gazette-33471-consumer-limit-auto-rule",
       title: "Dec 25, 2026 Official Gazette: 237,000 TRY Consumer Limit, 2027 Min Wage & 4-Month Auto Rule",
-      seoTitle: "Turkey 2027 Consumer Limit (237,000 TRY) & Gazette 33471 | FinValio",
+      seoTitle: "2027 Consumer Limit (237K TRY) & Gazette 33471 | FinValio",
       seoDescription:
-        "Dec 25, 2026 Official Gazette No. 33471: Turkey's 2027 minimum wage (36,521.10 TRY net) is finalized, Consumer Arbitration limit rises to 237,000 TRY, and used-car rule drops to 4 months.",
+        "Official Gazette No. 33471: Turkey's 2027 minimum wage (36,521 TRY net) is finalized, Consumer Arbitration limit hits 237,000 TRY, auto rule drops to 4 mos.",
       excerpt:
         "Summary of Turkey's December 25, 2026 Official Gazette (No. 33471) economic decisions plus TCMB's latest 143.26B USD reserve and 34.65T TRY deposit data.",
       readTimeMin: 4,
@@ -1694,9 +1694,9 @@ export const GUIDES: GuideDefinition[] = [
     tr: {
       slug: "25-aralik-2026-resmi-gazete-237000-tl-tuketici-siniri-ve-4-ay-kurali",
       title: "25 Aralık 2026 Resmî Gazete: 237.000 TL Tüketici Sınırı, 2027 Asgari Ücret & 2. El Araçta 4 Ay Kuralı",
-      seoTitle: "25 Aralık 2026 Resmî Gazete: 237.000 TL Sınır & 4 Ay Araç Kuralı | FinValio",
+      seoTitle: "Resmî Gazete 33471: 237.000 TL & 4 Ay Kuralı | FinValio",
       seoDescription:
-        "25 Aralık 2026 Resmî Gazete (33471): 2027 Tüketici Hakem Heyeti sınırı %27,83 YDO ile 237.000 TL oldu, asgari ücret (36.521,10 TL net) kesinleşti, 2. el araçta 6 bin km şartı kalktı.",
+        "Resmî Gazete 33471: 2027 Tüketici Hakem Heyeti sınırı 237.000 TL oldu, 36.521 TL asgari ücret kesinleşti, 2. el araçta 6 bin km şartı kalktı.",
       excerpt:
         "25 Aralık 2026 tarihli 33471 sayılı Resmî Gazete'de kesinleşen 2027 Tüketici Hakem Heyeti parasal sınırı, asgari ücret kararı, ikinci el araç kuralı ve TCMB'nin son rezerv verileri.",
       readTimeMin: 4,
@@ -1743,9 +1743,9 @@ export const GUIDES: GuideDefinition[] = [
     en: {
       slug: "turkey-bddk-11628-credit-card-limit-400k-rule",
       title: "BDDK Decision No. 11628: Unused Credit Card Limit Cuts Repealed & 400,000 TRY Transition Rule",
-      seoTitle: "BDDK 11628 Credit Card Limits: 400K TRY & July 2027 Rule | FinValio",
+      seoTitle: "BDDK 11628 Credit Card Limits: 400K TRY Rule | FinValio",
       seoDescription:
-        "Official BDDK Decision No. 11628: Turkey repeals mandatory cuts on unused credit card limits, sets a July 1, 2027 income-verification deadline, and keeps existing rules up to 400,000 TRY per bank.",
+        "BDDK Decision 11628 repeals mandatory cuts on unused credit card limits, sets a July 1, 2027 income check, and keeps rules up to 400,000 TRY per bank.",
       excerpt:
         "How BDDK Decision No. 11628 protects unused credit card limits ahead of April 2027 Basel III rules and defines the 400,000 TRY per-bank limit transition through July 1, 2027.",
       readTimeMin: 4,
@@ -1781,9 +1781,9 @@ export const GUIDES: GuideDefinition[] = [
     tr: {
       slug: "bddk-11628-kredi-karti-limiti-400-bin-tl-ve-kullanilmayan-limit-karari",
       title: "BDDK 11628 Sayılı Kredi Kartı Limiti Kararı: Kullanılmayan Limit Düşüşü Kalktı, 400 Bin TL & 1 Temmuz 2027 Kuralı",
-      seoTitle: "BDDK Kredi Kartı Limiti Kararı (11628): 400.000 TL & Limit Düşüşü İptali | FinValio",
+      seoTitle: "BDDK 11628 Kredi Kartı Limiti & 400 Bin TL | FinValio",
       seoDescription:
-        "BDDK 11628 sayılı resmî karar: Kullanılmayan kredi kartı limitlerinin azaltılması kararı kaldırıldı, gelir teyidi için 1 Temmuz 2027'ye kadar banka bazında 400.000 TL sınırı belirlendi.",
+        "BDDK 11628 kararı: Kullanılmayan kart limitlerinin düşürülmesi iptal edildi, gelir teyidi için 1 Temmuz 2027'ye kadar banka bazında 400.000 TL sınırı geldi.",
       excerpt:
         "BDDK'nın 11628 sayılı kurul kararıyla kredi kartlarında kullanılmayan limitlerin düşürülmesinin iptali, banka bazında 400.000 TL geçiş kuralı ve 48 ay yapılandırmada %50 limit kuralı farkı.",
       readTimeMin: 4,

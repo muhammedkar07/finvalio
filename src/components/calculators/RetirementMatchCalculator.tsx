@@ -81,7 +81,7 @@ export function RetirementMatchCalculator({ locale }: { locale: Locale }) {
                 : "text-slate-600 dark:text-slate-300"
             }`}
           >
-            {isTr ? "Türkiye 2026 BES (%30 Devlet Katkısı)" : "Turkey 2026 BES (30% State Match)"}
+            {isTr ? "Türkiye 2027 BES (%30 Devlet Katkısı)" : "Turkey 2027 BES (30% State Match)"}
           </button>
           <button
             type="button"
@@ -109,7 +109,7 @@ export function RetirementMatchCalculator({ locale }: { locale: Locale }) {
               max={60000}
               step={500}
               prefix="₺"
-              hint={isTr ? "2026 Tavan: 33.030₺/ay" : "2026 Max Match at 33,030₺/mo"}
+              hint={isTr ? "2027 Tavan: 42.966₺/ay (154.677₺/yıl)" : "2027 Max Match: 42,966₺/mo"}
               slider
             />
             <NumberField
