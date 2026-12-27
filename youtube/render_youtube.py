@@ -25,10 +25,18 @@ import urllib.request
 import wave
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
 
 ROOT = Path(__file__).resolve().parent.parent
-ICON_PATH = ROOT / "public" / "icon-512.png"
+_ICON_CANDIDATES = [
+    ROOT / "public" / "icon-512.png",
+    Path(__file__).resolve().parent / "icon.png",
+    Path("/opt/finvalio-api/icon.png"),
+]
+ICON_PATH = next((p for p in _ICON_CANDIDATES if p.exists()), _ICON_CANDIDATES[0])
 
 # Wire in FinValio's upgraded Turkish+English yt-script & yt-package linters
 sys.path.insert(0, str(ROOT / ".agent" / "skills" / "yt-script"))
@@ -608,7 +616,12 @@ def _load_gemini_api_key() -> str | None:
     key = os.getenv("GEMINI_API_KEY")
     if key:
         return key.strip()
-    for candidate in (ROOT / ".env", Path("D:/youtube/.env")):
+    for candidate in (
+        Path("/opt/finvalio-api/gemini.env"),
+        Path(__file__).resolve().parent / "gemini.env",
+        ROOT / ".env",
+        Path("D:/youtube/.env"),
+    ):
         try:
             if candidate.exists():
                 for line in candidate.read_text(encoding="utf-8").splitlines():
@@ -843,9 +856,12 @@ async def build_video(spec_path: Path):
     tts_model = spec.get("ttsModel")
     rate = spec.get("voiceRate", "+2%")
     slug = spec.get("slug", spec_path.stem)
-    out_dir = ROOT / "youtube" / "output"
+    out_dir = Path(spec.get("outputDir") or (ROOT / "youtube" / "output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     final_mp4 = out_dir / f"{slug}.mp4"
+    low_ram = os.name != "nt"
+    x264_preset = "ultrafast" if low_ram else "veryfast"
+    ff_threads = ["-threads", "2"] if low_ram else []
 
     scenes = spec["scenes"]
     total = len(scenes)
@@ -917,7 +933,7 @@ async def build_video(spec_path: Path):
                         f"[bg][ov]overlay=0:0,format=yuv420p,fade=t=in:st=0:d=0.22[vout]",
                         "-map", "[vout]", "-map", "2:a",
                         "-af", voice_fx,
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                        "-c:v", "libx264", "-preset", x264_preset, *ff_threads, "-crf", "22", "-r", "30",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
                         "-shortest",
                         str(seg),
@@ -935,7 +951,7 @@ async def build_video(spec_path: Path):
                         "-t", f"{dur:.3f}",
                         "-vf", vf_motion,
                         "-af", voice_fx,
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                        "-c:v", "libx264", "-preset", x264_preset, *ff_threads, "-crf", "22", "-r", "30",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
                         "-shortest",
                         str(seg),
