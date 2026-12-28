@@ -1,6 +1,6 @@
 export interface CardMinimumInterestInput {
   statementBalance: number; // Dönem borcu (TL)
-  cardLimit: number; // Kart limiti (TL) — <= 50.000 TL %20, > 50.000 TL %40 asgari ödeme
+  cardLimit: number; // Kart limiti (TL) — <= 100.000 TL %20, 100.001-200.000 TL %30, > 200.000 TL %40
   amountPaid: number; // Ödenen tutar (TL)
   contractualRatePct?: number; // Aylık akdi faiz (%) — default 4.25%
   defaultRatePct?: number; // Aylık gecikme faizi (%) — default 4.55%
@@ -29,8 +29,8 @@ export function calculateCardMinimumInterest(
   const limit = Math.max(0, input.cardLimit);
   const paid = Math.max(0, Math.min(balance, input.amountPaid));
 
-  // BDDK rule: <= 50,000 TL limit -> 20% min payment, > 50,000 TL limit -> 40%
-  const minPaymentRatioPct = limit <= 50000 ? 20 : 40;
+  // Official BDDK 3-tier rule: <= 100,000 TL -> 20%, 100,001-200,000 TL -> 30%, > 200,000 TL -> 40%
+  const minPaymentRatioPct = limit <= 100000 ? 20 : limit <= 200000 ? 30 : 40;
   const minPaymentAmount = balance * (minPaymentRatioPct / 100);
 
   const contractualRate = Math.max(0, input.contractualRatePct ?? 4.25) / 100;

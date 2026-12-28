@@ -1711,7 +1711,8 @@ export const CALCULATORS: CalculatorDefinition[] = [
     id: "vehicle-tax",
     category: "housing",
     icon: "landmark",
-    featured: true,
+    rpmTier: "high",
+    relatedIds: ["title-deed-mtv", "loan", "raises-2027"],
     en: {
       slug: "turkey-vehicle-otv-vat-calculator",
       name: "Turkey Vehicle OTV & VAT Calculator (2027)",
@@ -1795,38 +1796,39 @@ export const CALCULATORS: CalculatorDefinition[] = [
     id: "card-minimum-interest",
     category: "credit",
     icon: "credit-card",
-    featured: true,
+    rpmTier: "high",
+    relatedIds: ["debt-restructuring", "debt", "loan"],
     en: {
       slug: "credit-card-minimum-payment-interest-calculator",
       name: "Credit Card Minimum Payment & Interest Calculator",
       shortName: "Card Minimum & Interest",
       seoTitle: "Credit Card Minimum Payment & Interest 2027 | FinValio",
       seoDescription:
-        "Calculate Turkey credit card 20%/40% minimum payment, contractual & default interest, 15% KKDF + 15% BSMV taxes, and 3-month snowball cost.",
-      tagline: "20%/40% minimum payment, KKDF/BSMV tax burden & 3-month snowball",
+        "Calculate Turkey credit card 20%/30%/40% minimum payment, contractual & default interest, 15% KKDF + 15% BSMV taxes, and 3-month snowball cost.",
+      tagline: "20%/30%/40% minimum payment, KKDF/BSMV tax burden & 3-month snowball",
       badge: "2027 BDDK & CBRT",
       intro:
         "See how much paying only the minimum on your credit card statement truly costs once Turkey's 15% KKDF and 15% BSMV taxes are added to monthly contractual and default interest.",
       formulaTitle: "Effective Monthly Card Interest Formula",
       formulaExpression: "Total Cost = Remaining Balance × Monthly Rate × (1 + 15% KKDF + 15% BSMV)",
       methodologyPoints: [
-        "Under BDDK rules, cards with a limit up to 50,000 TRY have a 20% minimum payment ratio; limits above 50,000 TRY require 40%.",
+        "Under official BDDK 3-tier rules, cards up to 100,000 TRY limit have a 20% minimum payment, 100,001–200,000 TRY have 30%, and over 200,000 TRY require 40%.",
         "Any unpaid portion below the minimum payment accrues the higher default rate instead of the contractual rate.",
         "Adding 15% KKDF and 15% BSMV raises a 4.25% monthly contractual rate to an effective 5.525% monthly cost.",
       ],
-      workedExampleTitle: "Worked Example: 60,000 TRY Statement (120,000 TRY Limit)",
+      workedExampleTitle: "Worked Example: 60,000 TRY Statement (150,000 TRY Limit)",
       workedExampleSteps: [
-        "Minimum payment (40%): 24,000 TRY. Remaining balance: 36,000 TRY.",
-        "Base monthly interest at 4.25%: 1,530 TRY.",
-        "15% KKDF (229.50 TRY) + 15% BSMV (229.50 TRY) → Total next-month cost: 1,989 TRY.",
+        "Minimum payment (30% for 100K–200K limit): 18,000 TRY. Remaining balance: 42,000 TRY.",
+        "Base monthly interest at 4.25%: 1,785 TRY.",
+        "15% KKDF (267.75 TRY) + 15% BSMV (267.75 TRY) → Total next-month cost: 2,320.50 TRY.",
       ],
       workedExampleSummary:
-        "Paying only the minimum on 60,000 TRY adds nearly 2,000 TRY in pure interest and tax in a single month.",
+        "Paying only the 30% minimum on 60,000 TRY adds 2,320.50 TRY in pure interest and tax in a single month.",
       faqs: [
         {
           question: "What is the minimum payment ratio in Turkey in 2027?",
           answer:
-            "Cards with limits up to 50,000 TRY require 20% minimum payment, while cards with limits over 50,000 TRY require 40%.",
+            "Under BDDK 3-tier rules: limits up to 100,000 TRY require 20%, 100,001–200,000 TRY require 30%, and limits over 200,000 TRY require 40%.",
         },
         {
           question: "How much tax is added to Turkish credit card interest?",
@@ -1841,31 +1843,31 @@ export const CALCULATORS: CalculatorDefinition[] = [
       shortName: "Kart Asgari & Faiz",
       seoTitle: "Kredi Kartı Asgari Ödeme & Faiz Hesaplama | FinValio",
       seoDescription:
-        "2027 BDDK %20/%40 asgari ödeme tutarı, akdi ve gecikme faizi, %15 KKDF + %15 BSMV vergi yükü ve 3 aylık asgari ödeme faiz maliyetini hesaplayın.",
-      tagline: "%20/%40 asgari ödeme, KKDF/BSMV vergisi ve 3 aylık faiz tuzağı",
+        "2027 BDDK %20/%30/%40 asgari ödeme tutarı, akdi ve gecikme faizi, %15 KKDF + %15 BSMV vergi yükü ve 3 aylık asgari ödeme faiz maliyetini hesaplayın.",
+      tagline: "%20/%30/%40 asgari ödeme, KKDF/BSMV vergisi ve 3 aylık faiz tuzağı",
       badge: "2027 BDDK & TCMB",
       intro:
         "Kredi kartı ekstrenizin yalnızca asgarisini ödediğinizde gelecek ay yansıyacak akdi faiz, gecikme faizi, %15 KKDF ve %15 BSMV toplam maliyetini saniyeler içinde hesaplayın.",
       formulaTitle: "Efektif Kart Faizi & Vergi Formülü",
       formulaExpression: "Aylık Maliyet = Kalan Borç × Aylık Faiz × (1 + %15 KKDF + %15 BSMV)",
       methodologyPoints: [
-        "BDDK kuralına göre limiti 50.000 TL ve altı kartlarda asgari ödeme %20, 50.000 TL üstü kartlarda %40'tır.",
+        "BDDK'nın 3 kademeli kuralına göre limiti 100.000 TL ve altı kartlarda asgari ödeme %20, 100.001–200.000 TL arasında %30, 200.000 TL üstü kartlarda %40'tır.",
         "Asgari tutarın altında kalan eksik ödeme kısmına akdi faiz yerine daha yüksek olan gecikme faizi işler.",
         "Faiz tutarına ek %15 KKDF ve %15 BSMV eklendiği için %4,25 akdi faizin efektif aylık maliyeti %5,525 olur.",
       ],
-      workedExampleTitle: "Örnek Hesap: 60.000 TL Ekstre (120.000 TL Kart Limiti)",
+      workedExampleTitle: "Örnek Hesap: 60.000 TL Ekstre (150.000 TL Kart Limiti)",
       workedExampleSteps: [
-        "Asgari ödeme (%40): 24.000 TL ödenir, 36.000 TL gelecek aya devreder.",
-        "Aylık %4,25 akdi faiz: 1.530 TL.",
-        "%15 KKDF (229,50 TL) + %15 BSMV (229,50 TL) ile 1 aylık toplam faiz+vergi: 1.989 TL.",
+        "Asgari ödeme (100–200 bin TL limit kademesi, %30): 18.000 TL ödenir, 42.000 TL gelecek aya devreder.",
+        "Aylık %4,25 akdi faiz: 1.785 TL.",
+        "%15 KKDF (267,75 TL) + %15 BSMV (267,75 TL) ile 1 aylık toplam faiz+vergi: 2.320,50 TL.",
       ],
       workedExampleSummary:
-        "60.000 TL ekstrenin sadece asgarisini ödemek tek ayda 1.989 TL ek maliyet yaratır.",
+        "60.000 TL ekstrenin sadece %30 asgarisini ödemek tek ayda 2.320,50 TL ek maliyet yaratır.",
       faqs: [
         {
           question: "Kredi kartı asgari ödeme oranı kaçtır?",
           answer:
-            "BDDK düzenlemesine göre kart limiti 50.000 TL ve altındaysa %20, 50.000 TL üzerindeyse %40 asgari ödeme uygulanır.",
+            "BDDK'nın 3 kademeli düzenlemesine göre kart limiti 100.000 TL ve altındaysa %20, 100.001–200.000 TL arasındaysa %30, 200.000 TL üzerindeyse %40 asgari ödeme uygulanır.",
         },
         {
           question: "Kredi kartı faizinden ne kadar vergi kesilir?",
@@ -1879,7 +1881,8 @@ export const CALCULATORS: CalculatorDefinition[] = [
     id: "retirement-age",
     category: "investing",
     icon: "calendar-clock",
-    featured: true,
+    rpmTier: "high",
+    relatedIds: ["unemployment-sgk", "retirement-match", "severance"],
     en: {
       slug: "turkey-retirement-age-eyt-calculator",
       name: "Turkey Retirement Age & EYT Days Calculator (2027)",

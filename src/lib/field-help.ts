@@ -30,8 +30,8 @@ const HELP_RULES: HelpRule[] = [
   {
     id: "card-statement-limit-paid",
     match: /ekstre dönem|statement balance|kartı limiti|card limit|ödenecek tutar|amount paid this month/,
-    tr: "Kredi kartı dönem borcunuz, toplam kart limitiniz (50.000 TL altı %20, üstü %40 asgari) veya bu ay ödeyeceğiniz tutardır.",
-    en: "Your current credit card statement balance, total card limit (determines 20% vs 40% minimum), or payment amount this month.",
+    tr: "Kredi kartı dönem borcunuz, toplam kart limitiniz (100B altı %20, 100-200B arası %30, 200B üstü %40 asgari) veya bu ay ödeyeceğiniz tutardır.",
+    en: "Your current credit card statement balance, total card limit (determines 20%, 30%, or 40% minimum tier), or payment amount this month.",
   },
   {
     id: "card-contractual-default-rate",

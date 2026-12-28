@@ -8,11 +8,11 @@
   "xTitle": "FinValio'ya 3 Yeni 2027 Hesaplama Aracı Eklendi: ÖTV, Kart Faizi & EYT",
   "xBadge": "YENİ 2027 ARAÇLARI • FİNVALİO",
   "xHeadline": "Araç ÖTV, Kart Asgari & EYT Yayında!",
-  "xSubline": "Elektrikli %10 ÖTV • %40 Asgari Kart Faizi • 2027 SGK Borçlanma & EYT",
+  "xSubline": "Elektrikli %10 ÖTV • %20/%30/%40 Asgari Kart Faizi • 2027 SGK Borçlanma & EYT",
   "xStat": "3 YENİ ARAÇ",
   "xStatLabel": "2027 ÜCRETSİZ HESAPLAYICI",
-  "xTweet": "🚀 FinValio'ya 3 yeni 2027 aracı eklendi (100% ücretsiz):\n🚗 Araç ÖTV & KDV (Elektrikli %10–%220 + ters hesap)\n💳 Kart Asgari Ödeme (%20/%40 + %30 KKDF/BSMV faiz)\n📅 Emeklilik Yaşı, EYT & 2027 Borçlanma\n\n🧮 Hemen hesapla:\nhttps://finvalio.com/tr/hesaplayicilar\n#FinValio #ÖTV #EYT #KrediKartı",
-  "igCaption": "🚀 FİNVALİO'YA 3 YENİ 2027 HESAPLAMA ARACI EKLENDİ!\n\n1️⃣ 2027 Araç ÖTV & KDV Hesaplama: Elektrikli (%10–%40) ve içten yanmalı (%80–%220) araçlarda vergisiz matrah ve ÖTV'nin KDV'si!\n2️⃣ Kredi Kartı Asgari Ödeme & Faiz: %20/%40 asgari ödeme, akdi/gecikme faizi + %15 KKDF + %15 BSMV gerçek maliyeti!\n3️⃣ Emeklilik Yaşı, EYT & Prim Günü: 1999 öncesi EYT, 7.000/7.200 prim günü ve 2027 doğum/askerlik borçlanma tutarı!\n\n🧮 Tamamı ücretsiz biodaki linkte:\nhttps://finvalio.com/tr/hesaplayicilar\n\n#FinValio #ÖTV #KrediKartı #EYT #Emeklilik #2027 #Finans",
+  "xTweet": "🚀 FinValio'ya 3 yeni 2027 aracı eklendi (100% ücretsiz):\n🚗 Araç ÖTV & KDV (Elektrikli %10–%220 + ters hesap)\n💳 Kart Asgari Ödeme (%20/%30/%40 + %30 KKDF/BSMV faiz)\n📅 Emeklilik Yaşı, EYT & 2027 Borçlanma\n\n🧮 Hemen hesapla:\nhttps://finvalio.com/tr/hesaplayicilar\n#FinValio #ÖTV #EYT #KrediKartı",
+  "igCaption": "🚀 FİNVALİO'YA 3 YENİ 2027 HESAPLAMA ARACI EKLENDİ!\n\n1️⃣ 2027 Araç ÖTV & KDV Hesaplama: Elektrikli (%10–%40) ve içten yanmalı (%80–%220) araçlarda vergisiz matrah ve ÖTV'nin KDV'si!\n2️⃣ Kredi Kartı Asgari Ödeme & Faiz: %20/%30/%40 BDDK asgari kademeleri, akdi/gecikme faizi + %15 KKDF + %15 BSMV gerçek maliyeti!\n3️⃣ Emeklilik Yaşı, EYT & Prim Günü: 1999 öncesi EYT, 7.000/7.200 prim günü ve 2027 doğum/askerlik borçlanma tutarı!\n\n🧮 Tamamı ücretsiz biodaki linkte:\nhttps://finvalio.com/tr/hesaplayicilar\n\n#FinValio #ÖTV #KrediKartı #EYT #Emeklilik #2027 #Finans",
   "hashtags": "#FinValio #ÖTV #KrediKartı #EYT #2027 #Shorts",
   "commentQuestion": "Yeni eklenen 3 araçtan en çok hangisini kullanacaksın — Araç ÖTV mi, Kart Faizi mi, Emeklilik/EYT mi? Yorumda yaz!",
   "scenes": [
@@ -33,10 +33,10 @@
       "headline": "Sadece Asgari Ödersen Ne Biner?",
       "stat_label": "EFEKTİF AYLIK MALİYET",
       "big_stat": "%5,53",
-      "sub_stat": "%20/%40 asgari ödeme + %15 KKDF + %15 BSMV gerçek 3 aylık faiz!",
+      "sub_stat": "%20/%30/%40 BDDK asgari ödeme + %15 KKDF + %15 BSMV gerçek 3 aylık faiz!",
       "accent": "crimson",
-      "caption": "Kredi Kartı Asgari Ödeme aracı: 60 bin TL ekstrenin sadece asgarisini ödersen gelecek ay 1.989 TL faiz ve vergi biner!",
-      "narration": "İkinci aracımız Kredi Kartı Asgari Ödeme ve Faiz hesaplayıcı. Altmış bin lira ekstrenin sadece asgarisini ödediğinde KKDF ve BSMV dahil gelecek ay yaklaşık iki bin lira ek maliyet biniyor."
+      "caption": "Kredi Kartı Asgari Ödeme aracı: 60 bin TL ekstrenin sadece %30 asgarisini ödersen gelecek ay 2.320 TL faiz ve vergi biner!",
+      "narration": "İkinci aracımız Kredi Kartı Asgari Ödeme ve Faiz hesaplayıcı. Altmış bin lira ekstrenin sadece yüzde otuz asgarisini ödediğinde KKDF ve BSMV dahil gelecek ay iki bin üç yüz yirmi lira ek maliyet biniyor."
     },
     {
       "chapter": "Emeklilik Yaşı, EYT ve 2027 Borçlanma",

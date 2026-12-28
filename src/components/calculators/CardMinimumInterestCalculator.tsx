@@ -8,8 +8,8 @@ import { formatCurrency, formatPercent, type Locale } from "@/lib/i18n";
 export function CardMinimumInterestCalculator({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
   const [statementBalance, setStatementBalance] = useState<number>(60000);
-  const [cardLimit, setCardLimit] = useState<number>(120000);
-  const [amountPaid, setAmountPaid] = useState<number>(24000);
+  const [cardLimit, setCardLimit] = useState<number>(150000);
+  const [amountPaid, setAmountPaid] = useState<number>(18000);
   const [contractualRate, setContractualRate] = useState<number>(4.25);
   const [defaultRate, setDefaultRate] = useState<number>(4.55);
 
@@ -26,14 +26,14 @@ export function CardMinimumInterestCalculator({ locale }: { locale: Locale }) {
   );
 
   const handlePayMinimum = () => {
-    const ratio = cardLimit <= 50000 ? 0.2 : 0.4;
+    const ratio = cardLimit <= 100000 ? 0.2 : cardLimit <= 200000 ? 0.3 : 0.4;
     setAmountPaid(Math.round(statementBalance * ratio));
   };
 
   const handleReset = () => {
     setStatementBalance(60000);
-    setCardLimit(120000);
-    setAmountPaid(24000);
+    setCardLimit(150000);
+    setAmountPaid(18000);
     setContractualRate(4.25);
     setDefaultRate(4.55);
   };
@@ -74,7 +74,7 @@ export function CardMinimumInterestCalculator({ locale }: { locale: Locale }) {
             max={1500000}
             step={5000}
             prefix="₺"
-            hint={isTr ? "≤50.000₺: %20 | >50.000₺: %40 asgari" : "≤50K TRY: 20% | >50K TRY: 40% min"}
+            hint={isTr ? "≤100B: %20 | 100-200B: %30 | >200B: %40" : "≤100K: 20% | 100-200K: 30% | >200K: 40%"}
             locale={locale}
           />
           <NumberField

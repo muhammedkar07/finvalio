@@ -453,16 +453,36 @@ approx(evTax.showroomPrice, 1650000, 1, "EV 1.25M matrah -> 1.65M showroom");
 const evRev = calculateVehicleTax({ mode: "reverse", amount: 1650000, fuelType: "ev" });
 approx(evRev.baseMatrah, 1250000, 1, "EV reverse 1.65M -> 1.25M matrah");
 
-const cardMin = calculateCardMinimumInterest({
+const cardMin20 = calculateCardMinimumInterest({
+  statementBalance: 40000,
+  cardLimit: 100000,
+  amountPaid: 8000,
+  contractualRatePct: 4.25,
+  defaultRatePct: 4.55,
+});
+assert.equal(cardMin20.minPaymentRatioPct, 20, "<=100k limit -> 20% minimum");
+
+const cardMin30 = calculateCardMinimumInterest({
   statementBalance: 60000,
-  cardLimit: 120000,
+  cardLimit: 150000,
+  amountPaid: 18000,
+  contractualRatePct: 4.25,
+  defaultRatePct: 4.55,
+});
+assert.equal(cardMin30.minPaymentRatioPct, 30, "100k-200k limit -> 30% minimum");
+approx(cardMin30.minPaymentAmount, 18000, 0.1, "30% of 60k = 18k");
+approx(cardMin30.totalInterestAndTax, 2320.5, 1, "42k * 4.25% * 1.30 = 2320.50 TRY");
+
+const cardMin40 = calculateCardMinimumInterest({
+  statementBalance: 60000,
+  cardLimit: 250000,
   amountPaid: 24000,
   contractualRatePct: 4.25,
   defaultRatePct: 4.55,
 });
-assert.equal(cardMin.minPaymentRatioPct, 40, ">50k limit -> 40% minimum");
-approx(cardMin.minPaymentAmount, 24000, 0.1, "40% of 60k = 24k");
-approx(cardMin.totalInterestAndTax, 1989, 1, "36k * 4.25% * 1.30 = 1989 TRY");
+assert.equal(cardMin40.minPaymentRatioPct, 40, ">200k limit -> 40% minimum");
+approx(cardMin40.minPaymentAmount, 24000, 0.1, "40% of 60k = 24k");
+approx(cardMin40.totalInterestAndTax, 1989, 1, "36k * 4.25% * 1.30 = 1989 TRY");
 
 const retEyt = calculateRetirementAge({
   birthYear: 1978,
