@@ -16,6 +16,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import tls from "node:tls";
 
 const ENV_FILE = process.env.REPORT_ENV_FILE || "/opt/finvalio-api/report.env";
@@ -167,7 +168,26 @@ function buildReportData(isMorning = false) {
 }
 
 async function fetchYoutubeStats() {
-  const out = { videos: [], totalRecentViews: 0, totalRecentLikes: 0 };
+  const out = { channelViews: 0, subscribers: 0, videoCount: 0, videos: [], totalRecentViews: 0, totalRecentLikes: 0 };
+  // Prefer live YouTube Data API v3 via yt_stats.py (RSS <media:statistics> was deprecated by YouTube)
+  try {
+    const pyBin = fs.existsSync("/opt/finvalio-api/venv/bin/python3") ? "/opt/finvalio-api/venv/bin/python3" : "python3";
+    const statsScript = path.join(path.dirname(new URL(import.meta.url).pathname), "yt_stats.py");
+    if (fs.existsSync(statsScript)) {
+      const raw = execFileSync(pyBin, [statsScript], { timeout: 15000, encoding: "utf8" }).trim();
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.ok) {
+        return {
+          channelViews: parsed.channelViews || 0,
+          subscribers: parsed.subscribers || 0,
+          videoCount: parsed.videoCount || 0,
+          videos: parsed.videos || [],
+          totalRecentViews: parsed.totalRecentViews || 0,
+          totalRecentLikes: parsed.totalRecentLikes || 0,
+        };
+      }
+    }
+  } catch {}
   try {
     const xml = await fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UCY0u6xATa2ClxBfEHXxyu7g", {
       signal: AbortSignal.timeout(8000),
