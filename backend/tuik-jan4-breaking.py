@@ -134,24 +134,14 @@ Sadece şu JSON formatını döndür:
   "source": "TUIK / AA / TRT / BloombergHT"
 }}"""
 
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
-    }).encode("utf-8")
-
-    for model in ("gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.8-flash"):
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            txt = data["candidates"][0]["content"]["parts"][0]["text"]
-            parsed = json.loads(txt)
-            if parsed.get("isOfficialReleased") and parsed.get("decMonthlyPct") is not None:
-                return parsed
-            return None
-        except Exception as e:
-            print(f"[tuik-jan4] gemini parse err ({model}): {e}", file=sys.stderr)
+    try:
+        sys.path.insert(0, str(BASE_DIR))
+        from gemini_helper import call_gemini_json as _call  # type: ignore
+        parsed = _call(api_key, prompt, temperature=0.0, timeout=30)
+        if parsed.get("isOfficialReleased") and parsed.get("decMonthlyPct") is not None:
+            return parsed
+    except Exception as e:
+        print(f"[tuik-jan4] gemini parse err: {e}", file=sys.stderr, flush=True)
     return None
 
 

@@ -263,32 +263,9 @@ def pick_next_topic(state: dict, forced_slug: str | None, today_iso: str) -> dic
 
 
 def call_gemini_json(api_key: str, prompt: str) -> dict:
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.45,
-            "responseMimeType": "application/json",
-        },
-    }).encode("utf-8")
-    last_err = None
-    for model in GEMINI_TEXT_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request(
-                    url,
-                    data=payload,
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=120) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                txt = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(txt)
-            except Exception as e:
-                last_err = e
-                time.sleep(3 * (attempt + 1))
-    raise RuntimeError(f"Gemini JSON generation failed: {last_err}")
+    sys.path.insert(0, str(BASE_DIR))
+    from gemini_helper import call_gemini_json as _call  # type: ignore
+    return _call(api_key, prompt, temperature=0.45, timeout=120)
 
 
 def generate_scripts(api_key: str, topic: dict, now_ist: dt.datetime) -> dict:
