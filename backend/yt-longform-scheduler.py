@@ -326,12 +326,18 @@ def run_render(spec_path: Path) -> dict:
         text=True,
         check=True,
     )
-    # render_youtube.py prints a JSON object at the end of stdout
+    # render_youtube.py prints a multi-line JSON object at the end of stdout
     stdout = proc.stdout.strip()
-    start = stdout.rfind("{")
-    if start == -1:
-        raise RuntimeError(f"render_youtube.py returned no JSON: {stdout[-400:]}")
-    return json.loads(stdout[start:])
+    decoder = json.JSONDecoder()
+    for idx in range(len(stdout) - 1, -1, -1):
+        if stdout[idx] == "{" and (idx == 0 or stdout[idx - 1] == "\n"):
+            try:
+                obj, _ = decoder.raw_decode(stdout, idx)
+                if isinstance(obj, dict) and obj.get("ok"):
+                    return obj
+            except Exception:
+                continue
+    raise RuntimeError(f"render_youtube.py returned no valid JSON: {stdout[-400:]}")
 
 
 def main() -> int:
