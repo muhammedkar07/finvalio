@@ -139,7 +139,7 @@ Sadece şu JSON formatını döndür:
         "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
     }).encode("utf-8")
 
-    for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for model in ("gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.8-flash"):
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
@@ -200,7 +200,7 @@ def build_breaking_event(m: dict) -> dict:
     rent_part = f" • Ocak Kira Tavanı: %{tr_num(m['rentCapPct'])}" if m.get("rentCapPct") is not None else ""
     ann_part = f" (Yıllık %{tr_num(m['annualPct'])})" if m.get("annualPct") is not None else ""
 
-    calc_url = "https://finvalio.com/tr/2027-memur-emekli-asgari-ucret-zam-hesaplama"
+    calc_url = "https://finvalio.com/tr/hesaplayicilar/2027-zam-asgari-ucret-ydo-hesaplama"
     yt_title = f"SON DAKİKA: 2027 Memur %{memur_s} Emekli %{ssk_s}! #Shorts"
     if len(yt_title) > 58:
         yt_title = f"2027 Memur %{memur_s} Emekli %{ssk_s} Kesinleşti! #Shorts"

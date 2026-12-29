@@ -34,13 +34,13 @@ RENDER_SCRIPT = BASE_DIR / "render_youtube.py"
 PYTHON_BIN = str(BASE_DIR / "venv" / "bin" / "python3") if (BASE_DIR / "venv" / "bin" / "python3").exists() else sys.executable
 
 IST = dt.timezone(dt.timedelta(hours=3))
-GEMINI_TEXT_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
+GEMINI_TEXT_MODELS = ["gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.8-flash"]
 
 # Priority queue of high-converting FinValio calculator topics
 TOPIC_QUEUE = [
     {
         "slug": "borc-yapilandirma-48-ay-kart-72-ay-vergi",
-        "calc_path": "/tr/borc-yapilandirma-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/borc-yapilandirma-hesaplama",
         "title_hint": "48 Ay Kredi Kartı & 72 Ay Vergi Borcu Yapılandırma — Taksit ve Faiz Hesabı",
         "short_title_hint": "100 Bin TL Kart Borcu 48 Ayda Ne Olur? #Shorts",
         "thumb_text": "48 AY KART / 72 AY VERGİ",
@@ -57,7 +57,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-gelir-vergisi-dilimleri-brut-net-maas",
-        "calc_path": "/tr/brutten-nete-maas-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/brutten-nete-maas-hesaplama",
         "title_hint": "2027 Brüt-Net Maaş ve Vergi Dilimleri: Maaşın Hangi Ayda Düşecek?",
         "short_title_hint": "2027'de Maaşın Hangi Ayda Düşecek? #Shorts",
         "thumb_text": "2027 VERGİ DİLİMİ",
@@ -74,7 +74,7 @@ TOPIC_QUEUE = [
     {
         "slug": "2027-kesin-memur-emekli-zammi-tam-hesap",
         "min_date": "2027-01-04",
-        "calc_path": "/tr/2027-memur-emekli-asgari-ucret-zam-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/2027-zam-asgari-ucret-ydo-hesaplama",
         "title_hint": "Kesin 2027 Memur ve Emekli Zammı Belli Oldu — Yeni Maaş Tablosu",
         "short_title_hint": "Kesin 2027 Memur ve Emekli Zammı! #Shorts",
         "thumb_text": "KESİN 2027 ZAMMI",
@@ -90,7 +90,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-kidem-tazminati-tavani-ve-hesaplama",
-        "calc_path": "/tr/kidem-ve-ihbar-tazminati-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/kidem-ve-ihbar-tazminati-hesaplama",
         "title_hint": "2027 Kıdem Tazminatı Tavanı ve İhbar Tazminatı — 5 ve 10 Yıl Hesabı",
         "short_title_hint": "10 Yıllık Kıdem Tazminatı 2027'de Kaç TL? #Shorts",
         "thumb_text": "2027 KIDEM TAVANI",
@@ -105,7 +105,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-banka-mevduat-faiz-oranlari-stopaj",
-        "calc_path": "/tr/mevduat-faizi-ve-stopaj-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/mevduat-faizi-ve-stopaj-hesaplama",
         "title_hint": "2027 Banka Mevduat Faizleri: 500 Bin TL ve 1 Milyon TL Net Aylık Getiri",
         "short_title_hint": "500 Bin TL Mevduat 32 Günde Ne Getirir? #Shorts",
         "thumb_text": "2027 MEVDUAT FAİZİ",
@@ -120,7 +120,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-kira-artis-orani-ve-ev-alma-hesabi",
-        "calc_path": "/tr/kira-artis-orani-ve-ev-alma-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/kira-artis-orani-ve-ev-alma-hesaplama",
         "title_hint": "2027 Yasal Kira Artış Tavanı ve Kirada Kalmak mı Ev Almak mı?",
         "short_title_hint": "2027'de Ev Almak mı Kirada Kalmak mı? #Shorts",
         "thumb_text": "KİRA MI EV Mİ 2027?",
@@ -135,7 +135,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-issizlik-maasi-ve-sgk-borclanma-tutarlari",
-        "calc_path": "/tr/issizlik-maasi-ve-sgk-borclanma-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/issizlik-maasi-ve-sgk-borclanma-hesaplama",
         "title_hint": "2027 Yeni İşsizlik Maaşı, GSS Primi ve Askerlik/Doğum Borçlanması",
         "short_title_hint": "2027 İşsizlik Maaşı Ne Kadar Oldu? #Shorts",
         "thumb_text": "2027 İŞSİZLİK & SGK",
@@ -150,7 +150,7 @@ TOPIC_QUEUE = [
     },
     {
         "slug": "2027-bes-devlet-katkisi-ve-emeklilik-hesabi",
-        "calc_path": "/tr/bes-devlet-katkisi-ve-emeklilik-hesaplama",
+        "calc_path": "/tr/hesaplayicilar/bes-devlet-katkisi-ve-emeklilik-hesaplama",
         "title_hint": "2027 BES %30 Devlet Katkısı Tavanı Rekor Kırdı: 154.677 TL Bedava Destek!",
         "short_title_hint": "2027 BES Devlet Katkısı 154 Bin TL! #Shorts",
         "thumb_text": "154.677 TL BES DESTEĞİ",
