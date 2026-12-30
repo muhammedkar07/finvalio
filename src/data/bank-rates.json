@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-26",
-  "autoUpdatedAt": "2026-12-26T05:00:02.843825+00:00",
+  "lastUpdated": "2026-12-30",
+  "autoUpdatedAt": "2026-12-30T05:00:01.981568+00:00",
   "source": "Hesapkurdu / Banka Resmi Ekranları (Otomatik 08:00 TRT)",
   "disclaimerTr": "Gösterge niteliğinde bilgilendirme oranlarıdır. Kesin faiz/kâr payı oranları müşteri profili, tutar, vade ve Findeks kredi notuna göre ilgili bankanın resmi ekranında belirlenir.",
   "disclaimerEn": "Indicative benchmark rates for informational comparison only. Final APY or APR depends on credit profile, amount, term, and official lender terms.",
@@ -16,7 +16,7 @@
         "ratePct": 45,
         "type": "standard",
         "color": "#B91C1C",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.ziraatdinamik.com.tr"
       },
       {
@@ -26,7 +26,7 @@
         "ratePct": 44,
         "type": "welcome",
         "color": "#0284C7",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.anadolubank.com.tr"
       },
       {
@@ -36,7 +36,7 @@
         "ratePct": 44,
         "type": "participation",
         "color": "#059669",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.tombank.com.tr"
       },
       {
@@ -46,7 +46,7 @@
         "ratePct": 43,
         "type": "welcome",
         "color": "#2563EB",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.fibabanka.com.tr"
       },
       {
@@ -56,7 +56,7 @@
         "ratePct": 43,
         "type": "welcome",
         "color": "#EA580C",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.ing.com.tr"
       },
       {
@@ -66,7 +66,7 @@
         "ratePct": 43,
         "type": "welcome",
         "color": "#059669",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.on.com.tr"
       },
       {
@@ -76,8 +76,18 @@
         "ratePct": 43,
         "type": "welcome",
         "color": "#0EA5E9",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.odeabank.com.tr"
+      },
+      {
+        "id": "teb",
+        "bank": "TEB",
+        "product": "Marifetli Hesap",
+        "ratePct": 43,
+        "type": "welcome",
+        "color": "#16A34A",
+        "checkedAt": "2026-12-30",
+        "sourceUrl": "https://www.teb.com.tr"
       },
       {
         "id": "turkiyefinans",
@@ -86,7 +96,7 @@
         "ratePct": 43,
         "type": "participation",
         "color": "#0D9488",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.turkiyefinans.com.tr"
       },
       {
@@ -96,7 +106,7 @@
         "ratePct": 43,
         "type": "welcome",
         "color": "#15803D",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.sekerbank.com.tr"
       },
       {
@@ -106,7 +116,7 @@
         "ratePct": 42,
         "type": "welcome",
         "color": "#7C3AED",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.alternatifbank.com.tr"
       },
       {
@@ -116,7 +126,7 @@
         "ratePct": 42,
         "type": "welcome",
         "color": "#1D4ED8",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.denizbank.com"
       },
       {
@@ -126,7 +136,7 @@
         "ratePct": 42,
         "type": "welcome",
         "color": "#DC2626",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.hsbc.com.tr"
       },
       {
@@ -136,18 +146,8 @@
         "ratePct": 42,
         "type": "welcome",
         "color": "#4F46E5",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.qnb.com.tr"
-      },
-      {
-        "id": "teb",
-        "bank": "TEB",
-        "product": "Marifetli Hesap",
-        "ratePct": 40.5,
-        "type": "welcome",
-        "color": "#16A34A",
-        "checkedAt": "2026-12-26",
-        "sourceUrl": "https://www.teb.com.tr"
       },
       {
         "id": "getirfinans",
@@ -156,7 +156,7 @@
         "ratePct": 40,
         "type": "welcome",
         "color": "#7C3AED",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.getirfinans.com"
       }
     ],
@@ -167,7 +167,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 2.84,
         "color": "#CA8A04",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.vakifbank.com.tr"
       },
       {
@@ -176,7 +176,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 2.89,
         "color": "#B91C1C",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.ziraatbank.com.tr"
       },
       {
@@ -185,7 +185,7 @@
         "product": "Konut Finansmanı",
         "monthlyRatePct": 2.89,
         "color": "#991B1B",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.ziraatkatilim.com.tr"
       },
       {
@@ -194,7 +194,7 @@
         "product": "Konut Finansmanı",
         "monthlyRatePct": 2.98,
         "color": "#059669",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.kuveytturk.com.tr"
       },
       {
@@ -203,7 +203,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 2.99,
         "color": "#0369A1",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.halkbank.com.tr"
       },
       {
@@ -212,7 +212,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 2.99,
         "color": "#4F46E5",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.qnb.com.tr"
       },
       {
@@ -221,7 +221,7 @@
         "product": "Konut Finansmanı",
         "monthlyRatePct": 2.99,
         "color": "#0D9488",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.turkiyefinans.com.tr"
       },
       {
@@ -230,7 +230,7 @@
         "product": "Konut Finansmanı",
         "monthlyRatePct": 3,
         "color": "#EA580C",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.albaraka.com.tr"
       },
       {
@@ -239,7 +239,7 @@
         "product": "Konut Finansmanı",
         "monthlyRatePct": 3.03,
         "color": "#0284C7",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.vakifkatilim.com.tr"
       },
       {
@@ -248,7 +248,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 3.09,
         "color": "#15803D",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.garantibbva.com.tr"
       },
       {
@@ -257,7 +257,7 @@
         "product": "Konut Kredisi",
         "monthlyRatePct": 3.1,
         "color": "#DC2626",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.akbank.com"
       },
       {
@@ -266,7 +266,7 @@
         "product": "Ev Kredisi Kampanyası",
         "monthlyRatePct": 3.1,
         "color": "#334155",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.hesapkurdu.com"
       }
     ],
@@ -277,7 +277,7 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 2.69,
         "color": "#1D4ED8",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.fenerpara.com.tr"
       },
       {
@@ -286,17 +286,8 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 2.69,
         "color": "#B91C1C",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.gspara.com.tr"
-      },
-      {
-        "id": "qnb-ihtiyac",
-        "bank": "QNB",
-        "product": "İhtiyaç Kredisi",
-        "monthlyRatePct": 2.69,
-        "color": "#4F46E5",
-        "checkedAt": "2026-12-26",
-        "sourceUrl": "https://www.qnb.com.tr"
       },
       {
         "id": "anadolubank-ihtiyac",
@@ -304,7 +295,7 @@
         "product": "Sigortalı Dijital İhtiyaç Kredi Kampanyası",
         "monthlyRatePct": 3.09,
         "color": "#0284C7",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.anadolubank.com.tr"
       },
       {
@@ -313,7 +304,7 @@
         "product": "3 Ay Ertelemeli Bireysel Dijital Kredi",
         "monthlyRatePct": 3.29,
         "color": "#7C3AED",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.alternatifbank.com.tr"
       },
       {
@@ -322,8 +313,17 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 3.29,
         "color": "#7C3AED",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.getirfinans.com"
+      },
+      {
+        "id": "qnb-ihtiyac",
+        "bank": "QNB",
+        "product": "İhtiyaç Kredisi",
+        "monthlyRatePct": 3.34,
+        "color": "#4F46E5",
+        "checkedAt": "2026-12-30",
+        "sourceUrl": "https://www.qnb.com.tr"
       },
       {
         "id": "aktifbank-ihtiyac",
@@ -331,8 +331,17 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 3.39,
         "color": "#2563EB",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.aktifbank.com.tr"
+      },
+      {
+        "id": "on-ihtiyac",
+        "bank": "ON Dijital",
+        "product": "İhtiyaç Kredisi Son 2 Gün İhtiyaç Kredisi",
+        "monthlyRatePct": 3.39,
+        "color": "#059669",
+        "checkedAt": "2026-12-30",
+        "sourceUrl": "https://www.on.com.tr"
       },
       {
         "id": "denizbank-ihtiyac",
@@ -340,7 +349,7 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 3.4,
         "color": "#1D4ED8",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.denizbank.com"
       },
       {
@@ -349,7 +358,7 @@
         "product": "İhtiyaç Finansmanı",
         "monthlyRatePct": 3.54,
         "color": "#0D9488",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.turkiyefinans.com.tr"
       },
       {
@@ -358,7 +367,7 @@
         "product": "İhtiyaç Kredisi",
         "monthlyRatePct": 3.55,
         "color": "#16A34A",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.teb.com.tr"
       },
       {
@@ -367,17 +376,8 @@
         "product": "İhtiyaç Finansmanı",
         "monthlyRatePct": 3.6,
         "color": "#059669",
-        "checkedAt": "2026-12-26",
+        "checkedAt": "2026-12-30",
         "sourceUrl": "https://www.kuveytturk.com.tr"
-      },
-      {
-        "id": "fibabanka-ihtiyac",
-        "bank": "Fibabanka",
-        "product": "İhtiyaç Kredisi",
-        "monthlyRatePct": 3.67,
-        "color": "#2563EB",
-        "checkedAt": "2026-12-26",
-        "sourceUrl": "https://www.fibabanka.com.tr"
       }
     ]
   },

@@ -1823,6 +1823,86 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "irs-2027-mileage-and-1000-child-account-td-10062",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    relatedCalculatorId: "compound",
+    en: {
+      slug: "irs-2027-mileage-rates-and-1000-child-seed-td-10062-guide",
+      title: "IRS TD 10062 ($1,000 Child Seed Rule) & 2027 Standard Mileage Rate (76.5¢/mi)",
+      seoTitle: "IRS TD 10062 $1,000 Child Account & 2027 Mileage (76.5¢) | FinValio",
+      seoDescription:
+        "Dec 29–30, 2026 IRS updates: Final TD 10062 rules require Form 4547 election for the $1,000 IRC § 6434 child seed contribution, and 2027 business mileage rises to 76.5 cents/mile.",
+      excerpt:
+        "Everything finalized by Treasury & IRS on Dec 29–30, 2026: why the $1,000 Section 6434 child seed is NOT automatic, 18-year compounding math, and 2027 mileage rates.",
+      readTimeMin: 4,
+      categoryLabel: "US Tax & Investing",
+      sections: [
+        {
+          heading: "Treasury Decision 10062: $1,000 Child Seed Contribution Requires Active Election",
+          paragraphs: [
+            "Published in the Federal Register on December 30, 2026 (following Treasury/IRS release on December 29), Treasury Decision 10062 finalizes 26 CFR § 301.6434-1 for the $1,000 federal pilot contribution ('Trump Accounts' under IRC Section 530A & 6434) covering eligible U.S. citizen children with valid SSNs born January 1, 2025 through December 31, 2028.",
+            "Crucially, TD 10062 confirms that the $1,000 seed is NOT paid automatically: a parent or authorized individual must actively file Form 4547 (or use the designated IRS electronic election) before December 31 of the year the child turns 17. Late-election Section 9100 relief is explicitly unavailable.",
+          ],
+          bullets: [
+            "18-Year Compounding Example: A single $1,000 seed growing at 8% annually reaches ~$3,996 at age 18 (or ~$42,300 with an added $100/month family contribution).",
+            "2027 IRS Standard Mileage (IR-2026-155): Business rises to 76.5¢/mile (+0.5¢); Medical & qualified military moving drop to 22.5¢/mile (-1¢); Charity remains 14¢/mile.",
+            "Turkey Dec 30 Official Gazette (No. 33476): 2027 CPA (SMMM/YMM) minimum fee tariffs and Climate/Energy administrative fines adjusted +27.83% (YDO); Marmaray, Başkentray & İZBAN free on Jan 1, 2027.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is the $1,000 federal Section 6434 contribution deposited automatically?",
+          answer:
+            "No. Under Treasury Decision 10062 (Dec 30, 2026), an authorized parent or guardian must submit an active election (Form 4547 or IRS portal) by December 31 of the year the child turns 17.",
+        },
+        {
+          question: "What is the 2027 IRS business mileage rate?",
+          answer:
+            "Effective January 1, 2027 under IRS IR-2026-155, the optional standard mileage rate is 76.5 cents per mile for business driving, 22.5 cents for medical or military moving, and 14 cents for charity.",
+        },
+      ],
+    },
+    tr: {
+      slug: "abd-irs-2027-1000-dolar-cocuk-hesabi-ve-30-aralik-resmi-gazete",
+      title: "ABD'den $1.000 Çocuk Hesabı Kuralı (TD 10062), 2027 IRS Mil İndirimi & 30 Aralık Resmî Gazete",
+      seoTitle: "ABD $1.000 Çocuk Hesabı (TD 10062) & 30 Aralık Resmî Gazete | FinValio",
+      seoDescription:
+        "29–30 Aralık 2026 resmî kararları: ABD Hazine/IRS $1.000 çocuk hesabı için Form 4547 başvurusu şartı, 2027 mil gideri (76,5 sent) ve 30 Aralık Türkiye Resmî Gazete (%27,83 YDO cezalar).",
+      excerpt:
+        "30 Aralık 2026 itibarıyla ABD Hazine & IRS'in kesinleştirdiği $1.000 çocuk yatırım hesabı (TD 10062) başvuru şartı, 18 yıllık bileşik getiri hesabı ve 30 Aralık Resmî Gazete özetleri.",
+      readTimeMin: 4,
+      categoryLabel: "ABD Vergi & Yatırım",
+      sections: [
+        {
+          heading: "1. ABD Hazine & IRS Final Kuralı (TD 10062): $1.000 Otomatik Yatmayacak!",
+          paragraphs: [
+            "ABD Hazine Bakanlığı ve IRS, 30 Aralık 2026 Federal Register sayısında yayımlanan TD 10062 kesin düzenlemesiyle IRC Madde 6434 kapsamındaki 1.000 dolarlık çocuk yatırım hesabı katkı kurallarını netleştirdi. 1 Ocak 2025 – 31 Aralık 2028 arasında doğan uygun ABD vatandaşı çocuklar için geçerli bu program yaklaşık 15 milyon çocuğu kapsıyor.",
+            "En kritik nokta: Bu 1.000 dolarlık devlet katkısı otomatik olarak yatırılmıyor; ebeveyn veya yasal vasinin Form 4547 ile aktif başvuru/seçim yapması zorunlu. 18 yılda yıllık %8 getiriyle bu başlangıç katkısı ek ödeme olmadan yaklaşık 3.996 dolara ulaşıyor.",
+          ],
+          bullets: [
+            "IRS 2027 Standart Mil Gider İndirimi (IR-2026-155): İş amaçlı sürüş 76,5 sent/mil (+0,5 sent), sağlık/askeri taşınma 22,5 sent/mil, bağış amaçlı sürüş 14 sent/mil.",
+            "30 Aralık 2026 Resmî Gazete (33476 Sayılı): 2027 SMMM/YMM Asgari Ücret Tarifesi yayımlandı; İklim ve Enerji Verimliliği kanunlarındaki idari para cezaları %27,83 YDO ile artırıldı.",
+            "1 Ocak 2027 Ücretsiz Ulaşım: Başkentray, Marmaray, İZBAN ve ilgili raylı hatlar 1 Ocak Cuma günü ücretsiz olacak.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "ABD TD 10062 kapsamındaki $1.000 çocuk katkısı otomatik mi ödeniyor?",
+          answer:
+            "Hayır. 30 Aralık 2026 kesin kuralına göre otomatik ödeme yapılmaz; çocuğun 17 yaşını doldurduğu yılın 31 Aralık tarihine kadar Form 4547 üzerinden aktif başvuru yapılması gerekir.",
+        },
+        {
+          question: "30 Aralık 2026 Resmî Gazete'de 2027 gelir vergisi dilimleri açıklandı mı?",
+          answer:
+            "Hayır. 30 Aralık 2026 tarihli 33476 sayılı sayıda SMMM/YMM asgari ücret tarifesi ve %27,83 YDO cezaları yer aldı; 2027 GİB Gelir Vergisi Dilimleri ve MTV tarifeleri yıl sonu mükerrer sayı için takip edilmektedir.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

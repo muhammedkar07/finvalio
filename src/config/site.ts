@@ -127,3 +127,13 @@ export const US_2026_CONSTANTS = {
   },
   additionalMedicareRate: 0.009,
 } as const;
+
+export const US_2027_IRS_CONSTANTS = {
+  year: 2027,
+  mileageBusinessCents: 76.5, // IRS IR-2026-155 (Dec 28/29, 2026)
+  mileageMedicalCents: 22.5,
+  mileageMovingCents: 22.5,
+  mileageCharityCents: 14,
+  section6434ChildSeedUsd: 1000, // Treasury Decision 10062 (Federal Register Dec 30, 2026)
+  section6434ElectionForm: "Form 4547",
+} as const;

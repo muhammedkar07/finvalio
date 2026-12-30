@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-30",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -52,6 +52,20 @@
   "us": {
     "cola2027OfficialPct": 3.6,
     "cola2027AvgRetiredBenefitMonthly": 2170,
+    "mileage2027CentsPerMile": {
+      "business": 76.5,
+      "medical": 22.5,
+      "moving": 22.5,
+      "charity": 14
+    },
+    "section6434ChildSeed": {
+      "contributionUsd": 1000,
+      "eligibleBirthStart": "2025-01-01",
+      "eligibleBirthEnd": "2028-12-31",
+      "electionForm": "Form 4547",
+      "maxAgeYear": 17,
+      "tdNumber": "TD 10062"
+    },
     "tax2026": {
       "standardDeduction": { "single": 16100, "married": 32200, "hoh": 24150 },
       "socialSecurityWageBase": 184500,

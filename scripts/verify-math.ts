@@ -494,4 +494,9 @@ const retEyt = calculateRetirementAge({
 assert.equal(retEyt.isEytEligible, true, "Pre-1999 entry is EYT");
 assert.equal(retEyt.estimatedRetirementYear, 2027, "EYT with 6000 days retires immediately");
 
+// 21. Dec 29-30, 2026 US IRS 2027 Standard Mileage (IR-2026-155) & TD 10062 ($1,000 Child Seed)
+assert.equal(rates.us.mileage2027CentsPerMile.business, 76.5, "IRS 2027 Business Mileage 76.5c");
+assert.equal(rates.us.mileage2027CentsPerMile.medical, 22.5, "IRS 2027 Medical Mileage 22.5c");
+assert.equal(rates.us.section6434ChildSeed.contributionUsd, 1000, "TD 10062 $1,000 Child Seed");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");
