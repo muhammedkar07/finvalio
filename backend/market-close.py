@@ -587,8 +587,7 @@ def build_x_closing_tweet(quotes: dict, news: list[dict], ist_dt: datetime.datet
     tags = "#Enflasyon #2027Zam #YTD" if (critical and critical["kind"] == "tuik_inflation") else (
         "#TCMB #FaizKararı #YTD" if (critical and critical["kind"] == "tcmb_rate") else "#BIST100 #Altın #YTD"
     )
-    # Link-free high-reach format (avoids X external-link reach throttling)
-    footer = f"\n\n💬 Yarın yön ne olur? Hesaplayıcılar: finvalio.com (profil linkinde 👆)\n{tags}"
+    footer = f"\n\n💬 Yarın yön ne olur? 🧮 https://finvalio.com/tr\n{tags}"
     header_block = "\n".join(lines)
 
     top = news[0] if news else None

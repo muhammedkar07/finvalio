@@ -1116,7 +1116,7 @@ def update_ig_reels_rss(date_str: str, mp4_name: str, mp4_bytes: int, title: str
     ig_desc = (
         f"🎙️ {title.replace(' #Shorts', '')}\n\n"
         f"{desc.replace('#Shorts', '#Reels #FinValio')}\n\n"
-        f"🌐 Ücretsiz 15 finans hesaplayıcısı profil biyografimizde! 👆\n"
+        f"🌐 Ücretsiz 19 finans hesaplayıcısı profil biyografimizde! 👆\n"
         f"Kaydetmeyi ve arkadaşlarına göndermeyi unutma 💾"
     )
     item = {

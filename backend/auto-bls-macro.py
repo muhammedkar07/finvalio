@@ -142,7 +142,7 @@ def build_spec(kind: str, year: int, month: int, m: dict) -> dict:
             f"• Yıllık Çekirdek: %{cyoy_s} (Aylık %{cmom_s})\n"
             f"• Fed politika faizi %4,00–%4,25 bandında; bu veri altın, dolar ve tahvil faizleri için kritik!\n\n"
             f"💬 Bu ABD verisi sonrası altın ve dolar ne yöne gider? Yorumlara yaz 👇\n"
-            f"📊 Canlı TR & ABD faiz tablosu: finvalio.com/tr (profil linkinde)\n\n"
+            f"📊 Canlı TR & ABD faiz tablosu: https://finvalio.com/tr\n\n"
             f"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir (YTD).\n"
             f"{tag} #SonDakika #Fed #Altın #Dolar #Borsa #Ekonomi #FinValio"
         ),

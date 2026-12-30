@@ -296,7 +296,7 @@ function buildDailyContent(rates, fx, bankRates) {
   const houseMonthly = rm > 0 ? (houseAmt * (rm * Math.pow(1 + rm, 120))) / (Math.pow(1 + rm, 120) - 1) : 0;
   const ydo = rates.tr.ydo2027OfficialPct;
   const cap = rates.tr.severanceCap2026H2;
-  const bioHint = "Hesaplayıcı: finvalio.com (profil linkinde 👆)";
+  const bioHint = "🧮 Hesapla: https://finvalio.com/tr";
 
   const xTemplates = [
     // 0: FIRE & Tapu/MTV
@@ -322,7 +322,7 @@ function buildDailyContent(rates, fx, bankRates) {
       topic: "Ocak 2027 Zam & YDO",
       tweet: [
         `📈 Ocak 2027 yaklaşıyor!\n• Resmî YDO: %${fmtTr(ydo, 2)} (MTV, Pasaport, IMEI)\n• 5 aylık kesinleşen memur zammı: %${fmtTr(rates.tr.jan2027Memur4MonthConfirmedTotalPct, 2)}\nSenin 2027 zam beklentin yüzde kaç? 👇\n${bioHint}\n#2027Zam #AsgariÜcret`,
-        `🗓️ 2027'de harçlar %${fmtTr(ydo, 2)} artıyor!\nYeni MTV, Pasaport, IMEI ve Ocak 2027 memur/emekli/asgari ücret zam tablosu hazır.\nSence asgari ücret kaç TL olmalı? 👇\n${bioHint}\n#2027Zam #MemurZammı #Emekli`,
+        `🗓️ 2027'de harçlar %${fmtTr(ydo, 2)} artıyor!\nYeni MTV, Pasaport, IMEI, 36.521 TL asgari ücret ve Ocak 2027 memur/emekli zam tablosu hazır.\n${bioHint}\n#2027Zam #MemurZammı #Emekli`,
         `⚡ Ocak 2027'de maaşın ne kadar artacak?\nMemur, SSK/Bağ-Kur emekli ve asgari ücret senaryolarını 5 saniyede simüle et!\nBeklentini yoruma yaz 👇\n${bioHint}\n#AsgariÜcret #MemurZammı #YDO`,
       ][v],
     },
