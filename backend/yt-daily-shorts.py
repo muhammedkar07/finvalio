@@ -309,24 +309,37 @@ def render_card(scene: dict, date_label: str, idx: int, total: int, out_png: Pat
     cap = scene["caption"]
     fc = load_font(34, True)
     clines = wrap_text(draw, cap, fc, W - 180)[:3 if idx == total - 1 else 4]
-    cy0 = 1300 if idx == total - 1 else 1355
-    ch = 50 + len(clines) * 46
+    cy0 = 1235 if idx == total - 1 else 1355
+    ch = 48 + len(clines) * 46
     draw_glow_card(img, (64, cy0, W - 64, cy0 + ch), accent=accent, radius=24, fill=(8, 12, 24, 242), border_width=3, glow_strength=65)
     draw = ImageDraw.Draw(img)
-    cy = cy0 + 25
+    cy = cy0 + 24
     for cl in clines:
         draw_highlighted_line(draw, (W - draw.textlength(cl, font=fc)) / 2, cy, cl, fc, accent_light, (255, 255, 255))
         cy += 46
 
     if idx == total - 1:
         q_txt = (comment_question or "Sen bu konuda ne düşünüyorsun? Yorumlara yaz").strip()
-        f_q = load_font(25, True)
-        while draw.textlength(q_txt, font=f_q) > (W - 190) and f_q.size > 19:
+        q_max_w = W - 184
+        f_q = load_font(24, True)
+        qlines = wrap_text(draw, q_txt, f_q, q_max_w)
+        while len(qlines) > 2 and f_q.size > 18:
             f_q = load_font(f_q.size - 1, True)
-        qy0 = min(1506, cy0 + ch + 18)
-        qy1 = qy0 + 58
+            qlines = wrap_text(draw, q_txt, f_q, q_max_w)
+        if len(qlines) > 2:
+            qlines = qlines[:2]
+            while draw.textlength(qlines[1] + "…", font=f_q) > q_max_w and len(qlines[1]) > 8:
+                qlines[1] = qlines[1][:-1].rstrip()
+            qlines[1] = qlines[1].rstrip(".,;:- ") + "…"
+        q_lh = f_q.size + 10
+        qh = 26 + len(qlines) * q_lh
+        qy0 = cy0 + ch + 18
+        qy1 = qy0 + qh
         draw.rounded_rectangle([(64, qy0), (W - 64, qy1)], radius=24, fill=(18, 26, 44), outline=(253, 224, 71), width=2)
-        draw_shadow_text(draw, ((W - draw.textlength(q_txt, font=f_q)) / 2, qy0 + 14), q_txt, font=f_q, fill=(254, 240, 138), offset=(0, 2))
+        qy = qy0 + 13
+        for ql in qlines:
+            draw_shadow_text(draw, ((W - draw.textlength(ql, font=f_q)) / 2, qy), ql, font=f_q, fill=(254, 240, 138), offset=(0, 2))
+            qy += q_lh
 
         cta_txt = "▶  ABONE OL & TAKİP ET  •  @finvalio"
         f_cta = load_font(28, True)
