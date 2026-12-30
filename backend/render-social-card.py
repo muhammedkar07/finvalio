@@ -252,7 +252,7 @@ def build_story(now: datetime.datetime, rates: dict, fx: dict, bank_rates: dict)
         draw.text((956 - nw, ry + 58), net_txt, font=f_small, fill=(226, 232, 240))
 
     draw.rounded_rectangle([(64, 1455), (1016, 1575)], radius=30, fill=(16, 185, 129))
-    cta_txt = "finvalio.com  •  15 Ücretsiz Araç"
+    cta_txt = "finvalio.com  •  19 Ücretsiz Araç"
     cw = draw.textlength(cta_txt, font=f_cta)
     draw.text(((w - cw) / 2, 1492), cta_txt, font=f_cta, fill=(3, 21, 15))
 
@@ -350,7 +350,7 @@ def build_x_landscape_card(now: datetime.datetime, rates: dict, fx: dict, bank_r
 
     # Bottom Full-Width Emerald CTA Strip
     draw.rounded_rectangle([(40, 582), (W - 40, 648)], radius=22, fill=(16, 185, 129))
-    cta = "finvalio.com/tr   •   15 Ücretsiz Finans Aracı   •   Üyelik Yok • Android App"
+    cta = "finvalio.com/tr   •   19 Ücretsiz Finans Aracı   •   Üyelik Yok • Android App"
     f_cta = load_font(24, True)
     draw.text(((W - draw.textlength(cta, font=f_cta)) / 2, 601), cta, font=f_cta, fill=(3, 21, 15))
 

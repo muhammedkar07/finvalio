@@ -374,7 +374,7 @@ function buildDailyContent(rates, fx, bankRates) {
     `• 2027 Resmî YDO: %${fmtTr(ydo, 2)} | 2026 Kıdem Tavanı: ₺${fmtTr(cap, 2)}`,
     fx?.usdTry ? `• Canlı TCMB: USD ₺${fmtTr(fx.usdTry, 2)} | EUR ₺${fmtTr(fx.eurTry || 0, 2)}` : "",
     ``,
-    `15 ücretsiz finans hesaplayıcısı — üyelik yok, veri toplama yok! 🔒`,
+    `19 ücretsiz finans hesaplayıcısı — üyelik yok, veri toplama yok! 🔒`,
     `🌐 Web: finvalio.com/tr`,
     `(Tıklanabilir bağlantı profil biyografimizde 👆)`,
     ``,

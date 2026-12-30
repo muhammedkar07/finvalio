@@ -903,7 +903,7 @@ def render_market_x_landscape(quotes: dict, tcmb_fx: dict, news: list[dict], ist
     cta_y1 = 596
     draw.rounded_rectangle([(rx0, cta_y0), (rx1, cta_y1)], radius=20, fill=pill_fill, outline=accent, width=2)
     f_c1, f_c2 = load_font(22, True), load_font(16, False)
-    c1 = critical["ctaLabel"] if critical else "15 Ücretsiz Finans & Banka Faizi Aracı"
+    c1 = critical["ctaLabel"] if critical else "19 Ücretsiz Finans & Banka Faizi Aracı"
     c2 = "finvalio.com/tr   •   Ücretsiz & Üyeliksiz"
     draw.text((rx0 + ((rx1 - rx0) - draw.textlength(c1, font=f_c1)) / 2, cta_y0 + 24), c1, font=f_c1, fill=(255, 255, 255))
     draw.text((rx0 + ((rx1 - rx0) - draw.textlength(c2, font=f_c2)) / 2, cta_y0 + 62), c2, font=f_c2, fill=accent_light)

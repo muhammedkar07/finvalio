@@ -192,7 +192,7 @@ def pick_comment_question(topic: str) -> str:
     if "mortgage" in t or "konut" in t:
         return "Sence konut ve mortgage faizleri 2027'de düşer mi? Yorumlara yaz"
     if "asgari" in t or "maaş" in t:
-        return "2027 asgari ücret sence kaç TL olmalı? Yorumlara yaz"
+        return "36.521 TL 2027 asgari ücreti beklentini karşıladı mı? Yorumda yaz"
     return "Sen bu veri hakkında ne düşünüyorsun? Yorumlara yaz"
 
 
