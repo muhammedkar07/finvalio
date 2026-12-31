@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   CalcActionBar,
   CurrencySelector,
@@ -24,7 +25,7 @@ export function DepositCalculator({ locale }: { locale: Locale }) {
   const [principal, setPrincipal] = useState<number>(isTr ? 500000 : 50000);
   const [annualRate, setAnnualRate] = useState<number>(isTr ? 42 : 4.75);
   const [termDays, setTermDays] = useState<number>(isTr ? 32 : 90);
-  const [taxPct, setTaxPct] = useState<number>(isTr ? 15 : 22);
+  const [taxPct, setTaxPct] = useState<number>(isTr ? 17.5 : 22);
   const [cycles, setCycles] = useState<number>(isTr ? 6 : 4);
 
   const result = useMemo(
@@ -46,7 +47,7 @@ export function DepositCalculator({ locale }: { locale: Locale }) {
     setPrincipal(isTr ? 500000 : 50000);
     setAnnualRate(isTr ? 42 : 4.75);
     setTermDays(isTr ? 32 : 90);
-    setTaxPct(isTr ? 15 : 22);
+    setTaxPct(isTr ? 17.5 : 22);
     setCycles(isTr ? 6 : 4);
   };
 
@@ -77,6 +78,39 @@ export function DepositCalculator({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <CurrencySelector value={currency} onChange={setCurrency} locale={locale} />
         <CalcActionBar locale={locale} onReset={handleReset} onExportCsv={handleExportCsv} />
+      </div>
+
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs text-emerald-950 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-200">
+        {isTr ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>31 Aralık 2026 Resmî Gazete (Karar 12187):</strong> Devlet tahvili, Hazine
+              bonosu ve kira sertifikalarında <strong>%0 stopaj</strong> avantajı{" "}
+              <strong>31 Aralık 2027</strong>&apos;ye uzatıldı (6 aya kadar TL mevduat:{" "}
+              <strong>%17,5</strong>).
+            </span>
+            <Link
+              href="/tr/rehberler/31-aralik-2026-resmi-gazete-tahvil-sifir-stopaj-ve-otv-freni"
+              className="font-bold underline decoration-emerald-600/60 underline-offset-2"
+            >
+              %0 vs %17,5 Farkı Gör →
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>Dec 31, 2026 Official Gazette (Decree 12187):</strong> Turkey extended{" "}
+              <strong>0% withholding tax (stopaj)</strong> on government bonds &amp; sukuk through{" "}
+              <strong>Dec 31, 2027</strong> vs <strong>17.5%</strong> on ≤6-mo TRY deposits.
+            </span>
+            <Link
+              href="/en/guides/turkey-2027-gov-bond-zero-stopaj-and-fuel-otv-freeze-guide"
+              className="font-bold underline decoration-emerald-600/60 underline-offset-2"
+            >
+              Compare 0% vs 17.5% →
+            </Link>
+          </div>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">

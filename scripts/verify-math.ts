@@ -499,4 +499,24 @@ assert.equal(rates.us.mileage2027CentsPerMile.business, 76.5, "IRS 2027 Business
 assert.equal(rates.us.mileage2027CentsPerMile.medical, 22.5, "IRS 2027 Medical Mileage 22.5c");
 assert.equal(rates.us.section6434ChildSeed.contributionUsd, 1000, "TD 10062 $1,000 Child Seed");
 
+// 22. Dec 31, 2026 Official Gazette No. 33477 (Karar 12187: 0% Gov Bond Stopaj vs 17.5% Deposit)
+assert.equal(rates.tr.govBondStopajPct, 0, "Karar 12187 0% Gov Bond Stopaj");
+assert.equal(rates.tr.govBondAndSukukZeroStopajUntil, "2027-12-31", "0% Stopaj Extended to Dec 31, 2027");
+const depTaxed1M = calculateDeposit({
+  principal: 1000000,
+  annualRatePct: 42,
+  termDays: 32,
+  withholdingTaxPct: 17.5,
+  renewalCycles: 1,
+});
+const depZero1M = calculateDeposit({
+  principal: 1000000,
+  annualRatePct: 42,
+  termDays: 32,
+  withholdingTaxPct: 0,
+  renewalCycles: 1,
+});
+approx(depTaxed1M.firstTermTax, 6443.84, 0.1, "1M TRY 32d @ 42% 17.5% Stopaj Tax");
+approx(depZero1M.firstTermNetInterest - depTaxed1M.firstTermNetInterest, 6443.84, 0.1, "0% vs 17.5% Stopaj Savings");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

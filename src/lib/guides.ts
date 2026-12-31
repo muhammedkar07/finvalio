@@ -1903,6 +1903,88 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "resmi-gazete-31-aralik-2026-sifir-stopaj-ve-otv-freni",
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    relatedCalculatorId: "deposit",
+    en: {
+      slug: "turkey-2027-gov-bond-zero-stopaj-and-fuel-otv-freeze-guide",
+      title: "Dec 31, 2026 Official Gazette: 0% Gov Bond Stopaj Extended & Fuel/Tobacco ÖTV Freeze",
+      seoTitle: "Turkey 2027 0% Bond Stopaj & Fuel Tax Freeze (Gazette 33477) | FinValio",
+      seoDescription:
+        "Dec 31, 2026 Official Gazette No. 33477: Decree 12187 extends 0% withholding tax on Turkish gov bonds & sukuk through Dec 31, 2027, and freezes H1 2027 automatic fuel/tobacco ÖTV hikes.",
+      excerpt:
+        "How Turkey's Dec 31 Official Gazette decisions save 6,444 TRY per 1M TRY over 32 days vs 17.5% deposit stopaj, plus the 6-month fuel ÖTV freeze and Fed Dec minutes.",
+      readTimeMin: 4,
+      categoryLabel: "Investing & Tax",
+      sections: [
+        {
+          heading: "Decree No. 12187: 0% Withholding Tax on Government Bonds & Sukuk Through 2027",
+          paragraphs: [
+            "Published in Official Gazette No. 33477 on December 31, 2026, Presidential Decree No. 12187 extends the 0% withholding tax (stopaj) incentive on interest and gains from Turkish government bonds (Devlet Tahvili), Treasury bills (Hazine Bonosu), and lease certificates (Kira Sertifikası) acquired between January 1 and December 31, 2027.",
+            "Compared with the standard 17.5% stopaj on ≤6-month TRY bank deposits, 0% stopaj leaves an extra 6,443.84 TRY in your pocket on every 1,000,000 TRY invested for 32 days at a 42% gross annual yield.",
+          ],
+          bullets: [
+            "0% Gov Bond & Sukuk Stopaj: Extended through Dec 31, 2027 (Decree No. 12187).",
+            "H1 2027 Fuel & Tobacco ÖTV Freeze: Automatic PPI-linked ÖTV hikes on gasoline, diesel, LPG, and tobacco are suspended for Jan–Jun 2027 (cigarette rate set at 40%, fixed tax 28.05 TRY, effective Jan 4, 2027).",
+            "Decree No. 12188: Corporate equity participation gain exemption adjusted to 0% under KVK Art. 5/1-e.",
+            "US Federal Reserve (Dec 30 FOMC Minutes): Unanimous 12–0 hike to 4.00%–4.25%; nearly all officials see further hikes likely if inflation persists.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How much tax does 0% bond stopaj save compared to a 17.5% TRY deposit?",
+          answer:
+            "On 1,000,000 TRY at 42% gross annual rate for 32 days, 17.5% deposit stopaj deducts 6,443.84 TRY in tax, whereas 0% stopaj on government bonds or sukuk keeps the full 36,821.92 TRY gross return.",
+        },
+        {
+          question: "Will fuel prices face an automatic PPI tax hike in January 2027?",
+          answer:
+            "No. Official Gazette No. 33477 (Dec 31, 2026) suspended the automatic 6-month PPI-linked ÖTV adjustment for fuel and tobacco products during January–June 2027.",
+        },
+      ],
+    },
+    tr: {
+      slug: "31-aralik-2026-resmi-gazete-tahvil-sifir-stopaj-ve-otv-freni",
+      title: "31 Aralık 2026 Resmî Gazete: Tahvil & Kira Sertifikasında %0 Stopaj Uzadı, Akaryakıta 6 Ay ÖTV Freni!",
+      seoTitle: "Tahvilde %0 Stopaj Uzadı & Akaryakıt ÖTV Freni (31 Aralık RG) | FinValio",
+      seoDescription:
+        "31 Aralık 2026 Resmî Gazete (33477): 12187 sayılı kararla tahvil/bono/kira sertifikasında %0 stopaj 31 Aralık 2027'ye uzadı; akaryakıt ve tütünde ilk 6 ay otomatik ÖTV zammı yok.",
+      excerpt:
+        "31 Aralık 2026 Resmî Gazete kararlarıyla 1 milyon TL'de 6.444 TL vergi avantajı sağlayan %0 stopaj uzatması, 6 aylık akaryakıt ÖTV freni ve Fed tutanakları özeti.",
+      readTimeMin: 4,
+      categoryLabel: "Yatırım & Vergi",
+      sections: [
+        {
+          heading: "1. 12187 Sayılı Karar: Devlet Tahvili & Kira Sertifikasında %0 Stopaj 2027 Sonuna Uzadı",
+          paragraphs: [
+            "31 Aralık 2026 tarihli 33477 sayılı Resmî Gazete'de yayımlanan 12187 sayılı Cumhurbaşkanı Kararı ile 1 Ocak 2027'den itibaren iktisap edilen devlet tahvili, Hazine bonosu ve Hazine varlık kiralama şirketlerince ihraç edilen kira sertifikalarındaki %0 stopaj avantajı 31 Aralık 2027'ye kadar uzatıldı.",
+            "6 aya kadar vadeli standart TL mevduatta %17,5 stopaj kesilirken; yıllık %42 brüt getiriyle 1.000.000 TL'de 32 günde mevduatta 6.443,84 TL vergi kesilirken %0 stopajlı devlet tahvilinde bu tutarın tamamı yatırımcının cebinde kalıyor.",
+          ],
+          bullets: [
+            "Tahvil / Bono / Kira Sertifikası Stopajı: 31 Aralık 2027'ye kadar %0 (Karar 12187).",
+            "Akaryakıt & Sigara ÖTV Freni: Benzin, motorin, LPG ve tütünde 2027 ilk 6 ayda (Ocak–Haziran) Yİ-ÜFE'ye bağlı otomatik maktu ÖTV artışı uygulanmayacak (sigarada oran %40, maktu vergi 28,05 TL — 4 Ocak 2027 yürürlük).",
+            "Kurumlar Vergisi & Ar-Ge (Karar 12188–12189): İştirak hissesi satış istisnası %0 olarak belirlendi; Ar-Ge/Teknokent uzaktan çalışma stopaj teşviki düzenlendi.",
+            "SGK Borçlanma Son Gün & Fed Tutanakları: Doğum/askerlik borçlanmasını 2026 tarifesinden yapmak için bugün (31 Aralık) son gün; dün akşamki Fed FOMC tutanaklarında ise %4,00–%4,25 sonrası ek faiz artışı mesajı öne çıktı.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Tahvil ve kira sertifikasında %0 stopaj mevduata göre ne kadar avantaj sağlar?",
+          answer:
+            "Yıllık %42 brüt getiri üzerinden 1.000.000 TL için 32 günde %17,5 mevduat stopajında 6.443,84 TL vergi kesilir; %0 stopajlı devlet tahvili ve kira sertifikasında 36.821,92 TL brüt getirinin tamamı net olarak ele geçer.",
+        },
+        {
+          question: "Ocak 2027'de benzin ve motorine otomatik ÖTV zammı gelecek mi?",
+          answer:
+            "Hayır. 31 Aralık 2026 tarihli 33477 sayılı Resmî Gazete kararıyla akaryakıt ve tütün ürünlerinde 2027 yılının ilk 6 ayında (Ocak–Haziran) ÜFE kaynaklı otomatik maktu ÖTV artışının uygulanmamasına karar verildi.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

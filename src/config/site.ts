@@ -79,6 +79,10 @@ export const TR_2027_SGK_CONSTANTS = {
   bddkCardLimitTransitionCap: 400000, // BDDK Karar 11628: 1 Temmuz 2027'ye kadar banka bazında 400.000 TL geçiş sınırı
   bddkCardIncomeVerifyDeadline: "2027-07-01",
   bddkUnusedLimitCutRepealed: true, // Kullanılmayan kart limitlerinin düşürülmesi kararı kaldırıldı (Basel III 1 Nisan 2027)
+  govBondZeroStopajUntil: "2027-12-31", // 31 Aralık 2026 RG 33477 Karar 12187: DİBS ve kira sertifikası %0 stopaj
+  govBondStopajPct: 0,
+  depositStopaj6mPct: 17.5,
+  fuelAutoOtvFreezeH12027: true, // 31 Aralık 2026 RG 33477: 2027 ilk 6 ay akaryakıt/tütün otomatik ÖTV zammı yok
 } as const;
 
 export const US_2026_CONSTANTS = {

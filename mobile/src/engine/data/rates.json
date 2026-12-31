@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "tr": {
     "currentYear": 2026,
     "minWage2026Gross": 33030,
@@ -27,6 +27,12 @@
     "militaryBorrowing2027DailyMin": 644.49,
     "manufacturing5PtDiscountUntil": "2027-12-31",
     "birthAid2ndChild2027Monthly": 2000,
+    "govBondAndSukukZeroStopajUntil": "2027-12-31",
+    "govBondStopajPct": 0,
+    "depositStopaj6mPct": 17.5,
+    "fuelTobaccoAutoOtvFreezeH12027": true,
+    "cigaretteOtvRatePct": 40,
+    "cigaretteFixedTaxTry": 28.05,
     "severanceCap2026H1": 64948.77,
     "severanceCap2026H2": 73729.87,
     "ydo2027OfficialPct": 27.83,
