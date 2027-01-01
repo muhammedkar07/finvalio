@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "tr": {
-    "currentYear": 2026,
+    "currentYear": 2027,
     "minWage2026Gross": 33030,
     "minWage2026Net": 28075.5,
     "minWage2027Net": 36521.1,
@@ -53,7 +53,45 @@
       "exitFee": 1250,
       "licenseB": 6754,
       "licenseA": 2240
-    }
+    },
+    "tax2027": {
+      "tebligNo": "337 Seri No.lu GVK Tebliği",
+      "wageBrackets": [
+        { "limit": 240000, "rate": 0.15 },
+        { "limit": 500000, "rate": 0.2 },
+        { "limit": 1900000, "rate": 0.27 },
+        { "limit": 6700000, "rate": 0.35 },
+        { "limit": null, "rate": 0.4 }
+      ],
+      "nonWageBrackets": [
+        { "limit": 240000, "rate": 0.15 },
+        { "limit": 500000, "rate": 0.2 },
+        { "limit": 1270000, "rate": 0.27 },
+        { "limit": 6700000, "rate": 0.35 },
+        { "limit": null, "rate": 0.4 }
+      ],
+      "dailyMealExemptionExclVat": 380,
+      "dailyMealExemptionInclVat": 418,
+      "dailyCommuteExemption": 200,
+      "rentIncomeExemption": 74000,
+      "carMonthlyRentalExpenseCap": 58000,
+      "disabilityDeductions": { "degree1": 15000, "degree2": 8900, "degree3": 3800 }
+    },
+    "fees2027": {
+      "mtvOfficialPct": 27.83,
+      "imeiRegistration": 69358,
+      "exitFee": 1590,
+      "passportValuablePaper": 1727,
+      "passport6m": 3587.5,
+      "passport1y": 5244.8,
+      "passport2y": 8562.6,
+      "passport3y": 12164.3,
+      "passport10y": 17142.5,
+      "licenseValuablePaper": 2160,
+      "licenseB": 8634.4,
+      "licenseA": 2863.2
+    },
+    "tcmbCardStatementTiers2027": { "lowMax": 40000, "midMax": 200000 }
   },
   "us": {
     "cola2027OfficialPct": 3.6,

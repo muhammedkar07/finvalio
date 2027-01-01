@@ -57,6 +57,40 @@ export const TR_2026_CONSTANTS = {
   defaultSeveranceCap: 73729.87,
 } as const;
 
+export const TR_2027_CONSTANTS = {
+  year: 2027,
+  minWageGross: 42966, // 2027 Aylık Brüt Asgari Ücret (TL)
+  minWageNet: 36521.1, // 2027 Aylık Net Asgari Ücret (TL)
+  sgkEmployeeRate: 0.14,
+  unemploymentEmployeeRate: 0.01,
+  sgkEmployerRate: 0.2175, // Teşviksiz %21,75 (imalat 5 puan indirimli %16,75, diğer sektör 2 puan indirimli %19,75)
+  sgkEmployerIncentiveRate: 0.1675,
+  sgkEmployer2PtRate: 0.1975,
+  unemploymentEmployerRate: 0.02,
+  stampTaxRate: 0.00759,
+  sgkUpperCapMonthly: 42966 * 7.5, // 322.245 TL
+  // 2027 Ücret Gelirleri Gelir Vergisi Dilimleri (337 Seri No.lu GVK Genel Tebliği)
+  incomeTaxBrackets: [
+    { limit: 240000, rate: 0.15 },
+    { limit: 500000, rate: 0.2 },
+    { limit: 1900000, rate: 0.27 },
+    { limit: 6700000, rate: 0.35 },
+    { limit: Infinity, rate: 0.4 },
+  ],
+  nonWageIncomeTaxBrackets: [
+    { limit: 240000, rate: 0.15 },
+    { limit: 500000, rate: 0.2 },
+    { limit: 1270000, rate: 0.27 },
+    { limit: 6700000, rate: 0.35 },
+    { limit: Infinity, rate: 0.4 },
+  ],
+  dailyMealExemptionExclVat: 380,
+  dailyMealExemptionInclVat: 418,
+  dailyCommuteExemption: 200,
+  rentIncomeExemption: 74000,
+  disabilityDeductions: { degree1: 15000, degree2: 8900, degree3: 3800 },
+} as const;
+
 export const TR_2027_SGK_CONSTANTS = {
   year: 2027,
   minWageGross: 42966, // 23 Aralık 2026 ÇSGB Resmî Brüt Asgari Ücret

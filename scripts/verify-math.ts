@@ -519,4 +519,20 @@ const depZero1M = calculateDeposit({
 approx(depTaxed1M.firstTermTax, 6443.84, 0.1, "1M TRY 32d @ 42% 17.5% Stopaj Tax");
 approx(depZero1M.firstTermNetInterest - depTaxed1M.firstTermNetInterest, 6443.84, 0.1, "0% vs 17.5% Stopaj Savings");
 
+// 23. Jan 1, 2027 Official GVK 337 Tax Brackets (240K/500K/1.9M/6.7M), 42,966 Min Wage & 2027 Fees
+const trMinWage27 = calculateTrSalary({ mode: "gross-to-net", monthlyAmount: 42966, taxYear: 2027 });
+for (const row of trMinWage27.months) {
+  approx(row.net, 36521.1, 0.02, `TR 2027 Min Wage Month ${row.month}`);
+  approx(row.payableIncomeTax, 0, 0.01, `TR 2027 Min Wage Tax Month ${row.month}`);
+  approx(row.payableStampTax, 0, 0.01, `TR 2027 Min Wage Stamp Month ${row.month}`);
+}
+const tr80k26 = calculateTrSalary({ mode: "gross-to-net", monthlyAmount: 80000, taxYear: 2026 });
+const tr80k27 = calculateTrSalary({ mode: "gross-to-net", monthlyAmount: 80000, taxYear: 2027 });
+assert.ok(tr80k27.annualNet > tr80k26.annualNet + 15000, "2027 240K bracket + 42,966 exemption lowers tax on 80k gross");
+assert.equal(rates.tr.tax2027.wageBrackets[0].limit, 240000, "2027 GVK 337 1st Bracket 240,000 TRY");
+assert.equal(rates.tr.tax2027.dailyMealExemptionInclVat, 418, "2027 Daily Meal Exemption 418 TRY incl VAT");
+assert.equal(rates.tr.tax2027.rentIncomeExemption, 74000, "2027 Rent Income Exemption 74,000 TRY");
+assert.equal(rates.tr.fees2027.imeiRegistration, 69358, "2027 IMEI Fee 69,358 TRY");
+assert.equal(rates.tr.fees2027.exitFee, 1590, "2027 Departure Fee 1,590 TRY");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

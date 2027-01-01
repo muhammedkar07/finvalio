@@ -1,4 +1,6 @@
-import { TR_2026_CONSTANTS } from "@/engine/config/site";
+import { TR_2026_CONSTANTS, TR_2027_CONSTANTS } from "@/engine/config/site";
+
+export type TrTaxYear = 2026 | 2027;
 
 export interface TrMonthlyRow {
   month: number;
@@ -31,12 +33,21 @@ export interface TrSalaryResult {
   effectiveDeductionRate: number;
 }
 
-function calcProgressiveTax(prevCum: number, nextCum: number): { tax: number; topRate: number } {
+function getTrConstants(taxYear: TrTaxYear) {
+  return taxYear === 2027 ? TR_2027_CONSTANTS : TR_2026_CONSTANTS;
+}
+
+function calcProgressiveTax(
+  prevCum: number,
+  nextCum: number,
+  taxYear: TrTaxYear
+): { tax: number; topRate: number } {
+  const c = getTrConstants(taxYear);
   let tax = 0;
-  let topRate: number = TR_2026_CONSTANTS.incomeTaxBrackets[0].rate;
+  let topRate: number = c.incomeTaxBrackets[0].rate;
   let lower = 0;
 
-  for (const bracket of TR_2026_CONSTANTS.incomeTaxBrackets) {
+  for (const bracket of c.incomeTaxBrackets) {
     const upper = bracket.limit;
     const overlapStart = Math.max(prevCum, lower);
     const overlapEnd = Math.min(nextCum, upper);
@@ -51,17 +62,20 @@ function calcProgressiveTax(prevCum: number, nextCum: number): { tax: number; to
   return { tax, topRate };
 }
 
-function getMinWageMonthlyExemption(monthIndex: number): {
+function getMinWageMonthlyExemption(
+  monthIndex: number,
+  taxYear: TrTaxYear
+): {
   incomeTaxExemption: number;
   stampTaxExemption: number;
 } {
+  const c = getTrConstants(taxYear);
   const minBase =
-    TR_2026_CONSTANTS.minWageGross *
-    (1 - TR_2026_CONSTANTS.sgkEmployeeRate - TR_2026_CONSTANTS.unemploymentEmployeeRate);
+    c.minWageGross * (1 - c.sgkEmployeeRate - c.unemploymentEmployeeRate);
   const prevMinCum = minBase * monthIndex;
   const nextMinCum = prevMinCum + minBase;
-  const { tax } = calcProgressiveTax(prevMinCum, nextMinCum);
-  const stampTaxExemption = TR_2026_CONSTANTS.minWageGross * TR_2026_CONSTANTS.stampTaxRate;
+  const { tax } = calcProgressiveTax(prevMinCum, nextMinCum, taxYear);
+  const stampTaxExemption = c.minWageGross * c.stampTaxRate;
   return { incomeTaxExemption: tax, stampTaxExemption };
 }
 
@@ -70,22 +84,24 @@ function computeSingleMonthFromGross(
   monthIndex: number,
   prevCumBase: number,
   applyMinWageExemption: boolean,
-  applyEmployerIncentive: boolean
+  applyEmployerIncentive: boolean,
+  taxYear: TrTaxYear
 ): TrMonthlyRow {
-  const sgkBase = Math.min(gross, TR_2026_CONSTANTS.sgkUpperCapMonthly);
-  const sgkEmployee = sgkBase * TR_2026_CONSTANTS.sgkEmployeeRate;
-  const unemploymentEmployee = sgkBase * TR_2026_CONSTANTS.unemploymentEmployeeRate;
+  const c = getTrConstants(taxYear);
+  const sgkBase = Math.min(gross, c.sgkUpperCapMonthly);
+  const sgkEmployee = sgkBase * c.sgkEmployeeRate;
+  const unemploymentEmployee = sgkBase * c.unemploymentEmployeeRate;
   const incomeTaxBase = Math.max(0, gross - sgkEmployee - unemploymentEmployee);
   const cumulativeTaxBase = prevCumBase + incomeTaxBase;
 
-  const { tax: rawIncomeTax, topRate } = calcProgressiveTax(prevCumBase, cumulativeTaxBase);
-  const stampTax = gross * TR_2026_CONSTANTS.stampTaxRate;
+  const { tax: rawIncomeTax, topRate } = calcProgressiveTax(prevCumBase, cumulativeTaxBase, taxYear);
+  const stampTax = gross * c.stampTaxRate;
 
   let incomeTaxExemption = 0;
   let stampTaxExemption = 0;
 
   if (applyMinWageExemption) {
-    const ex = getMinWageMonthlyExemption(monthIndex);
+    const ex = getMinWageMonthlyExemption(monthIndex, taxYear);
     incomeTaxExemption = Math.min(rawIncomeTax, ex.incomeTaxExemption);
     stampTaxExemption = Math.min(stampTax, ex.stampTaxExemption);
   }
@@ -95,10 +111,10 @@ function computeSingleMonthFromGross(
   const net = gross - sgkEmployee - unemploymentEmployee - payableIncomeTax - payableStampTax;
 
   const employerSgkRate = applyEmployerIncentive
-    ? TR_2026_CONSTANTS.sgkEmployerIncentiveRate
-    : TR_2026_CONSTANTS.sgkEmployerRate;
+    ? c.sgkEmployerIncentiveRate
+    : c.sgkEmployerRate;
   const employerCost =
-    gross + sgkBase * (employerSgkRate + TR_2026_CONSTANTS.unemploymentEmployerRate);
+    gross + sgkBase * (employerSgkRate + c.unemploymentEmployerRate);
 
   return {
     month: monthIndex + 1,
@@ -124,12 +140,14 @@ export function calculateTrSalary(options: {
   monthlyAmount: number;
   applyMinWageExemption?: boolean;
   applyEmployerIncentive?: boolean;
+  taxYear?: TrTaxYear;
 }): TrSalaryResult {
   const {
     mode,
     monthlyAmount,
     applyMinWageExemption = true,
     applyEmployerIncentive = true,
+    taxYear = 2026,
   } = options;
   const safeAmount = Math.max(0, monthlyAmount);
   const months: TrMonthlyRow[] = [];
@@ -143,15 +161,22 @@ export function calculateTrSalary(options: {
         m,
         cumBase,
         applyMinWageExemption,
-        applyEmployerIncentive
+        applyEmployerIncentive,
+        taxYear
       );
     } else {
       // Binary search gross for target monthly net
       let low = safeAmount;
       let high = Math.max(safeAmount * 2.5, 1000);
       while (
-        computeSingleMonthFromGross(high, m, cumBase, applyMinWageExemption, applyEmployerIncentive)
-          .net < safeAmount
+        computeSingleMonthFromGross(
+          high,
+          m,
+          cumBase,
+          applyMinWageExemption,
+          applyEmployerIncentive,
+          taxYear
+        ).net < safeAmount
       ) {
         high *= 1.5;
         if (high > 1e9) break;
@@ -163,7 +188,8 @@ export function calculateTrSalary(options: {
           m,
           cumBase,
           applyMinWageExemption,
-          applyEmployerIncentive
+          applyEmployerIncentive,
+          taxYear
         );
         if (guess.net < safeAmount) {
           low = mid;
@@ -176,7 +202,8 @@ export function calculateTrSalary(options: {
         m,
         cumBase,
         applyMinWageExemption,
-        applyEmployerIncentive
+        applyEmployerIncentive,
+        taxYear
       );
     }
     cumBase = row.cumulativeTaxBase;

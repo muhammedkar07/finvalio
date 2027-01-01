@@ -1985,6 +1985,99 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "gib-2027-vergi-dilimleri-yemek-harclar-resmi-gazete",
+    publishedAt: "2027-01-01",
+    updatedAt: "2027-01-01",
+    relatedCalculatorId: "salary",
+    en: {
+      slug: "turkey-2027-income-tax-brackets-meal-allowance-imei-fees-guide",
+      title: "Jan 1, 2027 Official Turkey Tax Brackets (240K–6.7M), Meal 418 TRY, IMEI 69,358 TRY & MTV",
+      seoTitle: "Turkey 2027 Tax Brackets (240K TRY), Meal & IMEI Fees | FinValio",
+      seoDescription:
+        "Official 337 Series GVK & MTV 59 Communiqués effective Jan 1, 2027: Turkey wage tax brackets (240K/500K/1.9M/6.7M), 418 TRY daily meal card, 74K rent exemption, 69,358 TRY IMEI & 1,590 TRY exit fee.",
+      excerpt:
+        "Complete Jan 1, 2027 official numbers from Official Gazette No. 33477 (5th Mükerrer): GVK 337 tax brackets, meal & commute exemptions, IMEI/passport/MTV fees, and TCMB card tiers.",
+      readTimeMin: 5,
+      categoryLabel: "Salary & Tax",
+      sections: [
+        {
+          heading: "Official 2027 Turkey Income Tax Brackets (337 Series GVK Communiqué)",
+          paragraphs: [
+            "Published in the 5th Mükerrer issue of Official Gazette No. 33477 (Dec 31, 2026) and effective January 1, 2027, Turkey raised progressive wage income tax brackets by 27.83% (YDO) alongside the 42,966 TRY gross (36,521.10 TRY net) minimum wage exemption.",
+          ],
+          bullets: [
+            "2027 Wage Brackets: 15% up to 240,000 TRY | 20% to 500,000 TRY | 27% to 1,900,000 TRY | 35% to 6,700,000 TRY | 40% above (non-wage 27% cap: 1,270,000 TRY).",
+            "2027 Daily Meal & Commute Exemptions: 380 TRY/day excl. VAT (418 TRY/day incl. 10% VAT = 9,196 TRY/mo for 22 workdays); daily transit card exemption 200 TRY/day.",
+            "2027 Housing Rent Income Exemption: 74,000 TRY/year (up from 58,000 TRY in 2026); disability monthly deductions: 15,000 / 8,900 / 3,800 TRY.",
+            "2027 Statutory Fees & MTV (+27.83%): IMEI phone registration 69,358 TRY; departure fee 1,590 TRY; 3+ yr passport total 18,869.50 TRY (17,142.50 fee + 1,727 book); Class B license fee 8,634.40 TRY (+2,160 card); MTV min 758 TRY – max 350,784 TRY.",
+            "TCMB Jan 1 Card Debt Rate Tiers: Low tier raised from 30K to 40,000 TRY; mid tier 40K–200K TRY; top tier >200K TRY. US Jan 1: 2027 401(k) limit $25,500, Saver's Match starts, and 3.6% SSA COLA active.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is Turkey's first 2027 income tax bracket?",
+          answer:
+            "Under the 337 Series GVK Communiqué effective January 1, 2027, the 15% bracket covers up to 240,000 TRY of cumulative taxable income (up from 190,000 TRY in 2026).",
+        },
+        {
+          question: "What are the 2027 IMEI registration and departure fees in Turkey?",
+          answer:
+            "Starting January 1, 2027, IMEI registration is 69,358 TRY and the international departure fee is 1,590 TRY (travelers who paid 1,250 TRY in 2026 have until Jan 10, 2027 without paying the difference).",
+        },
+      ],
+    },
+    tr: {
+      slug: "1-ocak-2027-resmi-vergi-dilimleri-yemek-istisnasi-imei-pasaport-mtv",
+      title: "1 Ocak 2027 Resmî Rakamları: Gelir Vergisi Dilimleri (240K–6,7M TL), Yemek 418 TL, IMEI 69.358 TL & MTV",
+      seoTitle: "2027 Gelir Vergisi Dilimleri, Yemek İstisnası, IMEI & Harçlar | FinValio",
+      seoDescription:
+        "337 Seri No.lu GVK Tebliği ve 59 Seri No.lu MTV Tebliği (1 Ocak 2027 yürürlük): 240.000 TL vergi dilimi, 418 TL günlük yemek, 200 TL yol, 74.000 TL kira istisnası, 69.358 TL IMEI ve pasaport/ehliyet harçları.",
+      excerpt:
+        "1 Ocak 2027 itibarıyla yürürlüğe giren 337 Seri No.lu Gelir Vergisi Tebliği ve 59 Seri No.lu MTV Tebliği'ndeki tüm kesin vergi dilimleri, istisnalar ve harç tarifeleri.",
+      readTimeMin: 5,
+      categoryLabel: "Maaş & Vergi",
+      sections: [
+        {
+          heading: "1. 2027 Ücret ve Ücret Dışı Gelir Vergisi Dilimleri (337 Seri No.lu Tebliğ)",
+          paragraphs: [
+            "31 Aralık 2026 tarihli 33477 sayılı 5. Mükerrer Resmî Gazete'de yayımlanan 337 Seri No.lu Gelir Vergisi Genel Tebliği ile 1 Ocak 2027'den itibaren tüm çalışanların bordrosunda uygulanacak yeni vergi dilimleri kesinleşti. Yeni 42.966 TL brüt asgari ücret vergi istisnası ve genişleyen 240.000 TL ilk dilim sayesinde 2027 yılında aynı brüt maaşı alanların net kazancı artıyor.",
+          ],
+          bullets: [
+            "2027 Ücret Gelirleri Dilimleri: 240.000 TL'ye kadar %15 | 500.000 TL'ye kadar %20 | 1.900.000 TL'ye kadar %27 | 6.700.000 TL'ye kadar %35 | 6.700.000 TL üzeri %40.",
+            "2027 Ücret Dışı Gelir Dilimleri: 240.000 TL (%15), 500.000 TL (%20), 1.270.000 TL (%27), 6.700.000 TL (%35), üzeri (%40).",
+            "2027 Yemek & Yol İstisnası: Günlük yemek KDV hariç 380 TL / KDV dahil 418 TL (22 günde 9.196 TL); günlük yol kartı istisnası 200 TL (2026'da 158 TL idi).",
+            "2027 Konut Kira İstisnası & Engellilik İndirimi: Konut kira gelir istisnası 74.000 TL (2026: 58.000 TL); engellilik indirimleri 1. derece 15.000 TL, 2. derece 8.900 TL, 3. derece 3.800 TL.",
+          ],
+        },
+        {
+          heading: "2. 2027 IMEI, Pasaport, Ehliyet, Çıkış Harcı, MTV ve TCMB Kart Sınırları",
+          paragraphs: [
+            "1 Ocak 2027 itibarıyla Harçlar Kanunu maktu tutarları ve 59 Seri No.lu MTV Tebliği kapsamında Motorlu Taşıtlar Vergisi %27,83 YDO oranıyla güncellendi. Ayrıca TCMB'nin 1 Ocak 2027 kredi kartı borç faiz dilimlerinde alt sınır 30.000 TL'den 40.000 TL'ye, orta dilim 40.000–200.000 TL aralığına yükseldi.",
+          ],
+          bullets: [
+            "IMEI Kayıt Ücreti: 69.358 TL | Yurt Dışı Çıkış Harcı: 1.590 TL (2026'da ödeyenler 10 Ocak 2027'ye kadar fark ödemez).",
+            "Pasaport Toplamları (1.727 TL defter dahil): 6 ay 5.314,50 TL | 1 yıl 6.971,80 TL | 2 yıl 10.289,60 TL | 3 yıl 13.891,30 TL | 3+ yıl (10 yıl) 18.869,50 TL.",
+            "Ehliyet Harçları (2.160 TL değerli kâğıt hariç): B Sınıfı 8.634,40 TL | A/A1/A2 Sınıfı 2.863,20 TL.",
+            "2027 MTV (Seri No: 59): En düşük 758 TL (16+ yaş ≤1300 cc) — en yüksek 350.784 TL.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2027 gelir vergisi ilk dilimi ve yemek istisnası kaç TL oldu?",
+          answer:
+            "337 Seri No.lu Tebliğ ile 1 Ocak 2027'den itibaren ücretlilerde %15 ilk vergi dilimi 240.000 TL'ye çıktı; günlük yemek istisnası KDV hariç 380 TL (yemek kartı KDV dahil 418 TL), yol istisnası 200 TL oldu.",
+        },
+        {
+          question: "2027 pasaport, IMEI ve yurt dışı çıkış harcı ne kadar oldu?",
+          answer:
+            "1 Ocak 2027 itibarıyla IMEI kayıt ücreti 69.358 TL, yurt dışı çıkış harcı 1.590 TL, 3+ yıllık pasaport (harç + 1.727 TL defter dahil) 18.869,50 TL oldu.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {

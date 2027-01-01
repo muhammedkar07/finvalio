@@ -3,7 +3,13 @@
 import { useMemo, useState } from "react";
 import { CalcActionBar, NumberField, StatCard } from "@/components/calculators/CalcPrimitives";
 import { DonutChart } from "@/components/charts/DonutChart";
-import { calculateTrSalary, calculateUsSalary, type UsFilingStatus, type UsTaxYear } from "@/lib/calculators";
+import {
+  calculateTrSalary,
+  calculateUsSalary,
+  type TrTaxYear,
+  type UsFilingStatus,
+  type UsTaxYear,
+} from "@/lib/calculators";
 import { downloadCsv } from "@/lib/export";
 import { formatCurrency, formatPercent, type Locale } from "@/lib/i18n";
 
@@ -40,14 +46,15 @@ const EN_MONTH_NAMES = [
 export function SalaryCalculator({ locale }: { locale: Locale }) {
   const [system, setSystem] = useState<"tr" | "us">(locale === "tr" ? "tr" : "us");
 
-  // TR 2026 state
+  // TR 2027 / 2026 state
+  const [trTaxYear, setTrTaxYear] = useState<TrTaxYear>(2027);
   const [trMode, setTrMode] = useState<"gross-to-net" | "net-to-gross">("gross-to-net");
   const [trAmount, setTrAmount] = useState<number>(80000);
   const [trExemption, setTrExemption] = useState<boolean>(true);
   const [trIncentive, setTrIncentive] = useState<boolean>(true);
 
-  // US 2026 / 2027 state (default 2026 to match active tax year)
-  const [usTaxYear, setUsTaxYear] = useState<UsTaxYear>(2026);
+  // US 2027 / 2026 state
+  const [usTaxYear, setUsTaxYear] = useState<UsTaxYear>(2027);
   const [usGross, setUsGross] = useState<number>(95000);
   const [usStatus, setUsStatus] = useState<UsFilingStatus>("single");
   const [us401k, setUs401k] = useState<number>(6);
@@ -61,8 +68,9 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
         monthlyAmount: trAmount,
         applyMinWageExemption: trExemption,
         applyEmployerIncentive: trIncentive,
+        taxYear: trTaxYear,
       }),
-    [trMode, trAmount, trExemption, trIncentive]
+    [trMode, trAmount, trExemption, trIncentive, trTaxYear]
   );
 
   const usResult = useMemo(
@@ -81,10 +89,12 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
 
   const handleReset = () => {
+    setTrTaxYear(2027);
     setTrMode("gross-to-net");
     setTrAmount(80000);
     setTrExemption(true);
     setTrIncentive(true);
+    setUsTaxYear(2027);
     setUsGross(95000);
     setUsStatus("single");
     setUs401k(6);
@@ -148,7 +158,7 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
                 : "text-slate-600 hover:text-slate-900 dark:text-slate-300"
             }`}
           >
-            {isTr ? "Türkiye 2026 Bordro (₺)" : "Turkey 2026 Payroll (₺)"}
+            {isTr ? `Türkiye ${trTaxYear} Bordro (₺)` : `Turkey ${trTaxYear} Payroll (₺)`}
           </button>
           <button
             type="button"
@@ -159,7 +169,7 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
                 : "text-slate-600 hover:text-slate-900 dark:text-slate-300"
             }`}
           >
-            {isTr ? "ABD 2026 IRS Maaş ($)" : "US 2026 Federal IRS ($)"}
+            {isTr ? `ABD ${usTaxYear} IRS Maaş ($)` : `US ${usTaxYear} Federal IRS ($)`}
           </button>
         </div>
 
@@ -170,6 +180,23 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* TR Inputs */}
           <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="grid grid-cols-2 gap-2">
+              {([2027, 2026] as const).map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setTrTaxYear(yr)}
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    trTaxYear === yr
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                  }`}
+                >
+                  {yr} {isTr ? "GİB Dilimleri" : "GVK Brackets"}
+                </button>
+              ))}
+            </div>
+
             <div>
               <label className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {isTr ? "Hesaplama Yönü" : "Calculation Direction"}
@@ -222,7 +249,18 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-1.5">
               {[
-                { label: isTr ? "Asgari (33.030₺)" : "Min Wage (33,030₺)", val: 33030, mode: "gross-to-net" as const },
+                {
+                  label:
+                    trTaxYear === 2027
+                      ? isTr
+                        ? "Asgari (42.966₺)"
+                        : "Min Wage (42,966₺)"
+                      : isTr
+                        ? "Asgari (33.030₺)"
+                        : "Min Wage (33,030₺)",
+                  val: trTaxYear === 2027 ? 42966 : 33030,
+                  mode: "gross-to-net" as const,
+                },
                 { label: "60.000₺", val: 60000, mode: trMode },
                 { label: "100.000₺", val: 100000, mode: trMode },
                 { label: "180.000₺", val: 180000, mode: trMode },
@@ -244,7 +282,13 @@ export function SalaryCalculator({ locale }: { locale: Locale }) {
             <div className="space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <label className="flex cursor-pointer items-center justify-between gap-3 text-xs">
                 <span className="font-medium text-slate-700 dark:text-slate-200">
-                  {isTr ? "2026 Asgari Ücret Vergi İstisnası (33.030 TL)" : "2026 Min Wage Tax Exemption"}
+                  {trTaxYear === 2027
+                    ? isTr
+                      ? "2027 Asgari Ücret Vergi İstisnası (42.966 TL)"
+                      : "2027 Min Wage Tax Exemption (42,966 TRY)"
+                    : isTr
+                      ? "2026 Asgari Ücret Vergi İstisnası (33.030 TL)"
+                      : "2026 Min Wage Tax Exemption"}
                 </span>
                 <input
                   type="checkbox"
