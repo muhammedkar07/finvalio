@@ -1813,17 +1813,17 @@ export const CALCULATORS: CalculatorDefinition[] = [
       formulaExpression: "Total Cost = Remaining Balance × Monthly Rate × (1 + 15% KKDF + 15% BSMV)",
       methodologyPoints: [
         "Under official BDDK 3-tier rules, cards up to 100,000 TRY limit have a 20% minimum payment, 100,001–200,000 TRY have 30%, and over 200,000 TRY require 40%.",
-        "Any unpaid portion below the minimum payment accrues the higher default rate instead of the contractual rate.",
-        "Adding 15% KKDF and 15% BSMV raises a 4.25% monthly contractual rate to an effective 5.525% monthly cost.",
+        "Effective Jan 1, 2027, CBRT statement-balance caps are 3.08% (≤40,000 TRY), 3.58% (40,001–200,000 TRY), and 4.08% (>200,000 TRY), plus +0.30% on unpaid minimum shortfalls.",
+        "Adding 15% KKDF and 15% BSMV raises a 3.58% monthly contractual rate to an effective 4.654% monthly cost.",
       ],
       workedExampleTitle: "Worked Example: 60,000 TRY Statement (150,000 TRY Limit)",
       workedExampleSteps: [
         "Minimum payment (30% for 100K–200K limit): 18,000 TRY. Remaining balance: 42,000 TRY.",
-        "Base monthly interest at 4.25%: 1,785 TRY.",
-        "15% KKDF (267.75 TRY) + 15% BSMV (267.75 TRY) → Total next-month cost: 2,320.50 TRY.",
+        "Base monthly interest at Jan 2027 40K–200K CBRT tier (3.58%): 1,503.60 TRY.",
+        "15% KKDF (225.54 TRY) + 15% BSMV (225.54 TRY) → Total next-month cost: 1,954.68 TRY.",
       ],
       workedExampleSummary:
-        "Paying only the 30% minimum on 60,000 TRY adds 2,320.50 TRY in pure interest and tax in a single month.",
+        "Paying only the 30% minimum on 60,000 TRY adds 1,954.68 TRY in pure interest and tax in a single month.",
       faqs: [
         {
           question: "What is the minimum payment ratio in Turkey in 2027?",
@@ -1852,17 +1852,17 @@ export const CALCULATORS: CalculatorDefinition[] = [
       formulaExpression: "Aylık Maliyet = Kalan Borç × Aylık Faiz × (1 + %15 KKDF + %15 BSMV)",
       methodologyPoints: [
         "BDDK'nın 3 kademeli kuralına göre limiti 100.000 TL ve altı kartlarda asgari ödeme %20, 100.001–200.000 TL arasında %30, 200.000 TL üstü kartlarda %40'tır.",
-        "Asgari tutarın altında kalan eksik ödeme kısmına akdi faiz yerine daha yüksek olan gecikme faizi işler.",
-        "Faiz tutarına ek %15 KKDF ve %15 BSMV eklendiği için %4,25 akdi faizin efektif aylık maliyeti %5,525 olur.",
+        "1 Ocak 2027 itibarıyla TCMB ekstre borcu dilimlerinde azami akdi faiz 40.000 TL altında %3,08, 40.001–200.000 TL arasında %3,58, 200.000 TL üzerinde %4,08'dir.",
+        "Faiz tutarına ek %15 KKDF ve %15 BSMV eklendiği için %3,58 akdi faizin efektif aylık maliyeti %4,654 olur.",
       ],
       workedExampleTitle: "Örnek Hesap: 60.000 TL Ekstre (150.000 TL Kart Limiti)",
       workedExampleSteps: [
         "Asgari ödeme (100–200 bin TL limit kademesi, %30): 18.000 TL ödenir, 42.000 TL gelecek aya devreder.",
-        "Aylık %4,25 akdi faiz: 1.785 TL.",
-        "%15 KKDF (267,75 TL) + %15 BSMV (267,75 TL) ile 1 aylık toplam faiz+vergi: 2.320,50 TL.",
+        "2027 TCMB 40–200 bin TL ekstre dilimi (%3,58 akdi faiz): 1.503,60 TL.",
+        "%15 KKDF (225,54 TL) + %15 BSMV (225,54 TL) ile 1 aylık toplam faiz+vergi: 1.954,68 TL.",
       ],
       workedExampleSummary:
-        "60.000 TL ekstrenin sadece %30 asgarisini ödemek tek ayda 2.320,50 TL ek maliyet yaratır.",
+        "60.000 TL ekstrenin sadece %30 asgarisini ödemek tek ayda 1.954,68 TL ek maliyet yaratır.",
       faqs: [
         {
           question: "Kredi kartı asgari ödeme oranı kaçtır?",

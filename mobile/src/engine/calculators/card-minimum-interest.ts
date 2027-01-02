@@ -1,9 +1,42 @@
+export interface TcmbCardRateTier {
+  tierLabelTr: string;
+  tierLabelEn: string;
+  contractualRatePct: number;
+  defaultRatePct: number;
+}
+
+/** Return official Jan 1, 2027 TCMB maximum contractual & default monthly card rates by statement balance. */
+export function getTcmb2027CardRates(statementBalance: number): TcmbCardRateTier {
+  if (statementBalance <= 40000) {
+    return {
+      tierLabelTr: "≤ 40.000 TL Dönem Borcu",
+      tierLabelEn: "≤ 40,000 TRY Statement",
+      contractualRatePct: 3.08,
+      defaultRatePct: 3.38,
+    };
+  }
+  if (statementBalance <= 200000) {
+    return {
+      tierLabelTr: "40.001 – 200.000 TL Dönem Borcu",
+      tierLabelEn: "40,001 – 200,000 TRY Statement",
+      contractualRatePct: 3.58,
+      defaultRatePct: 3.88,
+    };
+  }
+  return {
+    tierLabelTr: "> 200.000 TL Dönem Borcu",
+    tierLabelEn: "> 200,000 TRY Statement",
+    contractualRatePct: 4.08,
+    defaultRatePct: 4.38,
+  };
+}
+
 export interface CardMinimumInterestInput {
   statementBalance: number; // Dönem borcu (TL)
   cardLimit: number; // Kart limiti (TL) — <= 100.000 TL %20, 100.001-200.000 TL %30, > 200.000 TL %40
   amountPaid: number; // Ödenen tutar (TL)
-  contractualRatePct?: number; // Aylık akdi faiz (%) — default 4.25%
-  defaultRatePct?: number; // Aylık gecikme faizi (%) — default 4.55%
+  contractualRatePct?: number; // Aylık akdi faiz (%) — 2027 TCMB kademeli (3.08% / 3.58% / 4.08%)
+  defaultRatePct?: number; // Aylık gecikme faizi (%) — 2027 TCMB kademeli (3.38% / 3.88% / 4.38%)
   kkdfPct?: number; // default 15%
   bsmvPct?: number; // default 15%
 }
@@ -33,8 +66,9 @@ export function calculateCardMinimumInterest(
   const minPaymentRatioPct = limit <= 100000 ? 20 : limit <= 200000 ? 30 : 40;
   const minPaymentAmount = balance * (minPaymentRatioPct / 100);
 
-  const contractualRate = Math.max(0, input.contractualRatePct ?? 4.25) / 100;
-  const defaultRate = Math.max(contractualRate, (input.defaultRatePct ?? 4.55) / 100);
+  const tcmbTier = getTcmb2027CardRates(balance);
+  const contractualRate = Math.max(0, input.contractualRatePct ?? tcmbTier.contractualRatePct) / 100;
+  const defaultRate = Math.max(contractualRate, (input.defaultRatePct ?? tcmbTier.defaultRatePct) / 100);
   const kkdfRate = Math.max(0, input.kkdfPct ?? 15) / 100;
   const bsmvRate = Math.max(0, input.bsmvPct ?? 15) / 100;
   const taxMult = 1 + kkdfRate + bsmvRate;

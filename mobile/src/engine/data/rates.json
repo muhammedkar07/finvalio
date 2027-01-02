@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "tr": {
     "currentYear": 2027,
     "minWage2026Gross": 33030,
@@ -91,7 +91,30 @@
       "licenseB": 8634.4,
       "licenseA": 2863.2
     },
-    "tcmbCardStatementTiers2027": { "lowMax": 40000, "midMax": 200000 }
+    "tcmbCardStatementTiers2027": { "lowMax": 40000, "midMax": 200000 },
+    "tcmbCardRates2027": {
+      "lowContractualPct": 3.08,
+      "lowDefaultPct": 3.38,
+      "midContractualPct": 3.58,
+      "midDefaultPct": 3.88,
+      "highContractualPct": 4.08,
+      "highDefaultPct": 4.38
+    },
+    "commercialDefault2027": {
+      "annualRatePct": 41,
+      "previousRatePct": 43,
+      "minCollectionFee": 2190,
+      "previousMinCollectionFee": 2020,
+      "gazetteNo": 33478,
+      "publishedAt": "2027-01-02"
+    },
+    "eftFastMobileMaxFees2027": {
+      "tier1Max": 10100,
+      "tier1Fee": 9.64,
+      "tier2Max": 482800,
+      "tier2Fee": 19.31,
+      "tier3Fee": 241.29
+    }
   },
   "us": {
     "cola2027OfficialPct": 3.6,

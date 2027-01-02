@@ -175,3 +175,26 @@ export const US_2027_IRS_CONSTANTS = {
   section6434ChildSeedUsd: 1000, // Treasury Decision 10062 (Federal Register Dec 30, 2026)
   section6434ElectionForm: "Form 4547",
 } as const;
+
+export const TR_2027_TCMB_CONSTANTS = {
+  year: 2027,
+  commercialDefaultAnnualPct: 41, // Resmi Gazete No: 33478 (2 Ocak 2027), onceki %43
+  commercialMinCollectionFeeTry: 2190, // TTK md. 1530/7, onceki 2.020 TL
+  cardTiers: {
+    lowMaxBalanceTry: 40_000,
+    lowContractualPct: 3.08,
+    lowDefaultPct: 3.38,
+    midMaxBalanceTry: 200_000,
+    midContractualPct: 3.58,
+    midDefaultPct: 3.88,
+    highContractualPct: 4.08,
+    highDefaultPct: 4.38,
+  },
+  eftFastMobileMaxFeesTry: {
+    tier1MaxTry: 10_100,
+    tier1FeeTry: 9.64,
+    tier2MaxTry: 482_800,
+    tier2FeeTry: 19.31,
+    tier3FeeTry: 241.29,
+  },
+} as const;

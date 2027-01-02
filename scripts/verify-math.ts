@@ -535,4 +535,30 @@ assert.equal(rates.tr.tax2027.rentIncomeExemption, 74000, "2027 Rent Income Exem
 assert.equal(rates.tr.fees2027.imeiRegistration, 69358, "2027 IMEI Fee 69,358 TRY");
 assert.equal(rates.tr.fees2027.exitFee, 1590, "2027 Departure Fee 1,590 TRY");
 
+// 24. Jan 1–2, 2027 Official Gazette 33478 & TCMB 2027 Card Tiers + Commercial Default + EFT Caps
+const cardAutoLow = calculateCardMinimumInterest({
+  statementBalance: 30000,
+  cardLimit: 100000,
+  amountPaid: 6000,
+});
+approx(cardAutoLow.totalInterestAndTax, 24000 * 0.0308 * 1.3, 0.05, "2027 <=40K card tier uses 3.08% contractual");
+
+const cardAutoMid = calculateCardMinimumInterest({
+  statementBalance: 60000,
+  cardLimit: 150000,
+  amountPaid: 18000,
+});
+approx(cardAutoMid.totalInterestAndTax, 1954.68, 0.05, "2027 40K-200K card tier uses 3.58% contractual -> 1954.68 TRY");
+
+const cardAutoHigh = calculateCardMinimumInterest({
+  statementBalance: 250000,
+  cardLimit: 300000,
+  amountPaid: 100000,
+});
+approx(cardAutoHigh.totalInterestAndTax, 150000 * 0.0408 * 1.3, 0.05, "2027 >200K card tier uses 4.08% contractual");
+
+assert.equal(rates.tr.commercialDefault2027.annualRatePct, 41, "Jan 2, 2027 Official Gazette 33478 Commercial Default 41%");
+assert.equal(rates.tr.commercialDefault2027.minCollectionFee, 2190, "Jan 2, 2027 Official Gazette 33478 Min Fee 2,190 TRY");
+assert.equal(rates.tr.eftFastMobileMaxFees2027.tier3Fee, 241.29, "2027 EFT/FAST Top Tier Max Fee 241.29 TRY");
+
 console.log("ALL 2026 FINANCIAL ENGINE ASSERTIONS PASSED!");

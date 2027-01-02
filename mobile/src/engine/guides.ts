@@ -2078,6 +2078,96 @@ export const GUIDES: GuideDefinition[] = [
       ],
     },
   },
+  {
+    id: "tcmb-2-ocak-2027-temerrut-faizi-kart-dilimleri-eft-tarifesi",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    relatedCalculatorId: "card-minimum-interest",
+    en: {
+      slug: "turkey-cbrt-2027-commercial-default-41-card-tiers-eft-fees",
+      title: "Jan 2, 2027 Official Gazette 33478: 41% Late Default Rate, 2,190 TRY Fee & New Card Tiers",
+      seoTitle: "Turkey 2027 CBRT 41% Default Rate, Card Interest Tiers & EFT Fees | FinValio",
+      seoDescription:
+        "Official Jan 2, 2027 Resmî Gazete No. 33478: CBRT lowers commercial late-payment default rate from 43% to 41% and raises minimum collection cost to 2,190 TRY, alongside Jan 1 credit card interest tiers (3.08%-4.08%) and EFT/FAST fees (9.64-241.29 TRY).",
+      excerpt:
+        "Official Gazette No. 33478 (Jan 2, 2027) sets Turkey's 2027 commercial late-payment default rate at 41% (min 2,190 TRY fee), while CBRT updates card debt tiers to 40K/200K TRY and EFT/FAST caps.",
+      readTimeMin: 4,
+      categoryLabel: "Loans & Cards",
+      sections: [
+        {
+          heading: "Jan 2, 2027 Official Gazette 33478: 41% Default Interest & 2,190 TRY Collection Fee",
+          paragraphs: [
+            "Published in Official Gazette No. 33478 on January 2, 2027 (effective January 1, 2027) under Turkish Commercial Code Article 1530/7, the Central Bank of the Republic of Turkey (CBRT) reduced the statutory annual default interest rate for late commercial supply payments from 43% to 41%.",
+          ],
+          bullets: [
+            "Annual Commercial Late-Payment Default Rate: 41% (down from 43% in 2026) when no contract clause applies.",
+            "Minimum Debt Collection Expense Compensation: 2,190 TRY (up from 2,020 TRY in 2026) claimable from late payers.",
+            "2027 Credit Card Statement Tiers (Effective Jan 1): ≤40,000 TRY at 3.08% contractual / 3.38% default; 40,001–200,000 TRY at 3.58% / 3.88%; >200,000 TRY at 4.08% / 4.38% (+15% KKDF & 15% BSMV).",
+            "2027 Mobile/Internet EFT & FAST Fee Caps (+21%, excl. BSMV): 9.64 TRY up to 10,100 TRY; 19.31 TRY from 10,100.01 to 482,800 TRY; 241.29 TRY above 482,800 TRY.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is Turkey's 2027 commercial late-payment default interest rate?",
+          answer:
+            "Per Official Gazette No. 33478 published January 2, 2027, the annual statutory commercial default rate under TCC Article 1530/7 is 41% (down from 43%), and the minimum collection expense fee is 2,190 TRY (up from 2,020 TRY).",
+        },
+        {
+          question: "What are the 2027 Turkish credit card interest tiers?",
+          answer:
+            "Effective January 1, 2027, monthly contractual caps are 3.08% for statements ≤40,000 TRY, 3.58% for 40,001–200,000 TRY, and 4.08% above 200,000 TRY (default rates are +0.30 percentage points higher, before 15% KKDF and 15% BSMV).",
+        },
+      ],
+    },
+    tr: {
+      slug: "2-ocak-2027-resmi-gazete-tcmb-temerrut-faizi-yuzde-41-kart-faiz-dilimleri-eft-ucretleri",
+      title: "2 Ocak 2027 Resmî Gazete 33478: %41 Temerrüt Faizi, 2.190 TL Masraf & Yeni Kart/EFT Tarifesi",
+      seoTitle: "2027 TCMB %41 Temerrüt Faizi, 40K-200K Kart Faizi & EFT Ücretleri | FinValio",
+      seoDescription:
+        "2 Ocak 2027 tarihli 33478 sayılı Resmî Gazete TCMB Tebliği: Ticari geç ödemelerde temerrüt faizi %41, asgari giderim tutarı 2.190 TL oldu. 1 Ocak 2027 kredi kartı %3,08–%4,08 faiz dilimleri ve 9,64–241,29 TL EFT/FAST tavanları.",
+      excerpt:
+        "33478 sayılı Resmî Gazete ile ticari geç ödeme temerrüt faizi %41'e inerken asgari tahsilat masrafı 2.190 TL'ye çıktı; TCMB kredi kartı dilimleri (40K/200K TL) ve EFT/FAST tavanları da yürürlüğe girdi.",
+      readTimeMin: 4,
+      categoryLabel: "Kredi & Kartlar",
+      sections: [
+        {
+          heading: "1. 2 Ocak 2027 Resmî Gazete (33478): %41 Temerrüt Faizi ve 2.190 TL Asgari Giderim",
+          paragraphs: [
+            "2 Ocak 2027 tarihli ve 33478 sayılı Resmî Gazete'de yayımlanan TCMB Tebliği ile Türk Ticaret Kanunu'nun 1530. maddesi uyarınca mal ve hizmet tedarikinde geç ödemelere uygulanacak yıllık temerrüt faiz oranı 1 Ocak 2027'den geçerli olmak üzere %43'ten %41'e düşürüldü. Alacağın tahsili masrafları için borçludan talep edilebilecek asgari giderim tutarı ise 2.020 TL'den 2.190 TL'ye yükseltildi.",
+          ],
+          bullets: [
+            "Ticari Geç Ödeme Temerrüt Faizi (TTK 1530/7): Sözleşmede aksi yoksa yıllık %41 (2026'da %43 idi).",
+            "Alacak Tahsilatı Asgari Giderim Tutarı: 2.190 TL (2026'da 2.020 TL idi); şirket ve esnaf arası geç ödemelerde istenir.",
+          ],
+        },
+        {
+          heading: "2. 2027 Kredi Kartı Faiz Dilimleri (%3,08–%4,08) ve EFT/FAST Ücret Tavanları",
+          paragraphs: [
+            "1 Ocak 2027 itibarıyla bireysel kredi kartı dönem borcu sınırları 30 bin TL'den 40.000 TL'ye, üst sınır 180 bin TL'den 200.000 TL'ye yükseltildi. Aynı tarihte mobil ve internet bankacılığı EFT/FAST azami ücret tarifesi de %21 oranında güncellendi.",
+          ],
+          bullets: [
+            "40.000 TL Altı Ekstre Borcu: Azami akdi faiz %3,08 | Azami gecikme faizi %3,38 (efektif vergilerle %4,004).",
+            "40.000 – 200.000 TL Arası Ekstre Borcu: Azami akdi faiz %3,58 | Azami gecikme faizi %3,88 (efektif %4,654).",
+            "200.000 TL Üzeri & KMH / Kurumsal Kartlar: Azami akdi faiz %4,08 | Azami gecikme faizi %4,38 (efektif %5,304); 48 ay borç yapılandırmada aylık %2,94 referans tavanı geçerlidir.",
+            "2027 Mobil/İnternet EFT & FAST Tavanları (BSMV hariç): ≤10.100 TL için 9,64 TL | 10.100,01–482.800 TL için 19,31 TL | >482.800 TL için 241,29 TL (ATM: ≤10.100 TL 33,69 TL).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "2 Ocak 2027 Resmî Gazete ile ticari temerrüt faizi ve giderim tutarı kaç oldu?",
+          answer:
+            "33478 sayılı Resmî Gazete'deki TCMB Tebliği ile 1 Ocak 2027'den geçerli yıllık ticari geç ödeme temerrüt faizi %41, alacak tahsili asgari giderim tutarı 2.190 TL oldu.",
+        },
+        {
+          question: "2027 kredi kartı azami akdi faiz oranları ne kadar?",
+          answer:
+            "1 Ocak 2027 itibarıyla dönem borcu 40.000 TL altındaysa %3,08, 40.001–200.000 TL arasındaysa %3,58, 200.000 TL üzerindeyse %4,08 aylık akdi faiz uygulanır (üzerine %15 KKDF + %15 BSMV eklenir).",
+        },
+      ],
+    },
+  },
 ];
 
 export function getGuideBySlug(locale: Locale, slug: string): GuideDefinition | undefined {
