@@ -119,17 +119,41 @@ def upload_short_direct(
     privacy: str = "public",
     thumbnail_path: Path | str | None = None,
     custom_comment: str | None = None,
+    bypass_daily_cap: bool = False,
+    post_comment: bool | None = None,
 ) -> str | None:
-    """Uploads a Short directly to @finvalio via YouTube Data API v3. Returns video_id or None if skipped/unconfigured."""
+    """Uploads a video directly to @finvalio via YouTube Data API v3 with anti-spam guards.
+    - 30-day duplicate title lock
+    - Max 1 upload per 18 hours (unless bypass_daily_cap=True)
+    - Suppresses 2nd-second external-link auto-comments on Shorts to avoid YouTube spam throttling
+    """
     vpath = Path(video_path)
     if not vpath.exists():
         raise FileNotFoundError(f"Video not found: {vpath}")
 
+    now_ts = int(time.time())
     uploaded = _load_uploaded_guids()
     if guid and guid in uploaded:
         existing_id = uploaded[guid].get("videoId")
         print(f"[yt_upload] Already uploaded guid={guid} -> https://youtube.com/shorts/{existing_id}", flush=True)
         return existing_id
+
+    norm_title = re.sub(r"\s+", " ", (title or "").strip().lower())
+    for k, meta in uploaded.items():
+        if not isinstance(meta, dict):
+            continue
+        prev_ts = int(meta.get("ts") or 0)
+        prev_title = re.sub(r"\s+", " ", str(meta.get("title") or "").strip().lower())
+        if norm_title and prev_title == norm_title and (now_ts - prev_ts) < 30 * 86400:
+            print(f"[yt_upload] Skipped duplicate title within 30d: {title}", flush=True)
+            return meta.get("videoId")
+
+    if not bypass_daily_cap and uploaded:
+        latest_ts = max(int(m.get("ts") or 0) for m in uploaded.values() if isinstance(m, dict))
+        if latest_ts and (now_ts - latest_ts) < 18 * 3600:
+            hrs = round((now_ts - latest_ts) / 3600, 1)
+            print(f"[yt_upload] Daily anti-spam cap active (last upload {hrs}h ago < 18h). Skipping: {title}", flush=True)
+            return None
 
     creds = _get_credentials()
     if not creds:
@@ -206,8 +230,10 @@ def upload_short_direct(
             except Exception as te:
                 print(f"[yt_upload] warn: thumbnail upload skipped ({te})", file=sys.stderr)
 
-    # Best-effort first owner comment with clickable link & engagement question
-    if custom_comment or link or comment_question:
+    # Avoid 2nd-second auto-commenting external URLs on Shorts (triggers YouTube anti-spam cooldown on new channels).
+    is_short = "#shorts" in (title or "").lower()
+    should_comment = post_comment if post_comment is not None else (not is_short)
+    if should_comment and (custom_comment or link or comment_question):
         try:
             if custom_comment:
                 comment_text = custom_comment.strip()

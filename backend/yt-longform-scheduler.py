@@ -28,6 +28,7 @@ DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "social-media" / "longform"
 SCRIPTS_DIR = BASE_DIR / "social-media" / "longform" / "scripts"
 STATE_FILE = DATA_DIR / "longform-published.json"
+PENDING_TEASER_FILE = DATA_DIR / "pending-teaser.json"
 BANK_CACHE_FILE = DATA_DIR / "bank-rates-cache.json"
 TUIK_JAN4_FILE = DATA_DIR / "tuik-jan4-published.json"
 RENDER_SCRIPT = BASE_DIR / "render_youtube.py"
@@ -344,11 +345,42 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--topic", default=None)
+    parser.add_argument("--publish-teaser", action="store_true", help="Publish queued teaser Short 24h after long-form")
     args = parser.parse_args()
 
     now_ist = dt.datetime.now(IST)
     today_iso = now_ist.strftime("%Y-%m-%d")
     state = load_state()
+
+    if args.publish_teaser:
+        if not PENDING_TEASER_FILE.exists():
+            print("[yt-longform] No pending teaser Short queued; nothing to do.")
+            return 0
+        pending = json.loads(PENDING_TEASER_FILE.read_text(encoding="utf-8"))
+        if not Path(pending["videoPath"]).exists():
+            print(f"[yt-longform] Pending teaser file missing: {pending['videoPath']}")
+            PENDING_TEASER_FILE.unlink(missing_ok=True)
+            return 0
+        sys.path.insert(0, str(BASE_DIR))
+        import yt_upload  # type: ignore
+        short_id = yt_upload.upload_short_direct(
+            video_path=pending["videoPath"],
+            title=pending["title"],
+            description=pending["description"],
+            guid=pending["guid"],
+            hashtags="#Shorts #finvalio #ekonomi #2027 #finans",
+            link=pending["calcUrl"],
+            comment_question=pending.get("commentQ", ""),
+            post_comment=False,
+        )
+        if short_id:
+            print(f"[yt-longform] Queued teaser Short uploaded 24h later -> https://youtube.com/shorts/{short_id}")
+            for item in state.get("published", []):
+                if item.get("slug") == pending.get("slug"):
+                    item["shortVideoId"] = short_id
+            save_state(state)
+            PENDING_TEASER_FILE.unlink(missing_ok=True)
+        return 0
     topic = pick_next_topic(state, args.topic, today_iso)
     if not topic:
         print(f"[yt-longform] All {len(TOPIC_QUEUE)} topics already published; nothing to do.")
@@ -445,24 +477,28 @@ def main() -> int:
         f"Kendi rakamını 10 saniyede ücretsiz hesapla:\n{gen['calc_url_short']}\n\n"
         f"#Shorts #finvalio #ekonomi #2027"
     )
-    short_comment = (
-        f"Videonun tamamı (tüm senaryolar): {long_url}\n"
-        f"Kendi rakamını ücretsiz hesapla: {gen['calc_url_short']}\n\n"
-        f"{topic['comment_q']}"
+    # Queue teaser Short for +24h (Wed/Sat 13:30 TRT) so we NEVER double-upload in the same minute/day
+    PENDING_TEASER_FILE.write_text(
+        json.dumps(
+            {
+                "slug": topic["slug"],
+                "guid": short_slug,
+                "videoPath": short_render["videoPath"],
+                "title": gen["short_title"],
+                "description": short_desc,
+                "calcUrl": gen["calc_url_short"],
+                "commentQ": topic["comment_q"],
+                "longUrl": long_url,
+                "queuedAt": now_ist.isoformat(),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
     )
-
-    short_id = yt_upload.upload_short_direct(
-        video_path=short_render["videoPath"],
-        title=gen["short_title"],
-        description=short_desc,
-        guid=short_slug,
-        hashtags="#Shorts #finvalio #ekonomi #2027 #finans",
-        link=gen["calc_url_short"],
-        comment_question=topic["comment_q"],
-        custom_comment=short_comment,
-    )
-    short_url = f"https://youtube.com/shorts/{short_id}" if short_id else ""
-    print(f"[yt-longform] Teaser Short uploaded: {short_url}")
+    short_id = None
+    short_url = "(queued for +24h)"
+    print(f"[yt-longform] Teaser Short queued for +24h -> {PENDING_TEASER_FILE}")
 
     state.setdefault("published", []).append({
         "slug": topic["slug"],
